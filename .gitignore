@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.next/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+.superpowers/
+apps/api/prisma/dev.db
+playwright-report/
+test-results/
