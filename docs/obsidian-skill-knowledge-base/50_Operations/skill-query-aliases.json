@@ -1,0 +1,368 @@
+{
+  "id": "ai-director-skill-query-aliases",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
+  "alias_count": 12,
+  "runtime_router_enabled": false,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "gate_markers": [
+      "skill_patch_allowed = False",
+      "runtime_router_enabled = false",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "aliases": [
+    {
+      "id": "ZH-DC-WORKSHOP",
+      "language": "zh",
+      "aliases_zh": [
+        "分镜工作坊",
+        "导演阐述",
+        "长分镜",
+        "故事节奏",
+        "分镜表"
+      ],
+      "aliases_en": [
+        "director workshop",
+        "storyboard rhythm",
+        "long form treatment"
+      ],
+      "canonical_query": "deep director workshop long form storyboard rhythm script treatment continuity",
+      "invocation_packet_id": "deep-storyboard-workshop",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "10_Skills/dc-master-skill-object.md",
+        "30_Production_Frameworks/continuity-tracking-map.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-CIN-DIAGNOSIS",
+      "language": "zh",
+      "aliases_zh": [
+        "项目诊断卡",
+        "镜头是否成立",
+        "可见变化",
+        "镜头合同",
+        "下一步交接"
+      ],
+      "aliases_en": [
+        "project diagnosis card",
+        "shot existence",
+        "visible change",
+        "shot contract"
+      ],
+      "canonical_query": "project diagnosis card visible change shot contract route next handoff film language",
+      "invocation_packet_id": "shot-contract-router",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "10_Skills/cinematic-director-skill-object.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-DEOIL-QC",
+      "language": "zh",
+      "aliases_zh": [
+        "去油光",
+        "蜡感皮肤",
+        "浮光",
+        "假轮廓光",
+        "皮肤质感返修"
+      ],
+      "aliases_en": [
+        "oily skin",
+        "waxy skin",
+        "floating light",
+        "one variable retake"
+      ],
+      "canonical_query": "oily skin waxy ai skin unmotivated gloss floating rim light one variable retake",
+      "invocation_packet_id": "photographic-realism-qc",
+      "expected_skill_object_ids": [
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-SEE-CURRENT-CLIP",
+      "language": "zh",
+      "aliases_zh": [
+        "当前片段",
+        "续写",
+        "参考图角色映射",
+        "Seedance提示词包",
+        "观测结尾状态"
+      ],
+      "aliases_en": [
+        "current clip",
+        "continuation",
+        "reference role map",
+        "observed end state"
+      ],
+      "canonical_query": "seedance current clip reference role map continuation observed end state retake prompt package",
+      "invocation_packet_id": "seedance-current-clip",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "10_Skills/yu-seedance-director-skill-object.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-BLENDER-PREVIS",
+      "language": "zh",
+      "aliases_zh": [
+        "Blender预演",
+        "运动预演",
+        "走位参考",
+        "摄影机路径",
+        "空间布局参考"
+      ],
+      "aliases_en": [
+        "Blender previs",
+        "motion previs",
+        "camera path",
+        "blocking layout"
+      ],
+      "canonical_query": "blender previs camera path timing blocking spatial layout reference video must not control identity style light",
+      "invocation_packet_id": "blender-motion-previs",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "20_Source_Registry/blender-case-index.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-ACTING-MICROBEAT",
+      "language": "zh",
+      "aliases_zh": [
+        "表演微节拍",
+        "可表演动作",
+        "人物目标障碍",
+        "表演动机",
+        "身体通道"
+      ],
+      "aliases_en": [
+        "acting microbeat",
+        "playable action",
+        "objective obstacle",
+        "body channel"
+      ],
+      "canonical_query": "acting performance microbeat objective obstacle playable action body channel",
+      "invocation_packet_id": "acting-performance-microbeat",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-PROVIDER-SOURCE-GATE",
+      "language": "zh",
+      "aliases_zh": [
+        "模型ID",
+        "API状态",
+        "上传限制",
+        "价格地区",
+        "平台事实核验"
+      ],
+      "aliases_en": [
+        "model id",
+        "api status",
+        "upload limit",
+        "pricing region",
+        "source fact gate"
+      ],
+      "canonical_query": "seedance provider api model id upload limit pricing region source fact gate",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-REFERENCE-ROLE-BOUNDARY",
+      "language": "zh",
+      "aliases_zh": [
+        "参考图边界",
+        "角色身份",
+        "道具控制什么",
+        "不能继承什么",
+        "reference role",
+        "参考图边界：角色身份和道具分别能控制什么，不能继承什么？"
+      ],
+      "aliases_en": [
+        "reference role boundary",
+        "identity control",
+        "must not inherit"
+      ],
+      "canonical_query": "reference role boundary identity prop must_not_control controls source claim rights",
+      "invocation_packet_id": "seedance-current-clip",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md"
+      ],
+      "search_top_n": 14
+    },
+    {
+      "id": "ZH-SOURCE-CURRENTNESS",
+      "language": "zh",
+      "aliases_zh": [
+        "资料时效",
+        "官方来源",
+        "供应商参数",
+        "不要推断",
+        "source gate",
+        "Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？"
+      ],
+      "aliases_en": [
+        "source currentness",
+        "official source",
+        "provider parameter",
+        "do not infer"
+      ],
+      "canonical_query": "source currentness official provider facts Do Not Infer source refresh log source-dated",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "70_Guides/source-currentness-gate.zh.md",
+        "50_Operations/source-refresh-log.md",
+        "20_Source_Registry/source-registry.md"
+      ],
+      "search_top_n": 14
+    },
+    {
+      "id": "ZH-RIGHTS-PROVENANCE",
+      "language": "zh",
+      "aliases_zh": [
+        "版权边界",
+        "肖像授权",
+        "参考图来源",
+        "logo风险",
+        "声音授权",
+        "这个参考图有没有版权、肖像或 logo 风险？"
+      ],
+      "aliases_en": [
+        "rights provenance",
+        "likeness authorization",
+        "logo risk",
+        "voice authorization"
+      ],
+      "canonical_query": "cinematic-director project diagnosis card shot contract visible change next handoff film language rights provenance authorization likeness logo voice Do Not Infer source refresh log",
+      "invocation_packet_id": "shot-contract-router",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 2,
+      "expected_search_paths": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 14
+    },
+    {
+      "id": "ZH-SOURCE-CLAIM-SUPPORT",
+      "language": "zh",
+      "aliases_zh": [
+        "这个资料能不能支撑",
+        "要不要刷新来源",
+        "资料声明",
+        "支撑证据",
+        "source claim",
+        "这个资料能不能支撑当前提示词里的平台事实？"
+      ],
+      "aliases_en": [
+        "source claim support",
+        "refresh source",
+        "claim evidence"
+      ],
+      "canonical_query": "yu-seedance-director seedance current clip source claim registry support evidence source gate route craft term source refresh log provider runtime facts Do Not Infer fixtures",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 2,
+      "expected_search_paths": [
+        "70_Guides/source-claim-registry.zh.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 14
+    },
+    {
+      "id": "ZH-RETAKE-ONE-VARIABLE",
+      "language": "zh",
+      "aliases_zh": [
+        "只修一个变量",
+        "保持正史",
+        "observed end state",
+        "局部返修",
+        "不要重写整镜",
+        "这个 retake 只修一个失败变量，保持正史和 observed end state。"
+      ],
+      "aliases_en": [
+        "one variable retake",
+        "canon unchanged",
+        "observed end state",
+        "local repair"
+      ],
+      "canonical_query": "cinematic-deoil photographic_realism_qc lighting_source_map oily skin wax skin gloss floating light retake one variable canon unchanged continuity failed layer",
+      "invocation_packet_id": "photographic-realism-qc",
+      "expected_skill_object_ids": [
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/continuity-tracking-map.md"
+      ],
+      "search_top_n": 14
+    }
+  ]
+}

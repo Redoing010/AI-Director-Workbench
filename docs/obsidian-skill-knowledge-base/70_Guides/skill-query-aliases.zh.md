@@ -1,0 +1,63 @@
+# 中文触发词
+
+tags: #guide #zh #query-alias #app-sync
+
+status: query_alias_guide_v1
+
+## Purpose
+
+把中文创作语句映射到稳定的 canonical query，再交给 [[50_Operations/skill-query-aliases.json|Skill Query Aliases]]、[[50_Operations/skill-object-registry.json|Skill Object Registry]]、[[50_Operations/skill-search-index.json|Skill Search Index]] 和 [[50_Operations/skill-invocation-packets.json|Skill Invocation Packets]]。
+
+这些别名只帮助检索和匹配，不启用运行时路由：
+
+- `skill_patch_allowed = False`
+- `runtime_router_enabled = false`
+- provider/API/runtime 事实仍然必须 source-gated
+
+## Alias Table
+
+| id | 中文触发词 | canonical query | invocation packet | 目标证据 |
+| --- | --- | --- | --- | --- |
+| ZH-DC-WORKSHOP | 分镜工作坊、导演阐述、长分镜、故事节奏、分镜表 | deep director workshop long form storyboard rhythm script treatment continuity | `deep-storyboard-workshop` | [[10_Skills/dc-master-skill-object|dc-master-skill-object]]、[[30_Production_Frameworks/continuity-tracking-map|continuity-tracking-map]] |
+| ZH-CIN-DIAGNOSIS | 项目诊断卡、镜头是否成立、可见变化、镜头合同、下一步交接 | project diagnosis card visible change shot contract route next handoff film language | `shot-contract-router` | [[10_Skills/cinematic-director-skill-object|cinematic-director-skill-object]]、[[30_Production_Frameworks/shot-contract-field-dictionary|shot-contract-field-dictionary]] |
+| ZH-DEOIL-QC | 去油光、蜡感皮肤、浮光、假轮廓光、皮肤质感返修 | oily skin waxy ai skin unmotivated gloss floating rim light one variable retake | `photographic-realism-qc` | [[10_Skills/cinematic-deoil-skill-object|cinematic-deoil-skill-object]]、[[30_Production_Frameworks/retake-qc-taxonomy|retake-qc-taxonomy]] |
+| ZH-SEE-CURRENT-CLIP | 当前片段、续写、参考图角色映射、Seedance提示词包、观测结尾状态 | seedance current clip reference role map continuation observed end state retake prompt package | `seedance-current-clip` | [[10_Skills/yu-seedance-director-skill-object|yu-seedance-director-skill-object]]、[[20_Source_Registry/seedance-reference-index|seedance-reference-index]]、[[30_Production_Frameworks/reference-role-boundary-matrix|reference-role-boundary-matrix]] |
+| ZH-BLENDER-PREVIS | Blender预演、运动预演、走位参考、摄影机路径、空间布局参考 | blender previs camera path timing blocking spatial layout reference video must not control identity style light | `blender-motion-previs` | [[30_Production_Frameworks/motion-previs-gate|motion-previs-gate]]、[[20_Source_Registry/blender-case-index|blender-case-index]] |
+| ZH-ACTING-MICROBEAT | 表演微节拍、可表演动作、人物目标障碍、表演动机、身体通道 | acting performance microbeat objective obstacle playable action body channel | `acting-performance-microbeat` | [[30_Production_Frameworks/acting-performance-to-prompt-map|acting-performance-to-prompt-map]]、[[20_Source_Registry/performance-acting-core|performance-acting-core]] |
+| ZH-PROVIDER-SOURCE-GATE | 模型ID、API状态、上传限制、价格地区、平台事实核验 | seedance provider api model id upload limit pricing region source fact gate | `provider-source-fact-gate` | [[20_Source_Registry/source-registry|source-registry]]、[[20_Source_Registry/ai-video-research-core|ai-video-research-core]]、[[50_Operations/source-refresh-log|source-refresh-log]] |
+| ZH-REFERENCE-ROLE-BOUNDARY | 参考图边界、角色身份、道具控制什么、不能继承什么、reference role、参考图边界：角色身份和道具分别能控制什么，不能继承什么？ | reference role boundary identity prop must_not_control controls source claim rights | `seedance-current-clip` | [[30_Production_Frameworks/reference-role-boundary-matrix|reference-role-boundary-matrix]]、[[30_Production_Frameworks/rights-clearance-reference-map|rights-clearance-reference-map]] |
+| ZH-SOURCE-CURRENTNESS | 资料时效、官方来源、供应商参数、不要推断、source gate、Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？ | source currentness official provider facts Do Not Infer source refresh log source-dated | `provider-source-fact-gate` | [[70_Guides/source-currentness-gate.zh|source-currentness-gate.zh]]、[[50_Operations/source-refresh-log|source-refresh-log]]、[[20_Source_Registry/source-registry|source-registry]] |
+| ZH-RIGHTS-PROVENANCE | 版权边界、肖像授权、参考图来源、logo风险、声音授权、这个参考图有没有版权、肖像或 logo 风险？ | cinematic-director project diagnosis card shot contract visible change next handoff film language rights provenance authorization likeness logo voice Do Not Infer source refresh log | `shot-contract-router` | [[20_Source_Registry/rights-provenance-authorization-core|rights-provenance-authorization-core]]、[[30_Production_Frameworks/rights-clearance-reference-map|rights-clearance-reference-map]]、[[50_Operations/source-refresh-log|source-refresh-log]] |
+| ZH-SOURCE-CLAIM-SUPPORT | 这个资料能不能支撑、要不要刷新来源、资料声明、支撑证据、source claim、这个资料能不能支撑当前提示词里的平台事实？ | yu-seedance-director seedance current clip source claim registry support evidence source gate route craft term source refresh log provider runtime facts Do Not Infer fixtures | `provider-source-fact-gate` | [[70_Guides/source-claim-registry.zh|source-claim-registry.zh]]、[[70_Guides/source-claim-routing.zh|source-claim-routing.zh]]、[[50_Operations/source-refresh-log|source-refresh-log]] |
+| ZH-RETAKE-ONE-VARIABLE | 只修一个变量、保持正史、observed end state、局部返修、不要重写整镜、这个 retake 只修一个失败变量，保持正史和 observed end state。 | cinematic-deoil photographic_realism_qc lighting_source_map oily skin wax skin gloss floating light retake one variable canon unchanged continuity failed layer | `photographic-realism-qc` | [[30_Production_Frameworks/retake-qc-taxonomy|retake-qc-taxonomy]]、[[30_Production_Frameworks/continuity-tracking-map|continuity-tracking-map]] |
+
+## Routing Notes
+
+- `ZH-DC-WORKSHOP` 先读 [[10_Skills/dc-master-skill-object|dc-master Skill Object]]，再按需要交给 [[10_Skills/cinematic-director-skill-object|cinematic-director Skill Object]]。
+- `ZH-CIN-DIAGNOSIS` 必须先生成 Project Diagnosis Card 和 shot contract，再交给执行层。
+- `ZH-DEOIL-QC` 只处理光源、油光、蜡感、皮肤质感和 one-variable retake，不处理剧情泄漏。
+- `ZH-SEE-CURRENT-CLIP` 只处理当前 unresolved clip，不把未来剧情塞进 prompt。
+- `ZH-BLENDER-PREVIS` 只让 Blender 控制 motion/camera/blocking/spatial layout，不控制 identity、final style、light、story outcome。
+- `ZH-ACTING-MICROBEAT` 把表演拆成 objective、obstacle、playable action、body channel，不提示私人创伤。
+- `ZH-PROVIDER-SOURCE-GATE` 必须交给 source-gated 检查；如果要执行，交给 `seedance-2-operator` 或未来 provider adapter。
+- `ZH-REFERENCE-ROLE-BOUNDARY` 要先拆清参考图能控制与不能控制的字段，避免身份、道具、光源和版权声明混在同一张图里。
+- `ZH-SOURCE-CURRENTNESS` 和 `ZH-SOURCE-CLAIM-SUPPORT` 只允许返回 source-dated evidence，不允许把旧资料当当前平台事实。
+- `ZH-RIGHTS-PROVENANCE` 先处理版权、肖像、logo、声音和参考图来源，再决定能否进入 prompt。
+- `ZH-RETAKE-ONE-VARIABLE` 必须保持 canon 和 observed end state，只修一个失败变量。
+
+## Validation
+
+每个 alias 都必须满足：
+
+- 有中文触发词；
+- 有 canonical query；
+- canonical query 能命中预期 Skill Object；
+- canonical query 能命中预期证据页；
+- 关联的 invocation packet 存在；
+- 保持 `skill_patch_allowed = False` 和 `runtime_router_enabled = false`。
+
+验证命令：
+
+```bash
+python3 scripts/validate_obsidian_skill_query_aliases.py
+```

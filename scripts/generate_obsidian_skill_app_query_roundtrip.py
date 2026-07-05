@@ -1,0 +1,284 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from generate_obsidian_skill_query_aliases import build_query_aliases
+from obsidian_skill_knowledge_base_config import KB
+
+
+FIXTURES_PATH = KB / "50_Operations" / "skill-app-query-roundtrip-fixtures.json"
+GUIDE_PATH = KB / "70_Guides" / "skill-app-query-roundtrip.zh.md"
+
+
+ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
+    "ZH-DC-WORKSHOP": {
+        "id": "RT-ZH-DC-WORKSHOP",
+        "sample_query_zh": "分镜工作坊",
+        "expected_template_ids": ["TPL-DC-STORYBOARD-WORKSHOP"],
+        "expected_example_ids": ["EX-DC-001"],
+        "roundtrip_intent": "Chinese director-workshop request resolves to dc-master workshop analysis, storyboard template, and continuity evidence.",
+        "requires_source_refresh": False,
+    },
+    "ZH-CIN-DIAGNOSIS": {
+        "id": "RT-ZH-CIN-DIAGNOSIS",
+        "sample_query_zh": "项目诊断卡",
+        "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+        "expected_example_ids": ["EX-CIN-001"],
+        "roundtrip_intent": "Chinese shot-diagnosis request resolves to cinematic-director, shot-contract template, and film-language evidence.",
+        "requires_source_refresh": False,
+    },
+    "ZH-DEOIL-QC": {
+        "id": "RT-ZH-DEOIL-QC",
+        "sample_query_zh": "去油光",
+        "expected_template_ids": ["TPL-DEOIL-RETAKE-QC"],
+        "expected_example_ids": ["EX-DEOIL-001"],
+        "roundtrip_intent": "Chinese oily-skin or floating-light request resolves to cinematic-deoil, one-variable retake template, and QC evidence.",
+        "requires_source_refresh": False,
+    },
+    "ZH-SEE-CURRENT-CLIP": {
+        "id": "RT-ZH-SEE-CURRENT-CLIP",
+        "sample_query_zh": "当前片段",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-001"],
+        "roundtrip_intent": "Chinese current-clip request resolves to yu-seedance-director, reference-role package, and Seedance evidence.",
+        "requires_source_refresh": False,
+    },
+    "ZH-BLENDER-PREVIS": {
+        "id": "RT-ZH-BLENDER-PREVIS",
+        "sample_query_zh": "Blender预演",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-001"],
+        "roundtrip_intent": "Chinese Blender-previs request resolves to Seedance execution routing while preserving motion-previs boundaries.",
+        "requires_source_refresh": False,
+    },
+    "ZH-ACTING-MICROBEAT": {
+        "id": "RT-ZH-ACTING-MICROBEAT",
+        "sample_query_zh": "表演微节拍",
+        "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+        "expected_example_ids": ["EX-CIN-001"],
+        "roundtrip_intent": "Chinese acting-microbeat request resolves to cinematic-director with professional acting source support.",
+        "requires_source_refresh": False,
+    },
+    "ZH-PROVIDER-SOURCE-GATE": {
+        "id": "RT-ZH-PROVIDER-SOURCE-GATE",
+        "sample_query_zh": "模型ID",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese provider-fact request resolves to a source-gated Seedance handoff and anti-example for provider-fact leakage.",
+        "requires_source_refresh": True,
+    },
+    "ZH-REFERENCE-ROLE-BOUNDARY": {
+        "id": "RT-ZH-REFERENCE-ROLE-BOUNDARY",
+        "sample_query_zh": "参考图边界：角色身份和道具分别能控制什么，不能继承什么？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-001"],
+        "roundtrip_intent": "Chinese reference-role request resolves to Seedance/reference-role boundaries and rights evidence.",
+        "requires_source_refresh": False,
+    },
+    "ZH-SOURCE-CURRENTNESS": {
+        "id": "RT-ZH-SOURCE-CURRENTNESS",
+        "sample_query_zh": "Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-currentness request resolves to source-gated provider fact handling.",
+        "requires_source_refresh": True,
+    },
+    "ZH-RIGHTS-PROVENANCE": {
+        "id": "RT-ZH-RIGHTS-PROVENANCE",
+        "sample_query_zh": "这个参考图有没有版权、肖像或 logo 风险？",
+        "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+        "expected_example_ids": ["EX-CIN-001"],
+        "roundtrip_intent": "Chinese rights request resolves to provenance and reference-role precheck before prompt use.",
+        "requires_source_refresh": True,
+    },
+    "ZH-SOURCE-CLAIM-SUPPORT": {
+        "id": "RT-ZH-SOURCE-CLAIM-SUPPORT",
+        "sample_query_zh": "这个资料能不能支撑当前提示词里的平台事实？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-claim request resolves to source claim registry and Do Not Infer boundaries.",
+        "requires_source_refresh": True,
+    },
+    "ZH-RETAKE-ONE-VARIABLE": {
+        "id": "RT-ZH-RETAKE-ONE-VARIABLE",
+        "sample_query_zh": "这个 retake 只修一个失败变量，保持正史和 observed end state。",
+        "expected_template_ids": ["TPL-DEOIL-RETAKE-QC"],
+        "expected_example_ids": ["EX-DEOIL-001"],
+        "roundtrip_intent": "Chinese one-variable retake request resolves to cinematic-deoil and retake continuity evidence.",
+        "requires_source_refresh": False,
+    },
+}
+
+
+def build_roundtrip_entries() -> list[dict[str, object]]:
+    alias_entries = {
+        str(alias["id"]): alias
+        for alias in build_query_aliases().get("aliases", [])
+        if isinstance(alias, dict)
+    }
+
+    fixtures: list[dict[str, object]] = []
+    for alias_id, binding in ROUNDTRIP_BINDINGS.items():
+        alias = alias_entries[alias_id]
+        fixtures.append(
+            {
+                "id": binding["id"],
+                "alias_id": alias_id,
+                "language": "zh",
+                "sample_query_zh": binding["sample_query_zh"],
+                "canonical_query": alias["canonical_query"],
+                "invocation_packet_id": alias["invocation_packet_id"],
+                "expected_skill_object_ids": alias["expected_skill_object_ids"],
+                "skill_object_top_n": alias["skill_object_top_n"],
+                "expected_search_paths": alias["expected_search_paths"],
+                "search_top_n": alias["search_top_n"],
+                "expected_template_ids": binding["expected_template_ids"],
+                "expected_example_ids": binding["expected_example_ids"],
+                "requires_source_refresh": binding["requires_source_refresh"],
+                "roundtrip_intent": binding["roundtrip_intent"],
+                "app_stage": "retrieval_and_invocation",
+                "result_policy": {
+                    "load_mode": "read_only_until_gate_unlock",
+                    "runtime_router_enabled": False,
+                    "skill_patch_allowed": False,
+                },
+            }
+        )
+    return fixtures
+
+
+def build_roundtrip_fixtures() -> dict[str, object]:
+    fixtures = build_roundtrip_entries()
+    return {
+        "id": "ai-director-skill-app-query-roundtrip-fixtures",
+        "version": "v1",
+        "generated_on": "2026-07-06",
+        "vault_root": "docs/obsidian-skill-knowledge-base",
+        "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
+        "fixture_count": len(fixtures),
+        "runtime_router_enabled": False,
+        "gate_state": {
+            "skill_patch_allowed": False,
+            "runtime_router_enabled": False,
+            "installed_skill_patch_authorized": False,
+            "gate_markers": [
+                "skill_patch_allowed = False",
+                "runtime_router_enabled = false",
+                "REG-010",
+                "REG-011",
+                "REG-012",
+                "REG-001",
+                "REG-009",
+            ],
+        },
+        "fixtures": fixtures,
+    }
+
+
+def build_roundtrip_guide(fixtures: dict[str, object] | None = None) -> str:
+    if fixtures is None:
+        fixtures = build_roundtrip_fixtures()
+
+    lines = [
+        "# Skill App 中文 Roundtrip",
+        "",
+        "tags: #app-sync #roundtrip #skills #zh",
+        "",
+        "status: app_query_roundtrip_v1",
+        "",
+        "## 用途",
+        "",
+        "这份说明对应 [[50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures]]，验证中文任务到 app 调用链路：中文触发词 -> canonical query -> Skill object -> invocation packet -> template/example -> evidence path。",
+        "",
+        "它不是 runtime router。当前仍保持 `skill_patch_allowed = False` 与 `runtime_router_enabled = false`。",
+        "",
+        "## Roundtrip Fixtures",
+        "",
+        "| fixture | 中文任务 | invocation packet | template | example | source refresh |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+
+    for fixture in fixtures.get("fixtures", []):
+        if not isinstance(fixture, dict):
+            continue
+        lines.append(
+            "| "
+            f"`{fixture['id']}` | "
+            f"{fixture['sample_query_zh']} | "
+            f"`{fixture['invocation_packet_id']}` | "
+            f"`{', '.join(fixture['expected_template_ids'])}` | "
+            f"`{', '.join(fixture['expected_example_ids'])}` | "
+            f"`{fixture['requires_source_refresh']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 使用规则",
+            "",
+            "- app 先加载 [[50_Operations/skill-query-aliases.json|Skill Query Aliases]]，把中文任务映射为 canonical query。",
+            "- 再用 [[50_Operations/skill-object-registry.json|Skill Object Registry]] 和 [[50_Operations/skill-search-index.json|Skill Search Index]] 做匹配。",
+            "- 然后读取 [[50_Operations/skill-invocation-packets.json|Skill Invocation Packets]]、[[50_Operations/skill-template-registry.json|Skill Template Registry]]、[[50_Operations/skill-example-registry.json|Skill Example Registry]]。",
+            "- provider/API/model/price/region/upload-limit 类问题必须回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 做日期检查。",
+            "- 即使 roundtrip 命中，也只能作为检索和人机协作提示，不允许自动 patch installed skills。",
+            "",
+            "## Gate",
+            "",
+            "- `skill_patch_allowed = False`",
+            "- `runtime_router_enabled = false`",
+            "- missing independent outputs: `REG-010`, `REG-011`, `REG-012`",
+            "- pending human decisions: `REG-001`, `REG-009`",
+        ]
+    )
+
+    return "\n".join(lines) + "\n"
+
+
+def normalized_json(data: dict[str, object]) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def read_json(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate or check Obsidian Skill app query roundtrip fixtures."
+    )
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+
+    generated = build_roundtrip_fixtures()
+    generated_guide = build_roundtrip_guide(generated)
+
+    if args.write:
+        FIXTURES_PATH.write_text(normalized_json(generated), encoding="utf-8")
+        GUIDE_PATH.write_text(generated_guide, encoding="utf-8")
+        print(f"wrote {FIXTURES_PATH.relative_to(KB)}")
+        print(f"wrote {GUIDE_PATH.relative_to(KB)}")
+        return 0
+
+    if args.check:
+        failures: list[str] = []
+        if read_json(FIXTURES_PATH) != generated:
+            failures.append("skill app query roundtrip fixtures are out of date")
+        if GUIDE_PATH.read_text(encoding="utf-8") != generated_guide:
+            failures.append("skill app query roundtrip guide is out of date")
+        if failures:
+            for failure in failures:
+                print(failure)
+            print("run: python3 scripts/generate_obsidian_skill_app_query_roundtrip.py --write")
+            return 1
+        print(f"skill app query roundtrip fixtures ok: {generated['fixture_count']} fixtures")
+        return 0
+
+    print(normalized_json(generated), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

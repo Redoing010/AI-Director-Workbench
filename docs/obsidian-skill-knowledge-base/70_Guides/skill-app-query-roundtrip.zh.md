@@ -1,0 +1,43 @@
+# Skill App 中文 Roundtrip
+
+tags: #app-sync #roundtrip #skills #zh
+
+status: app_query_roundtrip_v1
+
+## 用途
+
+这份说明对应 [[50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures]]，验证中文任务到 app 调用链路：中文触发词 -> canonical query -> Skill object -> invocation packet -> template/example -> evidence path。
+
+它不是 runtime router。当前仍保持 `skill_patch_allowed = False` 与 `runtime_router_enabled = false`。
+
+## Roundtrip Fixtures
+
+| fixture | 中文任务 | invocation packet | template | example | source refresh |
+| --- | --- | --- | --- | --- | --- |
+| `RT-ZH-DC-WORKSHOP` | 分镜工作坊 | `deep-storyboard-workshop` | `TPL-DC-STORYBOARD-WORKSHOP` | `EX-DC-001` | `False` |
+| `RT-ZH-CIN-DIAGNOSIS` | 项目诊断卡 | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
+| `RT-ZH-DEOIL-QC` | 去油光 | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
+| `RT-ZH-SEE-CURRENT-CLIP` | 当前片段 | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
+| `RT-ZH-BLENDER-PREVIS` | Blender预演 | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
+| `RT-ZH-ACTING-MICROBEAT` | 表演微节拍 | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
+| `RT-ZH-PROVIDER-SOURCE-GATE` | 模型ID | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
+| `RT-ZH-REFERENCE-ROLE-BOUNDARY` | 参考图边界：角色身份和道具分别能控制什么，不能继承什么？ | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
+| `RT-ZH-SOURCE-CURRENTNESS` | Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
+| `RT-ZH-RIGHTS-PROVENANCE` | 这个参考图有没有版权、肖像或 logo 风险？ | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `True` |
+| `RT-ZH-SOURCE-CLAIM-SUPPORT` | 这个资料能不能支撑当前提示词里的平台事实？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
+| `RT-ZH-RETAKE-ONE-VARIABLE` | 这个 retake 只修一个失败变量，保持正史和 observed end state。 | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
+
+## 使用规则
+
+- app 先加载 [[50_Operations/skill-query-aliases.json|Skill Query Aliases]]，把中文任务映射为 canonical query。
+- 再用 [[50_Operations/skill-object-registry.json|Skill Object Registry]] 和 [[50_Operations/skill-search-index.json|Skill Search Index]] 做匹配。
+- 然后读取 [[50_Operations/skill-invocation-packets.json|Skill Invocation Packets]]、[[50_Operations/skill-template-registry.json|Skill Template Registry]]、[[50_Operations/skill-example-registry.json|Skill Example Registry]]。
+- provider/API/model/price/region/upload-limit 类问题必须回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 做日期检查。
+- 即使 roundtrip 命中，也只能作为检索和人机协作提示，不允许自动 patch installed skills。
+
+## Gate
+
+- `skill_patch_allowed = False`
+- `runtime_router_enabled = false`
+- missing independent outputs: `REG-010`, `REG-011`, `REG-012`
+- pending human decisions: `REG-001`, `REG-009`

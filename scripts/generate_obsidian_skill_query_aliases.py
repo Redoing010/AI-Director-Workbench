@@ -1,0 +1,393 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from obsidian_skill_knowledge_base_config import KB
+
+
+ALIASES_PATH = KB / "50_Operations" / "skill-query-aliases.json"
+GUIDE_PATH = KB / "70_Guides" / "skill-query-aliases.zh.md"
+
+
+ALIASES: list[dict[str, object]] = [
+    {
+        "id": "ZH-DC-WORKSHOP",
+        "language": "zh",
+        "aliases_zh": ["分镜工作坊", "导演阐述", "长分镜", "故事节奏", "分镜表"],
+        "aliases_en": ["director workshop", "storyboard rhythm", "long form treatment"],
+        "canonical_query": "deep director workshop long form storyboard rhythm script treatment continuity",
+        "invocation_packet_id": "deep-storyboard-workshop",
+        "expected_skill_object_ids": ["dc-master-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "10_Skills/dc-master-skill-object.md",
+            "30_Production_Frameworks/continuity-tracking-map.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-CIN-DIAGNOSIS",
+        "language": "zh",
+        "aliases_zh": ["项目诊断卡", "镜头是否成立", "可见变化", "镜头合同", "下一步交接"],
+        "aliases_en": ["project diagnosis card", "shot existence", "visible change", "shot contract"],
+        "canonical_query": "project diagnosis card visible change shot contract route next handoff film language",
+        "invocation_packet_id": "shot-contract-router",
+        "expected_skill_object_ids": ["cinematic-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "10_Skills/cinematic-director-skill-object.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-DEOIL-QC",
+        "language": "zh",
+        "aliases_zh": ["去油光", "蜡感皮肤", "浮光", "假轮廓光", "皮肤质感返修"],
+        "aliases_en": ["oily skin", "waxy skin", "floating light", "one variable retake"],
+        "canonical_query": "oily skin waxy ai skin unmotivated gloss floating rim light one variable retake",
+        "invocation_packet_id": "photographic-realism-qc",
+        "expected_skill_object_ids": ["cinematic-deoil-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "10_Skills/cinematic-deoil-skill-object.md",
+            "30_Production_Frameworks/retake-qc-taxonomy.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-SEE-CURRENT-CLIP",
+        "language": "zh",
+        "aliases_zh": ["当前片段", "续写", "参考图角色映射", "Seedance提示词包", "观测结尾状态"],
+        "aliases_en": ["current clip", "continuation", "reference role map", "observed end state"],
+        "canonical_query": "seedance current clip reference role map continuation observed end state retake prompt package",
+        "invocation_packet_id": "seedance-current-clip",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "10_Skills/yu-seedance-director-skill-object.md",
+            "20_Source_Registry/seedance-reference-index.md",
+            "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-BLENDER-PREVIS",
+        "language": "zh",
+        "aliases_zh": ["Blender预演", "运动预演", "走位参考", "摄影机路径", "空间布局参考"],
+        "aliases_en": ["Blender previs", "motion previs", "camera path", "blocking layout"],
+        "canonical_query": "blender previs camera path timing blocking spatial layout reference video must not control identity style light",
+        "invocation_packet_id": "blender-motion-previs",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "20_Source_Registry/blender-case-index.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-ACTING-MICROBEAT",
+        "language": "zh",
+        "aliases_zh": ["表演微节拍", "可表演动作", "人物目标障碍", "表演动机", "身体通道"],
+        "aliases_en": ["acting microbeat", "playable action", "objective obstacle", "body channel"],
+        "canonical_query": "acting performance microbeat objective obstacle playable action body channel",
+        "invocation_packet_id": "acting-performance-microbeat",
+        "expected_skill_object_ids": ["cinematic-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+            "20_Source_Registry/performance-acting-core.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-PROVIDER-SOURCE-GATE",
+        "language": "zh",
+        "aliases_zh": ["模型ID", "API状态", "上传限制", "价格地区", "平台事实核验"],
+        "aliases_en": ["model id", "api status", "upload limit", "pricing region", "source fact gate"],
+        "canonical_query": "seedance provider api model id upload limit pricing region source fact gate",
+        "invocation_packet_id": "provider-source-fact-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "20_Source_Registry/source-registry.md",
+            "20_Source_Registry/ai-video-research-core.md",
+            "50_Operations/source-refresh-log.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
+        "id": "ZH-REFERENCE-ROLE-BOUNDARY",
+        "language": "zh",
+        "aliases_zh": [
+            "参考图边界",
+            "角色身份",
+            "道具控制什么",
+            "不能继承什么",
+            "reference role",
+            "参考图边界：角色身份和道具分别能控制什么，不能继承什么？",
+        ],
+        "aliases_en": ["reference role boundary", "identity control", "must not inherit"],
+        "canonical_query": "reference role boundary identity prop must_not_control controls source claim rights",
+        "invocation_packet_id": "seedance-current-clip",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "30_Production_Frameworks/reference-role-boundary-matrix.md",
+            "30_Production_Frameworks/rights-clearance-reference-map.md",
+        ],
+        "search_top_n": 14,
+    },
+    {
+        "id": "ZH-SOURCE-CURRENTNESS",
+        "language": "zh",
+        "aliases_zh": [
+            "资料时效",
+            "官方来源",
+            "供应商参数",
+            "不要推断",
+            "source gate",
+            "Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？",
+        ],
+        "aliases_en": ["source currentness", "official source", "provider parameter", "do not infer"],
+        "canonical_query": "source currentness official provider facts Do Not Infer source refresh log source-dated",
+        "invocation_packet_id": "provider-source-fact-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "70_Guides/source-currentness-gate.zh.md",
+            "50_Operations/source-refresh-log.md",
+            "20_Source_Registry/source-registry.md",
+        ],
+        "search_top_n": 14,
+    },
+    {
+        "id": "ZH-RIGHTS-PROVENANCE",
+        "language": "zh",
+        "aliases_zh": [
+            "版权边界",
+            "肖像授权",
+            "参考图来源",
+            "logo风险",
+            "声音授权",
+            "这个参考图有没有版权、肖像或 logo 风险？",
+        ],
+        "aliases_en": ["rights provenance", "likeness authorization", "logo risk", "voice authorization"],
+        "canonical_query": "cinematic-director project diagnosis card shot contract visible change next handoff film language rights provenance authorization likeness logo voice Do Not Infer source refresh log",
+        "invocation_packet_id": "shot-contract-router",
+        "expected_skill_object_ids": ["cinematic-director-skill-object"],
+        "skill_object_top_n": 2,
+        "expected_search_paths": [
+            "20_Source_Registry/rights-provenance-authorization-core.md",
+            "30_Production_Frameworks/rights-clearance-reference-map.md",
+            "50_Operations/source-refresh-log.md",
+        ],
+        "search_top_n": 14,
+    },
+    {
+        "id": "ZH-SOURCE-CLAIM-SUPPORT",
+        "language": "zh",
+        "aliases_zh": [
+            "这个资料能不能支撑",
+            "要不要刷新来源",
+            "资料声明",
+            "支撑证据",
+            "source claim",
+            "这个资料能不能支撑当前提示词里的平台事实？",
+        ],
+        "aliases_en": ["source claim support", "refresh source", "claim evidence"],
+        "canonical_query": "yu-seedance-director seedance current clip source claim registry support evidence source gate route craft term source refresh log provider runtime facts Do Not Infer fixtures",
+        "invocation_packet_id": "provider-source-fact-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 2,
+        "expected_search_paths": [
+            "70_Guides/source-claim-registry.zh.md",
+            "70_Guides/source-claim-routing.zh.md",
+            "50_Operations/source-refresh-log.md",
+        ],
+        "search_top_n": 14,
+    },
+    {
+        "id": "ZH-RETAKE-ONE-VARIABLE",
+        "language": "zh",
+        "aliases_zh": [
+            "只修一个变量",
+            "保持正史",
+            "observed end state",
+            "局部返修",
+            "不要重写整镜",
+            "这个 retake 只修一个失败变量，保持正史和 observed end state。",
+        ],
+        "aliases_en": ["one variable retake", "canon unchanged", "observed end state", "local repair"],
+        "canonical_query": "cinematic-deoil photographic_realism_qc lighting_source_map oily skin wax skin gloss floating light retake one variable canon unchanged continuity failed layer",
+        "invocation_packet_id": "photographic-realism-qc",
+        "expected_skill_object_ids": ["cinematic-deoil-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "30_Production_Frameworks/retake-qc-taxonomy.md",
+            "30_Production_Frameworks/continuity-tracking-map.md",
+        ],
+        "search_top_n": 14,
+    },
+]
+
+
+def build_query_aliases() -> dict[str, object]:
+    return {
+        "id": "ai-director-skill-query-aliases",
+        "version": "v1",
+        "generated_on": "2026-07-06",
+        "vault_root": "docs/obsidian-skill-knowledge-base",
+        "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
+        "alias_count": len(ALIASES),
+        "runtime_router_enabled": False,
+        "gate_state": {
+            "skill_patch_allowed": False,
+            "runtime_router_enabled": False,
+            "gate_markers": [
+                "skill_patch_allowed = False",
+                "runtime_router_enabled = false",
+                "REG-010",
+                "REG-011",
+                "REG-012",
+                "REG-001",
+                "REG-009",
+            ],
+        },
+        "aliases": ALIASES,
+    }
+
+
+def normalized_json(data: dict[str, object]) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_alias_guide(aliases: dict[str, object] | None = None) -> str:
+    if aliases is None:
+        aliases = build_query_aliases()
+
+    lines = [
+        "# 中文触发词",
+        "",
+        "tags: #guide #zh #query-alias #app-sync",
+        "",
+        "status: query_alias_guide_v1",
+        "",
+        "## Purpose",
+        "",
+        "把中文创作语句映射到稳定的 canonical query，再交给 [[50_Operations/skill-query-aliases.json|Skill Query Aliases]]、[[50_Operations/skill-object-registry.json|Skill Object Registry]]、[[50_Operations/skill-search-index.json|Skill Search Index]] 和 [[50_Operations/skill-invocation-packets.json|Skill Invocation Packets]]。",
+        "",
+        "这些别名只帮助检索和匹配，不启用运行时路由：",
+        "",
+        "- `skill_patch_allowed = False`",
+        "- `runtime_router_enabled = false`",
+        "- provider/API/runtime 事实仍然必须 source-gated",
+        "",
+        "## Alias Table",
+        "",
+        "| id | 中文触发词 | canonical query | invocation packet | 目标证据 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+
+    for entry in aliases.get("aliases", []):
+        if not isinstance(entry, dict):
+            continue
+        aliases_zh = "、".join(str(alias) for alias in entry.get("aliases_zh", []))
+        expected_paths = "、".join(
+            f"[[{path.removesuffix('.md')}|{path.split('/')[-1].removesuffix('.md')}]]"
+            for path in entry.get("expected_search_paths", [])
+            if isinstance(path, str)
+        )
+        lines.append(
+            "| "
+            f"{entry['id']} | "
+            f"{aliases_zh} | "
+            f"{entry['canonical_query']} | "
+            f"`{entry['invocation_packet_id']}` | "
+            f"{expected_paths} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Routing Notes",
+            "",
+            "- `ZH-DC-WORKSHOP` 先读 [[10_Skills/dc-master-skill-object|dc-master Skill Object]]，再按需要交给 [[10_Skills/cinematic-director-skill-object|cinematic-director Skill Object]]。",
+            "- `ZH-CIN-DIAGNOSIS` 必须先生成 Project Diagnosis Card 和 shot contract，再交给执行层。",
+            "- `ZH-DEOIL-QC` 只处理光源、油光、蜡感、皮肤质感和 one-variable retake，不处理剧情泄漏。",
+            "- `ZH-SEE-CURRENT-CLIP` 只处理当前 unresolved clip，不把未来剧情塞进 prompt。",
+            "- `ZH-BLENDER-PREVIS` 只让 Blender 控制 motion/camera/blocking/spatial layout，不控制 identity、final style、light、story outcome。",
+            "- `ZH-ACTING-MICROBEAT` 把表演拆成 objective、obstacle、playable action、body channel，不提示私人创伤。",
+            "- `ZH-PROVIDER-SOURCE-GATE` 必须交给 source-gated 检查；如果要执行，交给 `seedance-2-operator` 或未来 provider adapter。",
+            "- `ZH-REFERENCE-ROLE-BOUNDARY` 要先拆清参考图能控制与不能控制的字段，避免身份、道具、光源和版权声明混在同一张图里。",
+            "- `ZH-SOURCE-CURRENTNESS` 和 `ZH-SOURCE-CLAIM-SUPPORT` 只允许返回 source-dated evidence，不允许把旧资料当当前平台事实。",
+            "- `ZH-RIGHTS-PROVENANCE` 先处理版权、肖像、logo、声音和参考图来源，再决定能否进入 prompt。",
+            "- `ZH-RETAKE-ONE-VARIABLE` 必须保持 canon 和 observed end state，只修一个失败变量。",
+            "",
+            "## Validation",
+            "",
+            "每个 alias 都必须满足：",
+            "",
+            "- 有中文触发词；",
+            "- 有 canonical query；",
+            "- canonical query 能命中预期 Skill Object；",
+            "- canonical query 能命中预期证据页；",
+            "- 关联的 invocation packet 存在；",
+            "- 保持 `skill_patch_allowed = False` 和 `runtime_router_enabled = false`。",
+            "",
+            "验证命令：",
+            "",
+            "```bash",
+            "python3 scripts/validate_obsidian_skill_query_aliases.py",
+            "```",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def read_existing(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate or check bilingual Obsidian skill query aliases."
+    )
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+
+    generated = build_query_aliases()
+    generated_guide = build_alias_guide(generated)
+
+    if args.write:
+        ALIASES_PATH.write_text(normalized_json(generated), encoding="utf-8")
+        GUIDE_PATH.write_text(generated_guide, encoding="utf-8")
+        print(f"wrote {ALIASES_PATH.relative_to(KB)}")
+        print(f"wrote {GUIDE_PATH.relative_to(KB)}")
+        return 0
+
+    if args.check:
+        failures: list[str] = []
+        existing = read_existing(ALIASES_PATH)
+        if existing != generated:
+            failures.append("skill query aliases are out of date")
+        if GUIDE_PATH.read_text(encoding="utf-8") != generated_guide:
+            failures.append("skill query alias guide is out of date")
+        if failures:
+            for failure in failures:
+                print(failure)
+            print("run: python3 scripts/generate_obsidian_skill_query_aliases.py --write")
+            return 1
+        print(f"skill query aliases ok: {generated['alias_count']} aliases")
+        return 0
+
+    print(normalized_json(generated), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
