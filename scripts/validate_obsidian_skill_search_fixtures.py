@@ -28,6 +28,10 @@ REQUIRED_CHINESE_FIXTURE_IDS = {
     "zh-source-currentness-do-not-infer",
 }
 
+REQUIRED_REG_FIXTURE_IDS = {
+    "zh-independent-evidence-gate-reg011",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -43,6 +47,8 @@ def main() -> int:
         failures.append(f"missing search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_CHINESE_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing mixed Chinese search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_REG_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing REG evidence gate search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

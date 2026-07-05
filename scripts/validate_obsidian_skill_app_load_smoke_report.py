@@ -75,6 +75,18 @@ def main() -> int:
         if not isinstance(observed, int) or observed < minimum:
             failures.append(f"{key} must be at least {minimum}; got {observed}")
 
+    gate_counts = {
+        "independent_evidence_gate_required_output_count": 3,
+        "independent_evidence_gate_pending_output_count": 3,
+    }
+    for key, expected in gate_counts.items():
+        observed = artifact_counts.get(key)
+        if observed != expected:
+            failures.append(f"{key} must equal {expected}; got {observed}")
+
+    if artifact_counts.get("independent_evidence_gate_can_apply_now") is not False:
+        failures.append("independent_evidence_gate_can_apply_now must remain false")
+
     for observed_key, generated_key in [
         ("manifest_entry_count", "generated_manifest_entry_count"),
         ("search_entry_count", "generated_search_entry_count"),
