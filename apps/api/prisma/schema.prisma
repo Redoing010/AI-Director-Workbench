@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id        String       @id @default(cuid())
+  name      String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  projects  Project[]
+  users     Membership[]
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  displayName String
+  locale      String       @default("zh-CN")
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+}
+
+model Project {
+  id                    String          @id @default(cuid())
+  workspaceId           String
+  title                 String
+  logline               String
+  language              String          @default("zh-CN")
+  aspectRatio           String          @default("16:9")
+  targetRuntime         Int             @default(0)
+  productionStage       String          @default("script")
+  defaultCameraLanguage String          @default("classical_continuity")
+  defaultVisualStyle    String          @default("motivated_realism")
+  defaultSoundStyle     String          @default("sync_sound_first")
+  defaultPromptModel    String          @default("mock")
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  workspace             Workspace       @relation(fields: [workspaceId], references: [id])
+  scripts               ScriptDocument[]
+  scenes                Scene[]
+  generationRuns        GenerationRun[]
+  jobs                  Job[]
+}
+
+model ScriptDocument {
+  id                   String   @id @default(cuid())
+  projectId            String
+  title                String
+  sourceFormat         String
+  importStatus         String   @default("imported")
+  parserConfidence     Float    @default(1)
+  canonicalText        String
+  language             String   @default("zh-CN")
+  lineMap              Json
+  sceneDetectionStatus String   @default("pending")
+  createdAt            DateTime @default(now())
+  project              Project  @relation(fields: [projectId], references: [id])
+  scenes               Scene[]
+}
+
+model Scene {
+  id                  String         @id @default(cuid())
+  projectId           String
+  scriptId            String
+  orderIndex          Int
+  sceneNumber         String
+  scriptStartOffset   Int
+  scriptEndOffset     Int
+  summary             String
+  emotionalStateIn    String
+  emotionalStateOut   String
+  conflict            String
+  informationRevealed String
+  status              String         @default("parsed")
+  project             Project        @relation(fields: [projectId], references: [id])
+  script              ScriptDocument @relation(fields: [scriptId], references: [id])
+  beats               Beat[]
+  shots               Shot[]
+}
+
+model Beat {
+  id                String @id @default(cuid())
+  sceneId           String
+  orderIndex        Int
+  scriptStartOffset Int
+  scriptEndOffset   Int
+  action            String
+  revelation        String
+  powerShift        String
+  tensionLevel      Int
+  scene             Scene  @relation(fields: [sceneId], references: [id])
+  shots             Shot[]
+}
+
+model Shot {
+  id                   String                 @id @default(cuid())
+  sceneId              String
+  beatId               String
+  orderIndex           Int
+  shotLabel            String
+  shotSize             String
+  shotAngle            String
+  movementType         String
+  estimatedDurationSec Float
+  primarySubject       String
+  primaryAction        String
+  dramaticQuestion     String
+  startEmotionalState  String
+  endEmotionalState    String
+  screenDirection      String
+  eyelineTarget        String
+  axisStatus           String
+  packageStatus        String                 @default("empty")
+  lockedFields         Json
+  scene                Scene                  @relation(fields: [sceneId], references: [id])
+  beat                 Beat                   @relation(fields: [beatId], references: [id])
+  package              ShotProductionPackage?
+}
+
+model ShotProductionPackage {
+  id                String      @id @default(cuid())
+  shotId            String      @unique
+  sections          Json
+  blenderPreviz     Json
+  promptPackage     Json
+  qaReportId        String?
+  completenessScore Float
+  status            String
+  createdFromRunId  String?
+  updatedFromRunId  String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  shot              Shot        @relation(fields: [shotId], references: [id])
+  locks             FieldLock[]
+}
+
+model FieldLock {
+  id        String                @id @default(cuid())
+  packageId String
+  fieldPath String
+  reason    String
+  createdAt DateTime              @default(now())
+  package   ShotProductionPackage @relation(fields: [packageId], references: [id])
+}
+
+model GenerationRun {
+  id               String    @id @default(cuid())
+  workspaceId      String
+  projectId        String
+  targetType       String
+  targetId         String
+  taskType         String
+  providerId       String
+  modelName        String
+  promptTemplateId String
+  inputSnapshotId  String
+  inputHash        String
+  outputHash       String?
+  status           String
+  errorCode        String?
+  errorMessage     String?
+  tokenInput       Int       @default(0)
+  tokenOutput      Int       @default(0)
+  estimatedCost    Float     @default(0)
+  latencyMs        Int       @default(0)
+  createdBy        String
+  createdAt        DateTime  @default(now())
+  completedAt      DateTime?
+  project          Project   @relation(fields: [projectId], references: [id])
+  jobs             Job[]
+}
+
+model Job {
+  id              String         @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  type            String
+  status          String
+  progress        Int            @default(0)
+  targetType      String
+  targetId        String
+  generationRunId String?
+  createdBy       String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  project         Project        @relation(fields: [projectId], references: [id])
+  generationRun   GenerationRun? @relation(fields: [generationRunId], references: [id])
+}
+
+model QaReport {
+  id         String   @id @default(cuid())
+  targetType String
+  targetId   String
+  status     String
+  checks     Json
+  createdAt  DateTime @default(now())
+}
+
+model Version {
+  id            String   @id @default(cuid())
+  entityType    String
+  entityId      String
+  baseVersionId String?
+  versionNumber Int
+  snapshot      Json
+  diff          Json?
+  reason        String
+  createdBy     String
+  createdAt     DateTime @default(now())
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  projectId  String
+  targetType String
+  targetId   String
+  fieldPath  String?
+  textRange  Json?
+  body       String
+  status     String
+  createdBy  String
+  assignedTo String?
+  createdAt  DateTime @default(now())
+}
