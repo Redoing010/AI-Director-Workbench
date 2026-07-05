@@ -1,0 +1,70 @@
+{
+  "id": "ai-director-external-source-inventory",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "source_count": 2,
+  "sources": [
+    {
+      "id": "Emily2040/seedance-2.0",
+      "upstream": "https://github.com/Emily2040/seedance-2.0.git",
+      "local_cache_path": "external-sources/seedance-2.0",
+      "commit": "e5d1a4972eba7d82ccf482970d6ef14083f77a17",
+      "tracked_file_count": 194,
+      "selected_paths": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 12861
+        },
+        {
+          "path": "references/api-status.md",
+          "size_bytes": 18704
+        },
+        {
+          "path": "references/continuation-handoff.md",
+          "size_bytes": 4064
+        },
+        {
+          "path": "references/reference-transfer-contract.md",
+          "size_bytes": 1888
+        },
+        {
+          "path": "examples/sequence-airport-arrival/project-state.json",
+          "size_bytes": 16479
+        }
+      ],
+      "role": "Seedance sequence state, reference workflow, retake protocol, prompt governance",
+      "commit_policy": "ignored local cache; commit text inventory and derived notes only"
+    },
+    {
+      "id": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+      "upstream": "https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases.git",
+      "local_cache_path": "external-sources/awesome-blender-seedance-workflow-usecases",
+      "commit": "11afd4e945fef3a0b368d9c5b5d3756f8f7217c7",
+      "tracked_file_count": 70,
+      "selected_paths": [
+        {
+          "path": "README.md",
+          "size_bytes": 30704
+        },
+        {
+          "path": "blender-seedance-usecase-curated.json",
+          "size_bytes": 46285
+        },
+        {
+          "path": "data/primary-use-case-posts-compact.json",
+          "size_bytes": 58237
+        },
+        {
+          "path": "docs/usecase-originality-audit.md",
+          "size_bytes": 10556
+        },
+        {
+          "path": "media/case1.mp4",
+          "size_bytes": 22322490
+        }
+      ],
+      "role": "Blender motion previs evidence for camera path, timing, blocking, and spatial layout",
+      "commit_policy": "ignored local cache; commit text inventory and derived notes only"
+    }
+  ]
+}

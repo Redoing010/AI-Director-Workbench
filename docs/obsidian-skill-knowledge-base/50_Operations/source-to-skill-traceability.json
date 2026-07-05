@@ -1,0 +1,1393 @@
+{
+  "id": "ai-director-source-to-skill-traceability",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "trace_policy": {
+    "source_status": "source-dated",
+    "boundary": "Do Not Infer provider, legal, API, actor-training, or runtime behavior beyond each source's scope.",
+    "patch_gate": "skill_patch_allowed = False"
+  },
+  "source_count": 46,
+  "entry_count": 46,
+  "entries": [
+    {
+      "source_id": "bytedance-seedance-20-page",
+      "source_title": "ByteDance Seedance 2.0 page",
+      "source_category": "provider_surface",
+      "quality_tier": "official_marketing_surface",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002"
+      ],
+      "do_not_infer": "Do not infer active API model IDs, pricing, regions, upload limits, rights policy, or execution payloads.",
+      "local_use": "Model positioning, multimodal/reference/control framing, and provider-claim source dating."
+    },
+    {
+      "source_id": "seedance-20-arxiv-model-card",
+      "source_title": "Seedance 2.0: Advancing Video Generation for World Complexity",
+      "source_category": "ai_video_research",
+      "quality_tier": "paper_model_card",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "yu-seedance-director",
+        "cinematic-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002"
+      ],
+      "do_not_infer": "Do not treat paper claims as current hosted API limits or provider availability.",
+      "local_use": "Model-family context for modalities, duration/resolution baselines, and reference-input claims."
+    },
+    {
+      "source_id": "runway-model-list",
+      "source_title": "Runway API model list",
+      "source_category": "provider_surface",
+      "quality_tier": "official_provider_docs",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/source-registry.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002"
+      ],
+      "do_not_infer": "Do not generalize Runway model names to ByteDance, Aliyun, or other Seedance surfaces.",
+      "local_use": "Provider-surface signal for model-name availability in Runway-specific execution contexts."
+    },
+    {
+      "source_id": "emily2040-seedance-20",
+      "source_title": "Emily2040/seedance-2.0",
+      "source_category": "github_workflow",
+      "quality_tier": "community_repo_local_cache",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "50_Operations/external-source-inventory.json"
+      ],
+      "skill_targets": [
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003"
+      ],
+      "do_not_infer": "Do not import repo behavior as installed skill behavior or official platform contract.",
+      "local_use": "Workflow evidence for sequence state, references, continuation, retake, and prompt governance."
+    },
+    {
+      "source_id": "evolink-blender-seedance-workflow",
+      "source_title": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+      "source_category": "github_workflow",
+      "quality_tier": "community_repo_local_cache",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/external-source-inventory.json"
+      ],
+      "skill_targets": [
+        "yu-seedance-director",
+        "cinematic-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003"
+      ],
+      "do_not_infer": "Do not let Blender reference evidence control identity, final style, final lighting, or canon state.",
+      "local_use": "Motion-previs evidence for camera path, timing, blocking, spatial layout, and reference-video limits."
+    },
+    {
+      "source_id": "yale-film-analysis-guide",
+      "source_title": "Yale Film Analysis Guide",
+      "source_category": "film_studies",
+      "quality_tier": "academic_vocabulary_source",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low",
+      "supports_notes": [
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/editing-continuity-core.md",
+        "20_Source_Registry/sound-design-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not convert glossary terms into one-size-fits-all prompt style rules.",
+      "local_use": "Film vocabulary for mise-en-scene, cinematography, editing, sound, and analysis terms."
+    },
+    {
+      "source_id": "yale-mise-en-scene-space",
+      "source_title": "Yale Mise-en-scene Space",
+      "source_category": "film_studies",
+      "quality_tier": "academic_vocabulary_source",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/continuity-tracking-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not convert film-analysis vocabulary into mandatory style rules, and do not treat examples as reusable protected shot templates.",
+      "local_use": "Film-studies source for staging depth, deep/shallow space, frontality, offscreen space, acting, decor, costume, and how space affects relationships in the diegetic world."
+    },
+    {
+      "source_id": "asc-about",
+      "source_title": "American Society of Cinematographers",
+      "source_category": "cinematography_professional",
+      "quality_tier": "professional_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004"
+      ],
+      "do_not_infer": "Do not turn ASC role language into delivery certification or guild/legal advice.",
+      "local_use": "Professional anchor for cinematography as an artistic and technical craft."
+    },
+    {
+      "source_id": "american-cinema-editors-about",
+      "source_title": "American Cinema Editors",
+      "source_category": "editing_professional",
+      "quality_tier": "professional_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/editing-continuity-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/editing-continuity-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not treat professional society copy as a technical edit-decision algorithm.",
+      "local_use": "Professional anchor for editing as a creative motion-picture discipline."
+    },
+    {
+      "source_id": "art-directors-guild-production-design",
+      "source_title": "Art Directors Guild",
+      "source_category": "production_design_professional",
+      "quality_tier": "professional_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat ADG role descriptions as authorization to copy protected designs, logos, artwork, architecture, or third-party production stills.",
+      "local_use": "Professional source for production design, art direction, set design, model making, illustration, scenic/graphic work, visual research, and physical/digital set elements."
+    },
+    {
+      "source_id": "costume-designers-guild-costume-design",
+      "source_title": "Costume Designers Guild Costume Design",
+      "source_category": "costume_design_professional",
+      "quality_tier": "professional_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not reduce costume design to fashion adjectives or copy recognizable protected costumes without rights review.",
+      "local_use": "Professional source for costume as visual storytelling: identity, era, status, emotional state, continuity, research, fitting, and character transformation."
+    },
+    {
+      "source_id": "dga-craft-directing",
+      "source_title": "DGA Craft",
+      "source_category": "directing_professional",
+      "quality_tier": "professional_organization_craft_source",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat DGA craft articles or interviews as universal directing rules, legal advice, or authorization to copy a named director's style.",
+      "local_use": "Professional directing-craft source for director Q&A, creative process, visual history, director-team awareness, and source-safe director-intent vocabulary."
+    },
+    {
+      "source_id": "academy-nicholl-scoring-rubric",
+      "source_title": "Academy Nicholl Scoring Rubric",
+      "source_category": "screenwriting_evaluation",
+      "quality_tier": "academy_screenwriting_rubric",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not convert a competition scoring rubric into a formulaic story template or claim it is a universal industry standard.",
+      "local_use": "Screenplay evaluation source for story, voice, characters, craft, conflict, action causality, emotional connection, and theme/meaning gates."
+    },
+    {
+      "source_id": "bvr-script-supervisor-berufsbild",
+      "source_title": "BVR Script Supervisor Berufsbild",
+      "source_category": "script_supervision_professional",
+      "quality_tier": "professional_directors_association_craft_profile",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat BVR role guidance as a universal labor contract, legal standard, or permission to override each department's continuity responsibility.",
+      "local_use": "Professional craft source for script supervision, continuity preparation, actor/action/text continuity, camera axis/eyeline responsibility, prop/costume/makeup continuity support, reporting, and director/camera advisory boundaries."
+    },
+    {
+      "source_id": "lee-strasberg-method-acting",
+      "source_title": "Lee Strasberg Theatre and Film Institute Method Acting",
+      "source_category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not prompt real-person trauma recall, unsafe emotional pressure, or invasive performer direction.",
+      "local_use": "Acting-lineage anchor for given circumstances, inner life, motivation, and role preparation."
+    },
+    {
+      "source_id": "stanislavski-system-overview",
+      "source_title": "Stanislavski system overview",
+      "source_category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "checked_on": "2026-07-05",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Replace with primary text or institute source before treating as canon.",
+      "local_use": "Placeholder overview for given circumstances, objective, obstacle, task, and through-line vocabulary."
+    },
+    {
+      "source_id": "meisner-technique-overview",
+      "source_title": "Meisner technique overview",
+      "source_category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "checked_on": "2026-07-05",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not use as a substitute for official curriculum or actor-training instruction.",
+      "local_use": "Placeholder overview for listening, partner trigger, repetition, and truthful response concepts."
+    },
+    {
+      "source_id": "stella-adler-overview",
+      "source_title": "Stella Adler overview",
+      "source_category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "checked_on": "2026-07-05",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Replace with primary studio/source text before treating as an authoritative technique statement.",
+      "local_use": "Placeholder overview for imagination, external world, social scale, and text circumstances."
+    },
+    {
+      "source_id": "practical-aesthetics-overview",
+      "source_title": "Practical Aesthetics overview",
+      "source_category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "checked_on": "2026-07-05",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Replace with primary school/source text before treating as definitive.",
+      "local_use": "Placeholder overview for playable action and action-based script analysis."
+    },
+    {
+      "source_id": "michael-chekhov-overview",
+      "source_title": "Michael Chekhov overview",
+      "source_category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "checked_on": "2026-07-05",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not over-stylize screen performance or treat secondary overview as primary technique text.",
+      "local_use": "Placeholder overview for psychological gesture and psychophysical impulse concepts."
+    },
+    {
+      "source_id": "neighborhood-playhouse-meisner",
+      "source_title": "Neighborhood Playhouse Meisner Technique",
+      "source_category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not turn Meisner repetition into mechanical prompt repetition; translate it into observable trigger-response behavior.",
+      "local_use": "Institute source for Meisner-based actor training, repetition, disciplined scene work, and truthful response to partner triggers."
+    },
+    {
+      "source_id": "atlantic-acting-school-practical-aesthetics",
+      "source_title": "Atlantic Acting School Practical Aesthetics",
+      "source_category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not use Practical Aesthetics as a shortcut for private emotional recall; keep the AI-video translation action-based and physically testable.",
+      "local_use": "Institute source for Practical Aesthetics / Atlantic Technique, action-based script analysis, and learn-by-doing professional actor training."
+    },
+    {
+      "source_id": "micha-michael-chekhov-technique",
+      "source_title": "MICHA Michael Chekhov Technique",
+      "source_category": "acting_institute",
+      "quality_tier": "acting_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "do_not_infer": "Do not over-stylize screen performance; reduce psychological gesture into subtle, motivated body impulse.",
+      "local_use": "Organization source for Michael Chekhov technique as psycho-physical actor training using movement and imagination."
+    },
+    {
+      "source_id": "no-fakes-act-2025",
+      "source_title": "NO FAKES Act of 2025",
+      "source_category": "legal_policy_watch",
+      "quality_tier": "official_legislation_tracker",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003"
+      ],
+      "do_not_infer": "Do not treat pending legislation as enacted law, legal advice, or a complete rights clearance process.",
+      "local_use": "Policy watch for AI-generated digital replicas, voice/visual likeness authorization, and performer-rights boundaries in AI-video workflows."
+    },
+    {
+      "source_id": "usco-ai-initiative-page",
+      "source_title": "US Copyright Office AI Initiative",
+      "source_category": "copyright_policy",
+      "quality_tier": "official_policy_hub",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat the hub as legal advice, global clearance, or proof that a specific reference asset/output is cleared.",
+      "local_use": "Official hub for AI/copyright reports, registration guidance, digital replicas, copyrightability, and generative-AI training-policy materials."
+    },
+    {
+      "source_id": "usco-ai-registration-guidance",
+      "source_title": "USCO AI Registration Guidance",
+      "source_category": "copyright_registration_guidance",
+      "quality_tier": "official_policy_statement",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not claim AI-generated material is copyrightable or registrable without human-authored contribution evidence and case-specific review.",
+      "local_use": "Registration-boundary source for works containing AI-generated material, human authorship contribution, and AI-generated material disclosure."
+    },
+    {
+      "source_id": "usco-ai-digital-replicas-report",
+      "source_title": "USCO AI Digital Replicas Report",
+      "source_category": "copyright_policy",
+      "quality_tier": "official_policy_report",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003"
+      ],
+      "do_not_infer": "Do not treat report recommendations as enacted law or as authorization to use a real person's likeness, voice, or performance.",
+      "local_use": "Digital-replica source for realistic voice/appearance replication, unauthorized replica harms, proposed federal protection contours, and style-exclusion boundary."
+    },
+    {
+      "source_id": "usco-ai-copyrightability-report",
+      "source_title": "USCO AI Copyrightability Report",
+      "source_category": "copyright_policy",
+      "quality_tier": "official_policy_report",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat generated output ownership, copyrightability, or registration outcome as automatic or global.",
+      "local_use": "Copyrightability source for generative-AI outputs and human authorship boundary in AI-assisted works."
+    },
+    {
+      "source_id": "usco-ai-training-report",
+      "source_title": "USCO AI Training Report",
+      "source_category": "copyright_policy",
+      "quality_tier": "official_prepublication_policy_report",
+      "checked_on": "2026-07-06",
+      "source_volatility": "high",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not use as provider-specific training-data clearance, fair-use conclusion, or production rights approval.",
+      "local_use": "Policy source for generative-AI training, licensing, RAG, outputs, and liability discussion in source-risk review."
+    },
+    {
+      "source_id": "usco-derivative-works-circular-14",
+      "source_title": "USCO Derivative Works Circular 14",
+      "source_category": "copyright_policy",
+      "quality_tier": "official_circular",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat a derivative or compilation workflow as clearance to use copyrighted material without rightsholder permission.",
+      "local_use": "Derivative-work and compilation boundary source for preexisting material, new additions, public-domain material, and authorization to prepare adaptations."
+    },
+    {
+      "source_id": "creative-commons-licenses",
+      "source_title": "Creative Commons Licenses",
+      "source_category": "open_license_framework",
+      "quality_tier": "official_license_framework",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not assume an asset is CC-licensed, commercially usable, derivative-usable, or attribution-complete without actual license-source evidence.",
+      "local_use": "Open-license source for attribution, ShareAlike, NoDerivatives, NonCommercial, and permission-in-advance reuse vocabulary."
+    },
+    {
+      "source_id": "aces-color-management-docs",
+      "source_title": "ACES Documentation",
+      "source_category": "color_management_standard",
+      "quality_tier": "official_project_documentation",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat ACES terminology as provider prompt controls, automatic delivery compliance, or proof that generated footage has a managed color pipeline.",
+      "local_use": "Color-management reference for scene-referred color intent, multi-output viewing transforms, show-look notes, HDR/SDR caveats, and archive/delivery separation."
+    },
+    {
+      "source_id": "smpte-aces-standards-suite",
+      "source_title": "SMPTE ACES Standards Suite",
+      "source_category": "color_management_standard",
+      "quality_tier": "standards_body_reference",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not claim SMPTE/ACES compliance unless an actual production pipeline, transforms, metadata, mastering, and QC evidence are present.",
+      "local_use": "Standards-suite anchor for ACES interchange, file layout, image sequences, IMF archive context, and device-independent color workflow language."
+    },
+    {
+      "source_id": "aces-amf-specification",
+      "source_title": "ACES Metadata File Specification",
+      "source_category": "color_management_standard",
+      "quality_tier": "official_project_specification",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not claim an AI-generated clip contains AMF metadata, a complete viewing pipeline, or ACES archive evidence unless those sidecar files and transforms exist.",
+      "local_use": "Metadata source for recreating ACES viewing pipelines, carrying input transform, look transform, output transform, working-location, and archive intent evidence."
+    },
+    {
+      "source_id": "aces-common-lut-format",
+      "source_title": "Common LUT Format",
+      "source_category": "color_management_standard",
+      "quality_tier": "official_project_specification",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not claim a real LUT/CLF was applied by the provider or app without transform files, ordering, and toolchain evidence.",
+      "local_use": "Transform-exchange source for ordered color operators, LUTs, ASC-CDL, shaper functions, metadata, and cross-tool color workflow ambiguity."
+    },
+    {
+      "source_id": "aces-output-transform-structure",
+      "source_title": "ACES Output Transform Structure",
+      "source_category": "color_management_standard",
+      "quality_tier": "official_project_documentation",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat output-transform terminology as a prompt control, model guarantee, or HDR/SDR mastering certificate.",
+      "local_use": "Output-transform source for separating rendering transform, tone mapping, chroma/gamut compression, white limiting, display encoding, and device configuration."
+    },
+    {
+      "source_id": "opencolorio-color-management",
+      "source_title": "OpenColorIO",
+      "source_category": "color_pipeline_tooling",
+      "quality_tier": "official_project_documentation",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not claim the current app, provider, or generated output ran an OCIO config unless that toolchain execution is present and verified.",
+      "local_use": "Pipeline/tooling source for color-management configurations across motion picture production, VFX, computer animation, and supported application workflows."
+    },
+    {
+      "source_id": "cinema-audio-society-about",
+      "source_title": "Cinema Audio Society",
+      "source_category": "sound_professional",
+      "quality_tier": "professional_organization",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat CAS role language as a loudness standard, delivery spec, or proof that generated audio has professional mix/QC.",
+      "local_use": "Professional sound-mixing anchor for production, post-production, re-recording, foley, ADR, scoring, and sound-as-narrative-tool role awareness."
+    },
+    {
+      "source_id": "ebu-r128-loudness",
+      "source_title": "EBU R 128 Loudness Normalisation",
+      "source_category": "audio_delivery_standard",
+      "quality_tier": "official_broadcast_recommendation",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/sound-design-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/sound-design-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not force EBU R 128 onto every film/AI-video job or claim compliance without measured audio, target platform requirements, and delivery QC.",
+      "local_use": "Audio delivery reference for loudness, LUFS, loudness range, true peak, and keeping prompt sound contracts separate from mastering/QC claims."
+    },
+    {
+      "source_id": "cinetechbench",
+      "source_title": "CineTechBench",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_benchmark",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/ai-video-research-core.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004"
+      ],
+      "do_not_infer": "Do not treat benchmark labels as provider API fields.",
+      "local_use": "Benchmark signal for camera-language dimensions and model evaluation limits."
+    },
+    {
+      "source_id": "filmaster",
+      "source_title": "FilMaster",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_system_paper",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not pretend one generation prompt replaces edit planning or post-production workflow.",
+      "local_use": "AI film-generation signal for camera-language design and post-production rhythm stages."
+    },
+    {
+      "source_id": "camera-artist",
+      "source_title": "Camera Artist",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_system_paper",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not adopt its agent architecture as current product architecture without separate design review.",
+      "local_use": "AI-video research signal for agentic cinematography, recursive storyboard, and shot-to-shot continuity."
+    },
+    {
+      "source_id": "av-phys-bench",
+      "source_title": "Do Joint Audio-Video Generation Models Understand Physics?",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_benchmark",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-004"
+      ],
+      "do_not_infer": "Do not treat benchmark rankings as provider guarantees; keep physical consistency, sync sound, and transition dynamics under QC and retake review.",
+      "local_use": "AI-video benchmark signal for visual, audio, and cross-modal physical consistency, especially event and environment transitions."
+    },
+    {
+      "source_id": "multi-robot-moving-actors-filming",
+      "source_title": "Multi-Robot Planning for Filming Groups of Moving Actors",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_planning_paper",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not import robotics objectives as film-directing rules, provider controls, or proof that AI video models can preserve multi-actor blocking.",
+      "local_use": "Research signal for moving-actor formations, actor split/merge/reform behavior, view planning, occlusion/coverage thinking, and camera planning around groups in motion."
+    },
+    {
+      "source_id": "before-the-shutter-3d-portrait-planning",
+      "source_title": "Before the Shutter: 3D Portrait Planning",
+      "source_category": "ai_video_research",
+      "quality_tier": "research_planning_paper",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat portrait-planning research as a film-blocking standard, prompt schema, or provider guarantee; use it only as a source-dated planning analogy.",
+      "local_use": "Research signal for pre-capture planning of subject pose, camera configuration, lighting devices, scene affordances, subject-scene relations, and geometric/photometric feasibility."
+    },
+    {
+      "source_id": "seed20-general-model-card",
+      "source_title": "Seed2.0 Model Card",
+      "source_category": "name_collision_watch",
+      "quality_tier": "research_model_card",
+      "checked_on": "2026-07-06",
+      "source_volatility": "low_medium",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002"
+      ],
+      "do_not_infer": "Do not conflate Seed2.0 general reasoning/search claims with Seedance 2.0 video model capabilities.",
+      "local_use": "Namespace collision watch: Seed2.0 general model-family card is not the same source as Seedance 2.0 video execution."
+    }
+  ]
+}

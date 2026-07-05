@@ -1,0 +1,503 @@
+{
+  "id": "ai-director-skill-goal-objective-audit",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "objective_scope": "Original user goal for Obsidian Skill knowledge base, four target skills, Seedance/Blender imports, film/professional references, app sync readiness, and installed-skill optimization gates.",
+  "overall_goal_status": "in_progress_kb_ready_patch_blocked",
+  "completion_claim_allowed": false,
+  "completion_claim_blocker": "OBJ-008 remains blocked by the installed-skill patch gate.",
+  "clause_count": 8,
+  "objective_clauses": [
+    {
+      "id": "OBJ-001",
+      "objective_text": "Analyze the existing dc-master, cinematic-director, cinematic-deoil, and yu-seedance-director skills.",
+      "objective_text_zh": "分析已有的 dc-master、cinematic-director、cinematic-deoil、yu-seedance-director 四个 skill。",
+      "status": "verified_kb_covered",
+      "proof_strength": "strong",
+      "evidence": [
+        {
+          "path": "10_Skills/dc-master.md",
+          "role": "dc-master analysis card",
+          "result": "present"
+        },
+        {
+          "path": "10_Skills/cinematic-director.md",
+          "role": "cinematic-director analysis card",
+          "result": "present"
+        },
+        {
+          "path": "10_Skills/cinematic-deoil.md",
+          "role": "cinematic-deoil analysis card",
+          "result": "present"
+        },
+        {
+          "path": "10_Skills/yu-seedance-director.md",
+          "role": "yu-seedance-director analysis card",
+          "result": "present"
+        },
+        {
+          "path": "10_Skills/skill-system-gap-map.md",
+          "role": "cross-skill comparison and gap map",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-knowledge-coverage-matrix.md",
+          "role": "goal coverage matrix",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "This proves the Obsidian analysis layer, not that installed SKILL.md files were changed.",
+      "next_evidence_needed": [
+        "Human-approved installed-skill patch scope",
+        "Fresh diff against /Users/yu/.codex/skills after gate unlock"
+      ]
+    },
+    {
+      "id": "OBJ-002",
+      "objective_text": "Optimize the existing skills by preserving concrete upgrade proposals.",
+      "objective_text_zh": "保存对已有 skill 的优化建议，并在门禁允许前保持为 patch queue。",
+      "status": "verified_kb_covered_patch_blocked",
+      "proof_strength": "bounded",
+      "evidence": [
+        {
+          "path": "50_Operations/skill-optimization-registry.json",
+          "role": "machine-readable optimization registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-patch-preview-registry.json",
+          "role": "read-only patch preview registry",
+          "result": "present"
+        },
+        {
+          "path": "40_Patch_Queue/skill-patch-queue.md",
+          "role": "human-readable blocked patch queue",
+          "result": "present"
+        },
+        {
+          "path": "40_Patch_Queue/minimal-patch-scope-proposal.md",
+          "role": "future minimal patch scope",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-readiness-audit.json",
+          "role": "readiness gate state",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "Optimization is captured as proposals and registry items only. It is not applied to installed skills.",
+      "next_evidence_needed": [
+        "REG-010, REG-011, and REG-012 independent outputs",
+        "REG-001 and REG-009 human decisions",
+        "skill_patch_allowed = True"
+      ]
+    },
+    {
+      "id": "OBJ-003",
+      "objective_text": "Build the Obsidian Markdown/YAML skill knowledge base.",
+      "objective_text_zh": "建立 Obsidian Markdown/YAML skill 知识库层。",
+      "status": "verified_kb_covered",
+      "proof_strength": "strong",
+      "evidence": [
+        {
+          "path": "50_Operations/obsidian-frontmatter-schema.md",
+          "role": "human-readable schema",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-frontmatter-schema.json",
+          "role": "machine-readable skill object schema",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-object-registry.json",
+          "role": "app-readable skill object registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-knowledge-manifest.json",
+          "role": "required file manifest",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-search-index.json",
+          "role": "search index",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-link-report.json",
+          "role": "Obsidian wiki-link report",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-sync-snapshot.json",
+          "role": "content hash sync snapshot",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-release-bundle.json",
+          "role": "release handoff bundle",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-release-bundle.zh.md",
+          "role": "Chinese release handoff guide",
+          "result": "present"
+        },
+        {
+          "path": "60_Examples/skill-example-library.md",
+          "role": "reviewed examples and anti-examples",
+          "result": "present"
+        },
+        {
+          "path": "60_Examples/skill-template-library.md",
+          "role": "reviewed output templates",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-operator-guide.zh.md",
+          "role": "Chinese operator guide",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-query-aliases.zh.md",
+          "role": "Chinese query alias guide",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "The vault is a file-based knowledge layer. Runtime app ingestion remains gated and read-only.",
+      "next_evidence_needed": [
+        "App-side live import after runtime router authorization",
+        "Installed-skill sync authorization if the vault becomes source of truth"
+      ]
+    },
+    {
+      "id": "OBJ-004",
+      "objective_text": "Import and analyze Emily2040/seedance-2.0 as reference support.",
+      "objective_text_zh": "导入并分析 Emily2040/seedance-2.0，作为 Seedance 参考支撑。",
+      "status": "verified_kb_covered",
+      "proof_strength": "bounded",
+      "evidence": [
+        {
+          "path": "20_Source_Registry/seedance-2.0-import.md",
+          "role": "Seedance repo import note",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/seedance-reference-index.md",
+          "role": "Seedance reference index",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/external-source-inventory.json",
+          "role": "pinned external source inventory",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/external-source-manifest.md",
+          "role": "text source manifest",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-cache-policy.md",
+          "role": "ignored cache policy",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "Repository facts are pinned to the local cached commit and must be refreshed before current provider claims.",
+      "next_evidence_needed": [
+        "Fresh clone or fetch when network policy allows",
+        "Dated provider/API verification before production execution"
+      ]
+    },
+    {
+      "id": "OBJ-005",
+      "objective_text": "Import and analyze Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases as workflow evidence.",
+      "objective_text_zh": "导入并分析 Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases，作为 Blender motion-previs 工作流证据。",
+      "status": "verified_kb_covered",
+      "proof_strength": "bounded",
+      "evidence": [
+        {
+          "path": "20_Source_Registry/blender-seedance-import.md",
+          "role": "Blender workflow import note",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/blender-case-index.md",
+          "role": "Blender case index",
+          "result": "present"
+        },
+        {
+          "path": "30_Production_Frameworks/motion-previs-gate.md",
+          "role": "motion-previs boundary",
+          "result": "present"
+        },
+        {
+          "path": "30_Production_Frameworks/reference-role-boundary-matrix.md",
+          "role": "reference role boundary",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/external-source-inventory.json",
+          "role": "pinned external source inventory",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "Blender evidence is treated as motion-previs support, not as identity/style/final-prompt control.",
+      "next_evidence_needed": [
+        "Fresh repository refresh before new workflow claims",
+        "Project-specific reference-role review before using Blender outputs"
+      ]
+    },
+    {
+      "id": "OBJ-006",
+      "objective_text": "Search and record related support, including film studies and professional acting materials.",
+      "objective_text_zh": "搜索并记录相关支撑资料，包括电影学、专业表演、摄影、剪辑、声音、制片标准与 AI 视频研究。",
+      "status": "verified_kb_covered",
+      "proof_strength": "bounded",
+      "evidence": [
+        {
+          "path": "20_Source_Registry/film-studies-core.md",
+          "role": "film studies source card",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/directing-screenwriting-core.md",
+          "role": "directing and screenwriting source card",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/cinematography-core.md",
+          "role": "cinematography source card",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/performance-acting-core.md",
+          "role": "professional acting source card",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/acting-schools-core.md",
+          "role": "acting school source card",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/film-production-professional-standards.md",
+          "role": "professional production standards",
+          "result": "present"
+        },
+        {
+          "path": "20_Source_Registry/ai-video-research-core.md",
+          "role": "AI-video research source card",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-bibliography.json",
+          "role": "machine-readable bibliography",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-currentness-registry.json",
+          "role": "source currentness and usage-gate registry",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/source-currentness-gate.zh.md",
+          "role": "Chinese source currentness gate guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/craft-term-registry.json",
+          "role": "machine-readable craft term registry",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/craft-term-registry.zh.md",
+          "role": "Chinese craft term registry guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-claim-registry.json",
+          "role": "machine-readable source claim registry",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/source-claim-registry.zh.md",
+          "role": "Chinese source claim registry guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-to-skill-traceability.json",
+          "role": "source-to-skill traceability graph",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-refresh-log.md",
+          "role": "dated source refresh log",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "Research coverage is source-dated and cannot prove future-current model, legal, or provider facts.",
+      "next_evidence_needed": [
+        "Fresh source refresh before legal/provider/runtime assertions",
+        "Project-specific rights and likeness clearance review"
+      ]
+    },
+    {
+      "id": "OBJ-007",
+      "objective_text": "Make the knowledge base usable for app parsing, search, matching, import, and sync while preserving patch gates.",
+      "objective_text_zh": "让知识库可被 app 解析、搜索、匹配、导入和同步，同时保持 patch 门禁。",
+      "status": "verified_kb_covered",
+      "proof_strength": "strong",
+      "evidence": [
+        {
+          "path": "50_Operations/skill-app-import-manifest.json",
+          "role": "ordered app import load plan",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-app-load-smoke-report.json",
+          "role": "app load smoke report",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-release-bundle.json",
+          "role": "read-only release handoff bundle",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-currentness-registry.json",
+          "role": "source currentness registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/craft-term-registry.json",
+          "role": "craft term registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-claim-registry.json",
+          "role": "source claim registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-claim-routing-fixtures.json",
+          "role": "source claim routing fixtures",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/source-claim-routing.zh.md",
+          "role": "Chinese source claim routing guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-object-routing-fixtures.json",
+          "role": "routing fixtures",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-invocation-packets.json",
+          "role": "gated invocation packets",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-query-aliases.json",
+          "role": "bilingual query aliases",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+          "role": "Chinese app query roundtrip fixtures",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-evaluation-scenarios.json",
+          "role": "Skill evaluation scenarios",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-evaluation-scenarios.zh.md",
+          "role": "Chinese Skill evaluation scenarios guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-search-fixtures.json",
+          "role": "search fixtures",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "The app-facing path is read-only and does not enable runtime routing.",
+      "next_evidence_needed": [
+        "runtime_router_enabled = true only after human approval and independent outputs",
+        "Live app ingest smoke against the target runtime"
+      ]
+    },
+    {
+      "id": "OBJ-008",
+      "objective_text": "Apply knowledge-base optimizations back into installed skills.",
+      "objective_text_zh": "把知识库中的优化结果应用回 installed skills。",
+      "status": "blocked",
+      "proof_strength": "blocked",
+      "evidence": [
+        {
+          "path": "50_Operations/skill-optimization-registry.json",
+          "role": "blocked optimization registry",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-patch-preview-registry.json",
+          "role": "read-only installed-skill patch preview",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-readiness-audit.json",
+          "role": "blocked readiness state",
+          "result": "present"
+        },
+        {
+          "path": "40_Patch_Queue/skill-patch-queue.md",
+          "role": "blocked patch queue",
+          "result": "present"
+        }
+      ],
+      "residual_risk": "Installed skill edits are outside the current allowed state.",
+      "next_evidence_needed": [
+        "REG-010 independent output",
+        "REG-011 independent output",
+        "REG-012 independent output",
+        "REG-001 human decision",
+        "REG-009 human decision",
+        "skill_patch_allowed = True"
+      ]
+    }
+  ],
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "missing_independent_outputs": [
+      "REG-010",
+      "REG-011",
+      "REG-012"
+    ],
+    "pending_human_decisions": [
+      "REG-001",
+      "REG-009"
+    ],
+    "blocked_by": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "audit_policy": {
+    "treat_missing_evidence_as_incomplete": true,
+    "do_not_count_patch_queue_as_installed_patch": true,
+    "do_not_count_source_notes_as_current_provider_facts": true,
+    "do_not_mark_goal_complete_until_every_clause_is_proven_or_unblocked": true
+  }
+}

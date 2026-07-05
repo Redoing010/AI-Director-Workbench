@@ -1,0 +1,312 @@
+{
+  "id": "ai-director-skill-object-registry",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "entry_count": 4,
+  "entries": [
+    {
+      "path": "10_Skills/dc-master-skill-object.md",
+      "id": "dc-master-skill-object",
+      "name": "dc-master",
+      "title": "dc-master Skill Object",
+      "type": "skill_object_v1",
+      "version": "v1",
+      "status": "blocked",
+      "tags": [
+        "ai-director-os",
+        "director-workshop",
+        "storyboard"
+      ],
+      "owner_skill": [
+        "dc-master"
+      ],
+      "source_status": "local_project",
+      "source_checked": "2026-07-06",
+      "app_sync": {
+        "parse": true,
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true
+      },
+      "applicable_input": [
+        "screenplay_fragment",
+        "story_outline",
+        "storyboard_revision"
+      ],
+      "priority": 30,
+      "applicable_scenarios": [
+        "Use for deep director workshop, scene rhythm, storyboard tables, and long-form shot-design reasoning."
+      ],
+      "input_requirements": {
+        "required": [
+          "project_context",
+          "source_script_or_story"
+        ],
+        "optional": [
+          "visual_reference_notes",
+          "continuity_constraints"
+        ]
+      },
+      "analysis_method": [
+        "Diagnose dramatic purpose and scene rhythm.",
+        "Translate story beats into storyboard and shot-design decisions.",
+        "Hand off machine-readable production structure to cinematic-director when OS routing is required."
+      ],
+      "output_format": {
+        "primary": "markdown",
+        "sections": [
+          "director_treatment",
+          "storyboard_table",
+          "continuity_notes",
+          "handoff"
+        ]
+      },
+      "prompt_template": "60_Examples/skill-template-library#TPL-DC-STORYBOARD-WORKSHOP",
+      "quality_criteria": [
+        "Visible action is shootable, not abstract psychology.",
+        "Long-form rhythm and continuity are explicit.",
+        "AI Director OS work routes structured handoff to cinematic-director."
+      ],
+      "good_examples": [
+        "60_Examples/skill-example-library#EX-DC-001"
+      ],
+      "bad_examples": [
+        "60_Examples/skill-example-library#EX-DC-BAD-001"
+      ],
+      "related_notes": [
+        "10_Skills/dc-master",
+        "30_Production_Frameworks/ai-video-os-protocol-map"
+      ]
+    },
+    {
+      "path": "10_Skills/cinematic-director-skill-object.md",
+      "id": "cinematic-director-skill-object",
+      "name": "cinematic-director",
+      "title": "cinematic-director Skill Object",
+      "type": "skill_object_v1",
+      "version": "v1",
+      "status": "blocked",
+      "tags": [
+        "ai-director-os",
+        "shot-contract",
+        "film-language"
+      ],
+      "owner_skill": [
+        "cinematic-director"
+      ],
+      "source_status": "local_project",
+      "source_checked": "2026-07-06",
+      "app_sync": {
+        "parse": true,
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true
+      },
+      "applicable_input": [
+        "raw_scene_idea",
+        "screenplay_fragment",
+        "storyboard",
+        "generated_take_notes",
+        "acting_performance_microbeat"
+      ],
+      "priority": 80,
+      "applicable_scenarios": [
+        "Use when the blocker is project type, visible change, shot existence, continuation split, film language, or next handoff.",
+        "Use when acting performance must become objective, obstacle, playable action, body channel, and visible endpoint before prompt writing."
+      ],
+      "input_requirements": {
+        "required": [
+          "project_context",
+          "current_scene_or_shot"
+        ],
+        "optional": [
+          "accepted_observed_end_state",
+          "reference_assets"
+        ]
+      },
+      "analysis_method": [
+        "Create a Project Diagnosis Card.",
+        "Run shot existence and visible-change tests.",
+        "Translate performance microbeats into objective, obstacle, playable action, body channel, and visible endpoint.",
+        "Route to asset, execution, QC, or runtime skill by blocker layer."
+      ],
+      "output_format": {
+        "primary": "markdown",
+        "sections": [
+          "project_diagnosis_card",
+          "shot_contract",
+          "handoff"
+        ]
+      },
+      "prompt_template": "60_Examples/skill-template-library#TPL-CIN-SHOT-CONTRACT",
+      "quality_criteria": [
+        "Every shot or clip has one visible change or decision point.",
+        "Acting direction stays playable and visible instead of private or abstract psychology.",
+        "Future beats are quarantined from current clip prompts.",
+        "The next skill handoff is explicit."
+      ],
+      "good_examples": [
+        "60_Examples/skill-example-library#EX-CIN-001"
+      ],
+      "bad_examples": [
+        "60_Examples/skill-example-library#EX-CIN-BAD-001"
+      ],
+      "related_notes": [
+        "10_Skills/cinematic-director",
+        "30_Production_Frameworks/skill-routing-playbook"
+      ]
+    },
+    {
+      "path": "10_Skills/cinematic-deoil-skill-object.md",
+      "id": "cinematic-deoil-skill-object",
+      "name": "cinematic-deoil",
+      "title": "cinematic-deoil Skill Object",
+      "type": "skill_object_v1",
+      "version": "v1",
+      "status": "blocked",
+      "tags": [
+        "ai-director-os",
+        "lighting",
+        "qc",
+        "skin-texture"
+      ],
+      "owner_skill": [
+        "cinematic-deoil"
+      ],
+      "source_status": "local_project",
+      "source_checked": "2026-07-06",
+      "app_sync": {
+        "parse": true,
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true
+      },
+      "applicable_input": [
+        "generated_take_notes",
+        "image_prompt",
+        "storyboard_lighting_note"
+      ],
+      "priority": 60,
+      "applicable_scenarios": [
+        "Use when the blocker is unmotivated gloss, floating light, oily skin, wax skin, or light-source mismatch."
+      ],
+      "input_requirements": {
+        "required": [
+          "current_visual_description",
+          "expected_light_sources"
+        ],
+        "optional": [
+          "generated_take_notes",
+          "reference_assets"
+        ]
+      },
+      "analysis_method": [
+        "Map motivated light sources.",
+        "Classify highlight and skin finish.",
+        "Choose one-variable retake repair or route away if the failure is not lighting/skin."
+      ],
+      "output_format": {
+        "primary": "markdown",
+        "sections": [
+          "lighting_source_map",
+          "photographic_realism_qc",
+          "retake_verdict_delta"
+        ]
+      },
+      "prompt_template": "60_Examples/skill-template-library#TPL-DEOIL-RETAKE-QC",
+      "quality_criteria": [
+        "Gloss is allowed only when physically motivated.",
+        "Rain, sweat, tears, makeup, and screen fill are preserved when justified.",
+        "Non-light failures route to the correct owner instead of negative-prompt masking."
+      ],
+      "good_examples": [
+        "60_Examples/skill-example-library#EX-DEOIL-001"
+      ],
+      "bad_examples": [
+        "60_Examples/skill-example-library#EX-DEOIL-BAD-001"
+      ],
+      "related_notes": [
+        "10_Skills/cinematic-deoil",
+        "30_Production_Frameworks/film-craft-qc-checklist"
+      ]
+    },
+    {
+      "path": "10_Skills/yu-seedance-director-skill-object.md",
+      "id": "yu-seedance-director-skill-object",
+      "name": "yu-seedance-director",
+      "title": "yu-seedance-director Skill Object",
+      "type": "skill_object_v1",
+      "version": "v1",
+      "status": "blocked",
+      "tags": [
+        "ai-director-os",
+        "seedance",
+        "clip-state",
+        "retake"
+      ],
+      "owner_skill": [
+        "yu-seedance-director"
+      ],
+      "source_status": "mixed",
+      "source_checked": "2026-07-06",
+      "app_sync": {
+        "parse": true,
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true
+      },
+      "applicable_input": [
+        "shot_contract",
+        "reference_role_map",
+        "generated_take_notes",
+        "continuation_request"
+      ],
+      "priority": 70,
+      "applicable_scenarios": [
+        "Use when an upstream shot contract must become a current unresolved Seedance clip package, continuation, or retake."
+      ],
+      "input_requirements": {
+        "required": [
+          "shot_contract",
+          "current_clip_state"
+        ],
+        "optional": [
+          "reference_assets",
+          "observed_end_state",
+          "source_refresh_log"
+        ]
+      },
+      "analysis_method": [
+        "Confirm current clip scope and accepted state.",
+        "Separate reference roles and transfer exclusions.",
+        "Compile current prompt, continuation, or one-variable retake without provider/API guessing."
+      ],
+      "output_format": {
+        "primary": "markdown",
+        "sections": [
+          "current_clip_contract",
+          "reference_role_map",
+          "seedance_prompt_or_retake",
+          "state_update_notes"
+        ]
+      },
+      "prompt_template": "60_Examples/skill-template-library#TPL-SEE-CURRENT-CLIP",
+      "quality_criteria": [
+        "Only the current clip is compiled.",
+        "Accepted observed end state controls continuation.",
+        "Provider/runtime facts remain source-gated."
+      ],
+      "good_examples": [
+        "60_Examples/skill-example-library#EX-SEE-001"
+      ],
+      "bad_examples": [
+        "60_Examples/skill-example-library#EX-SEE-BAD-001"
+      ],
+      "related_notes": [
+        "10_Skills/yu-seedance-director",
+        "20_Source_Registry/seedance-reference-index"
+      ]
+    }
+  ]
+}

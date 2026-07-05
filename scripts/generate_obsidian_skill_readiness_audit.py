@@ -1,0 +1,264 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from obsidian_skill_knowledge_base_config import KB
+
+
+AUDIT_PATH = KB / "50_Operations" / "skill-readiness-audit.json"
+
+
+def evidence(path: str, role: str) -> dict[str, str]:
+    return {"path": path, "role": role}
+
+
+def requirement(
+    *,
+    requirement_id: str,
+    title: str,
+    status: str,
+    evidence_items: list[dict[str, str]],
+    remaining_gate: str | None = None,
+) -> dict[str, object]:
+    entry: dict[str, object] = {
+        "id": requirement_id,
+        "title": title,
+        "status": status,
+        "evidence": evidence_items,
+    }
+    if remaining_gate is not None:
+        entry["remaining_gate"] = remaining_gate
+    return entry
+
+
+def build_requirements() -> list[dict[str, object]]:
+    return [
+        requirement(
+            requirement_id="REQ-001",
+            title="Analyze the four installed director and AI-video skills",
+            status="kb_ready",
+            evidence_items=[
+                evidence("10_Skills/dc-master.md", "target skill analysis"),
+                evidence("10_Skills/cinematic-director.md", "target skill analysis"),
+                evidence("10_Skills/cinematic-deoil.md", "target skill analysis"),
+                evidence("10_Skills/yu-seedance-director.md", "target skill analysis"),
+                evidence("10_Skills/skill-system-gap-map.md", "cross-skill gap map"),
+            ],
+        ),
+        requirement(
+            requirement_id="REQ-002",
+            title="Capture optimization proposals without patching installed skills",
+            status="patch_queue_ready_blocked",
+            evidence_items=[
+                evidence("50_Operations/skill-optimization-registry.json", "machine-readable optimization queue"),
+                evidence("50_Operations/skill-patch-preview-registry.json", "read-only installed skill patch preview"),
+                evidence("40_Patch_Queue/skill-patch-queue.md", "blocked patch queue"),
+                evidence("40_Patch_Queue/minimal-patch-scope-proposal.md", "minimal future patch scope"),
+            ],
+            remaining_gate="Installed skill patches require REG-010, REG-011, REG-012, REG-001, REG-009, and skill_patch_allowed = True.",
+        ),
+        requirement(
+            requirement_id="REQ-003",
+            title="Build an Obsidian-backed Markdown/YAML skill knowledge layer",
+            status="ready",
+            evidence_items=[
+                evidence("50_Operations/obsidian-frontmatter-schema.md", "frontmatter schema"),
+                evidence("50_Operations/skill-frontmatter-schema.json", "machine-readable frontmatter schema"),
+                evidence("50_Operations/skill-object-note-template.md", "skill object note template"),
+                evidence("50_Operations/skill-object-registry.json", "app-readable skill object registry"),
+                evidence("50_Operations/skill-object-routing-fixtures.json", "routing fixture set"),
+                evidence("50_Operations/skill-invocation-packets.json", "gated invocation packets"),
+                evidence("50_Operations/skill-query-aliases.json", "machine-readable bilingual query aliases"),
+                evidence("50_Operations/skill-app-query-roundtrip-fixtures.json", "Chinese app query roundtrip fixtures"),
+                evidence("50_Operations/skill-evaluation-scenarios.json", "Skill evaluation scenarios and pressure cases"),
+                evidence("70_Guides/skill-evaluation-scenarios.zh.md", "Chinese skill evaluation scenarios guide"),
+                evidence("50_Operations/skill-example-registry.json", "machine-readable good/bad example registry"),
+                evidence("50_Operations/skill-template-registry.json", "machine-readable output template registry"),
+                evidence("60_Examples/skill-example-library.md", "human-readable examples and anti-examples"),
+                evidence("60_Examples/skill-template-library.md", "human-readable output templates"),
+                evidence("70_Guides/skill-operator-guide.zh.md", "Chinese operator guide"),
+                evidence("70_Guides/skill-query-aliases.zh.md", "Chinese query alias guide"),
+                evidence("50_Operations/skill-knowledge-manifest.json", "vault manifest"),
+                evidence("50_Operations/skill-search-index.json", "search index"),
+                evidence("50_Operations/skill-search-fixtures.json", "search fixtures"),
+                evidence("50_Operations/skill-link-report.json", "Obsidian link report"),
+                evidence("50_Operations/skill-sync-snapshot.json", "content hash sync snapshot"),
+                evidence("50_Operations/skill-release-bundle.json", "read-only release handoff bundle"),
+                evidence("70_Guides/skill-release-bundle.zh.md", "Chinese release handoff guide"),
+                evidence("50_Operations/skill-app-import-manifest.json", "ordered app import load plan"),
+                evidence("50_Operations/skill-app-load-smoke-report.json", "app load smoke report"),
+                evidence("50_Operations/skill-goal-objective-audit.json", "objective-by-objective completion audit"),
+                evidence("50_Operations/source-to-skill-traceability.json", "source-to-skill support graph"),
+                evidence("50_Operations/source-currentness-registry.json", "source currentness and refresh-gate registry"),
+                evidence("70_Guides/source-currentness-gate.zh.md", "Chinese source currentness gate guide"),
+                evidence("50_Operations/craft-term-registry.json", "machine-readable craft term registry"),
+                evidence("70_Guides/craft-term-registry.zh.md", "Chinese craft term registry guide"),
+                evidence("50_Operations/source-claim-registry.json", "machine-readable source claim registry"),
+                evidence("70_Guides/source-claim-registry.zh.md", "Chinese source claim registry guide"),
+                evidence("50_Operations/source-claim-routing-fixtures.json", "machine-readable source claim routing fixtures"),
+                evidence("70_Guides/source-claim-routing.zh.md", "Chinese source claim routing guide"),
+            ],
+        ),
+        requirement(
+            requirement_id="REQ-004",
+            title="Import and summarize Seedance and Blender external repositories",
+            status="ready",
+            evidence_items=[
+                evidence("20_Source_Registry/seedance-2.0-import.md", "Emily2040/seedance-2.0 import note"),
+                evidence("20_Source_Registry/seedance-reference-index.md", "Seedance local reference index"),
+                evidence("20_Source_Registry/blender-seedance-import.md", "Blender workflow import note"),
+                evidence("20_Source_Registry/blender-case-index.md", "Blender case index"),
+                evidence("50_Operations/external-source-inventory.json", "external source inventory"),
+                evidence("50_Operations/external-source-manifest.md", "external source manifest"),
+                evidence("50_Operations/source-cache-policy.md", "source cache policy"),
+                evidence("50_Operations/source-cache-rebuild.md", "source cache rebuild instructions"),
+            ],
+        ),
+        requirement(
+            requirement_id="REQ-005",
+            title="Add film studies, cinematography, editing, sound, acting, and AI-video research support",
+            status="ready",
+            evidence_items=[
+                evidence("20_Source_Registry/film-studies-core.md", "film studies source card"),
+                evidence("20_Source_Registry/cinematography-core.md", "cinematography source card"),
+                evidence("20_Source_Registry/editing-continuity-core.md", "editing continuity source card"),
+                evidence("20_Source_Registry/sound-design-core.md", "sound design source card"),
+                evidence("20_Source_Registry/performance-acting-core.md", "professional acting source card"),
+                evidence("20_Source_Registry/acting-schools-core.md", "acting schools source card"),
+                evidence("20_Source_Registry/film-production-professional-standards.md", "production standards source card"),
+                evidence("20_Source_Registry/ai-video-research-core.md", "AI-video research source card"),
+                evidence("50_Operations/source-bibliography.json", "machine-readable bibliography"),
+                evidence("50_Operations/source-currentness-registry.json", "source currentness and usage-gate registry"),
+                evidence("50_Operations/craft-term-registry.json", "source-backed craft term registry"),
+                evidence("50_Operations/source-claim-registry.json", "source-dated claim registry"),
+                evidence("50_Operations/source-to-skill-traceability.json", "machine-readable source-to-skill traceability"),
+                evidence("50_Operations/source-refresh-log.md", "dated source refresh log"),
+            ],
+        ),
+        requirement(
+            requirement_id="REQ-006",
+            title="Apply improvements back to installed skills",
+            status="blocked",
+            evidence_items=[
+                evidence("50_Operations/skill-optimization-registry.json", "blocked optimization registry"),
+                evidence("50_Operations/skill-patch-preview-registry.json", "read-only patch preview registry"),
+                evidence("40_Patch_Queue/skill-patch-queue.md", "registry gate notes"),
+            ],
+            remaining_gate="Do not modify /Users/yu/.codex/skills/* or skill-upgrades/*/SKILL.md while skill_patch_allowed = False.",
+        ),
+    ]
+
+
+def build_audit() -> dict[str, object]:
+    requirements = build_requirements()
+    return {
+        "id": "ai-director-skill-readiness-audit",
+        "version": "v1",
+        "generated_on": "2026-07-06",
+        "vault_root": "docs/obsidian-skill-knowledge-base",
+        "overall_status": "kb_layer_ready_installed_patch_blocked",
+        "gate_state": {
+            "skill_patch_allowed": False,
+            "installed_skill_patch_authorized": False,
+            "missing_independent_outputs": ["REG-010", "REG-011", "REG-012"],
+            "pending_human_decisions": ["REG-001", "REG-009"],
+            "blocked_by": [
+                "skill_patch_allowed = False",
+                "REG-010",
+                "REG-011",
+                "REG-012",
+                "REG-001",
+                "REG-009",
+            ],
+        },
+        "requirement_count": len(requirements),
+        "requirements": requirements,
+        "operational_checks": [
+            "scripts/validate_obsidian_skill_knowledge_base.py",
+            "scripts/validate_obsidian_skill_readiness_audit.py",
+            "scripts/generate_obsidian_skill_goal_objective_audit.py --check",
+            "scripts/validate_obsidian_skill_goal_objective_audit.py",
+            "scripts/generate_obsidian_skill_manifest.py --check",
+            "scripts/generate_obsidian_skill_search_index.py --check",
+            "scripts/generate_obsidian_skill_link_report.py --check",
+            "scripts/generate_obsidian_skill_release_bundle.py --check",
+            "scripts/validate_obsidian_skill_release_bundle.py",
+            "scripts/generate_obsidian_source_currentness_registry.py --check",
+            "scripts/validate_obsidian_source_currentness_registry.py",
+            "scripts/generate_obsidian_craft_term_registry.py --check",
+            "scripts/validate_obsidian_craft_term_registry.py",
+            "scripts/generate_obsidian_source_claim_registry.py --check",
+            "scripts/validate_obsidian_source_claim_registry.py",
+            "scripts/generate_obsidian_source_claim_routing_fixtures.py --check",
+            "scripts/validate_obsidian_source_claim_routing_fixtures.py",
+            "scripts/generate_obsidian_skill_app_import_manifest.py --check",
+            "scripts/validate_obsidian_skill_app_import_manifest.py",
+            "scripts/generate_obsidian_skill_app_load_smoke_report.py --check",
+            "scripts/validate_obsidian_skill_app_load_smoke_report.py",
+            "scripts/generate_obsidian_skill_frontmatter_schema.py --check",
+            "scripts/validate_obsidian_skill_frontmatter_schema.py",
+            "scripts/generate_obsidian_skill_example_registry.py --check",
+            "scripts/validate_obsidian_skill_examples.py",
+            "scripts/generate_obsidian_skill_template_registry.py --check",
+            "scripts/validate_obsidian_skill_templates.py",
+            "scripts/validate_obsidian_skill_operator_guide.py",
+            "scripts/generate_obsidian_skill_query_aliases.py --check",
+            "scripts/validate_obsidian_skill_query_aliases.py",
+            "scripts/generate_obsidian_skill_app_query_roundtrip.py --check",
+            "scripts/validate_obsidian_skill_app_query_roundtrip.py",
+            "scripts/generate_obsidian_skill_evaluation_scenarios.py --check",
+            "scripts/validate_obsidian_skill_evaluation_scenarios.py",
+            "scripts/generate_obsidian_skill_patch_preview.py --check",
+            "scripts/validate_obsidian_skill_patch_preview.py",
+        ],
+    }
+
+
+def normalized_json(data: dict[str, object]) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def read_existing(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate or check the Obsidian skill readiness audit."
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Fail if the checked-in skill readiness audit differs from generated content.",
+    )
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="Rewrite the skill readiness audit with generated content.",
+    )
+    args = parser.parse_args()
+
+    generated = build_audit()
+
+    if args.write:
+        AUDIT_PATH.write_text(normalized_json(generated), encoding="utf-8")
+        print(f"wrote {AUDIT_PATH.relative_to(KB)}")
+        return 0
+
+    if args.check:
+        existing = read_existing(AUDIT_PATH)
+        if existing != generated:
+            print("skill readiness audit is out of date")
+            print("run: python3 scripts/generate_obsidian_skill_readiness_audit.py --write")
+            return 1
+        print(f"skill readiness audit ok: {generated['requirement_count']} requirements")
+        return 0
+
+    print(normalized_json(generated), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

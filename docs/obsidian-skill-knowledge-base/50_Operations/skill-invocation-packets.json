@@ -1,0 +1,387 @@
+{
+  "id": "ai-director-skill-invocation-packets",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "runtime_router_enabled": false,
+  "policy": "Invocation packets are retrieval and handoff aids only; installed skill routing remains disabled until gate approval.",
+  "packet_count": 7,
+  "packets": [
+    {
+      "id": "deep-storyboard-workshop",
+      "query": "long screenplay director workshop storyboard rhythm continuity",
+      "primary_skill": "dc-master",
+      "secondary_skills": [
+        "cinematic-director"
+      ],
+      "routing_reason": "Use when the task needs broad director-methodology reasoning before OS shot-contract handoff.",
+      "required_inputs": [
+        "project_context",
+        "source_script_or_story",
+        "continuity_constraints"
+      ],
+      "output_contract": [
+        "director_treatment",
+        "storyboard_table",
+        "continuity_notes",
+        "handoff_to_cinematic_director"
+      ],
+      "evidence_paths": [
+        "10_Skills/dc-master-skill-object.md",
+        "10_Skills/dc-master.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "source_ids": [
+        "yale-film-analysis-guide",
+        "bvr-script-supervisor-berufsbild",
+        "filmaster",
+        "camera-artist"
+      ],
+      "expected_skill_object_ids": [
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "10_Skills/dc-master.md",
+        "10_Skills/dc-master-skill-object.md",
+        "30_Production_Frameworks/continuity-tracking-map.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer that dc-master is the runtime router; it remains a workshop layer until an explicit patch gate changes.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "shot-contract-router",
+      "query": "project diagnosis visible change shot contract film language next handoff",
+      "primary_skill": "cinematic-director",
+      "secondary_skills": [
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "routing_reason": "Use when the blocker is shot existence, visible change, film-language choice, or next skill handoff.",
+      "required_inputs": [
+        "project_context",
+        "current_scene_or_shot",
+        "accepted_observed_end_state_optional"
+      ],
+      "output_contract": [
+        "project_diagnosis_card",
+        "shot_contract",
+        "visible_change_required",
+        "next_skill_handoff"
+      ],
+      "evidence_paths": [
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-director.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "source_ids": [
+        "seedance-20-arxiv-model-card",
+        "yale-film-analysis-guide",
+        "camera-artist"
+      ],
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-director.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer provider execution payloads from director diagnosis; route platform facts through source-gated operators.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "photographic-realism-qc",
+      "query": "oily skin waxy skin unmotivated gloss floating light one variable retake",
+      "primary_skill": "cinematic-deoil",
+      "secondary_skills": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "routing_reason": "Use when the failure is light-source motivation, skin texture, gloss, or one-variable visual retake repair.",
+      "required_inputs": [
+        "current_visual_description",
+        "expected_light_sources",
+        "generated_take_notes_optional"
+      ],
+      "output_contract": [
+        "lighting_source_map",
+        "photographic_realism_qc",
+        "retake_verdict_delta",
+        "one_variable_repair"
+      ],
+      "evidence_paths": [
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/cinematic-deoil.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "source_ids": [
+        "asc-about",
+        "yale-film-analysis-guide",
+        "cinetechbench"
+      ],
+      "expected_skill_object_ids": [
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/cinematic-deoil.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer that all wetness or shine is wrong; preserve physically motivated rain, sweat, tears, makeup, and practical light.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "seedance-current-clip",
+      "query": "seedance current clip continuation reference role map observed end state retake prompt package",
+      "primary_skill": "yu-seedance-director",
+      "secondary_skills": [
+        "cinematic-director",
+        "cinematic-deoil"
+      ],
+      "routing_reason": "Use after upstream director decisions are stable and the task is current-clip compilation, continuation, reference-role control, or retake packaging.",
+      "required_inputs": [
+        "current_clip_contract",
+        "reference_role_map",
+        "continuity_locks",
+        "observed_end_state_optional"
+      ],
+      "output_contract": [
+        "current_clip_contract",
+        "seedance_prompt",
+        "reference_role_map",
+        "clip_state_update",
+        "retake_delta_optional"
+      ],
+      "evidence_paths": [
+        "10_Skills/yu-seedance-director-skill-object.md",
+        "10_Skills/yu-seedance-director.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "source_ids": [
+        "emily2040-seedance-20",
+        "bytedance-seedance-20-page",
+        "seedance-20-arxiv-model-card"
+      ],
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "20_Source_Registry/seedance-reference-index.md",
+        "10_Skills/yu-seedance-director.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer live model IDs, pricing, upload limits, or provider payloads from this packet.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "blender-motion-previs",
+      "query": "blender previs camera path timing blocking spatial layout reference video must not control identity style light",
+      "primary_skill": "yu-seedance-director",
+      "secondary_skills": [
+        "cinematic-director"
+      ],
+      "routing_reason": "Use when Blender or viewport reference material should constrain motion evidence without leaking identity, final style, lighting, or canon outcome.",
+      "required_inputs": [
+        "previs_reference",
+        "camera_path",
+        "blocking_intent",
+        "reference_role_limits"
+      ],
+      "output_contract": [
+        "previs_reference_contract",
+        "controls",
+        "must_not_control",
+        "seedance_reference_role_handoff"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "source_ids": [
+        "evolink-blender-seedance-workflow",
+        "emily2040-seedance-20"
+      ],
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "20_Source_Registry/blender-case-index.md",
+        "20_Source_Registry/blender-seedance-import.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer final identity, final style, final light, story outcome, or canon state from Blender blockout evidence.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "acting-performance-microbeat",
+      "query": "acting performance microbeat objective obstacle playable action body channel visible endpoint",
+      "primary_skill": "cinematic-director",
+      "secondary_skills": [
+        "dc-master"
+      ],
+      "routing_reason": "Use when a scene has emotion-only performance direction and needs playable action, obstacle, physical channel, and visible endpoint.",
+      "required_inputs": [
+        "scene_context",
+        "character_objective",
+        "obstacle",
+        "visible_endpoint"
+      ],
+      "output_contract": [
+        "given_circumstances",
+        "objective",
+        "obstacle",
+        "playable_action",
+        "body_channel",
+        "visible_endpoint"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "10_Skills/cinematic-director-skill-object.md"
+      ],
+      "source_ids": [
+        "lee-strasberg-method-acting",
+        "stanislavski-system-overview",
+        "meisner-technique-overview",
+        "practical-aesthetics-overview"
+      ],
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer permission to prompt private trauma, unsafe emotional pressure, or invasive performer direction.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    },
+    {
+      "id": "provider-source-fact-gate",
+      "query": "seedance provider api model id upload limit pricing region source fact gate",
+      "primary_skill": "yu-seedance-director",
+      "secondary_skills": [
+        "cinematic-director"
+      ],
+      "routing_reason": "Use when a task needs volatile provider facts before execution; this packet keeps model-vs-surface claims source-dated and non-universal.",
+      "required_inputs": [
+        "provider_surface",
+        "execution_intent",
+        "checked_date_required"
+      ],
+      "output_contract": [
+        "source_fact_gate",
+        "provider_surface_scope",
+        "do_not_infer",
+        "handoff_to_seedance_2_operator"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "source_ids": [
+        "runway-model-list",
+        "bytedance-seedance-20-page",
+        "seed20-general-model-card"
+      ],
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 3,
+      "expected_search_paths": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 12,
+      "do_not_infer": "Do Not Infer API status, model IDs, upload limits, pricing, regions, rights policy, or execution payloads beyond the active provider surface.",
+      "app_sync": {
+        "expose_to_search": true,
+        "expose_to_skill_router": false,
+        "requires_gate": true,
+        "source_trace": "50_Operations/source-to-skill-traceability.json"
+      },
+      "gate_state": {
+        "skill_patch_allowed": false,
+        "reason": "skill_patch_allowed = False; use this as a retrieval packet, not an installed runtime route."
+      }
+    }
+  ]
+}

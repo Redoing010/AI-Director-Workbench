@@ -1,0 +1,183 @@
+{
+  "id": "ai-director-skill-app-import-manifest",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "app_import_contract": "ordered_load_plan_v1",
+  "ordered_load_plan": [
+    {
+      "id": "bootstrap",
+      "purpose": "Load the import contract before reading any other app-facing artifact.",
+      "required_paths": [
+        "50_Operations/skill-app-import-manifest.json",
+        "50_Operations/skill-release-bundle.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md",
+        "00_Index.md"
+      ],
+      "acceptance_checks": [
+        "id == ai-director-skill-app-import-manifest",
+        "app_import_contract == ordered_load_plan_v1",
+        "release_contract == obsidian_skill_kb_read_only_handoff_v1",
+        "skill_patch_allowed = False"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "preflight_integrity",
+      "purpose": "Reject stale or structurally broken vault states before exposing search or routing.",
+      "required_paths": [
+        "50_Operations/skill-knowledge-manifest.json",
+        "50_Operations/skill-link-report.json",
+        "50_Operations/skill-sync-snapshot.json"
+      ],
+      "acceptance_checks": [
+        "manifest entries match REQUIRED_FILES",
+        "skill-link-report unresolved_count == 0",
+        "skill-sync-snapshot sha256 values match disk content"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "core_indexes",
+      "purpose": "Load human navigation and app-side search indexes after integrity checks pass.",
+      "required_paths": [
+        "50_Operations/skill-search-index.json",
+        "50_Operations/skill-search-fixtures.json",
+        "50_Operations/skill-knowledge-coverage-matrix.md",
+        "70_Guides/skill-operator-guide.zh.md",
+        "70_Guides/skill-query-aliases.zh.md"
+      ],
+      "acceptance_checks": [
+        "search index matches generated content",
+        "search fixtures rank expected evidence notes",
+        "coverage matrix maps original goal requirements to evidence",
+        "Chinese operator guide keeps Skill choice, examples, templates, source facts, and gates visible",
+        "Chinese query alias guide maps task phrases to canonical queries"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "source_provenance",
+      "purpose": "Load dated source claims and traceability before any skill output uses external facts.",
+      "required_paths": [
+        "50_Operations/external-source-inventory.json",
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-currentness-registry.json",
+        "70_Guides/source-currentness-gate.zh.md",
+        "50_Operations/craft-term-registry.json",
+        "70_Guides/craft-term-registry.zh.md",
+        "50_Operations/source-claim-registry.json",
+        "70_Guides/source-claim-registry.zh.md",
+        "50_Operations/source-to-skill-traceability.json",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "acceptance_checks": [
+        "external repo commits match pinned inventory",
+        "bibliography keeps source_status and Do Not Infer boundaries",
+        "currentness registry maps every source to a refresh lane and usage gate",
+        "craft term registry maps source-backed vocabulary to prompt-safe translations",
+        "source claim registry maps source-dated claims to usable_for, not_usable_for, and output guardrails",
+        "traceability maps every bibliography source to supported skills or frameworks"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "skill_objects",
+      "purpose": "Load gated Skill objects as searchable knowledge entries, not runtime routes.",
+      "required_paths": [
+        "50_Operations/obsidian-frontmatter-schema.md",
+        "50_Operations/skill-frontmatter-schema.json",
+        "50_Operations/skill-object-note-template.md",
+        "50_Operations/skill-object-registry.json",
+        "10_Skills/dc-master-skill-object.md",
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/yu-seedance-director-skill-object.md"
+      ],
+      "acceptance_checks": [
+        "machine-readable frontmatter schema matches generated content",
+        "all Skill objects use type skill_object_v1",
+        "expose_to_skill_router remains false",
+        "requires_gate remains true"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "retrieval_and_invocation",
+      "purpose": "Load deterministic retrieval probes and gated invocation packets without enabling runtime routing.",
+      "required_paths": [
+        "50_Operations/skill-object-routing-fixtures.json",
+        "50_Operations/skill-invocation-packets.json",
+        "50_Operations/skill-query-aliases.json",
+        "50_Operations/skill-app-query-roundtrip-fixtures.json",
+        "50_Operations/skill-evaluation-scenarios.json",
+        "70_Guides/skill-evaluation-scenarios.zh.md",
+        "50_Operations/source-claim-routing-fixtures.json",
+        "70_Guides/source-claim-routing.zh.md",
+        "50_Operations/skill-example-registry.json",
+        "50_Operations/skill-template-registry.json",
+        "60_Examples/skill-example-library.md",
+        "60_Examples/skill-template-library.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "acceptance_checks": [
+        "routing fixtures rank expected Skill objects",
+        "invocation packets rank expected Skill objects and evidence pages",
+        "query aliases map Chinese task phrases to validated canonical queries",
+        "app query roundtrip fixtures map Chinese phrases to Skill object, packet, template, example, and evidence",
+        "skill evaluation scenarios bind representative tasks to packets, templates, examples, source gates, and rejection criteria",
+        "source claim routing fixtures bind Chinese task phrases to source-dated claims, craft terms, source gates, and evidence",
+        "example registry matches generated content and includes good/bad examples",
+        "template registry matches generated content and binds Skill objects to output templates",
+        "runtime_router_enabled == false"
+      ],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "governance",
+      "purpose": "Load readiness, optimization, and patch-gate artifacts last so UI state cannot claim an applied skill patch.",
+      "required_paths": [
+        "50_Operations/skill-optimization-registry.json",
+        "50_Operations/skill-patch-preview-registry.json",
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-goal-objective-audit.json",
+        "50_Operations/skill-app-load-smoke-report.json",
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "40_Patch_Queue/skill-patch-queue.md",
+        "40_Patch_Queue/minimal-patch-scope-proposal.md"
+      ],
+      "acceptance_checks": [
+        "overall_status == kb_layer_ready_installed_patch_blocked",
+        "goal objective audit completion_claim_allowed == false",
+        "patch preview registry can_apply_now == false",
+        "app load smoke report proves ordered imports and generated artifact counts",
+        "can_apply_now == false for every optimization item",
+        "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers"
+      ],
+      "on_failure": "load_as_read_only"
+    }
+  ],
+  "stage_count": 7,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "blockers": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "consumer_policy": {
+    "load_mode": "read_only_until_gate_unlock",
+    "source_fact_policy": "Do Not Infer provider/runtime facts from local notes without dated source refresh.",
+    "external_cache_policy": "Use external-sources as ignored local evidence cache; do not require it for app import."
+  }
+}

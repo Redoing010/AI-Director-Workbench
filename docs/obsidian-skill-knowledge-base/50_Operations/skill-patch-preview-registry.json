@@ -1,0 +1,195 @@
+{
+  "id": "ai-director-skill-patch-preview-registry",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "read_only_patch_preview_blocked",
+  "can_apply_now": false,
+  "preview_count": 4,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "installed_skill_patch_authorized": false,
+    "missing_independent_outputs": [
+      "REG-010",
+      "REG-011",
+      "REG-012"
+    ],
+    "pending_human_decisions": [
+      "REG-001",
+      "REG-009"
+    ],
+    "blocked_by": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "previews": [
+    {
+      "target_skill": "cinematic-director",
+      "target_installed_path": "/Users/yu/.codex/skills/cinematic-director/SKILL.md",
+      "kb_skill_object_path": "10_Skills/cinematic-director-skill-object.md",
+      "preview_only": true,
+      "can_apply_now": false,
+      "status": "blocked_waiting_for_skill_patch_gate",
+      "evidence_paths": [
+        "10_Skills/cinematic-director.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-001",
+          "title": "Performance microbeat gate",
+          "insertion_anchor": "After Creative Base Gates or before Shot Contract Output",
+          "preview_block": "Performance microbeat gate: Do not name emotion only. Convert performance notes into given circumstances, objective, obstacle, playable action, physical/body channel, and a visible endpoint. If blocking, camera path, or spatial choreography is too fragile for prompt-only execution, open Motion Previs Gate before Seedance compilation.",
+          "validation_required": [
+            "REG-010 accepted",
+            "Project Diagnosis Card regression still routes story/film-language blockers upstream",
+            "Acting microbeat roundtrip ranks cinematic-director first"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-010"
+          ],
+          "apply_policy": "do_not_apply_until_gate_unlock"
+        }
+      ],
+      "installed_write_policy": "Do not write this preview into /Users/yu/.codex/skills while skill_patch_allowed = False."
+    },
+    {
+      "target_skill": "yu-seedance-director",
+      "target_installed_path": "/Users/yu/.codex/skills/yu-seedance-director/SKILL.md",
+      "kb_skill_object_path": "10_Skills/yu-seedance-director-skill-object.md",
+      "preview_only": true,
+      "can_apply_now": false,
+      "status": "blocked_waiting_for_skill_patch_gate",
+      "evidence_paths": [
+        "10_Skills/yu-seedance-director.md",
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-bibliography.json",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-002",
+          "title": "Model-vs-surface source gate",
+          "insertion_anchor": "After Routing Rules item 5 or before Execution Preconditions",
+          "preview_block": "Model-vs-surface source gate: Treat Seedance model capability, provider API schema, model ID, upload count, pricing, region, face/reference policy, and output resolution as surface-specific. Recheck current official/provider sources before production-facing claims or execution payloads.",
+          "validation_required": [
+            "REG-011 accepted",
+            "Provider-source-gate roundtrip requires source-refresh-log evidence",
+            "seedance-2-operator or active provider adapter verifies current facts before execution"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-011"
+          ],
+          "apply_policy": "do_not_apply_until_gate_unlock"
+        },
+        {
+          "optimization_id": "PQ-003",
+          "title": "Motion Previs Gate input",
+          "insertion_anchor": "After Reference Role Map hard rules",
+          "preview_block": "Motion Previs Gate input: Blender, viewport, clay-pass, or blockout references may control camera_path, timing, blocking, and spatial_layout only. They must not control identity, final_style, final_light, story_outcome, readable UI/text, or canon_state.",
+          "validation_required": [
+            "REG-011 accepted",
+            "Blender-previs roundtrip ranks Motion Previs Gate and Blender case evidence",
+            "Reference-role regression confirms identity/style/light/canon are excluded"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-011"
+          ],
+          "apply_policy": "do_not_apply_until_gate_unlock"
+        }
+      ],
+      "installed_write_policy": "Do not write this preview into /Users/yu/.codex/skills while skill_patch_allowed = False."
+    },
+    {
+      "target_skill": "cinematic-deoil",
+      "target_installed_path": "/Users/yu/.codex/skills/cinematic-deoil/SKILL.md",
+      "kb_skill_object_path": "10_Skills/cinematic-deoil-skill-object.md",
+      "preview_only": true,
+      "can_apply_now": false,
+      "status": "blocked_waiting_for_skill_patch_gate",
+      "evidence_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-004",
+          "title": "Retake verdict delta for light and skin texture",
+          "insertion_anchor": "After One Variable Repair or before Output Shape",
+          "preview_block": "retake_verdict_delta: For light or skin_texture failures, output failed_layer, preserve_items, one_variable_repair, prompt_delta, canon_unchanged, observed_end_state_unchanged, and continuation_ready=false. Do not hide story leak, reference pollution, action overload, or text/UI failures with stronger negative prompts.",
+          "validation_required": [
+            "REG-012 accepted",
+            "Deoil roundtrip keeps cinematic-deoil first for oily skin/floating light",
+            "If Then S005 light-boundary case preserves motivated rain, puddle reflections, screen fill, and wet paper"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-012"
+          ],
+          "apply_policy": "do_not_apply_until_gate_unlock"
+        }
+      ],
+      "installed_write_policy": "Do not write this preview into /Users/yu/.codex/skills while skill_patch_allowed = False."
+    },
+    {
+      "target_skill": "dc-master",
+      "target_installed_path": "/Users/yu/.codex/skills/dc-master/SKILL.md",
+      "kb_skill_object_path": "10_Skills/dc-master-skill-object.md",
+      "preview_only": true,
+      "can_apply_now": false,
+      "status": "blocked_waiting_for_skill_patch_gate",
+      "evidence_paths": [
+        "10_Skills/dc-master.md",
+        "10_Skills/skill-system-gap-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-005",
+          "title": "AI Director OS compatibility note",
+          "insertion_anchor": "After Overview or before Workflow",
+          "preview_block": "AI Director OS compatibility note: Use dc-master as the deep director-workshop and long-form storyboard layer. When the workspace requires Project Diagnosis Card, shot contract, runtime routing, or generated-take state, hand off to cinematic-director rather than collapsing the Shanyin methodology into a prompt compiler.",
+          "validation_required": [
+            "Explicit user approval for dc-master installed-skill scope",
+            "Long-form script regression still produces director treatment, storyboard table, and structured handoff"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "explicit dc-master scope approval"
+          ],
+          "apply_policy": "do_not_apply_until_gate_unlock"
+        }
+      ],
+      "installed_write_policy": "Do not write this preview into /Users/yu/.codex/skills while skill_patch_allowed = False."
+    }
+  ]
+}
