@@ -1,0 +1,150 @@
+{
+  "id": "ai-director-skill-search-fixtures",
+  "version": "v1",
+  "description": "Deterministic query fixtures for validating Obsidian skill knowledge search and routing.",
+  "fixtures": [
+    {
+      "id": "seedance-retake-one-variable",
+      "query": "Seedance retake one variable failed layer canon unchanged",
+      "expected_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "blender-motion-previs-camera-path",
+      "query": "Blender motion previs camera path timing blocking must not control identity",
+      "expected_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "sync-only-sound",
+      "query": "sync only sound no music no ambience synchronous sound contract",
+      "expected_paths": [
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "acting-performance-microbeat",
+      "query": "acting performance microbeat objective obstacle playable action body channel",
+      "expected_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "camera-contract-cinematography",
+      "query": "cinematography camera contract shot scale camera movement dramatic justification",
+      "expected_paths": [
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "20_Source_Registry/cinematography-core.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "provider-source-facts",
+      "query": "Seedance provider API model IDs upload limits source fact gate",
+      "expected_paths": [
+        "70_Guides/source-currentness-gate.zh.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "20_Source_Registry/source-registry.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "craft-term-prompt-safe-translation",
+      "query": "craft term registry prompt safe translation objective obstacle body channel",
+      "expected_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "craft-term-rights-reference-boundary",
+      "query": "reference role boundary rights provenance Do Not Infer prompt safe translation",
+      "expected_paths": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/craft-term-registry.zh.md"
+      ],
+      "top_n": 9
+    },
+    {
+      "id": "source-claim-provider-boundary",
+      "query": "source claim registry Seedance provider current facts Do Not Infer seedance-2-operator",
+      "expected_paths": [
+        "70_Guides/source-claim-registry.zh.md",
+        "70_Guides/source-currentness-gate.zh.md",
+        "20_Source_Registry/ai-video-research-core.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-deoil-real-light",
+      "query": "去油光 真实光源 skin texture one variable retake",
+      "expected_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-seedance-current-clip",
+      "query": "Seedance 当前片段 S005 续写 不提前打开 S006 current clip continuation",
+      "expected_paths": [
+        "10_Skills/yu-seedance-director.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-reference-role-boundary",
+      "query": "参考图 角色身份 道具 must_not_control reference role boundary source claim routing",
+      "expected_paths": [
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 18
+    },
+    {
+      "id": "zh-acting-visible-endpoint",
+      "query": "表演微动作 目标 障碍 visible endpoint playable action",
+      "expected_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "70_Guides/craft-term-registry.zh.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-source-currentness-do-not-infer",
+      "query": "资料时效 官方来源 Do Not Infer source-dated provider facts source claim registry",
+      "expected_paths": [
+        "70_Guides/source-currentness-gate.zh.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "patch-gate-blocked",
+      "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
+      "expected_paths": [
+        "40_Patch_Queue/skill-patch-queue.md",
+        "00_Index.md"
+      ],
+      "top_n": 12
+    }
+  ]
+}
