@@ -1,0 +1,494 @@
+{
+  "id": "ai-director-skill-knowledge-base",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "source_cache_policy": "external-sources ignored local cache",
+  "entries": [
+    {
+      "path": "README.md",
+      "type": "index",
+      "role": "vault entry"
+    },
+    {
+      "path": "00_Index.md",
+      "type": "index",
+      "role": "main Obsidian map"
+    },
+    {
+      "path": "10_Skills/dc-master.md",
+      "type": "skill_card",
+      "role": "target skill analysis"
+    },
+    {
+      "path": "10_Skills/cinematic-director.md",
+      "type": "skill_card",
+      "role": "target skill analysis"
+    },
+    {
+      "path": "10_Skills/cinematic-deoil.md",
+      "type": "skill_card",
+      "role": "target skill analysis"
+    },
+    {
+      "path": "10_Skills/yu-seedance-director.md",
+      "type": "skill_card",
+      "role": "target skill analysis"
+    },
+    {
+      "path": "10_Skills/dc-master-skill-object.md",
+      "type": "skill_object",
+      "role": "gated app-readable skill object"
+    },
+    {
+      "path": "10_Skills/cinematic-director-skill-object.md",
+      "type": "skill_object",
+      "role": "gated app-readable skill object"
+    },
+    {
+      "path": "10_Skills/cinematic-deoil-skill-object.md",
+      "type": "skill_object",
+      "role": "gated app-readable skill object"
+    },
+    {
+      "path": "10_Skills/yu-seedance-director-skill-object.md",
+      "type": "skill_object",
+      "role": "gated app-readable skill object"
+    },
+    {
+      "path": "10_Skills/skill-system-gap-map.md",
+      "type": "skill_card",
+      "role": "system gap map"
+    },
+    {
+      "path": "20_Source_Registry/source-registry.md",
+      "type": "source_card",
+      "role": "source registry"
+    },
+    {
+      "path": "20_Source_Registry/seedance-2.0-import.md",
+      "type": "source_card",
+      "role": "external repo import"
+    },
+    {
+      "path": "20_Source_Registry/seedance-reference-index.md",
+      "type": "source_card",
+      "role": "Seedance reference index"
+    },
+    {
+      "path": "20_Source_Registry/blender-seedance-import.md",
+      "type": "source_card",
+      "role": "external repo import"
+    },
+    {
+      "path": "20_Source_Registry/blender-case-index.md",
+      "type": "source_card",
+      "role": "Blender case index"
+    },
+    {
+      "path": "20_Source_Registry/film-studies-core.md",
+      "type": "source_card",
+      "role": "film vocabulary source"
+    },
+    {
+      "path": "20_Source_Registry/directing-screenwriting-core.md",
+      "type": "source_card",
+      "role": "directing and screenwriting source"
+    },
+    {
+      "path": "20_Source_Registry/cinematography-core.md",
+      "type": "source_card",
+      "role": "cinematography craft source"
+    },
+    {
+      "path": "20_Source_Registry/editing-continuity-core.md",
+      "type": "source_card",
+      "role": "editing continuity source"
+    },
+    {
+      "path": "20_Source_Registry/script-supervision-continuity-core.md",
+      "type": "source_card",
+      "role": "script supervision continuity source"
+    },
+    {
+      "path": "20_Source_Registry/blocking-staging-core.md",
+      "type": "source_card",
+      "role": "blocking and staging source"
+    },
+    {
+      "path": "20_Source_Registry/color-management-delivery-core.md",
+      "type": "source_card",
+      "role": "color management and delivery source"
+    },
+    {
+      "path": "20_Source_Registry/sound-design-core.md",
+      "type": "source_card",
+      "role": "sound craft source"
+    },
+    {
+      "path": "20_Source_Registry/production-design-core.md",
+      "type": "source_card",
+      "role": "production design and costume source"
+    },
+    {
+      "path": "20_Source_Registry/performance-acting-core.md",
+      "type": "source_card",
+      "role": "performance translation source"
+    },
+    {
+      "path": "20_Source_Registry/acting-schools-core.md",
+      "type": "source_card",
+      "role": "acting lineage source map"
+    },
+    {
+      "path": "20_Source_Registry/rights-provenance-authorization-core.md",
+      "type": "source_card",
+      "role": "rights provenance and authorization source"
+    },
+    {
+      "path": "20_Source_Registry/film-production-professional-standards.md",
+      "type": "source_card",
+      "role": "production standards source"
+    },
+    {
+      "path": "20_Source_Registry/ai-video-research-core.md",
+      "type": "source_card",
+      "role": "AI-video research source map"
+    },
+    {
+      "path": "30_Production_Frameworks/ai-video-os-protocol-map.md",
+      "type": "production_framework",
+      "role": "system protocol map"
+    },
+    {
+      "path": "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+      "type": "production_framework",
+      "role": "script to shot breakdown map"
+    },
+    {
+      "path": "30_Production_Frameworks/motion-previs-gate.md",
+      "type": "production_framework",
+      "role": "motion previs gate"
+    },
+    {
+      "path": "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+      "type": "production_framework",
+      "role": "performance prompt map"
+    },
+    {
+      "path": "30_Production_Frameworks/cinematography-to-prompt-map.md",
+      "type": "production_framework",
+      "role": "camera prompt map"
+    },
+    {
+      "path": "30_Production_Frameworks/editing-sound-continuity-map.md",
+      "type": "production_framework",
+      "role": "edit and sound continuity map"
+    },
+    {
+      "path": "30_Production_Frameworks/production-design-to-prompt-map.md",
+      "type": "production_framework",
+      "role": "production design prompt map"
+    },
+    {
+      "path": "30_Production_Frameworks/continuity-tracking-map.md",
+      "type": "production_framework",
+      "role": "script supervision continuity map"
+    },
+    {
+      "path": "30_Production_Frameworks/blocking-performance-camera-map.md",
+      "type": "production_framework",
+      "role": "blocking performance camera map"
+    },
+    {
+      "path": "30_Production_Frameworks/color-pipeline-delivery-map.md",
+      "type": "production_framework",
+      "role": "color pipeline delivery map"
+    },
+    {
+      "path": "30_Production_Frameworks/film-craft-qc-checklist.md",
+      "type": "production_framework",
+      "role": "craft QC checklist"
+    },
+    {
+      "path": "30_Production_Frameworks/reference-role-boundary-matrix.md",
+      "type": "production_framework",
+      "role": "reference role matrix"
+    },
+    {
+      "path": "30_Production_Frameworks/rights-clearance-reference-map.md",
+      "type": "production_framework",
+      "role": "rights clearance reference map"
+    },
+    {
+      "path": "30_Production_Frameworks/shot-contract-field-dictionary.md",
+      "type": "production_framework",
+      "role": "shot contract dictionary"
+    },
+    {
+      "path": "30_Production_Frameworks/retake-qc-taxonomy.md",
+      "type": "production_framework",
+      "role": "retake taxonomy"
+    },
+    {
+      "path": "30_Production_Frameworks/skill-routing-playbook.md",
+      "type": "production_framework",
+      "role": "skill routing playbook"
+    },
+    {
+      "path": "40_Patch_Queue/skill-patch-queue.md",
+      "type": "patch_queue",
+      "role": "blocked patch queue"
+    },
+    {
+      "path": "40_Patch_Queue/minimal-patch-scope-proposal.md",
+      "type": "patch_queue",
+      "role": "future minimal patch proposal"
+    },
+    {
+      "path": "60_Examples/skill-example-library.md",
+      "type": "example_library",
+      "role": "reviewed skill examples and anti-examples"
+    },
+    {
+      "path": "60_Examples/skill-template-library.md",
+      "type": "template_library",
+      "role": "reviewed skill output templates"
+    },
+    {
+      "path": "70_Guides/skill-operator-guide.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese human-facing operator guide"
+    },
+    {
+      "path": "70_Guides/skill-query-aliases.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese query alias guide"
+    },
+    {
+      "path": "70_Guides/chinese-environment-strengthening.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese environment strengthening guide"
+    },
+    {
+      "path": "70_Guides/skill-goal-objective-audit.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese goal objective audit guide"
+    },
+    {
+      "path": "70_Guides/skill-app-query-roundtrip.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese app query roundtrip guide"
+    },
+    {
+      "path": "70_Guides/skill-patch-preview.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese read-only patch preview guide"
+    },
+    {
+      "path": "70_Guides/skill-release-bundle.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese release bundle guide"
+    },
+    {
+      "path": "70_Guides/skill-evaluation-scenarios.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese skill evaluation scenarios guide"
+    },
+    {
+      "path": "70_Guides/source-currentness-gate.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese source currentness gate guide"
+    },
+    {
+      "path": "70_Guides/craft-term-registry.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese craft term registry guide"
+    },
+    {
+      "path": "70_Guides/source-claim-registry.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese source claim registry guide"
+    },
+    {
+      "path": "70_Guides/source-claim-routing.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese source claim routing guide"
+    },
+    {
+      "path": "50_Operations/source-cache-policy.md",
+      "type": "operations",
+      "role": "source cache policy"
+    },
+    {
+      "path": "50_Operations/external-source-manifest.md",
+      "type": "operations",
+      "role": "text-only external source manifest"
+    },
+    {
+      "path": "50_Operations/external-source-inventory.json",
+      "type": "operations",
+      "role": "machine-readable external source inventory"
+    },
+    {
+      "path": "50_Operations/source-bibliography.json",
+      "type": "operations",
+      "role": "machine-readable source bibliography"
+    },
+    {
+      "path": "50_Operations/source-currentness-registry.json",
+      "type": "operations",
+      "role": "machine-readable source currentness registry"
+    },
+    {
+      "path": "50_Operations/craft-term-registry.json",
+      "type": "operations",
+      "role": "machine-readable craft term registry"
+    },
+    {
+      "path": "50_Operations/source-claim-registry.json",
+      "type": "operations",
+      "role": "machine-readable source claim registry"
+    },
+    {
+      "path": "50_Operations/source-claim-routing-fixtures.json",
+      "type": "operations",
+      "role": "machine-readable source claim routing fixtures"
+    },
+    {
+      "path": "50_Operations/source-to-skill-traceability.json",
+      "type": "operations",
+      "role": "machine-readable source-to-skill traceability"
+    },
+    {
+      "path": "50_Operations/source-cache-rebuild.md",
+      "type": "operations",
+      "role": "source cache rebuild instructions"
+    },
+    {
+      "path": "50_Operations/source-refresh-log.md",
+      "type": "operations",
+      "role": "dated source refresh log"
+    },
+    {
+      "path": "50_Operations/obsidian-frontmatter-schema.md",
+      "type": "operations",
+      "role": "frontmatter and app sync target schema"
+    },
+    {
+      "path": "50_Operations/skill-frontmatter-schema.json",
+      "type": "operations",
+      "role": "machine-readable skill frontmatter schema"
+    },
+    {
+      "path": "50_Operations/skill-object-note-template.md",
+      "type": "operations",
+      "role": "app-readable skill object note template"
+    },
+    {
+      "path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "type": "operations",
+      "role": "goal coverage matrix"
+    },
+    {
+      "path": "50_Operations/skill-goal-objective-audit.json",
+      "type": "operations",
+      "role": "machine-readable goal objective audit"
+    },
+    {
+      "path": "50_Operations/skill-readiness-audit.json",
+      "type": "operations",
+      "role": "machine-readable readiness audit"
+    },
+    {
+      "path": "50_Operations/skill-optimization-registry.json",
+      "type": "operations",
+      "role": "machine-readable blocked skill optimization registry"
+    },
+    {
+      "path": "50_Operations/skill-patch-preview-registry.json",
+      "type": "operations",
+      "role": "machine-readable read-only skill patch preview registry"
+    },
+    {
+      "path": "50_Operations/skill-release-bundle.json",
+      "type": "operations",
+      "role": "machine-readable Obsidian release handoff bundle"
+    },
+    {
+      "path": "50_Operations/skill-evaluation-scenarios.json",
+      "type": "operations",
+      "role": "machine-readable Skill evaluation scenarios"
+    },
+    {
+      "path": "50_Operations/skill-object-registry.json",
+      "type": "operations",
+      "role": "machine-readable skill object registry"
+    },
+    {
+      "path": "50_Operations/skill-object-routing-fixtures.json",
+      "type": "operations",
+      "role": "skill object routing validation fixtures"
+    },
+    {
+      "path": "50_Operations/skill-invocation-packets.json",
+      "type": "operations",
+      "role": "machine-readable gated skill invocation packets"
+    },
+    {
+      "path": "50_Operations/skill-query-aliases.json",
+      "type": "operations",
+      "role": "machine-readable bilingual query aliases"
+    },
+    {
+      "path": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+      "type": "operations",
+      "role": "machine-readable app query roundtrip fixtures"
+    },
+    {
+      "path": "50_Operations/skill-example-registry.json",
+      "type": "operations",
+      "role": "machine-readable skill example registry"
+    },
+    {
+      "path": "50_Operations/skill-template-registry.json",
+      "type": "operations",
+      "role": "machine-readable skill output template registry"
+    },
+    {
+      "path": "50_Operations/skill-knowledge-manifest.json",
+      "type": "operations",
+      "role": "machine-readable vault manifest"
+    },
+    {
+      "path": "50_Operations/skill-search-index.json",
+      "type": "operations",
+      "role": "machine-readable search and match index"
+    },
+    {
+      "path": "50_Operations/skill-search-fixtures.json",
+      "type": "operations",
+      "role": "search and match validation fixtures"
+    },
+    {
+      "path": "50_Operations/skill-link-report.json",
+      "type": "operations",
+      "role": "machine-readable Obsidian wiki-link report"
+    },
+    {
+      "path": "50_Operations/skill-sync-snapshot.json",
+      "type": "operations",
+      "role": "machine-readable content hash snapshot"
+    },
+    {
+      "path": "50_Operations/skill-app-import-manifest.json",
+      "type": "operations",
+      "role": "machine-readable app import load plan"
+    },
+    {
+      "path": "50_Operations/skill-app-load-smoke-report.json",
+      "type": "operations",
+      "role": "machine-readable app import smoke report"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "ai-director-skill-release-bundle",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "release_contract": "obsidian_skill_kb_read_only_handoff_v1",
+  "release_mode": "read_only_import_handoff",
+  "section_count": 8,
+  "release_sections": [
+    {
+      "id": "bootstrap",
+      "purpose": "Start every human or app import from the release contract, Chinese guide, and top-level maps.",
+      "artifact_paths": [
+        "50_Operations/skill-release-bundle.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md",
+        "00_Index.md",
+        "50_Operations/skill-knowledge-coverage-matrix.md"
+      ],
+      "acceptance_checks": [
+        "release_contract == obsidian_skill_kb_read_only_handoff_v1",
+        "skill_patch_allowed = False",
+        "top-level index links to release bundle artifacts"
+      ]
+    },
+    {
+      "id": "schemas_and_skill_objects",
+      "purpose": "Load schemas and four gated Skill objects before routing, examples, or invocation packets.",
+      "artifact_paths": [
+        "50_Operations/obsidian-frontmatter-schema.md",
+        "50_Operations/skill-frontmatter-schema.json",
+        "50_Operations/skill-object-note-template.md",
+        "50_Operations/skill-object-registry.json",
+        "10_Skills/dc-master-skill-object.md",
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/yu-seedance-director-skill-object.md"
+      ],
+      "acceptance_checks": [
+        "all Skill objects use type skill_object_v1",
+        "expose_to_skill_router remains false",
+        "requires_gate remains true"
+      ]
+    },
+    {
+      "id": "retrieval_and_roundtrip",
+      "purpose": "Load deterministic search, routing, aliases, invocation packets, and Chinese app roundtrip fixtures.",
+      "artifact_paths": [
+        "50_Operations/skill-search-index.json",
+        "50_Operations/skill-search-fixtures.json",
+        "50_Operations/skill-object-routing-fixtures.json",
+        "50_Operations/skill-invocation-packets.json",
+        "50_Operations/skill-query-aliases.json",
+        "70_Guides/skill-query-aliases.zh.md",
+        "50_Operations/skill-app-query-roundtrip-fixtures.json",
+        "70_Guides/skill-app-query-roundtrip.zh.md",
+        "50_Operations/skill-evaluation-scenarios.json",
+        "70_Guides/skill-evaluation-scenarios.zh.md",
+        "50_Operations/source-claim-routing-fixtures.json",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "acceptance_checks": [
+        "search fixtures rank expected evidence notes",
+        "routing fixtures rank expected Skill objects",
+        "app query roundtrip fixtures include Chinese phrase to evidence path",
+        "skill evaluation scenarios bind packets, templates, examples, source gates, and rejection criteria",
+        "source claim routing fixtures bind source-dated claims to craft terms and source gates",
+        "runtime_router_enabled == false"
+      ]
+    },
+    {
+      "id": "examples_and_templates",
+      "purpose": "Load reviewed good/bad examples and output templates as reusable authoring support.",
+      "artifact_paths": [
+        "60_Examples/skill-example-library.md",
+        "60_Examples/skill-template-library.md",
+        "50_Operations/skill-example-registry.json",
+        "50_Operations/skill-template-registry.json",
+        "70_Guides/skill-operator-guide.zh.md"
+      ],
+      "acceptance_checks": [
+        "example registry includes good_example and bad_example entries",
+        "template registry binds target Skill objects to output templates",
+        "Chinese operator guide keeps source-fact and patch gates visible"
+      ]
+    },
+    {
+      "id": "source_evidence",
+      "purpose": "Load pinned repository imports and dated film, acting, craft, rights, and AI-video source support.",
+      "artifact_paths": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/editing-continuity-core.md",
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "20_Source_Registry/sound-design-core.md",
+        "20_Source_Registry/production-design-core.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-cache-policy.md",
+        "50_Operations/external-source-manifest.md",
+        "50_Operations/external-source-inventory.json",
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-currentness-registry.json",
+        "70_Guides/source-currentness-gate.zh.md",
+        "50_Operations/craft-term-registry.json",
+        "70_Guides/craft-term-registry.zh.md",
+        "50_Operations/source-claim-registry.json",
+        "70_Guides/source-claim-registry.zh.md",
+        "50_Operations/source-to-skill-traceability.json",
+        "50_Operations/source-cache-rebuild.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "acceptance_checks": [
+        "external repo commits match pinned inventory",
+        "source bibliography keeps source_status and volatility metadata",
+        "source currentness registry maps every source to refresh lane and usage gate",
+        "craft term registry converts source-backed film/performance vocabulary into prompt-safe translation fields",
+        "source claim registry limits evidence statements with usable_for, not_usable_for, currentness, and guardrails",
+        "provider, legal, model, API, pricing, and rights facts remain source-dated"
+      ]
+    },
+    {
+      "id": "governance_and_patch_gate",
+      "purpose": "Load objective status, readiness, optimization queue, and read-only patch preview without authorizing installed skill edits.",
+      "artifact_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-goal-objective-audit.json",
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "50_Operations/skill-optimization-registry.json",
+        "50_Operations/skill-patch-preview-registry.json",
+        "70_Guides/skill-patch-preview.zh.md",
+        "40_Patch_Queue/skill-patch-queue.md",
+        "40_Patch_Queue/minimal-patch-scope-proposal.md"
+      ],
+      "acceptance_checks": [
+        "overall_status == kb_layer_ready_installed_patch_blocked",
+        "completion_claim_allowed == false",
+        "patch preview registry can_apply_now == false",
+        "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers"
+      ]
+    },
+    {
+      "id": "app_import_and_sync",
+      "purpose": "Load app import order, app-load smoke, manifest, link integrity, and sync snapshot as the app handoff layer.",
+      "artifact_paths": [
+        "50_Operations/skill-app-import-manifest.json",
+        "50_Operations/skill-app-load-smoke-report.json",
+        "50_Operations/skill-knowledge-manifest.json",
+        "50_Operations/skill-link-report.json",
+        "50_Operations/skill-sync-snapshot.json"
+      ],
+      "acceptance_checks": [
+        "app import manifest includes release bundle paths",
+        "app-load smoke report drift checks remain true",
+        "link report unresolved_count == 0",
+        "sync snapshot sha256 values match disk content"
+      ]
+    },
+    {
+      "id": "validation_commands",
+      "purpose": "Preserve the exact commands that prove the release bundle and whole Obsidian layer are current.",
+      "artifact_paths": [
+        "50_Operations/skill-release-bundle.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md"
+      ],
+      "acceptance_checks": [
+        "python3 scripts/validate_obsidian_skill_release_bundle.py",
+        "python3 scripts/generate_obsidian_skill_release_bundle.py --check",
+        "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+      ]
+    }
+  ],
+  "artifact_counts": {
+    "required_file_count": 97,
+    "release_section_count": 8,
+    "release_bundle_artifact_path_count": 75,
+    "markdown_search_entry_count_expected": 69,
+    "skill_object_count": 4,
+    "app_import_stage_count": 7,
+    "invocation_packet_count": 7,
+    "query_alias_count": 12,
+    "app_query_roundtrip_count": 12,
+    "skill_evaluation_scenario_count": 8,
+    "example_count": 8,
+    "template_count": 4,
+    "patch_preview_count": 4,
+    "source_currentness_source_count": 46,
+    "source_currentness_lane_count": 4
+  },
+  "validation_commands": [
+    "python3 scripts/generate_obsidian_skill_release_bundle.py --write",
+    "python3 scripts/generate_obsidian_skill_release_bundle.py --check",
+    "python3 scripts/validate_obsidian_skill_release_bundle.py",
+    "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
+    "python3 scripts/validate_obsidian_skill_app_import_manifest.py",
+    "python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check",
+    "python3 scripts/validate_obsidian_skill_app_load_smoke_report.py",
+    "python3 scripts/generate_obsidian_skill_manifest.py --check",
+    "python3 scripts/generate_obsidian_skill_search_index.py --check",
+    "python3 scripts/generate_obsidian_skill_link_report.py --check",
+    "python3 scripts/validate_obsidian_skill_sync_snapshot.py",
+    "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+  ],
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "missing_independent_outputs": [
+      "REG-010",
+      "REG-011",
+      "REG-012"
+    ],
+    "pending_human_decisions": [
+      "REG-001",
+      "REG-009"
+    ],
+    "blockers": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "consumer_policy": {
+    "load_mode": "read_only_until_gate_unlock",
+    "do_not_apply_patch_preview": true,
+    "do_not_enable_runtime_router": true,
+    "source_fact_policy": "Do Not Infer provider/runtime/legal facts from notes without dated refresh.",
+    "installed_skill_write_policy": "No writes to /Users/yu/.codex/skills/* or skill-upgrades/*/SKILL.md while skill_patch_allowed = False."
+  }
+}

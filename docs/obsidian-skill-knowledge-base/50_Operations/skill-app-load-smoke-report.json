@@ -1,0 +1,146 @@
+{
+  "id": "ai-director-skill-app-load-smoke-report",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "app_import_contract": "ordered_load_plan_v1",
+  "stage_count": 7,
+  "imported_path_count": 55,
+  "required_file_count": 97,
+  "stage_results": [
+    {
+      "id": "bootstrap",
+      "required_path_count": 5,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "preflight_integrity",
+      "required_path_count": 3,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "core_indexes",
+      "required_path_count": 5,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "source_provenance",
+      "required_path_count": 10,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "skill_objects",
+      "required_path_count": 8,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "retrieval_and_invocation",
+      "required_path_count": 16,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "abort_import"
+    },
+    {
+      "id": "governance",
+      "required_path_count": 8,
+      "missing_paths": [],
+      "unregistered_paths": [],
+      "on_failure": "load_as_read_only"
+    }
+  ],
+  "artifact_counts": {
+    "manifest_entry_count": 97,
+    "generated_manifest_entry_count": 97,
+    "search_entry_count": 69,
+    "generated_search_entry_count": 69,
+    "skill_object_count": 4,
+    "generated_skill_object_count": 4,
+    "invocation_packet_count": 7,
+    "generated_invocation_packet_count": 7,
+    "query_alias_count": 12,
+    "generated_query_alias_count": 12,
+    "app_query_roundtrip_count": 12,
+    "generated_app_query_roundtrip_count": 12,
+    "skill_evaluation_scenario_count": 8,
+    "generated_skill_evaluation_scenario_count": 8,
+    "example_count": 8,
+    "generated_example_count": 8,
+    "template_count": 4,
+    "generated_template_count": 4,
+    "goal_objective_clause_count": 8,
+    "generated_goal_objective_clause_count": 8,
+    "patch_preview_count": 4,
+    "generated_patch_preview_count": 4,
+    "release_section_count": 8,
+    "generated_release_section_count": 8,
+    "release_bundle_artifact_path_count": 75,
+    "generated_release_bundle_artifact_path_count": 75,
+    "source_currentness_source_count": 46,
+    "generated_source_currentness_source_count": 46,
+    "source_currentness_lane_count": 4,
+    "generated_source_currentness_lane_count": 4,
+    "craft_term_count": 24,
+    "generated_craft_term_count": 24,
+    "source_claim_count": 20,
+    "generated_source_claim_count": 20,
+    "source_claim_routing_fixture_count": 12,
+    "generated_source_claim_routing_fixture_count": 12,
+    "chinese_alias_count": 12,
+    "chinese_roundtrip_fixture_count": 12,
+    "chinese_source_claim_routing_fixture_count": 12,
+    "chinese_search_fixture_count": 5,
+    "zh_guide_count": 12
+  },
+  "drift_checks": {
+    "app_import_manifest_matches_generator": true,
+    "manifest_matches_generator": true,
+    "search_index_matches_generator": true,
+    "skill_object_registry_matches_generator": true,
+    "invocation_packets_match_generator": true,
+    "query_aliases_match_generator": true,
+    "app_query_roundtrip_matches_generator": true,
+    "skill_evaluation_scenarios_match_generator": true,
+    "example_registry_matches_generator": true,
+    "template_registry_matches_generator": true,
+    "goal_objective_audit_matches_generator": true,
+    "patch_preview_registry_matches_generator": true,
+    "release_bundle_matches_generator": true,
+    "source_currentness_registry_matches_generator": true,
+    "craft_term_registry_matches_generator": true,
+    "source_claim_registry_matches_generator": true,
+    "source_claim_routing_fixtures_match_generator": true
+  },
+  "gate_state": {
+    "app_import_skill_patch_allowed": false,
+    "app_import_runtime_router_enabled": false,
+    "readiness_overall_status": "kb_layer_ready_installed_patch_blocked",
+    "readiness_skill_patch_allowed": false,
+    "goal_overall_status": "in_progress_kb_ready_patch_blocked",
+    "goal_completion_claim_allowed": false,
+    "patch_preview_can_apply_now": false,
+    "blockers": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ],
+    "marker": "skill_patch_allowed = False"
+  },
+  "consumer_policy": {
+    "load_mode": "read_only_until_gate_unlock",
+    "source_fact_policy": "Do Not Infer provider/runtime facts from local notes without dated source refresh.",
+    "external_cache_policy": "Use external-sources as ignored local evidence cache; do not require it for app import."
+  }
+}
