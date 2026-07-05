@@ -68,6 +68,14 @@
           "role": "read-only installed skill patch preview"
         },
         {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "machine-readable independent evidence gate"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "blocked patch queue"
         },
@@ -182,6 +190,14 @@
         {
           "path": "50_Operations/skill-app-load-smoke-report.json",
           "role": "app load smoke report"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "independent evidence gate"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide"
         },
         {
           "path": "50_Operations/skill-goal-objective-audit.json",
@@ -341,6 +357,10 @@
           "role": "read-only patch preview registry"
         },
         {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "required independent outputs gate"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "registry gate notes"
         }
@@ -370,6 +390,8 @@
     "scripts/validate_obsidian_skill_app_import_manifest.py",
     "scripts/generate_obsidian_skill_app_load_smoke_report.py --check",
     "scripts/validate_obsidian_skill_app_load_smoke_report.py",
+    "scripts/generate_obsidian_independent_evidence_gate.py --check",
+    "scripts/validate_obsidian_independent_evidence_gate.py",
     "scripts/generate_obsidian_skill_frontmatter_schema.py --check",
     "scripts/validate_obsidian_skill_frontmatter_schema.py",
     "scripts/generate_obsidian_skill_example_registry.py --check",

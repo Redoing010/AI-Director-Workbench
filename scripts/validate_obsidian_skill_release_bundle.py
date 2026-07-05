@@ -60,6 +60,8 @@ EXPECTED_ARTIFACT_PATHS = {
     "50_Operations/skill-goal-objective-audit.json",
     "50_Operations/skill-optimization-registry.json",
     "50_Operations/skill-patch-preview-registry.json",
+    "50_Operations/independent-evidence-gate.json",
+    "70_Guides/independent-evidence-gate.zh.md",
     "50_Operations/skill-app-import-manifest.json",
     "50_Operations/skill-app-load-smoke-report.json",
     "50_Operations/skill-knowledge-manifest.json",
@@ -180,10 +182,15 @@ def main() -> int:
     count_expectations = {
         "required_file_count": len(REQUIRED_FILES),
         "release_section_count": len(EXPECTED_SECTION_IDS),
+        "independent_evidence_gate_required_output_count": 3,
+        "independent_evidence_gate_pending_output_count": 3,
     }
     for key, expected_value in count_expectations.items():
         if artifact_counts.get(key) != expected_value:
             failures.append(f"{key} mismatch")
+
+    if artifact_counts.get("independent_evidence_gate_can_apply_now") is not False:
+        failures.append("independent evidence gate must not allow installed skill patch")
 
     validation_commands = bundle.get("validation_commands")
     if not isinstance(validation_commands, list) or not validation_commands:

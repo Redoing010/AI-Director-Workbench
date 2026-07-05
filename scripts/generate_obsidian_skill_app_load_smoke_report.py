@@ -17,6 +17,7 @@ from generate_obsidian_skill_patch_preview import build_patch_preview_registry
 from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_release_bundle import build_release_bundle
 from generate_obsidian_skill_template_registry import build_template_registry
+from generate_obsidian_independent_evidence_gate import build_independent_evidence_gate
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
     KB,
@@ -130,6 +131,7 @@ def build_smoke_report() -> dict[str, object]:
     checked_in_source_claims = read_json("50_Operations/source-claim-registry.json")
     checked_in_source_claim_routing = read_json("50_Operations/source-claim-routing-fixtures.json")
     checked_in_search_fixtures = read_json("50_Operations/skill-search-fixtures.json")
+    checked_in_independent_gate = read_json("50_Operations/independent-evidence-gate.json")
 
     imported_paths = sorted(
         {
@@ -188,6 +190,12 @@ def build_smoke_report() -> dict[str, object]:
             "generated_source_claim_count": build_source_claim_registry().get("claim_count"),
             "source_claim_routing_fixture_count": checked_in_source_claim_routing.get("fixture_count"),
             "generated_source_claim_routing_fixture_count": build_source_claim_routing_fixtures().get("fixture_count"),
+            "independent_evidence_gate_required_output_count": checked_in_independent_gate.get("required_missing_output_count"),
+            "generated_independent_evidence_gate_required_output_count": build_independent_evidence_gate().get("required_missing_output_count"),
+            "independent_evidence_gate_pending_output_count": checked_in_independent_gate.get("pending_required_output_count"),
+            "generated_independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
+            "independent_evidence_gate_can_apply_now": checked_in_independent_gate.get("can_apply_installed_skill_patch_now"),
+            "generated_independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
             "chinese_alias_count": count_chinese_aliases(checked_in_query_aliases),
             "chinese_roundtrip_fixture_count": count_chinese_roundtrips(checked_in_roundtrip),
             "chinese_source_claim_routing_fixture_count": count_chinese_source_claim_routes(checked_in_source_claim_routing),
@@ -212,6 +220,7 @@ def build_smoke_report() -> dict[str, object]:
             "craft_term_registry_matches_generator": checked_in_craft_terms == build_craft_term_registry(),
             "source_claim_registry_matches_generator": checked_in_source_claims == build_source_claim_registry(),
             "source_claim_routing_fixtures_match_generator": checked_in_source_claim_routing == build_source_claim_routing_fixtures(),
+            "independent_evidence_gate_matches_generator": checked_in_independent_gate == build_independent_evidence_gate(),
         },
         "gate_state": {
             "app_import_skill_patch_allowed": checked_in_import_manifest.get("gate_state", {}).get("skill_patch_allowed"),

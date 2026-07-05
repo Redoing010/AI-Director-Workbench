@@ -106,6 +106,9 @@ def main() -> int:
         ("craft_term_count", "generated_craft_term_count"),
         ("source_claim_count", "generated_source_claim_count"),
         ("source_claim_routing_fixture_count", "generated_source_claim_routing_fixture_count"),
+        ("independent_evidence_gate_required_output_count", "generated_independent_evidence_gate_required_output_count"),
+        ("independent_evidence_gate_pending_output_count", "generated_independent_evidence_gate_pending_output_count"),
+        ("independent_evidence_gate_can_apply_now", "generated_independent_evidence_gate_can_apply_now"),
     ]:
         if artifact_counts.get(observed_key) != artifact_counts.get(generated_key):
             failures.append(f"{observed_key} mismatch against {generated_key}")

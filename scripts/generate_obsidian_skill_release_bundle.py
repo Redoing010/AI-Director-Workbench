@@ -12,6 +12,7 @@ from generate_obsidian_skill_invocation_packets import build_packets
 from generate_obsidian_skill_patch_preview import build_patch_preview_registry
 from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_template_registry import build_template_registry
+from generate_obsidian_independent_evidence_gate import build_independent_evidence_gate
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
     KB,
@@ -171,6 +172,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "50_Operations/skill-optimization-registry.json",
                 "50_Operations/skill-patch-preview-registry.json",
                 "70_Guides/skill-patch-preview.zh.md",
+                "50_Operations/independent-evidence-gate.json",
+                "70_Guides/independent-evidence-gate.zh.md",
                 "40_Patch_Queue/skill-patch-queue.md",
                 "40_Patch_Queue/minimal-patch-scope-proposal.md",
             ],
@@ -178,6 +181,7 @@ def build_release_sections() -> list[dict[str, object]]:
                 "overall_status == kb_layer_ready_installed_patch_blocked",
                 "completion_claim_allowed == false",
                 "patch preview registry can_apply_now == false",
+                "independent evidence gate can_apply_installed_skill_patch_now == false",
                 "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers",
             ],
         ),
@@ -251,6 +255,9 @@ def build_release_bundle() -> dict[str, object]:
             "example_count": build_example_registry().get("example_count"),
             "template_count": build_template_registry().get("template_count"),
             "patch_preview_count": build_patch_preview_registry().get("preview_count"),
+            "independent_evidence_gate_required_output_count": build_independent_evidence_gate().get("required_missing_output_count"),
+            "independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
+            "independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
             "source_currentness_source_count": build_currentness_registry().get("source_count"),
             "source_currentness_lane_count": len(build_currentness_registry().get("refresh_lanes", [])),
         },

@@ -71,6 +71,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "independent evidence gate",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide",
+          "result": "present"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "human-readable blocked patch queue",
           "result": "present"
@@ -163,6 +173,16 @@
         {
           "path": "70_Guides/skill-query-aliases.zh.md",
           "role": "Chinese query alias guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "machine-readable independent evidence gate",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide",
           "result": "present"
         }
       ],
@@ -422,6 +442,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "independent evidence gate registry",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/skill-search-fixtures.json",
           "role": "search fixtures",
           "result": "present"
@@ -448,6 +478,16 @@
         {
           "path": "50_Operations/skill-patch-preview-registry.json",
           "role": "read-only installed-skill patch preview",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "pending independent output gate",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent output gate guide",
           "result": "present"
         },
         {

@@ -22,6 +22,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "10_Skills/cinematic-deoil.md",
     "10_Skills/yu-seedance-director.md",
     "50_Operations/skill-optimization-registry.json",
+    "50_Operations/independent-evidence-gate.json",
+    "70_Guides/independent-evidence-gate.zh.md",
     "50_Operations/skill-object-registry.json",
     "50_Operations/skill-invocation-packets.json",
     "50_Operations/skill-app-query-roundtrip-fixtures.json",
