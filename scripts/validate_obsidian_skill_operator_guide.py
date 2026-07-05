@@ -25,6 +25,8 @@ REQUIRED_TERMS = [
     "Skill Template Library",
     "Skill Invocation Packets",
     "Skill App Import Manifest",
+    "独立证据门禁",
+    "validate_obsidian_independent_evidence_gate.py",
     "seedance-2-operator",
     "source-gated",
     "skill_patch_allowed = False",
@@ -64,6 +66,7 @@ def main() -> int:
         "[[60_Examples/skill-template-library",
         "[[50_Operations/skill-invocation-packets.json",
         "[[50_Operations/skill-app-import-manifest.json",
+        "[[70_Guides/independent-evidence-gate.zh",
         "[[50_Operations/source-refresh-log",
     ]
     for link in required_links:

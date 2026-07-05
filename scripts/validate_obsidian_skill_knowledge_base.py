@@ -60,6 +60,20 @@ def main() -> int:
         print("run: python3 scripts/generate_obsidian_skill_search_index.py --write")
         return 1
 
+    readme_text = (KB / "README.md").read_text(encoding="utf-8")
+    expected_readme_output = (
+        f"obsidian skill knowledge base ok: {len(REQUIRED_FILES)} files"
+    )
+    for needle in [
+        expected_readme_output,
+        "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+        "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
+        "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+    ]:
+        if needle not in readme_text:
+            print(f"README.md: missing {needle!r}")
+            return 1
+
     link_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_skill_links.py"],
         cwd=KB.parents[1],
@@ -227,6 +241,18 @@ def main() -> int:
         print(skill_patch_preview_result.stdout, end="")
         print(skill_patch_preview_result.stderr, end="")
         return skill_patch_preview_result.returncode
+
+    independent_evidence_gate_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_independent_evidence_gate.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if independent_evidence_gate_result.returncode != 0:
+        print(independent_evidence_gate_result.stdout, end="")
+        print(independent_evidence_gate_result.stderr, end="")
+        return independent_evidence_gate_result.returncode
 
     external_source_inventory_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_external_source_inventory.py"],

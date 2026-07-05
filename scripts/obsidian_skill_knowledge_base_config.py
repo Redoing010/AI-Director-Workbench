@@ -121,6 +121,15 @@ SEARCHABLE_JSON_FILES = {
 }
 
 REQUIRED_STRINGS = {
+    "README.md": [
+        "AI Director Skill Knowledge Base",
+        "obsidian skill knowledge base ok: 99 files",
+        "Independent Evidence Gate",
+        "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+        "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
+        "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+        "skill_patch_allowed = False",
+    ],
     "00_Index.md": [
         "skill_patch_allowed = False",
         "Project Diagnosis Card",
@@ -959,6 +968,8 @@ REQUIRED_STRINGS = {
         "yu-seedance-director",
         "Skill Example Library",
         "Skill Template Library",
+        "独立证据门禁",
+        "validate_obsidian_independent_evidence_gate.py",
         "source-gated",
         "seedance-2-operator",
         "skill_patch_allowed = False",

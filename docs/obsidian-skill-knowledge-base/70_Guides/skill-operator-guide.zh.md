@@ -32,6 +32,7 @@ status: operator_guide_v1
 - 输出模板：[[60_Examples/skill-template-library|Skill Template Library]]
 - app 导入顺序：[[50_Operations/skill-app-import-manifest.json|Skill App Import Manifest]]
 - source 刷新记录：[[50_Operations/source-refresh-log|Source Refresh Log]]
+- 独立证据门禁：[[70_Guides/independent-evidence-gate.zh|独立证据门禁]]
 
 ## 选择哪个 Skill
 
@@ -111,6 +112,8 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 
 ```bash
 python3 scripts/validate_obsidian_skill_operator_guide.py
+python3 scripts/generate_obsidian_independent_evidence_gate.py --check
+python3 scripts/validate_obsidian_independent_evidence_gate.py
 python3 scripts/generate_obsidian_skill_manifest.py --check
 python3 scripts/generate_obsidian_skill_search_index.py --check
 python3 scripts/generate_obsidian_skill_link_report.py --check

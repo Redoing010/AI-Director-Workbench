@@ -119,7 +119,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 96 files
+obsidian skill knowledge base ok: 99 files
 ```
 
 Refresh/check the machine-readable manifest:
@@ -185,6 +185,9 @@ python3 scripts/validate_obsidian_skill_optimization_registry.py
 python3 scripts/generate_obsidian_skill_patch_preview.py --write
 python3 scripts/generate_obsidian_skill_patch_preview.py --check
 python3 scripts/validate_obsidian_skill_patch_preview.py
+python3 scripts/generate_obsidian_independent_evidence_gate.py --write
+python3 scripts/generate_obsidian_independent_evidence_gate.py --check
+python3 scripts/validate_obsidian_independent_evidence_gate.py
 python3 scripts/generate_obsidian_skill_readiness_audit.py --write
 python3 scripts/validate_obsidian_skill_readiness_audit.py
 python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --write

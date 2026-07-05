@@ -3,8 +3,8 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 681,
-  "resolved_count": 681,
+  "link_count": 682,
+  "resolved_count": 682,
   "unresolved_count": 0,
   "source_count": 48,
   "target_count": 98,
@@ -2575,7 +2575,15 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 40,
+      "line": 35,
+      "raw_target": "70_Guides/independent-evidence-gate.zh|独立证据门禁",
+      "target": "70_Guides/independent-evidence-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/independent-evidence-gate.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-operator-guide.zh.md",
+      "line": 41,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master Skill Object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -2583,7 +2591,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 41,
+      "line": 42,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director Skill Object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -2591,7 +2599,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 42,
+      "line": 43,
       "raw_target": "10_Skills/cinematic-deoil-skill-object|cinematic-deoil Skill Object",
       "target": "10_Skills/cinematic-deoil-skill-object",
       "status": "resolved",
@@ -2599,7 +2607,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 43,
+      "line": 44,
       "raw_target": "10_Skills/yu-seedance-director-skill-object|yu-seedance-director Skill Object",
       "target": "10_Skills/yu-seedance-director-skill-object",
       "status": "resolved",
@@ -2607,7 +2615,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 48,
+      "line": 49,
       "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
       "target": "70_Guides/skill-query-aliases.zh",
       "status": "resolved",
@@ -2615,7 +2623,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 49,
+      "line": 50,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -2623,7 +2631,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "60_Examples/skill-template-library|Skill Template Library",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2631,7 +2639,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "60_Examples/skill-example-library|Skill Example Library",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2639,7 +2647,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 60,
+      "line": 61,
       "raw_target": "60_Examples/skill-template-library#TPL-DC-STORYBOARD-WORKSHOP|TPL-DC-STORYBOARD-WORKSHOP",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2648,7 +2656,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 60,
+      "line": 61,
       "raw_target": "60_Examples/skill-example-library#EX-DC-001|EX-DC-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2657,7 +2665,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 60,
+      "line": 61,
       "raw_target": "60_Examples/skill-example-library#EX-DC-BAD-001|EX-DC-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2666,7 +2674,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 61,
+      "line": 62,
       "raw_target": "60_Examples/skill-template-library#TPL-CIN-SHOT-CONTRACT|TPL-CIN-SHOT-CONTRACT",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2675,7 +2683,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 61,
+      "line": 62,
       "raw_target": "60_Examples/skill-example-library#EX-CIN-001|EX-CIN-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2684,7 +2692,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 61,
+      "line": 62,
       "raw_target": "60_Examples/skill-example-library#EX-CIN-BAD-001|EX-CIN-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2693,7 +2701,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 62,
+      "line": 63,
       "raw_target": "60_Examples/skill-template-library#TPL-DEOIL-RETAKE-QC|TPL-DEOIL-RETAKE-QC",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2702,7 +2710,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 62,
+      "line": 63,
       "raw_target": "60_Examples/skill-example-library#EX-DEOIL-001|EX-DEOIL-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2711,7 +2719,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 62,
+      "line": 63,
       "raw_target": "60_Examples/skill-example-library#EX-DEOIL-BAD-001|EX-DEOIL-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2720,7 +2728,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 63,
+      "line": 64,
       "raw_target": "60_Examples/skill-template-library#TPL-SEE-CURRENT-CLIP|TPL-SEE-CURRENT-CLIP",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2729,7 +2737,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 63,
+      "line": 64,
       "raw_target": "60_Examples/skill-example-library#EX-SEE-001|EX-SEE-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2738,7 +2746,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 63,
+      "line": 64,
       "raw_target": "60_Examples/skill-example-library#EX-SEE-BAD-001|EX-SEE-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2747,7 +2755,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 77,
+      "line": 78,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -2755,7 +2763,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 77,
+      "line": 78,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -2763,7 +2771,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 79,
+      "line": 80,
       "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
       "target": "20_Source_Registry/seedance-reference-index",
       "status": "resolved",
@@ -2771,7 +2779,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 79,
+      "line": 80,
       "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
       "target": "20_Source_Registry/blender-case-index",
       "status": "resolved",
