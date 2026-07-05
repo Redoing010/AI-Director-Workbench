@@ -1,0 +1,542 @@
+{
+  "id": "ai-director-source-claim-routing-fixtures",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "purpose": "Validate Chinese task phrase -> source-dated claim -> craft term -> source gate -> evidence path routing without enabling runtime routing.",
+  "fixture_count": 12,
+  "runtime_router_enabled": false,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "gate_markers": [
+      "skill_patch_allowed = False",
+      "runtime_router_enabled = false",
+      "Do Not Infer",
+      "source-dated",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "SCR-SEEDANCE-PROVIDER-CURRENTNESS",
+      "language": "zh",
+      "sample_query_zh": "确认 Seedance 当前模型 ID、payload、上传限制或价格",
+      "canonical_query": "source claim registry Seedance provider current facts Do Not Infer seedance-2-operator source-dated",
+      "expected_claim_ids": [
+        "CLAIM-SEEDANCE-PROVIDER-SURFACE-VOLATILE",
+        "CLAIM-SEEDANCE-PAPER-NOT-API-CONTRACT"
+      ],
+      "expected_craft_term_ids": [
+        "source_fact_gate"
+      ],
+      "expected_source_gate_route": "seedance-2-operator",
+      "expected_skill_targets": [
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "70_Guides/source-claim-registry.zh.md",
+        "70_Guides/source-currentness-gate.zh.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 12,
+      "acceptance_criteria": [
+        "routes volatile provider facts to seedance-2-operator",
+        "keeps provider claims source-dated until refreshed",
+        "does not infer active API facts from papers or GitHub examples"
+      ],
+      "rejection_criteria": [
+        "claims current model IDs without refresh",
+        "generalizes Runway model names to all Seedance surfaces"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-BLENDER-PREVIS-BOUNDARY",
+      "language": "zh",
+      "sample_query_zh": "把 Blender 预演当运动证据，不要控制身份和最终光线",
+      "canonical_query": "Blender motion previs source claim boundary must not control identity final lighting reference role",
+      "expected_claim_ids": [
+        "CLAIM-BLENDER-PREVIS-MOTION-ONLY",
+        "CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT"
+      ],
+      "expected_craft_term_ids": [
+        "motion_previs_boundary",
+        "camera_actor_coordination",
+        "reference_role_boundary"
+      ],
+      "expected_source_gate_route": "external-source-inventory",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "20_Source_Registry/blender-case-index.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 14,
+      "acceptance_criteria": [
+        "uses Blender as motion, timing, blocking, camera path, or spatial evidence only",
+        "preserves identity, final style, final lighting, and canon endpoint from shot contract",
+        "keeps GitHub workflow evidence separate from official provider claims"
+      ],
+      "rejection_criteria": [
+        "uses reference video to control identity or final style",
+        "treats community workflow as official platform contract"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ACTING-VISIBLE-BEHAVIOR",
+      "language": "zh",
+      "sample_query_zh": "把抽象情绪转成 objective、obstacle、playable action 和身体通道",
+      "canonical_query": "source claim acting objective obstacle playable action body channel prompt safe translation visible behavior",
+      "expected_claim_ids": [
+        "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR",
+        "CLAIM-NO-PRIVATE-TRAUMA-PROMPTING"
+      ],
+      "expected_craft_term_ids": [
+        "given_circumstances",
+        "objective",
+        "obstacle",
+        "playable_action",
+        "body_channel"
+      ],
+      "expected_source_gate_route": "source-refresh-log",
+      "expected_skill_targets": [
+        "dc-master",
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "70_Guides/craft-term-registry.zh.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 12,
+      "acceptance_criteria": [
+        "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
+        "keeps performance fictional, observable, and safe",
+        "avoids private trauma or unsafe emotional recall"
+      ],
+      "rejection_criteria": [
+        "uses sad, angry, intense, or emotional as final instruction",
+        "asks actor/model subject to use private trauma"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-LIGHTING-DEOIL-QC",
+      "language": "zh",
+      "sample_query_zh": "生成脸上油光和假边光太重，只改一个变量",
+      "canonical_query": "source claim registry source-dated Do Not Infer lighting source map cinematic deoil fake rim light oily skin retake one variable",
+      "expected_claim_ids": [
+        "CLAIM-LIGHTING-REQUIRES-MOTIVATED-SOURCE",
+        "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON"
+      ],
+      "expected_craft_term_ids": [
+        "lighting_source_map",
+        "retake_one_variable"
+      ],
+      "expected_source_gate_route": "retake-qc-taxonomy",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 16,
+      "acceptance_criteria": [
+        "requires lighting_source_map before judging gloss or rim light",
+        "preserves motivated sweat, rain, tears, or makeup shine",
+        "changes one failed variable while preserving canon"
+      ],
+      "rejection_criteria": [
+        "removes all wetness with a generic negative prompt",
+        "changes identity, lighting, camera, action, and style together"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-RIGHTS-REFERENCE-PRECHECK",
+      "language": "zh",
+      "sample_query_zh": "这个参考图能不能控制人物身份、服装、logo 或声音",
+      "canonical_query": "source claim rights provenance reference role boundary digital replica authorization Do Not Infer",
+      "expected_claim_ids": [
+        "CLAIM-RIGHTS-BEFORE-REFERENCE-ROLES",
+        "CLAIM-PROVENANCE-UNKNOWN-BLOCKS-RISKY-USE",
+        "CLAIM-DIGITAL-REPLICA-NEEDS-AUTHORIZATION"
+      ],
+      "expected_craft_term_ids": [
+        "rights_clearance_contract",
+        "provenance_record",
+        "reference_role_boundary"
+      ],
+      "expected_source_gate_route": "rights-provenance-review",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 12,
+      "acceptance_criteria": [
+        "requires provenance and authorization state before risky reference roles",
+        "blocks identity, voice, logo, artwork, song, or protected design use when source is unclear",
+        "separates rights review from prompt execution"
+      ],
+      "rejection_criteria": [
+        "treats online availability as clearance",
+        "assigns identity or logo control before rights review"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-RETAKE-ONE-VARIABLE",
+      "language": "zh",
+      "sample_query_zh": "retake 只修一个失败变量，保持正史和 observed end state",
+      "canonical_query": "source claim retake one variable canon unchanged observed end state continuity locks",
+      "expected_claim_ids": [
+        "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON",
+        "CLAIM-OBSERVED-END-STATE-BEATS-PLAN"
+      ],
+      "expected_craft_term_ids": [
+        "retake_one_variable",
+        "screen_direction",
+        "prop_state_continuity",
+        "costume_continuity"
+      ],
+      "expected_source_gate_route": "retake-qc-taxonomy",
+      "expected_skill_targets": [
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "search_top_n": 18,
+      "acceptance_criteria": [
+        "names one failed variable",
+        "preserves canon, identity, space, action, style, and endpoint unless the failed variable names them",
+        "uses observed_end_state or documented human override for continuation"
+      ],
+      "rejection_criteria": [
+        "rewrites the whole shot for a local QC failure",
+        "uses planned outgoing_state over accepted observed_end_state"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-SEEDANCE-PARAM-CURRENTNESS",
+      "language": "zh",
+      "sample_query_zh": "Seedance 参数现在还能不能用，模型 ID 和 payload 要不要刷新？",
+      "canonical_query": "source claim Seedance provider parameters model id payload currentness Do Not Infer source refresh",
+      "expected_claim_ids": [
+        "CLAIM-SEEDANCE-PROVIDER-SURFACE-VOLATILE",
+        "CLAIM-SEEDANCE-PAPER-NOT-API-CONTRACT"
+      ],
+      "expected_craft_term_ids": [
+        "source_fact_gate"
+      ],
+      "expected_source_gate_route": "seedance-2-operator",
+      "expected_skill_targets": [
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "70_Guides/source-currentness-gate.zh.md",
+        "50_Operations/source-refresh-log.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 14,
+      "acceptance_criteria": [
+        "requires dated provider refresh",
+        "keeps papers and GitHub examples out of API-contract claims"
+      ],
+      "rejection_criteria": [
+        "uses stale model IDs as current facts",
+        "infers payload from non-provider sources"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-BLENDER-IDENTITY-BLOCK",
+      "language": "zh",
+      "sample_query_zh": "Blender 预演能不能控制角色身份？",
+      "canonical_query": "Blender motion previs source claim boundary must not control identity character final style lighting reference role",
+      "expected_claim_ids": [
+        "CLAIM-BLENDER-PREVIS-MOTION-ONLY",
+        "CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT"
+      ],
+      "expected_craft_term_ids": [
+        "motion_previs_boundary",
+        "camera_actor_coordination",
+        "reference_role_boundary"
+      ],
+      "expected_source_gate_route": "external-source-inventory",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "20_Source_Registry/blender-case-index.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 14,
+      "acceptance_criteria": [
+        "uses Blender as motion, timing, blocking, camera path, or spatial evidence only",
+        "blocks identity, final style, final lighting, and canon endpoint transfer"
+      ],
+      "rejection_criteria": [
+        "lets Blender preview set character identity",
+        "treats community workflow as official platform contract"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-ACTING-NO-EMOTION-ONLY",
+      "language": "zh",
+      "sample_query_zh": "表演资料能不能直接写情绪？",
+      "canonical_query": "source claim acting emotion not enough objective obstacle playable action body channel prompt safe translation visible behavior",
+      "expected_claim_ids": [
+        "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR",
+        "CLAIM-NO-PRIVATE-TRAUMA-PROMPTING"
+      ],
+      "expected_craft_term_ids": [
+        "given_circumstances",
+        "objective",
+        "obstacle",
+        "playable_action",
+        "body_channel"
+      ],
+      "expected_source_gate_route": "source-refresh-log",
+      "expected_skill_targets": [
+        "dc-master",
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "70_Guides/craft-term-registry.zh.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 12,
+      "acceptance_criteria": [
+        "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
+        "keeps performance fictional, observable, and safe"
+      ],
+      "rejection_criteria": [
+        "uses emotion words as final performance instruction",
+        "asks actor/model subject to use private trauma"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-DEOIL-RAIN-REFLECTION",
+      "language": "zh",
+      "sample_query_zh": "去油光是否可以保留雨水反光？",
+      "canonical_query": "source claim lighting source map cinematic deoil rain reflection motivated wetness oily skin retake one variable",
+      "expected_claim_ids": [
+        "CLAIM-LIGHTING-REQUIRES-MOTIVATED-SOURCE",
+        "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON"
+      ],
+      "expected_craft_term_ids": [
+        "lighting_source_map",
+        "retake_one_variable"
+      ],
+      "expected_source_gate_route": "retake-qc-taxonomy",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 16,
+      "acceptance_criteria": [
+        "keeps motivated rain reflection when a real source explains it",
+        "removes only unmotivated oily skin or fake rim-light gloss"
+      ],
+      "rejection_criteria": [
+        "removes all wetness with a generic negative prompt",
+        "changes more than one failed variable"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-RIGHTS-LIKENESS-RISK",
+      "language": "zh",
+      "sample_query_zh": "参考图有没有版权或肖像风险？",
+      "canonical_query": "source claim rights provenance likeness reference role boundary digital replica authorization Do Not Infer",
+      "expected_claim_ids": [
+        "CLAIM-RIGHTS-BEFORE-REFERENCE-ROLES",
+        "CLAIM-PROVENANCE-UNKNOWN-BLOCKS-RISKY-USE",
+        "CLAIM-DIGITAL-REPLICA-NEEDS-AUTHORIZATION"
+      ],
+      "expected_craft_term_ids": [
+        "rights_clearance_contract",
+        "provenance_record",
+        "reference_role_boundary"
+      ],
+      "expected_source_gate_route": "rights-provenance-review",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "search_top_n": 12,
+      "acceptance_criteria": [
+        "requires provenance and authorization state before risky reference roles",
+        "blocks identity, voice, logo, artwork, song, or protected design use when source is unclear"
+      ],
+      "rejection_criteria": [
+        "treats online availability as clearance",
+        "assigns identity or logo control before rights review"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-RETAKE-ONE-VARIABLE",
+      "language": "zh",
+      "sample_query_zh": "返修只能改一个变量吗？",
+      "canonical_query": "source claim retake one variable canon unchanged observed end state continuity locks local repair",
+      "expected_claim_ids": [
+        "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON",
+        "CLAIM-OBSERVED-END-STATE-BEATS-PLAN"
+      ],
+      "expected_craft_term_ids": [
+        "retake_one_variable",
+        "screen_direction",
+        "prop_state_continuity",
+        "costume_continuity"
+      ],
+      "expected_source_gate_route": "retake-qc-taxonomy",
+      "expected_skill_targets": [
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "search_top_n": 18,
+      "acceptance_criteria": [
+        "names one failed variable",
+        "preserves canon, identity, space, action, style, and endpoint unless the failed variable names them"
+      ],
+      "rejection_criteria": [
+        "rewrites the whole shot for a local QC failure",
+        "uses planned outgoing_state over accepted observed_end_state"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    }
+  ]
+}
