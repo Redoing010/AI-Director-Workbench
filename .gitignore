@@ -1,8 +1,10 @@
 node_modules/
 .pnpm-store/
 .next/
+.vite/
 dist/
 coverage/
+*.tsbuildinfo
 .env
 .env.local
 .env.*.local
