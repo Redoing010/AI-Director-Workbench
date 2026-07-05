@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 
@@ -67,6 +68,7 @@ REQUIRED_FILES = [
     "70_Guides/skill-operator-guide.zh.md",
     "70_Guides/skill-query-aliases.zh.md",
     "70_Guides/chinese-environment-strengthening.zh.md",
+    "70_Guides/independent-evidence-gate.zh.md",
     "70_Guides/skill-goal-objective-audit.zh.md",
     "70_Guides/skill-app-query-roundtrip.zh.md",
     "70_Guides/skill-patch-preview.zh.md",
@@ -84,6 +86,7 @@ REQUIRED_FILES = [
     "50_Operations/craft-term-registry.json",
     "50_Operations/source-claim-registry.json",
     "50_Operations/source-claim-routing-fixtures.json",
+    "50_Operations/independent-evidence-gate.json",
     "50_Operations/source-to-skill-traceability.json",
     "50_Operations/source-cache-rebuild.md",
     "50_Operations/source-refresh-log.md",
@@ -112,6 +115,10 @@ REQUIRED_FILES = [
     "50_Operations/skill-app-import-manifest.json",
     "50_Operations/skill-app-load-smoke-report.json",
 ]
+
+SEARCHABLE_JSON_FILES = {
+    "50_Operations/independent-evidence-gate.json",
+}
 
 REQUIRED_STRINGS = {
     "00_Index.md": [
@@ -489,6 +496,15 @@ REQUIRED_STRINGS = {
         "skill_patch_allowed = False",
         "runtime_router_enabled",
     ],
+    "50_Operations/independent-evidence-gate.json": [
+        "ai-director-independent-evidence-gate",
+        "REG-010",
+        "REG-011",
+        "REG-012",
+        "can_apply_installed_skill_patch_now",
+        "skill_patch_allowed = False",
+        "runtime_router_enabled",
+    ],
     "50_Operations/source-to-skill-traceability.json": [
         "ai-director-source-to-skill-traceability",
         "source-dated",
@@ -721,6 +737,7 @@ REQUIRED_STRINGS = {
     "50_Operations/skill-search-fixtures.json": [
         "seedance-retake-one-variable",
         "provider-source-facts",
+        "zh-independent-evidence-gate-reg011",
         "patch-gate-blocked",
         "craft-term-prompt-safe-translation",
         "craft-term-rights-reference-boundary",
@@ -963,6 +980,15 @@ REQUIRED_STRINGS = {
         "skill_patch_allowed = False",
         "runtime_router_enabled = false",
     ],
+    "70_Guides/independent-evidence-gate.zh.md": [
+        "独立证据门禁",
+        "REG-010",
+        "REG-011",
+        "REG-012",
+        "scripts/import_independent_capture_outputs.py",
+        "skill_patch_allowed = False",
+        "runtime_router_enabled = false",
+    ],
     "70_Guides/skill-goal-objective-audit.zh.md": [
         "目标审计",
         "不能宣布总目标完成",
@@ -1137,6 +1163,7 @@ ENTRY_METADATA = {
     "70_Guides/skill-operator-guide.zh.md": ("operator_guide", "Chinese human-facing operator guide"),
     "70_Guides/skill-query-aliases.zh.md": ("operator_guide", "Chinese query alias guide"),
     "70_Guides/chinese-environment-strengthening.zh.md": ("operator_guide", "Chinese environment strengthening guide"),
+    "70_Guides/independent-evidence-gate.zh.md": ("operator_guide", "Chinese independent evidence gate guide"),
     "70_Guides/skill-goal-objective-audit.zh.md": ("operator_guide", "Chinese goal objective audit guide"),
     "70_Guides/skill-app-query-roundtrip.zh.md": ("operator_guide", "Chinese app query roundtrip guide"),
     "70_Guides/skill-patch-preview.zh.md": ("operator_guide", "Chinese read-only patch preview guide"),
@@ -1154,6 +1181,7 @@ ENTRY_METADATA = {
     "50_Operations/craft-term-registry.json": ("operations", "machine-readable craft term registry"),
     "50_Operations/source-claim-registry.json": ("operations", "machine-readable source claim registry"),
     "50_Operations/source-claim-routing-fixtures.json": ("operations", "machine-readable source claim routing fixtures"),
+    "50_Operations/independent-evidence-gate.json": ("operations", "machine-readable independent evidence gate"),
     "50_Operations/source-to-skill-traceability.json": ("operations", "machine-readable source-to-skill traceability"),
     "50_Operations/source-cache-rebuild.md": ("operations", "source cache rebuild instructions"),
     "50_Operations/source-refresh-log.md": ("operations", "dated source refresh log"),
@@ -1225,6 +1253,17 @@ def _extract_headings(text: str) -> list[str]:
     return headings[:12]
 
 
+def _json_title(path: str, text: str) -> str:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return Path(path).stem
+
+    if isinstance(data, dict):
+        return str(data.get("title") or data.get("id") or Path(path).stem)
+    return Path(path).stem
+
+
 def _tokenize_text(text: str) -> set[str]:
     separators = "/,.;:()[]{}|+\"'`#*<>=\\"
     normalized = text.lower()
@@ -1279,14 +1318,19 @@ def _search_terms(
 def generate_search_index() -> dict[str, object]:
     entries: list[dict[str, object]] = []
     for path in REQUIRED_FILES:
-        if not path.endswith(".md"):
+        if not path.endswith(".md") and path not in SEARCHABLE_JSON_FILES:
             continue
 
         entry_type, role = ENTRY_METADATA[path]
         text = (KB / path).read_text(encoding="utf-8")
-        title = _extract_title(text, path)
-        tags = _extract_tags(text)
-        headings = _extract_headings(text)
+        if path.endswith(".json"):
+            title = _json_title(path, text)
+            tags = []
+            headings = []
+        else:
+            title = _extract_title(text, path)
+            tags = _extract_tags(text)
+            headings = _extract_headings(text)
         entries.append(
             {
                 "path": path,

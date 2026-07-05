@@ -138,6 +138,15 @@
       "top_n": 16
     },
     {
+      "id": "zh-independent-evidence-gate-reg011",
+      "query": "REG-011 独立输出 续写 编译 S005 不要提前打开 S006 independent evidence gate",
+      "expected_paths": [
+        "70_Guides/independent-evidence-gate.zh.md",
+        "50_Operations/independent-evidence-gate.json"
+      ],
+      "top_n": 20
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

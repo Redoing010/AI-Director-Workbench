@@ -271,6 +271,11 @@
       "role": "Chinese environment strengthening guide"
     },
     {
+      "path": "70_Guides/independent-evidence-gate.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese independent evidence gate guide"
+    },
+    {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
       "type": "operator_guide",
       "role": "Chinese goal objective audit guide"
@@ -354,6 +359,11 @@
       "path": "50_Operations/source-claim-routing-fixtures.json",
       "type": "operations",
       "role": "machine-readable source claim routing fixtures"
+    },
+    {
+      "path": "50_Operations/independent-evidence-gate.json",
+      "type": "operations",
+      "role": "machine-readable independent evidence gate"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
