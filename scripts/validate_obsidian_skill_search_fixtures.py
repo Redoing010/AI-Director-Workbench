@@ -1,0 +1,71 @@
+from __future__ import annotations
+
+import json
+
+from obsidian_skill_knowledge_base_config import KB, generate_search_index, rank_search_entries
+
+
+FIXTURE_PATH = KB / "50_Operations" / "skill-search-fixtures.json"
+
+REQUIRED_FIXTURE_IDS = {
+    "seedance-retake-one-variable",
+    "blender-motion-previs-camera-path",
+    "sync-only-sound",
+    "acting-performance-microbeat",
+    "camera-contract-cinematography",
+    "provider-source-facts",
+    "patch-gate-blocked",
+    "craft-term-prompt-safe-translation",
+    "craft-term-rights-reference-boundary",
+    "source-claim-provider-boundary",
+}
+
+REQUIRED_CHINESE_FIXTURE_IDS = {
+    "zh-deoil-real-light",
+    "zh-seedance-current-clip",
+    "zh-reference-role-boundary",
+    "zh-acting-visible-endpoint",
+    "zh-source-currentness-do-not-infer",
+}
+
+
+def main() -> int:
+    fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+    search_index = generate_search_index()
+
+    failures: list[str] = []
+    fixture_ids = {
+        str(fixture.get("id"))
+        for fixture in fixtures.get("fixtures", [])
+        if isinstance(fixture, dict)
+    }
+    for fixture_id in sorted(REQUIRED_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_CHINESE_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing mixed Chinese search fixture: {fixture_id}")
+
+    for fixture in fixtures.get("fixtures", []):
+        query = fixture["query"]
+        top_n = int(fixture.get("top_n", 8))
+        expected_paths = fixture["expected_paths"]
+        ranked_paths = [
+            str(entry.get("path"))
+            for entry in rank_search_entries(query, search_index)[:top_n]
+        ]
+        for expected_path in expected_paths:
+            if expected_path not in ranked_paths:
+                failures.append(
+                    f"{fixture['id']}: expected {expected_path} in top {top_n}; got {ranked_paths}"
+                )
+
+    if failures:
+        for failure in failures:
+            print(failure)
+        return 1
+
+    print(f"skill search fixtures ok: {len(fixtures.get('fixtures', []))} fixtures")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
