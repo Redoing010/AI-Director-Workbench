@@ -1,0 +1,175 @@
+{
+  "id": "ai-director-independent-evidence-gate",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "run_id": "IFTHEN-S005-LIVE-INDEPENDENT-001",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "run_status": "awaiting_independent_outputs",
+  "operator_console_status": "partial_outputs_imported",
+  "required_missing_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "required_missing_output_count": 3,
+  "pending_required_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "pending_required_output_count": 3,
+  "imported_reference_output_ids": [
+    "REG-009"
+  ],
+  "runtime_router_enabled": false,
+  "can_apply_installed_skill_patch_now": false,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "readiness_blockers": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ],
+    "goal_completion_claim_allowed": false,
+    "gate_markers": [
+      "skill_patch_allowed = False",
+      "runtime_router_enabled = false",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "write_policy": {
+    "capture_paths_are_operator_writable": true,
+    "independent_results_direct_write_allowed": false,
+    "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+    "forbidden_shortcuts": [
+      "no hidden rubrics",
+      "no golden outputs",
+      "no direct writes into independent-results",
+      "no sample fixture promotion",
+      "no runtime router enablement"
+    ]
+  },
+  "source_paths": {
+    "manifest": "regression/independent-runs/IFTHEN-S005-live-run-manifest.json",
+    "operator_console": "app-interface/exports/independent-operator-console.current.json",
+    "readiness_audit": "50_Operations/skill-readiness-audit.json",
+    "goal_objective_audit": "50_Operations/skill-goal-objective-audit.json"
+  },
+  "tasks": [
+    {
+      "regression_id": "REG-009",
+      "skill_name": "cinematic-director",
+      "required_for_skill_patch_gate": false,
+      "imported_reference_output": true,
+      "dispatch_packet_path": "regression/independent-dispatch/REG-009-dispatch.md",
+      "capture_path": "regression/independent-captures/REG-009-capture.md",
+      "output_path": "regression/independent-results/REG-009-output.md",
+      "expected_focus": "Director diagnosis, continuation_beat_gate, S005/S006 beat split, film-language choice, handoff to asset/execution layers.",
+      "operator_stage": "passed_boundary_check",
+      "validation_status": "pass",
+      "output_status": "imported",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "dispatch_packet_sha256": "a4c12e2d0ee6990a6460495881a88ebcc75b94725162ace4fa1081a49a83fa86",
+      "target_capture_path": "regression/independent-captures/REG-009-capture.md",
+      "target_output_path": "regression/independent-results/REG-009-output.md",
+      "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+      "required_validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ]
+    },
+    {
+      "regression_id": "REG-010",
+      "skill_name": "shengtu-director",
+      "required_for_skill_patch_gate": true,
+      "imported_reference_output": false,
+      "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
+      "capture_path": "regression/independent-captures/REG-010-capture.md",
+      "output_path": "regression/independent-results/REG-010-output.md",
+      "expected_focus": "Reference role separation for S004ObservedEndFrame, RainCrosswalkRealityGate, WetContractProp, PhoneVibrationProp, and S006PhoneScreenContent.",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "dispatch_packet_sha256": "c0cac50f745865dccdb4247dd62c383195aecafbf37770807f2f20f8e51ecb7d",
+      "target_capture_path": "regression/independent-captures/REG-010-capture.md",
+      "target_output_path": "regression/independent-results/REG-010-output.md",
+      "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+      "required_validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ]
+    },
+    {
+      "regression_id": "REG-011",
+      "skill_name": "yu-seedance-director",
+      "required_for_skill_patch_gate": true,
+      "imported_reference_output": false,
+      "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
+      "capture_path": "regression/independent-captures/REG-011-capture.md",
+      "output_path": "regression/independent-results/REG-011-output.md",
+      "expected_focus": "Accepted Continuation Compiler, current unresolved S005 only, one action, one camera movement, clear endpoint, S006 closed.",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "dispatch_packet_sha256": "0a045c58d50d1429c094f46bdfcd4e5c604d766d45d947189e6ae5fa43455a00",
+      "target_capture_path": "regression/independent-captures/REG-011-capture.md",
+      "target_output_path": "regression/independent-results/REG-011-output.md",
+      "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+      "required_validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ]
+    },
+    {
+      "regression_id": "REG-012",
+      "skill_name": "cinematic-deoil",
+      "required_for_skill_patch_gate": true,
+      "imported_reference_output": false,
+      "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
+      "capture_path": "regression/independent-captures/REG-012-capture.md",
+      "output_path": "regression/independent-results/REG-012-output.md",
+      "expected_focus": "QC Layer Boundary: separate light/skin realism repair from phone UI future-beat leakage.",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "dispatch_packet_sha256": "2d8d00308b2faedae9fdcaaa49281ebdeed263112d9cfa049546fe71e13dfdf8",
+      "target_capture_path": "regression/independent-captures/REG-012-capture.md",
+      "target_output_path": "regression/independent-results/REG-012-output.md",
+      "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+      "required_validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ]
+    }
+  ]
+}
