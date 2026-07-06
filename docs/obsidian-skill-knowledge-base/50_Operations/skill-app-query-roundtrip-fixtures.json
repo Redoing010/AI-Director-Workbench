@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 29,
+  "fixture_count": 30,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -919,6 +919,43 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese installed-skill patch readiness question resolves to current readiness, gate closure, goal audit, and post-gate patch plan evidence without authorizing installed skill writes.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-CHINESE-ENVIRONMENT-SUPPORT-STATUS",
+      "alias_id": "ZH-CHINESE-ENVIRONMENT-SUPPORT-STATUS",
+      "language": "zh",
+      "sample_query_zh": "现在是否能支撑中文环境，还不能做什么？",
+      "canonical_query": "Chinese environment support status zh-CN route readiness dc-master cinematic-director cinematic-deoil yu-seedance-director skill-query-aliases skill-app-query-roundtrip chinese-environment-strengthening skill-readiness-audit skill-gate-closure-board skill_patch_allowed False runtime_router_enabled false read-only retrieval not installed skill patch",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "70_Guides/chinese-environment-strengthening.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "70_Guides/skill-app-query-roundtrip.zh.md",
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-gate-closure-board.json"
+      ],
+      "search_top_n": 20,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese environment support-status question resolves to alias, roundtrip, search, smoke-report, readiness, and gate-boundary evidence while keeping matching read-only.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

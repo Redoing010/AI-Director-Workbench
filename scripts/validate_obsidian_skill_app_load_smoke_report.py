@@ -64,10 +64,10 @@ def main() -> int:
         artifact_counts = {}
 
     minimum_counts = {
-        "chinese_alias_count": 29,
-        "chinese_roundtrip_fixture_count": 29,
+        "chinese_alias_count": 30,
+        "chinese_roundtrip_fixture_count": 30,
         "chinese_source_claim_routing_fixture_count": 20,
-        "chinese_search_fixture_count": 25,
+        "chinese_search_fixture_count": 26,
         "zh_guide_count": 22,
     }
     for key, minimum in minimum_counts.items():

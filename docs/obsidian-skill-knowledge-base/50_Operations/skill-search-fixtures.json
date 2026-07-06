@@ -350,6 +350,17 @@
       "top_n": 18
     },
     {
+      "id": "zh-chinese-environment-support-status",
+      "query": "现在是否能支撑中文环境 中文 alias roundtrip search status Chinese environment support zh-CN route readiness skill-query-aliases skill-app-query-roundtrip chinese-environment-strengthening skill-readiness-audit skill-gate-closure-board read-only retrieval skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "70_Guides/chinese-environment-strengthening.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "70_Guides/skill-app-query-roundtrip.zh.md",
+        "50_Operations/skill-readiness-audit.json"
+      ],
+      "top_n": 20
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

@@ -24,6 +24,7 @@ REQUIRED_ALIAS_IDS = {
     "ZH-BLENDER-PREVIS",
     "ZH-BLENDER-OFFICIAL-TOOLING",
     "ZH-BLENDER-IDENTITY-BOUNDARY",
+    "ZH-CHINESE-ENVIRONMENT-SUPPORT-STATUS",
     "ZH-ACTING-MICROBEAT",
     "ZH-ACTING-SCHOOL-SAFE-TRANSLATION",
     "ZH-FILM-TERM-PROMPT-SAFE",
@@ -103,8 +104,8 @@ def main() -> int:
     if aliases.get("alias_count") != len(entries):
         failures.append("alias_count does not match aliases length")
 
-    if len(entries) < 29:
-        failures.append(f"expected at least 29 Chinese aliases; got {len(entries)}")
+    if len(entries) < 30:
+        failures.append(f"expected at least 30 Chinese aliases; got {len(entries)}")
 
     for entry in entries:
         if not isinstance(entry, dict):
