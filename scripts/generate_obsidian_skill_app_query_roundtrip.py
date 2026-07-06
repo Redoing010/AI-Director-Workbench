@@ -221,6 +221,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese existing-skill optimization question resolves to the read-only post-gate patch plan and patch preview registry, keeping all installed skill writes blocked until REG gates close and explicit human patch authorization exists.",
         "requires_source_refresh": False,
     },
+    "ZH-INSTALLED-SKILL-PATCH-READINESS": {
+        "id": "RT-ZH-INSTALLED-SKILL-PATCH-READINESS",
+        "sample_query_zh": "现在能不能 patch 安装态 skill，还差哪些外部输入？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese installed-skill patch readiness question resolves to current readiness, gate closure, goal audit, and post-gate patch plan evidence without authorizing installed skill writes.",
+        "requires_source_refresh": False,
+    },
     "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION": {
         "id": "RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
         "sample_query_zh": "REG-010/011/012 缺失独立输出怎么补？",

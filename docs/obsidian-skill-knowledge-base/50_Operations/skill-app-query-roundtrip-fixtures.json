@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 28,
+  "fixture_count": 29,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -880,6 +880,45 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese existing-skill optimization question resolves to the read-only post-gate patch plan and patch preview registry, keeping all installed skill writes blocked until REG gates close and explicit human patch authorization exists.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-INSTALLED-SKILL-PATCH-READINESS",
+      "alias_id": "ZH-INSTALLED-SKILL-PATCH-READINESS",
+      "language": "zh",
+      "sample_query_zh": "现在能不能 patch 安装态 skill，还差哪些外部输入？",
+      "canonical_query": "installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit post-gate patch plan REG-010 REG-011 REG-012 REG-001 REG-009 remaining_external_input_count skill_patch_allowed False runtime_router_enabled false no installed skill write",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "50_Operations/skill-post-gate-patch-plan.json",
+        "70_Guides/skill-post-gate-patch-plan.zh.md"
+      ],
+      "search_top_n": 18,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese installed-skill patch readiness question resolves to current readiness, gate closure, goal audit, and post-gate patch plan evidence without authorizing installed skill writes.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

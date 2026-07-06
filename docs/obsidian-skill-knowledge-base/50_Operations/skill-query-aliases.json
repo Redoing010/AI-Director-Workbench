@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 28,
+  "alias_count": 29,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -799,6 +799,41 @@
         "40_Patch_Queue/skill-patch-queue.md"
       ],
       "search_top_n": 20
+    },
+    {
+      "id": "ZH-INSTALLED-SKILL-PATCH-READINESS",
+      "language": "zh",
+      "aliases_zh": [
+        "现在能不能 patch 安装态 skill",
+        "已安装 skill 可以改了吗",
+        "还差哪些外部输入才能优化四个 skill",
+        "skill_patch_allowed 现在是不是可以打开",
+        "现在能不能 patch 安装态 skill，还差哪些外部输入？"
+      ],
+      "aliases_en": [
+        "installed skill patch readiness",
+        "skill patch preflight",
+        "remaining external inputs before installed skill write"
+      ],
+      "canonical_query": "installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit post-gate patch plan REG-010 REG-011 REG-012 REG-001 REG-009 remaining_external_input_count skill_patch_allowed False runtime_router_enabled false no installed skill write",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "50_Operations/skill-post-gate-patch-plan.json",
+        "70_Guides/skill-post-gate-patch-plan.zh.md"
+      ],
+      "search_top_n": 18
     },
     {
       "id": "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",

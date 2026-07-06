@@ -338,6 +338,18 @@
       "top_n": 24
     },
     {
+      "id": "zh-installed-skill-patch-readiness",
+      "query": "现在能不能 patch 安装态 skill 还差哪些外部输入 installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit REG-010 REG-011 REG-012 REG-001 REG-009 skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "70_Guides/skill-goal-objective-audit.zh.md"
+      ],
+      "top_n": 18
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

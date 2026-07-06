@@ -40,6 +40,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-RETAKE-ONE-VARIABLE` | 这个 retake 只修一个失败变量，保持正史和 observed end state。 | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
 | `RT-ZH-GOAL-OBJECTIVE-AUDIT` | 为什么不能宣布总目标完成？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-POST-GATE-PATCH-PLAN` | dc-master cinematic-director cinematic-deoil yu-seedance-director 门禁后怎么 patch？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
+| `RT-ZH-INSTALLED-SKILL-PATCH-READINESS` | 现在能不能 patch 安装态 skill，还差哪些外部输入？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION` | REG-010/011/012 缺失独立输出怎么补？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-HUMAN-DECISION-ACTION` | REG-001/009 人工决策怎么处理？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 

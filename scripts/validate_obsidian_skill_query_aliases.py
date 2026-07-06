@@ -29,6 +29,7 @@ REQUIRED_ALIAS_IDS = {
     "ZH-FILM-TERM-PROMPT-SAFE",
     "ZH-GITHUB-REPO-CACHE-CURRENTNESS",
     "ZH-HUMAN-DECISION-ACTION",
+    "ZH-INSTALLED-SKILL-PATCH-READINESS",
     "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
     "ZH-PROVIDER-SOURCE-GATE",
     "ZH-REFERENCE-ROLE-BOUNDARY",
@@ -102,8 +103,8 @@ def main() -> int:
     if aliases.get("alias_count") != len(entries):
         failures.append("alias_count does not match aliases length")
 
-    if len(entries) < 28:
-        failures.append(f"expected at least 28 Chinese aliases; got {len(entries)}")
+    if len(entries) < 29:
+        failures.append(f"expected at least 29 Chinese aliases; got {len(entries)}")
 
     for entry in entries:
         if not isinstance(entry, dict):
