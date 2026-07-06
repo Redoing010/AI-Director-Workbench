@@ -27,14 +27,14 @@
   - `REG-012`
   - cross-skill independent result
 
-Current verified baseline before executing this plan:
+Implementation state at this plan handoff:
 
 ```text
 python3 scripts/validate_obsidian_skill_query_aliases.py
--> obsidian skill query aliases ok: 13 aliases
+-> obsidian skill query aliases ok: 14 aliases
 
 python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
--> obsidian skill app query roundtrip ok: 13 fixtures
+-> obsidian skill app query roundtrip ok: 14 fixtures
 
 python3 scripts/validate_obsidian_source_claim_routing_fixtures.py
 -> obsidian source claim routing fixtures ok: 18 fixtures
@@ -46,7 +46,9 @@ python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 -> obsidian skill app load smoke report ok: 7 stages
 ```
 
-Post-plan target:
+This means the Blender official tooling Chinese alias and app roundtrip layer are already present in the current tree. Keep Tasks 2-4 as the reproducible TDD recipe for a clean pre-coverage branch; when executing from the current tree, treat those tasks as verification checkpoints and continue with Task 5 and Task 6.
+
+Post-plan target, which the current tree must preserve:
 
 ```text
 chinese_alias_count >= 14
@@ -168,8 +170,8 @@ python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 Expected:
 
 ```text
-obsidian skill query aliases ok: 13 aliases
-obsidian skill app query roundtrip ok: 13 fixtures
+obsidian skill query aliases ok: 14 aliases
+obsidian skill app query roundtrip ok: 14 fixtures
 obsidian source claim routing fixtures ok: 18 fixtures
 skill search fixtures ok: 24 fixtures
 obsidian skill app load smoke report ok: 7 stages
@@ -238,6 +240,8 @@ Expected:
 missing required alias ids: ZH-BLENDER-OFFICIAL-TOOLING
 expected at least 14 Chinese aliases; got 13
 ```
+
+If this command already prints `obsidian skill query aliases ok: 14 aliases`, the current tree already contains the implementation. Verify Steps 4-5 and do not remove the existing alias.
 
 - [ ] **Step 3: Add the minimal alias implementation**
 
@@ -375,6 +379,8 @@ missing Chinese roundtrip fixture: RT-ZH-BLENDER-OFFICIAL-TOOLING
 expected at least 14 Chinese roundtrip fixtures; got 13
 ```
 
+If this command already prints `obsidian skill app query roundtrip ok: 14 fixtures`, the current tree already contains the implementation. Verify Steps 4-5 and do not remove the existing roundtrip binding.
+
 - [ ] **Step 3: Add the minimal roundtrip binding**
 
 In `scripts/generate_obsidian_skill_app_query_roundtrip.py`, insert this binding immediately after the existing `ZH-BLENDER-PREVIS` binding:
@@ -478,7 +484,7 @@ chinese_alias_count below minimum: 13 < 14
 chinese_roundtrip_fixture_count below minimum: 13 < 14
 ```
 
-If Task 2 and Task 3 already regenerated all checked-in alias and roundtrip artifacts before this step, this validator can pass immediately. In that case, continue to Step 3 and still regenerate the derived artifacts to refresh drift-sensitive reports.
+If Task 2 and Task 3 already regenerated all checked-in alias and roundtrip artifacts before this step, or if executing from the current tree, this validator can pass immediately with `obsidian skill app load smoke report ok: 7 stages`. In that case, continue to Step 3 only when any generated artifact is stale; otherwise proceed to Task 5.
 
 - [ ] **Step 3: Regenerate derived artifacts in dependency order**
 
