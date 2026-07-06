@@ -544,6 +544,38 @@ ALIASES: list[dict[str, object]] = [
         ],
         "search_top_n": 12,
     },
+    {
+        "id": "ZH-HUMAN-DECISION-ACTION",
+        "language": "zh",
+        "aliases_zh": [
+            "人工决策怎么处理",
+            "REG-001 REG-009 怎么预览",
+            "record_skill_gap 和 promote_as_skill_evidence 怎么选",
+            "不要写 decision ledger",
+            "REG-001/009 人工决策怎么处理？",
+        ],
+        "aliases_en": [
+            "human decision action pack",
+            "REG-001 REG-009 dry-run preview",
+            "record skill gap promote as skill evidence",
+        ],
+        "canonical_query": "human decision action pack REG-001 REG-009 record_skill_gap promote_as_skill_evidence dry-run preview no decision ledger write no installed skill patch",
+        "invocation_packet_id": "goal-objective-audit-gate",
+        "expected_skill_object_ids": [
+            "cinematic-director-skill-object",
+            "dc-master-skill-object",
+            "cinematic-deoil-skill-object",
+            "yu-seedance-director-skill-object",
+        ],
+        "skill_object_top_n": 4,
+        "expected_search_paths": [
+            "50_Operations/human-decision-action-pack.json",
+            "70_Guides/human-decision-action-pack.zh.md",
+            "50_Operations/skill-gate-closure-board.json",
+            "50_Operations/skill-goal-objective-audit.json",
+        ],
+        "search_top_n": 12,
+    },
 ]
 
 

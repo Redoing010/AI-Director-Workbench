@@ -197,6 +197,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese missing-independent-output question resolves to the capture-first action pack, dispatch/capture/import sequence, and gate-closure evidence without writing independent-results or installed skills.",
         "requires_source_refresh": False,
     },
+    "ZH-HUMAN-DECISION-ACTION": {
+        "id": "RT-ZH-HUMAN-DECISION-ACTION",
+        "sample_query_zh": "REG-001/009 人工决策怎么处理？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese pending-human-decision question resolves to the dry-run preview action pack for REG-001 and REG-009, keeping decision ledger writes, canon writes, prompt generation, and installed skill patches blocked until explicit authorization.",
+        "requires_source_refresh": False,
+    },
 }
 
 

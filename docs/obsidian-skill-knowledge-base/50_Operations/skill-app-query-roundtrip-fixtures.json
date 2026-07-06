@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 23,
+  "fixture_count": 24,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -764,6 +764,42 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese missing-independent-output question resolves to the capture-first action pack, dispatch/capture/import sequence, and gate-closure evidence without writing independent-results or installed skills.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-HUMAN-DECISION-ACTION",
+      "alias_id": "ZH-HUMAN-DECISION-ACTION",
+      "language": "zh",
+      "sample_query_zh": "REG-001/009 人工决策怎么处理？",
+      "canonical_query": "human decision action pack REG-001 REG-009 record_skill_gap promote_as_skill_evidence dry-run preview no decision ledger write no installed skill patch",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object",
+        "dc-master-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/human-decision-action-pack.json",
+        "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "50_Operations/skill-goal-objective-audit.json"
+      ],
+      "search_top_n": 12,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese pending-human-decision question resolves to the dry-run preview action pack for REG-001 and REG-009, keeping decision ledger writes, canon writes, prompt generation, and installed skill patches blocked until explicit authorization.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
