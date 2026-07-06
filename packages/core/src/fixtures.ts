@@ -12,13 +12,13 @@ export const sampleShot: Shot = {
   shotAngle: 'eye_level',
   movementType: 'dolly',
   estimatedDurationSec: 8,
-  primarySubject: 'Lead character',
-  primaryAction: 'hesitates before crossing the threshold',
-  dramaticQuestion: 'Will the character reveal the hidden intention?',
-  startEmotionalState: 'controlled',
-  endEmotionalState: 'exposed',
+  primarySubject: '门前角色',
+  primaryAction: '在跨过门槛前停顿',
+  dramaticQuestion: '角色是否会暴露隐藏意图？',
+  startEmotionalState: '克制',
+  endEmotionalState: '暴露',
   screenDirection: 'left_to_right',
-  eyelineTarget: 'closed door',
+  eyelineTarget: '关闭的门',
   axisStatus: 'clear',
   continuityGroupId: null,
   packageStatus: 'empty',
@@ -39,7 +39,7 @@ export const sampleShotPackage: ShotProductionPackage = {
   shotId: 'shot_001',
   sections: {
     directorAnalysis: {
-      content: 'The shot exists to make the hesitation visible before the reveal.',
+      content: '这个镜头要让观众看见角色在揭示前的犹豫。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -47,7 +47,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     actorBlocking: {
-      content: 'The actor holds breath, stops the hand near the handle, then lowers the eyes.',
+      content: '演员先屏住呼吸，手停在门把手前，再慢慢垂下视线。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -55,7 +55,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     staging: {
-      content: 'Place the character foreground left and the door mid-ground right.',
+      content: '角色站在画面左前景，门位于画面右侧中景，二者保持清楚距离。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -63,7 +63,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     cameraPlan: {
-      content: 'Medium shot, eye-level, slow dolly in that stops before the hand touches the handle.',
+      content: '中景、平视机位，缓慢向前推进，在手触碰门把手前停机。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -71,7 +71,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     lightingPlan: {
-      content: 'Motivated window key from screen left and practical hallway spill from screen right.',
+      content: '画面左侧窗光作为主光，画面右侧走廊实景漏光作为补充光源。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -79,7 +79,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     soundPlan: {
-      content: 'Sync sound only: breath, cloth movement, and distant room tone.',
+      content: '仅保留同期声：呼吸、衣料轻微摩擦和远处房间底噪。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
@@ -87,7 +87,7 @@ export const sampleShotPackage: ShotProductionPackage = {
       updatedAt: now
     },
     axisPlan: {
-      content: 'Keep the door on screen right and preserve left-to-right approach direction.',
+      content: '门始终保持在画面右侧，角色从左向右接近的银幕方向不反转。',
       status: 'generated',
       sourceRefs,
       createdFromRunId: 'run_001',
