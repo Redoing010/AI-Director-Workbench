@@ -1,55 +1,79 @@
 # Chinese Environment Strengthening Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` for implementation. Use `superpowers:test-driven-development` before changing generators or validators. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Use `superpowers:test-driven-development` before changing generators or validators. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Implement the approved Chinese environment strengthening spec by adding the next deterministic Chinese route for installed-skill patch readiness/preflight questions, while keeping the Obsidian Skill KB read-only and preserving the current closed gate.
+**Goal:** Implement the next approved Chinese environment strengthening increment: a deterministic Chinese route for "how do I invoke or choose these skills?" questions across `dc-master`, `cinematic-director`, `cinematic-deoil`, and `yu-seedance-director`.
 
-**Approved spec:** `docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md`
-
-**Architecture:** Chinese user phrasing is normalized through generated query aliases, app roundtrip fixtures, mixed Chinese search fixtures, and smoke-count validation before retrieval. Obsidian remains the human-editable knowledge layer. The app/system layer remains parse/search/sync only. `runtime_router_enabled = false` and `skill_patch_allowed = False` must remain unchanged.
+**Architecture:** Chinese usage questions resolve through generated aliases, app roundtrip fixtures, mixed Chinese search fixtures, and the search index. `50_Operations/skill-invocation-packets.json` becomes searchable evidence so the app can show read-only invocation guidance, while `runtime_router_enabled = false` and `skill_patch_allowed = False` remain closed.
 
 **Tech Stack:** Python generator/validator scripts, JSON registries, Markdown/Obsidian guides, and shared helpers in `scripts/obsidian_skill_knowledge_base_config.py`.
 
 ---
+
+## Approved Spec
+
+This plan implements the approved Chinese environment strengthening spec:
+
+```text
+docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md
+```
+
+The spec requires deterministic Chinese task phrase support for:
+
+- the right Skill object;
+- the right invocation packet;
+- the right output template or example;
+- the right source/craft/gate evidence;
+- the current closed-gate state.
+
+This plan focuses on the missing usage-entry route. It does not apply installed-skill patches and does not enable runtime routing.
 
 ## Current Baseline
 
 Verified on 2026-07-06:
 
 ```text
-obsidian skill query aliases ok: 28 aliases
-obsidian skill app query roundtrip ok: 28 fixtures
-skill search fixtures ok: 35 fixtures
+obsidian skill query aliases ok: 30 aliases
+obsidian skill app query roundtrip ok: 30 fixtures
+skill search fixtures ok: 37 fixtures
 obsidian source claim routing fixtures ok: 20 fixtures
 obsidian skill app load smoke report ok: 7 stages
+skill search index ok: 99 entries
+obsidian skill links ok: 930 links
+obsidian skill knowledge base ok: 124 files
+```
+
+Installed-skill no-edit checks currently print nothing:
+
+```bash
+find /Users/yu/.codex/skills -maxdepth 2 -name SKILL.md -mtime -1 -print
+find skill-upgrades -path '*/SKILL.md' -mtime -1 -print
 ```
 
 The next increment adds:
 
 ```text
-ZH-INSTALLED-SKILL-PATCH-READINESS
-RT-ZH-INSTALLED-SKILL-PATCH-READINESS
-zh-installed-skill-patch-readiness
+ZH-SKILL-INVOKE-USAGE
+RT-ZH-SKILL-INVOKE-USAGE
+zh-skill-invoke-usage
 ```
 
-After this plan executes, expected minimums are:
+Expected post-implementation minimums:
 
 ```text
-chinese_alias_count >= 29
-chinese_roundtrip_fixture_count >= 29
+chinese_alias_count >= 31
+chinese_roundtrip_fixture_count >= 31
 chinese_source_claim_routing_fixture_count >= 20
-chinese_search_fixture_count >= 25
-skill query aliases ok: 29 aliases
-skill app query roundtrip fixtures ok: 29 fixtures
-skill search fixtures ok: 36 fixtures
-source claim routing fixtures ok: 20 fixtures
+chinese_search_fixture_count >= 27
+skill query aliases ok: 31 aliases
+skill app query roundtrip fixtures ok: 31 fixtures
+skill search fixtures ok: 38 fixtures
+skill search index ok: 100 entries
 runtime_router_enabled = false
 skill_patch_allowed = False
 installed skill SKILL.md files untouched
 skill-upgrades/*/SKILL.md untouched
 ```
-
-This route is not a new source-claim route. It answers Chinese readiness/preflight questions such as "现在能不能 patch 安装态 skill，还差哪些外部输入？" by routing to current gate evidence and action packs.
 
 ## Boundary
 
@@ -58,35 +82,40 @@ This route is not a new source-claim route. It answers Chinese readiness/preflig
 - Do not enable runtime routing.
 - Do not mark the overall Obsidian Skill KB goal complete.
 - Do not claim installed-skill optimization is complete while `skill_patch_allowed = False`.
-- Do not infer readiness from source-refresh evidence alone.
-- Do not add a source-claim fixture unless the implementation starts making an external source/currentness claim.
+- Do not add a source-claim fixture for this route; this is an invocation/usage route, not an external source-currentness claim.
+- Do not make `50_Operations/skill-app-load-smoke-report.json` searchable. That creates a drift loop because smoke output changes after the search index is generated.
 
 ## File Structure
 
-- `scripts/validate_obsidian_skill_query_aliases.py`: required Chinese alias IDs and minimum alias count.
+- `scripts/validate_obsidian_skill_query_aliases.py`: required alias ID and minimum alias count.
 - `scripts/generate_obsidian_skill_query_aliases.py`: generated alias registry and Chinese alias guide source.
-- `docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json`: generated Chinese alias registry.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json`: generated alias registry.
 - `docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md`: generated Chinese alias guide.
-- `scripts/validate_obsidian_skill_app_query_roundtrip.py`: required Chinese app roundtrip IDs and minimum fixture count.
-- `scripts/generate_obsidian_skill_app_query_roundtrip.py`: generated roundtrip registry and Chinese roundtrip guide source.
+- `scripts/validate_obsidian_skill_app_query_roundtrip.py`: required roundtrip ID and minimum roundtrip count.
+- `scripts/generate_obsidian_skill_app_query_roundtrip.py`: generated app roundtrip registry and Chinese roundtrip guide source.
 - `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json`: generated app roundtrip registry.
 - `docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md`: generated Chinese app roundtrip guide.
-- `scripts/validate_obsidian_skill_search_fixtures.py`: mixed Chinese/English retrieval fixture requirements.
+- `scripts/validate_obsidian_skill_search_fixtures.py`: required mixed Chinese/English usage search fixture.
 - `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`: checked-in search fixture registry.
 - `scripts/validate_obsidian_skill_app_load_smoke_report.py`: app-load Chinese readiness minimums.
-- `scripts/generate_obsidian_skill_app_load_smoke_report.py`: generated app-load smoke report.
-- `scripts/obsidian_skill_knowledge_base_config.py`: required string guards, required files, and search helpers.
+- `scripts/obsidian_skill_knowledge_base_config.py`: searchable JSON allowlist and required string guards.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json`: generated search index; expected to gain `skill-invocation-packets.json`.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json`: generated smoke report.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json`: generated sync snapshot.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json`: generated release bundle.
+- `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-import-manifest.json`: generated app import manifest.
 
-## Task 1: Confirm Baseline And Gate Evidence
+## Task 1: Confirm Baseline And Invocation Evidence
 
 **Files:**
 - Read: `docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md`
-- Read: `docs/obsidian-skill-knowledge-base/50_Operations/skill-readiness-audit.json`
-- Read: `docs/obsidian-skill-knowledge-base/50_Operations/skill-gate-closure-board.json`
-- Read: `docs/obsidian-skill-knowledge-base/50_Operations/skill-goal-objective-audit.json`
+- Read: `docs/obsidian-skill-knowledge-base/70_Guides/skill-operator-guide.zh.md`
+- Read: `docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md`
+- Read: `docs/obsidian-skill-knowledge-base/50_Operations/skill-invocation-packets.json`
+- Read: `docs/obsidian-skill-knowledge-base/30_Production_Frameworks/skill-routing-playbook.md`
 - Verify: Chinese route validators listed below
 
-- [ ] **Step 1: Confirm the approved spec**
+- [ ] **Step 1: Confirm the approved spec status**
 
 Run:
 
@@ -102,15 +131,15 @@ Expected:
 209:## Acceptance Criteria
 ```
 
-- [ ] **Step 2: Confirm current gate state**
+- [ ] **Step 2: Confirm invocation evidence exists**
 
 Run:
 
 ```bash
-rg -n "kb_layer_ready_installed_patch_blocked|in_progress_kb_ready_patch_blocked|skill_patch_allowed|remaining_external_input_count|REG-010|REG-011|REG-012|REG-001|REG-009" docs/obsidian-skill-knowledge-base/50_Operations/skill-readiness-audit.json docs/obsidian-skill-knowledge-base/50_Operations/skill-gate-closure-board.json docs/obsidian-skill-knowledge-base/50_Operations/skill-goal-objective-audit.json
+rg -n "skill-invocation-packets|Invocation packets|runtime_router_enabled|skill_patch_allowed|dc-master|cinematic-director|cinematic-deoil|yu-seedance-director" docs/obsidian-skill-knowledge-base/70_Guides/skill-operator-guide.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md docs/obsidian-skill-knowledge-base/50_Operations/skill-invocation-packets.json docs/obsidian-skill-knowledge-base/30_Production_Frameworks/skill-routing-playbook.md
 ```
 
-Expected: output includes the blocked readiness status, five remaining external inputs, and all five REG blockers.
+Expected: output includes `skill-invocation-packets`, all four skill names, `runtime_router_enabled`, and `skill_patch_allowed`.
 
 - [ ] **Step 3: Run current baseline validators**
 
@@ -122,16 +151,22 @@ python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
 python3 scripts/validate_obsidian_skill_search_fixtures.py
 python3 scripts/validate_obsidian_source_claim_routing_fixtures.py
 python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
+python3 scripts/generate_obsidian_skill_search_index.py --check
+python3 scripts/validate_obsidian_skill_links.py
+python3 scripts/validate_obsidian_skill_knowledge_base.py
 ```
 
 Expected:
 
 ```text
-obsidian skill query aliases ok: 28 aliases
-obsidian skill app query roundtrip ok: 28 fixtures
-skill search fixtures ok: 35 fixtures
+obsidian skill query aliases ok: 30 aliases
+obsidian skill app query roundtrip ok: 30 fixtures
+skill search fixtures ok: 37 fixtures
 obsidian source claim routing fixtures ok: 20 fixtures
 obsidian skill app load smoke report ok: 7 stages
+skill search index ok: 99 entries
+obsidian skill links ok: 930 links
+obsidian skill knowledge base ok: 124 files
 ```
 
 - [ ] **Step 4: Confirm installed skills are untouched before edits**
@@ -145,7 +180,7 @@ find skill-upgrades -path '*/SKILL.md' -mtime -1 -print
 
 Expected: both commands print nothing.
 
-## Task 2: Write RED Expectations For Installed-Skill Patch Readiness
+## Task 2: Write RED Expectations For Skill Invocation Usage
 
 **Files:**
 - Modify: `scripts/validate_obsidian_skill_query_aliases.py`
@@ -158,89 +193,123 @@ Expected: both commands print nothing.
 In `scripts/validate_obsidian_skill_query_aliases.py`, add this ID to `REQUIRED_ALIAS_IDS`:
 
 ```python
-    "ZH-INSTALLED-SKILL-PATCH-READINESS",
+    "ZH-SKILL-INVOKE-USAGE",
 ```
 
 Change the minimum check to:
 
 ```python
-    if len(entries) < 29:
-        failures.append(f"expected at least 29 Chinese aliases; got {len(entries)}")
+    if len(entries) < 31:
+        failures.append(f"expected at least 31 Chinese aliases; got {len(entries)}")
 ```
 
-- [ ] **Step 2: Add the required roundtrip ID and raise the roundtrip minimum**
-
-In `scripts/validate_obsidian_skill_app_query_roundtrip.py`, add this ID to `REQUIRED_ROUNDTRIP_IDS`:
-
-```python
-    "RT-ZH-INSTALLED-SKILL-PATCH-READINESS",
-```
-
-Change the minimum check to:
-
-```python
-    if len(entries) < 29:
-        failures.append(f"expected at least 29 Chinese roundtrip fixtures; got {len(entries)}")
-```
-
-- [ ] **Step 3: Add the required search fixture ID**
-
-In `scripts/validate_obsidian_skill_search_fixtures.py`, add:
-
-```python
-REQUIRED_INSTALLED_SKILL_READINESS_FIXTURE_IDS = {
-    "zh-installed-skill-patch-readiness",
-}
-```
-
-Add a failure loop:
-
-```python
-    for fixture_id in sorted(REQUIRED_INSTALLED_SKILL_READINESS_FIXTURE_IDS - fixture_ids):
-        failures.append(f"missing installed skill readiness search fixture: {fixture_id}")
-```
-
-- [ ] **Step 4: Raise app smoke Chinese readiness minimums**
-
-In `scripts/validate_obsidian_skill_app_load_smoke_report.py`, set:
-
-```python
-    minimum_counts = {
-        "chinese_alias_count": 29,
-        "chinese_roundtrip_fixture_count": 29,
-        "chinese_source_claim_routing_fixture_count": 20,
-        "chinese_search_fixture_count": 25,
-        "zh_guide_count": 22,
-    }
-```
-
-- [ ] **Step 5: Run RED**
+- [ ] **Step 2: Run the alias RED check**
 
 Run:
 
 ```bash
 python3 scripts/validate_obsidian_skill_query_aliases.py
+```
+
+Expected failure:
+
+```text
+missing required alias ids: ZH-SKILL-INVOKE-USAGE
+expected at least 31 Chinese aliases; got 30
+```
+
+- [ ] **Step 3: Add the required roundtrip ID and raise the roundtrip minimum**
+
+In `scripts/validate_obsidian_skill_app_query_roundtrip.py`, add this ID to `REQUIRED_ROUNDTRIP_IDS`:
+
+```python
+    "RT-ZH-SKILL-INVOKE-USAGE",
+```
+
+Change the minimum check to:
+
+```python
+    if len(entries) < 31:
+        failures.append(f"expected at least 31 Chinese roundtrip fixtures; got {len(entries)}")
+```
+
+- [ ] **Step 4: Run the roundtrip RED check**
+
+Run:
+
+```bash
 python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
+```
+
+Expected failure:
+
+```text
+missing Chinese roundtrip fixture: RT-ZH-SKILL-INVOKE-USAGE
+expected at least 31 Chinese roundtrip fixtures; got 30
+```
+
+- [ ] **Step 5: Add the required search fixture ID**
+
+In `scripts/validate_obsidian_skill_search_fixtures.py`, add this set near the other route-specific required fixture sets:
+
+```python
+REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS = {
+    "zh-skill-invoke-usage",
+}
+```
+
+Add this failure loop after the Chinese environment support-status loop:
+
+```python
+    for fixture_id in sorted(REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing skill invocation usage search fixture: {fixture_id}")
+```
+
+- [ ] **Step 6: Run the search fixture RED check**
+
+Run:
+
+```bash
 python3 scripts/validate_obsidian_skill_search_fixtures.py
+```
+
+Expected failure:
+
+```text
+missing skill invocation usage search fixture: zh-skill-invoke-usage
+```
+
+- [ ] **Step 7: Raise app smoke Chinese readiness minimums**
+
+In `scripts/validate_obsidian_skill_app_load_smoke_report.py`, set:
+
+```python
+    minimum_counts = {
+        "chinese_alias_count": 31,
+        "chinese_roundtrip_fixture_count": 31,
+        "chinese_source_claim_routing_fixture_count": 20,
+        "chinese_search_fixture_count": 27,
+        "zh_guide_count": 22,
+    }
+```
+
+- [ ] **Step 8: Run the smoke RED check**
+
+Run:
+
+```bash
 python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 ```
 
-Expected before implementation:
+Expected failure:
 
 ```text
-missing required alias ids: ZH-INSTALLED-SKILL-PATCH-READINESS
-expected at least 29 Chinese aliases; got 28
-missing Chinese roundtrip fixture: RT-ZH-INSTALLED-SKILL-PATCH-READINESS
-expected at least 29 Chinese roundtrip fixtures; got 28
-missing installed skill readiness search fixture: zh-installed-skill-patch-readiness
-chinese_alias_count must be at least 29; got 28
-chinese_roundtrip_fixture_count must be at least 29; got 28
-chinese_search_fixture_count must be at least 25; got 24
+chinese_alias_count must be at least 31; got 30
+chinese_roundtrip_fixture_count must be at least 31; got 30
+chinese_search_fixture_count must be at least 27; got 26
 ```
 
-The exact wording may differ by validator, but the failures must be caused by the new route being absent.
-
-## Task 3: Implement Alias, Roundtrip, Search, And Required Guards
+## Task 3: Implement Alias, Roundtrip, Search Fixture, And Searchable Evidence
 
 **Files:**
 - Modify: `scripts/generate_obsidian_skill_query_aliases.py`
@@ -257,25 +326,25 @@ The exact wording may differ by validator, but the failures must be caused by th
 
 - [ ] **Step 1: Add the Chinese alias entry**
 
-In `scripts/generate_obsidian_skill_query_aliases.py`, add:
+In `scripts/generate_obsidian_skill_query_aliases.py`, add this object to `ALIASES` after `ZH-CHINESE-ENVIRONMENT-SUPPORT-STATUS`:
 
 ```python
 {
-    "id": "ZH-INSTALLED-SKILL-PATCH-READINESS",
+    "id": "ZH-SKILL-INVOKE-USAGE",
     "language": "zh",
     "aliases_zh": [
-        "现在能不能 patch 安装态 skill",
-        "已安装 skill 可以改了吗",
-        "还差哪些外部输入才能优化四个 skill",
-        "skill_patch_allowed 现在是不是可以打开",
-        "现在能不能 patch 安装态 skill，还差哪些外部输入？",
+        "这些 skill 怎么调用",
+        "中文任务应该喊哪个 skill",
+        "dc-master cinematic-director cinematic-deoil yu-seedance-director 怎么分工",
+        "用中文怎么触发对应 skill",
+        "$dc-master $cinematic-director $cinematic-deoil $yu-seedance-director 分别什么时候用？",
     ],
     "aliases_en": [
-        "installed skill patch readiness",
-        "skill patch preflight",
-        "remaining external inputs before installed skill write",
+        "skill invocation usage",
+        "which skill to call",
+        "Chinese skill routing usage",
     ],
-    "canonical_query": "installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit post-gate patch plan REG-010 REG-011 REG-012 REG-001 REG-009 remaining_external_input_count skill_patch_allowed False runtime_router_enabled false no installed skill write",
+    "canonical_query": "skill invocation usage Chinese operator guide which skill to call dc-master cinematic-director cinematic-deoil yu-seedance-director dc-master-skill-object cinematic-director-skill-object cinematic-deoil-skill-object yu-seedance-director-skill-object Skill Invocation Packets skill-query-aliases skill-routing-playbook runtime_router_enabled false skill_patch_allowed False retrieval packet not installed runtime route",
     "invocation_packet_id": "goal-objective-audit-gate",
     "expected_skill_object_ids": [
         "dc-master-skill-object",
@@ -285,71 +354,102 @@ In `scripts/generate_obsidian_skill_query_aliases.py`, add:
     ],
     "skill_object_top_n": 4,
     "expected_search_paths": [
-        "50_Operations/skill-readiness-audit.json",
-        "50_Operations/skill-gate-closure-board.json",
-        "70_Guides/skill-gate-closure-board.zh.md",
-        "50_Operations/skill-goal-objective-audit.json",
-        "70_Guides/skill-goal-objective-audit.zh.md",
-        "50_Operations/skill-post-gate-patch-plan.json",
-        "70_Guides/skill-post-gate-patch-plan.zh.md",
+        "70_Guides/skill-operator-guide.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "50_Operations/skill-invocation-packets.json",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "10_Skills/dc-master-skill-object.md",
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/yu-seedance-director-skill-object.md",
     ],
-    "search_top_n": 18,
+    "search_top_n": 28,
 },
 ```
 
-- [ ] **Step 2: Add the app roundtrip fixture**
+- [ ] **Step 2: Add the app roundtrip binding**
 
-In `scripts/generate_obsidian_skill_app_query_roundtrip.py`, add:
+In `scripts/generate_obsidian_skill_app_query_roundtrip.py`, add this binding to `ROUNDTRIP_BINDINGS`:
 
 ```python
-"ZH-INSTALLED-SKILL-PATCH-READINESS": {
-    "id": "RT-ZH-INSTALLED-SKILL-PATCH-READINESS",
-    "sample_query_zh": "现在能不能 patch 安装态 skill，还差哪些外部输入？",
+"ZH-SKILL-INVOKE-USAGE": {
+    "id": "RT-ZH-SKILL-INVOKE-USAGE",
+    "sample_query_zh": "$dc-master $cinematic-director $cinematic-deoil $yu-seedance-director 分别什么时候用？",
     "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
     "expected_example_ids": ["EX-SEE-BAD-001"],
-    "roundtrip_intent": "Chinese installed-skill patch readiness question resolves to current readiness, gate closure, goal audit, and post-gate patch plan evidence without authorizing installed skill writes.",
+    "roundtrip_intent": "Chinese skill invocation usage question resolves to operator guide, alias registry, invocation packets, skill object notes, and routing playbook evidence without enabling runtime router or installed skill patching.",
     "requires_source_refresh": False,
 },
 ```
 
-- [ ] **Step 3: Add the mixed Chinese/English search fixture**
+- [ ] **Step 3: Make invocation packets searchable**
 
-In `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`, add:
+In `scripts/obsidian_skill_knowledge_base_config.py`, add this path to `SEARCHABLE_JSON_FILES`:
+
+```python
+    "50_Operations/skill-invocation-packets.json",
+```
+
+Keep `50_Operations/skill-app-load-smoke-report.json` out of `SEARCHABLE_JSON_FILES`.
+
+- [ ] **Step 4: Add the mixed Chinese/English search fixture**
+
+In `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`, add this fixture after `zh-chinese-environment-support-status`:
 
 ```json
 {
-  "id": "zh-installed-skill-patch-readiness",
-  "query": "现在能不能 patch 安装态 skill 还差哪些外部输入 installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit REG-010 REG-011 REG-012 REG-001 REG-009 skill_patch_allowed False runtime_router_enabled false",
+  "id": "zh-skill-invoke-usage",
+  "query": "这些 skill 怎么调用 中文任务 应该喊哪个 skill dc-master cinematic-director cinematic-deoil yu-seedance-director skill invocation packets operator guide skill-query-aliases skill routing playbook skill_patch_allowed False runtime_router_enabled false",
   "expected_paths": [
-    "50_Operations/skill-readiness-audit.json",
-    "50_Operations/skill-gate-closure-board.json",
-    "70_Guides/skill-gate-closure-board.zh.md",
-    "50_Operations/skill-goal-objective-audit.json",
-    "70_Guides/skill-goal-objective-audit.zh.md"
+    "70_Guides/skill-operator-guide.zh.md",
+    "70_Guides/skill-query-aliases.zh.md",
+    "50_Operations/skill-invocation-packets.json",
+    "30_Production_Frameworks/skill-routing-playbook.md"
   ],
-  "top_n": 18
+  "top_n": 28
 }
 ```
 
-- [ ] **Step 4: Add required-string guards**
+- [ ] **Step 5: Add required string guards**
 
-In `scripts/obsidian_skill_knowledge_base_config.py`, add these strings under the matching required-string sections:
+In `scripts/obsidian_skill_knowledge_base_config.py`, update the required strings.
+
+For `50_Operations/skill-search-fixtures.json`, add:
 
 ```python
-"ZH-INSTALLED-SKILL-PATCH-READINESS"
-"RT-ZH-INSTALLED-SKILL-PATCH-READINESS"
-"zh-installed-skill-patch-readiness"
-"skill-readiness-audit.json"
-"skill-gate-closure-board.json"
-"skill-goal-objective-audit.json"
-"skill_patch_allowed = False"
+        "zh-skill-invoke-usage",
 ```
 
-- [ ] **Step 5: Regenerate derived artifacts**
+For `50_Operations/skill-query-aliases.json`, add:
+
+```python
+        "ZH-SKILL-INVOKE-USAGE",
+```
+
+For `50_Operations/skill-app-query-roundtrip-fixtures.json`, add:
+
+```python
+        "RT-ZH-SKILL-INVOKE-USAGE",
+```
+
+For `70_Guides/skill-query-aliases.zh.md`, add:
+
+```python
+        "ZH-SKILL-INVOKE-USAGE",
+```
+
+For `70_Guides/skill-app-query-roundtrip.zh.md`, add:
+
+```python
+        "RT-ZH-SKILL-INVOKE-USAGE",
+```
+
+- [ ] **Step 6: Regenerate derived artifacts**
 
 Run:
 
 ```bash
+python3 scripts/generate_obsidian_skill_invocation_packets.py --write
 python3 scripts/generate_obsidian_skill_query_aliases.py --write
 python3 scripts/generate_obsidian_skill_app_query_roundtrip.py --write
 python3 scripts/generate_obsidian_skill_search_index.py --write
@@ -361,17 +461,38 @@ python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --write
 python3 scripts/generate_obsidian_skill_sync_snapshot.py --write
 ```
 
-If any smoke/report-producing generator runs after the sync snapshot, rerun:
+Expected:
+
+```text
+generated obsidian skill invocation packets: docs/obsidian-skill-knowledge-base/50_Operations/skill-invocation-packets.json
+generated obsidian skill query aliases: docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json
+generated obsidian skill app query roundtrip fixtures: docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json
+generated obsidian skill search index: docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json
+generated obsidian skill manifest: docs/obsidian-skill-knowledge-base/50_Operations/skill-knowledge-manifest.json
+generated obsidian skill link report: docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json
+generated obsidian skill release bundle: docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json
+generated obsidian skill app import manifest: docs/obsidian-skill-knowledge-base/50_Operations/skill-app-import-manifest.json
+generated obsidian skill app load smoke report: docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json
+generated obsidian skill sync snapshot: docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json
+```
+
+If a report-producing generator runs after the sync snapshot, rerun:
 
 ```bash
 python3 scripts/generate_obsidian_skill_sync_snapshot.py --write
 ```
 
+Expected:
+
+```text
+generated obsidian skill sync snapshot: docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json
+```
+
 ## Task 4: Verify GREEN And Drift-Free Artifacts
 
 **Files:**
-- Verify: all files modified in Tasks 2 and 3
 - Verify: generated Obsidian KB JSON and guide artifacts
+- Verify: validator and generator scripts touched by the route
 
 - [ ] **Step 1: Run targeted Chinese validators**
 
@@ -388,30 +509,44 @@ python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 Expected:
 
 ```text
-obsidian skill query aliases ok: 29 aliases
-obsidian skill app query roundtrip ok: 29 fixtures
-skill search fixtures ok: 36 fixtures
+obsidian skill query aliases ok: 31 aliases
+obsidian skill app query roundtrip ok: 31 fixtures
+skill search fixtures ok: 38 fixtures
 obsidian source claim routing fixtures ok: 20 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
-- [ ] **Step 2: Run generator drift checks**
+- [ ] **Step 2: Run generated-artifact checks**
 
 Run:
 
 ```bash
+python3 scripts/generate_obsidian_skill_invocation_packets.py --check
 python3 scripts/generate_obsidian_skill_query_aliases.py --check
 python3 scripts/generate_obsidian_skill_app_query_roundtrip.py --check
-python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check
 python3 scripts/generate_obsidian_skill_search_index.py --check
 python3 scripts/generate_obsidian_skill_manifest.py --check
 python3 scripts/generate_obsidian_skill_link_report.py --check
 python3 scripts/generate_obsidian_skill_release_bundle.py --check
 python3 scripts/generate_obsidian_skill_app_import_manifest.py --check
+python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check
 python3 scripts/generate_obsidian_skill_sync_snapshot.py --check
 ```
 
-Expected: every generator reports no drift.
+Expected:
+
+```text
+skill invocation packets ok: 8 packets
+obsidian skill query aliases ok: 31 aliases
+obsidian skill app query roundtrip ok: 31 fixtures
+skill search index ok: 100 entries
+skill knowledge manifest ok: 124 entries
+skill link report ok: 930/930 links
+skill release bundle ok: 8 sections
+skill app import manifest ok: 7 stages
+skill app load smoke report ok: 7 stages
+skill sync snapshot ok: 123 files
+```
 
 - [ ] **Step 3: Run full KB validation**
 
@@ -428,14 +563,14 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill links ok
-obsidian skill sync snapshot ok
+obsidian skill links ok: 930 links
+obsidian skill sync snapshot ok: 123 files
 obsidian skill app import manifest ok: 7 stages
-obsidian skill release bundle ok
-obsidian skill knowledge base ok
+obsidian skill release bundle ok: 8 sections
+obsidian skill knowledge base ok: 124 files
 ```
 
-- [ ] **Step 4: Compile changed Python scripts**
+- [ ] **Step 4: Compile touched scripts**
 
 Run:
 
@@ -443,21 +578,30 @@ Run:
 PYTHONPYCACHEPREFIX=/private/tmp/codex-pycache python3 -m py_compile scripts/validate_obsidian_skill_query_aliases.py scripts/generate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_search_fixtures.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/obsidian_skill_knowledge_base_config.py
 ```
 
-Expected: no output and exit code `0`.
+Expected: command exits 0 and prints nothing.
 
-- [ ] **Step 5: Confirm closed-gate and no installed-skill edits**
+- [ ] **Step 5: Confirm closed-gate strings stayed visible**
 
 Run:
 
 ```bash
-rg -n "skill_patch_allowed = False|runtime_router_enabled = false|REG-010|REG-011|REG-012|REG-001|REG-009" docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md
+rg -n "ZH-SKILL-INVOKE-USAGE|RT-ZH-SKILL-INVOKE-USAGE|zh-skill-invoke-usage|skill_patch_allowed = False|runtime_router_enabled = false" docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md
+```
+
+Expected: output includes the new alias ID, roundtrip ID, fixture ID, and both closed-gate strings.
+
+- [ ] **Step 6: Confirm installed skills and skill-upgrades are untouched**
+
+Run:
+
+```bash
 find /Users/yu/.codex/skills -maxdepth 2 -name SKILL.md -mtime -1 -print
 find skill-upgrades -path '*/SKILL.md' -mtime -1 -print
 ```
 
-Expected: gate markers are found, and both `find` commands print nothing.
+Expected: both commands print nothing.
 
-- [ ] **Step 6: Run scoped whitespace check**
+- [ ] **Step 7: Check scoped diff hygiene**
 
 Run:
 
@@ -465,15 +609,15 @@ Run:
 git diff --check -- docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
 ```
 
-Expected: no output.
+Expected: command exits 0 and prints nothing.
 
 ## Task 5: Commit The Scoped Plan And Route
 
 **Files:**
-- Stage only scoped files changed by this plan.
-- Do not stage unrelated dirty files already present in the repository.
+- Stage only files touched by this route
+- Commit with a route-specific message
 
-- [ ] **Step 1: Inspect scoped status**
+- [ ] **Step 1: Inspect the scoped status**
 
 Run:
 
@@ -481,9 +625,9 @@ Run:
 git status --short -- docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
 ```
 
-Expected: only scoped files from the command appear.
+Expected: output includes only the plan, route scripts, and generated route artifacts listed above.
 
-- [ ] **Step 2: Stage scoped files**
+- [ ] **Step 2: Stage the route files**
 
 Run:
 
@@ -491,32 +635,26 @@ Run:
 git add docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
 ```
 
-Expected: command exits `0`.
+Expected: command exits 0 and prints nothing.
 
 - [ ] **Step 3: Commit**
 
 Run:
 
 ```bash
-git commit -m "Add installed skill readiness Chinese routing"
+git commit -m "Add skill invocation usage Chinese routing"
 ```
 
-Expected: commit succeeds with only scoped files.
+Expected:
 
-## Self-Review Against Spec
+```text
+[codex/skill <hash>] Add skill invocation usage Chinese routing
+```
 
-- Chinese alias expansion: adds `ZH-INSTALLED-SKILL-PATCH-READINESS` and raises required alias coverage from 28 to 29.
-- Chinese roundtrip fixtures: adds `RT-ZH-INSTALLED-SKILL-PATCH-READINESS` and raises app roundtrip coverage from 28 to 29.
-- Chinese search fixtures: adds `zh-installed-skill-patch-readiness` and validates readiness/preflight retrieval.
-- Source claim routing in Chinese: intentionally unchanged at 20 because this route is a gate-readiness route, not an external source-currentness claim.
-- Smoke and audit counts: app smoke minimums are raised for alias, roundtrip, and search readiness.
-- Out-of-scope boundaries: keeps `runtime_router_enabled = false`, `skill_patch_allowed = False`, no installed skill edits, no skill-upgrades edits, and no overall completion claim.
+## Self-Review
 
-## Execution Handoff
-
-Plan complete and saved to `docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md`.
-
-Execution options:
-
-1. **Inline execution:** Use `superpowers:executing-plans` in this session, task by task, with RED/GREEN/verification checkpoints.
-2. **Subagent-driven execution:** Use only after explicit authorization; do not dispatch independent REG agents unless the user separately authorizes those missing-output workflows.
+- Spec coverage: this plan covers Chinese alias expansion, Chinese roundtrip fixtures, Chinese search fixtures, app smoke counts, guide linkage through generated guides, closed-gate evidence, and installed-skill no-edit checks.
+- Source-claim routing: intentionally unchanged at 20 because this route answers invocation usage, not source/currentness/rights claims.
+- Search architecture: `skill-invocation-packets.json` is added to searchable JSON so usage questions can retrieve the actual packet contract instead of relying only on guide text.
+- Gate boundary: `runtime_router_enabled = false` and `skill_patch_allowed = False` remain required in validators, fixtures, generated guides, and smoke checks.
+- Drift guard: sync snapshot is generated after smoke/report artifacts, and `skill-app-load-smoke-report.json` is not added to searchable JSON.
