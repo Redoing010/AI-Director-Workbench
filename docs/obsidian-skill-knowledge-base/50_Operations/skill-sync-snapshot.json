@@ -599,13 +599,13 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 556108,
-      "sha256": "e192cb120723301390c836fe05c358a760a9824937208d7c59a12336000e9f26"
+      "size_bytes": 564178,
+      "sha256": "72e150782632f5a3728a008e3b8428c1b7c5406ba7ace7fe3020883089edc268"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
-      "size_bytes": 9308,
-      "sha256": "aa30d48415ddf8543c52b281dd80e461608f442194a31e059778b17cb183b4fd"
+      "size_bytes": 9698,
+      "sha256": "ee5eabee1ba4ae3fdba2d22dec6b7db17e32d164e06870daa1f35eba73f371da"
     },
     {
       "path": "50_Operations/skill-link-report.json",
@@ -620,7 +620,7 @@
     {
       "path": "50_Operations/skill-app-load-smoke-report.json",
       "size_bytes": 6577,
-      "sha256": "617c274274b800904fffd0cb35ad9d95c4477564e014f941f9e0e39dd6120814"
+      "sha256": "5a2d8cbcb02d27404e5bfef4d05ee23a592446da577477ab53bd1eeaadfb167a"
     }
   ]
 }

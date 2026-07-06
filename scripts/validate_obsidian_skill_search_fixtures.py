@@ -47,6 +47,10 @@ REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS = {
     "zh-source-to-skill-traceability",
 }
 
+REQUIRED_GOAL_AUDIT_FIXTURE_IDS = {
+    "zh-goal-objective-audit-completion-blocked",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -68,6 +72,8 @@ def main() -> int:
         failures.append(f"missing source coverage search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing source traceability search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_GOAL_AUDIT_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing goal objective audit search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

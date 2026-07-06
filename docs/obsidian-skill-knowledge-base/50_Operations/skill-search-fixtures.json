@@ -70,7 +70,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "20_Source_Registry/performance-acting-core.md"
       ],
-      "top_n": 10
+      "top_n": 11
     },
     {
       "id": "craft-term-rights-reference-boundary",
@@ -175,6 +175,15 @@
         "50_Operations/source-to-skill-traceability.json"
       ],
       "top_n": 6
+    },
+    {
+      "id": "zh-goal-objective-audit-completion-blocked",
+      "query": "为什么不能宣布总目标完成 目标审计 OBJ-008 completion_claim_allowed skill-goal-objective-audit.json REG-010 REG-011 REG-012",
+      "expected_paths": [
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "50_Operations/skill-goal-objective-audit.json"
+      ],
+      "top_n": 8
     },
     {
       "id": "zh-independent-evidence-gate-reg011",
