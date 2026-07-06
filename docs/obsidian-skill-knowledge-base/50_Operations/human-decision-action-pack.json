@@ -42,16 +42,16 @@
       "path": "app-interface/exports/director-goal-human-decision-console.current.json",
       "exists": true,
       "declared_sha256": "",
-      "actual_sha256": "8dc9dc1ccbc1a59cae66eac9486ee1c3ef126b48f3d337885559609db8ac542a",
+      "actual_sha256": "2f65f224228edbf3811413da6e21195a09326b9ba48a998bcef801ef37538c0e",
       "sha256_matches": null
     },
     {
       "role": "director_goal_evidence_decision_pack",
       "path": "app-interface/exports/director-goal-evidence-decision-pack.current.json",
       "exists": true,
-      "declared_sha256": "79d454542f319da9a26ee70907a3a234ecb6641b9e84a0dedbf31d7d2c4598fe",
+      "declared_sha256": "f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760",
       "actual_sha256": "f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760",
-      "sha256_matches": false
+      "sha256_matches": true
     },
     {
       "role": "director_goal_review_decision_ledger",

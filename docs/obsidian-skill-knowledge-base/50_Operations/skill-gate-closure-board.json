@@ -60,7 +60,7 @@
       ],
       "source_artifact_integrity_count": 8,
       "declared_source_sha256_count": 4,
-      "all_declared_source_sha256_match": false,
+      "all_declared_source_sha256_match": true,
       "authorization_gate_present": true,
       "authorization_status": "pending_human_apply_authorization",
       "authorization_ready_for_live_preview": false

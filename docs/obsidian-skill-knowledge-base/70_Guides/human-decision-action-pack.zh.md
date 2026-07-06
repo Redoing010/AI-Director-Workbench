@@ -28,8 +28,8 @@ status: human_decision_action_pack_v1
 
 | role | path | actual_sha256 | sha256_matches |
 | --- | --- | --- | --- |
-| `human_decision_console_json` | `app-interface/exports/director-goal-human-decision-console.current.json` | `8dc9dc1ccbc1a59cae66eac9486ee1c3ef126b48f3d337885559609db8ac542a` | `None` |
-| `director_goal_evidence_decision_pack` | `app-interface/exports/director-goal-evidence-decision-pack.current.json` | `f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760` | `False` |
+| `human_decision_console_json` | `app-interface/exports/director-goal-human-decision-console.current.json` | `2f65f224228edbf3811413da6e21195a09326b9ba48a998bcef801ef37538c0e` | `None` |
+| `director_goal_evidence_decision_pack` | `app-interface/exports/director-goal-evidence-decision-pack.current.json` | `f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760` | `True` |
 | `director_goal_review_decision_ledger` | `app-interface/exports/director-goal-review-decision-ledger.current.json` | `5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea` | `True` |
 | `current_human_preview_request` | `app-interface/exports/director-goal-evidence-decision-request.current.json` | `3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802` | `True` |
 | `current_human_preview` | `app-interface/exports/director-goal-evidence-decision-preview.current.json` | `c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3` | `True` |

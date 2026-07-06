@@ -314,8 +314,8 @@
     },
     {
       "path": "70_Guides/human-decision-action-pack.zh.md",
-      "size_bytes": 6293,
-      "sha256": "26b0c63aa56c106a63340fe0d816689219af3c14617e7d4a370082780ffb7c88"
+      "size_bytes": 6292,
+      "sha256": "83b166167c8b18d31e8b2845b68c3235ce180c8e771da525c9618b89929a7294"
     },
     {
       "path": "70_Guides/skill-gate-closure-board.zh.md",
@@ -469,18 +469,18 @@
     },
     {
       "path": "50_Operations/human-decision-action-pack.json",
-      "size_bytes": 14750,
-      "sha256": "88cde2bb50d3443f33a6ded3fef752effcaf748a3385c1e3ff6671ad75060215"
+      "size_bytes": 14749,
+      "sha256": "b04b5e84407c5ea5df844fed3b5ad3b8733819cabafe96d7205fb0dbaacfaf2e"
     },
     {
       "path": "50_Operations/skill-gate-closure-board.json",
-      "size_bytes": 13887,
-      "sha256": "82123aed5515c652204197fd837e48a86e43da3e4dff7df07a4aa258f5b1c275"
+      "size_bytes": 13886,
+      "sha256": "4fae427854f5096ef033d6cf04cfb7c89a9cca6c4d395ae37a4e13a57aa14b33"
     },
     {
       "path": "50_Operations/skill-gate-execution-handoff.json",
-      "size_bytes": 15029,
-      "sha256": "8b3d20e7321e98e8d7667a5c23f4219fa1612746a5c340ca06d2863d26e6864a"
+      "size_bytes": 15028,
+      "sha256": "1e3ee2bd38df483dee08b63d21edd021a598184b422ceebc3f33709749e0976e"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 527298,
-      "sha256": "b22f3336076acb56ca1615394039989ab0d72ce04d2738a689a1b71cde06433e"
+      "size_bytes": 527222,
+      "sha256": "00aaec2a81f78df817abdbc331e5d297690c8a928db021401338d71950c1b138"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
