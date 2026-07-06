@@ -103,6 +103,7 @@ Therefore this knowledge base is a safe evidence and planning layer, not a runti
 - [[70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账]]
 - [[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
 - [[70_Guides/craft-term-registry.zh|电影/表演术语注册表]]
+- [[70_Guides/performance-translation-gate.zh|表演翻译门禁]]
 - [[70_Guides/source-claim-registry.zh|资料声明注册表]]
 - [[70_Guides/source-claim-routing.zh|资料声明路由]]
 
@@ -117,6 +118,7 @@ Therefore this knowledge base is a safe evidence and planning layer, not a runti
 - [[50_Operations/source-refresh-handoff.json|Source Refresh Handoff]]
 - [[50_Operations/source-refresh-execution-ledger.json|Source Refresh Execution Ledger]]
 - [[50_Operations/craft-term-registry.json|Craft Term Registry]]
+- [[50_Operations/performance-translation-gate.json|Performance Translation Gate]]
 - [[50_Operations/source-claim-registry.json|Source Claim Registry]]
 - [[50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures]]
 - [[50_Operations/independent-evidence-gate.json|Independent Evidence Gate]]

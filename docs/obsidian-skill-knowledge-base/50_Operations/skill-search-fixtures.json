@@ -81,7 +81,7 @@
         "30_Production_Frameworks/reference-role-boundary-matrix.md",
         "70_Guides/craft-term-registry.zh.md"
       ],
-      "top_n": 9
+      "top_n": 11
     },
     {
       "id": "source-claim-provider-boundary",
@@ -127,7 +127,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "70_Guides/craft-term-registry.zh.md"
       ],
-      "top_n": 16
+      "top_n": 17
     },
     {
       "id": "zh-source-currentness-do-not-infer",

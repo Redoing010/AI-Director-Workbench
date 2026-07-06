@@ -6,7 +6,7 @@
   "app_import_contract": "ordered_load_plan_v1",
   "stage_count": 7,
   "imported_path_count": 69,
-  "required_file_count": 115,
+  "required_file_count": 117,
   "stage_results": [
     {
       "id": "bootstrap",
@@ -59,10 +59,10 @@
     }
   ],
   "artifact_counts": {
-    "manifest_entry_count": 115,
-    "generated_manifest_entry_count": 115,
-    "search_entry_count": 87,
-    "generated_search_entry_count": 87,
+    "manifest_entry_count": 117,
+    "generated_manifest_entry_count": 117,
+    "search_entry_count": 89,
+    "generated_search_entry_count": 89,
     "skill_object_count": 4,
     "generated_skill_object_count": 4,
     "invocation_packet_count": 7,
@@ -121,7 +121,7 @@
     "chinese_roundtrip_fixture_count": 12,
     "chinese_source_claim_routing_fixture_count": 12,
     "chinese_search_fixture_count": 12,
-    "zh_guide_count": 21
+    "zh_guide_count": 22
   },
   "drift_checks": {
     "app_import_manifest_matches_generator": true,

@@ -135,7 +135,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "70_Guides/craft-term-registry.zh.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=12,
+            search_top_n=13,
             acceptance_criteria=[
                 "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
                 "keeps performance fictional, observable, and safe",
@@ -199,7 +199,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/rights-provenance-authorization-core.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=12,
+            search_top_n=14,
             acceptance_criteria=[
                 "requires provenance and authorization state before risky reference roles",
                 "blocks identity, voice, logo, artwork, song, or protected design use when source is unclear",
@@ -325,7 +325,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "70_Guides/craft-term-registry.zh.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=12,
+            search_top_n=14,
             acceptance_criteria=[
                 "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
                 "keeps performance fictional, observable, and safe",

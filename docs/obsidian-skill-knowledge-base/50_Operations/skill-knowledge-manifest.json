@@ -351,6 +351,11 @@
       "role": "Chinese craft term registry guide"
     },
     {
+      "path": "70_Guides/performance-translation-gate.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese performance translation gate guide"
+    },
+    {
       "path": "70_Guides/source-claim-registry.zh.md",
       "type": "operator_guide",
       "role": "Chinese source claim registry guide"
@@ -404,6 +409,11 @@
       "path": "50_Operations/craft-term-registry.json",
       "type": "operations",
       "role": "machine-readable craft term registry"
+    },
+    {
+      "path": "50_Operations/performance-translation-gate.json",
+      "type": "operations",
+      "role": "machine-readable performance translation gate"
     },
     {
       "path": "50_Operations/source-claim-registry.json",

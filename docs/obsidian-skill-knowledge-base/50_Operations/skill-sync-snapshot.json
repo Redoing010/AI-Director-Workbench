@@ -5,17 +5,17 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "hash_algorithm": "sha256",
   "snapshot_scope": "All required vault files except this snapshot file, to avoid self-referential hash drift.",
-  "entry_count": 114,
+  "entry_count": 116,
   "entries": [
     {
       "path": "README.md",
-      "size_bytes": 14834,
-      "sha256": "1c6b7a6a1162618ef553dd1bebf0bd082e4277c858b28dfa2e7bb1386efcf25b"
+      "size_bytes": 15198,
+      "sha256": "ea2e01d558a7e02a96879586527b47585ac158f9b5f4417b83ee4da7ec311f09"
     },
     {
       "path": "00_Index.md",
-      "size_bytes": 9591,
-      "sha256": "4a4df91d237eb11e89a4387288ce9b7e5b8ce98872a1026cbb5d1a2e6593e289"
+      "size_bytes": 9741,
+      "sha256": "3be41dd5666bcb150895980ea4507e8d69a7ee11521747e74526e2625373f9aa"
     },
     {
       "path": "10_Skills/dc-master.md",
@@ -353,6 +353,11 @@
       "sha256": "7dc00ca5e99a199210cbbdafbed20f240f7c2f2f584f9698c3e607eb32dc24b5"
     },
     {
+      "path": "70_Guides/performance-translation-gate.zh.md",
+      "size_bytes": 10546,
+      "sha256": "ce0d52668edd946d2bd534bd5eb9dc7be92ba7bb508df695e85e3837bbc5494c"
+    },
+    {
       "path": "70_Guides/source-claim-registry.zh.md",
       "size_bytes": 5316,
       "sha256": "f66a61ece56144a3e5e562c408345577ab882fe4ec5ec8b5d206c0f65711a5ee"
@@ -408,6 +413,11 @@
       "sha256": "4db6567c5c5abb6db7030cf378df4ae62ab2462f262f944bd905da8db4c1c274"
     },
     {
+      "path": "50_Operations/performance-translation-gate.json",
+      "size_bytes": 14772,
+      "sha256": "c473058d637a36c666acc9afa9b4ad64ab3321131f20171b60506ced3d71530d"
+    },
+    {
       "path": "50_Operations/source-claim-registry.json",
       "size_bytes": 41304,
       "sha256": "a6d5942d935ef61bb6bafa77a2c4d77a367072a9a0e983ef8969699ccb9a3ded"
@@ -415,7 +425,7 @@
     {
       "path": "50_Operations/source-claim-routing-fixtures.json",
       "size_bytes": 21265,
-      "sha256": "a76d3851dc51c3fd38a1e012d280c8913e682e5fa551cea8d7a2c8601dfee2b6"
+      "sha256": "5c362bb17653acf68268548c0a3b5c8b2c8fdefe32585de2557c51e9a3f463cf"
     },
     {
       "path": "50_Operations/independent-evidence-gate.json",
@@ -505,7 +515,7 @@
     {
       "path": "50_Operations/skill-release-bundle.json",
       "size_bytes": 13763,
-      "sha256": "48a548172954709f555321c098f7ae429a892ffea0b907725f229a586377a321"
+      "sha256": "200e2cc01e7b2d3649aa1979dac51e3473be1c337c0be7727b4bb59354b897c7"
     },
     {
       "path": "50_Operations/skill-evaluation-scenarios.json",
@@ -549,23 +559,23 @@
     },
     {
       "path": "50_Operations/skill-knowledge-manifest.json",
-      "size_bytes": 18024,
-      "sha256": "2e51f3f58dbf33030824bddb648122374ec00eee1d783d188568ea21b6aaddbe"
+      "size_bytes": 18358,
+      "sha256": "c3131969740d1c5356694e7165bbb8b6114cc8fd74784095684325b7453c394c"
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 448506,
-      "sha256": "0bf4909a6dca7474bf218256d39bbc53d132c9aaf045f2bcb8c76353d32da1a2"
+      "size_bytes": 468645,
+      "sha256": "b60a252d85e279a2e35673cc5bd36a1118d1d44006c3ed021459259b7bac5c9a"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
-      "size_bytes": 8038,
-      "sha256": "1fc44e4b7cabc832ef5a1f279536b06cc4dbeb4c019cb7455dada69f815d020b"
+      "size_bytes": 8039,
+      "sha256": "f06f78c16bf935d5416535437e275ffb93f3ed1441a5ed604b7633fa6812eb71"
     },
     {
       "path": "50_Operations/skill-link-report.json",
-      "size_bytes": 271953,
-      "sha256": "abed09ce541a6e58567a416b89b0c453f2cc2eb071b7d1c0230f2aa738e04194"
+      "size_bytes": 275375,
+      "sha256": "4fc8cdd2eedc21d850a9593e49cb8f5bd2ba821eb481bea549eb1f35b90f84ee"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",
@@ -575,7 +585,7 @@
     {
       "path": "50_Operations/skill-app-load-smoke-report.json",
       "size_bytes": 6577,
-      "sha256": "b743c66907250969ea89d1908a52eae59ff11b6faa78adf48d8b96189373246b"
+      "sha256": "0a528ef6a0a1e0752a4c9f6647c0dac248ed92b3a66170653d7d504d706baf16"
     }
   ]
 }

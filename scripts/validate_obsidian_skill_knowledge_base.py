@@ -84,6 +84,9 @@ def main() -> int:
         "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --write",
         "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
         "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py",
+        "python3 scripts/generate_obsidian_performance_translation_gate.py --write",
+        "python3 scripts/generate_obsidian_performance_translation_gate.py --check",
+        "python3 scripts/validate_obsidian_performance_translation_gate.py",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
         "python3 scripts/validate_obsidian_independent_evidence_gate.py",
@@ -211,6 +214,18 @@ def main() -> int:
         print(craft_term_registry_result.stdout, end="")
         print(craft_term_registry_result.stderr, end="")
         return craft_term_registry_result.returncode
+
+    performance_translation_gate_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_performance_translation_gate.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if performance_translation_gate_result.returncode != 0:
+        print(performance_translation_gate_result.stdout, end="")
+        print(performance_translation_gate_result.stderr, end="")
+        return performance_translation_gate_result.returncode
 
     source_claim_registry_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_source_claim_registry.py"],

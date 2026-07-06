@@ -58,6 +58,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账]]
 - [[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
 - [[70_Guides/craft-term-registry.zh|电影/表演术语注册表]]
+- [[70_Guides/performance-translation-gate.zh|表演翻译门禁]]
 - [[70_Guides/source-claim-registry.zh|资料声明注册表]]
 - [[70_Guides/source-claim-routing.zh|资料声明路由]]
 - [[50_Operations/source-cache-policy|Source Cache Policy]]
@@ -69,6 +70,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[50_Operations/source-refresh-handoff.json|Source Refresh Handoff]]
 - [[50_Operations/source-refresh-execution-ledger.json|Source Refresh Execution Ledger]]
 - [[50_Operations/craft-term-registry.json|Craft Term Registry]]
+- [[50_Operations/performance-translation-gate.json|Performance Translation Gate]]
 - [[50_Operations/source-claim-registry.json|Source Claim Registry]]
 - [[50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures]]
 - [[50_Operations/independent-evidence-gate.json|Independent Evidence Gate]]
@@ -135,7 +137,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 115 files
+obsidian skill knowledge base ok: 117 files
 ```
 
 Refresh/check the machine-readable manifest:
@@ -212,6 +214,9 @@ python3 scripts/validate_obsidian_source_refresh_execution_ledger.py
 python3 scripts/generate_obsidian_craft_term_registry.py --write
 python3 scripts/generate_obsidian_craft_term_registry.py --check
 python3 scripts/validate_obsidian_craft_term_registry.py
+python3 scripts/generate_obsidian_performance_translation_gate.py --write
+python3 scripts/generate_obsidian_performance_translation_gate.py --check
+python3 scripts/validate_obsidian_performance_translation_gate.py
 python3 scripts/generate_obsidian_source_claim_registry.py --write
 python3 scripts/generate_obsidian_source_claim_registry.py --check
 python3 scripts/validate_obsidian_source_claim_registry.py
