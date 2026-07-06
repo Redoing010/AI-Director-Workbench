@@ -3,11 +3,11 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 938,
-  "resolved_count": 938,
+  "link_count": 942,
+  "resolved_count": 942,
   "unresolved_count": 0,
   "source_count": 59,
-  "target_count": 123,
+  "target_count": 124,
   "links": [
     {
       "source_path": "README.md",
@@ -4364,6 +4364,38 @@
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 50,
+      "raw_target": "50_Operations/skill-app-import-manifest.json|skill-app-import-manifest.json",
+      "target": "50_Operations/skill-app-import-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-import-manifest.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "70_Guides/skill-release-bundle.zh|skill-release-bundle.zh",
+      "target": "70_Guides/skill-release-bundle.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "README|README",
+      "target": "README",
+      "status": "resolved",
+      "resolved_path": "README.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "00_Index|00_Index",
+      "target": "00_Index",
+      "status": "resolved",
+      "resolved_path": "00_Index.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 51,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|independent-missing-output-action-pack.json",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -4371,7 +4403,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "70_Guides/independent-missing-output-action-pack.zh|independent-missing-output-action-pack.zh",
       "target": "70_Guides/independent-missing-output-action-pack.zh",
       "status": "resolved",
@@ -4379,7 +4411,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -4387,7 +4419,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "50_Operations/independent-evidence-gate.json|independent-evidence-gate.json",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -4395,7 +4427,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "50_Operations/human-decision-action-pack.json|human-decision-action-pack.json",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -4403,7 +4435,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "70_Guides/human-decision-action-pack.zh|human-decision-action-pack.zh",
       "target": "70_Guides/human-decision-action-pack.zh",
       "status": "resolved",
@@ -4411,7 +4443,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -4419,7 +4451,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -4427,7 +4459,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master Skill Object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -4435,7 +4467,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director Skill Object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -4691,7 +4723,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -4699,7 +4731,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -4707,7 +4739,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -4715,7 +4747,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -4723,7 +4755,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -4731,7 +4763,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -4739,7 +4771,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 54,
+      "line": 55,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",

@@ -372,6 +372,17 @@
       "top_n": 28
     },
     {
+      "id": "zh-obsidian-import-sync",
+      "query": "Obsidian 知识库怎么导入 app 怎么同步 skill vault app import manifest release bundle sync snapshot ordered_load_plan_v1 abort_import read-only skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "50_Operations/skill-app-import-manifest.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md",
+        "00_Index.md"
+      ],
+      "top_n": 24
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

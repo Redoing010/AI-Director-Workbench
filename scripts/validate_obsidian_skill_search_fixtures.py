@@ -99,6 +99,10 @@ REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS = {
     "zh-skill-invoke-usage",
 }
 
+REQUIRED_OBSIDIAN_IMPORT_SYNC_FIXTURE_IDS = {
+    "zh-obsidian-import-sync",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -146,6 +150,8 @@ def main() -> int:
         failures.append(f"missing Chinese environment support-status search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing skill invocation usage search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_OBSIDIAN_IMPORT_SYNC_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing Obsidian import sync search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

@@ -753,6 +753,38 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 28,
     },
     {
+        "id": "ZH-OBSIDIAN-IMPORT-SYNC",
+        "language": "zh",
+        "aliases_zh": [
+            "Obsidian 知识库怎么导入",
+            "app 怎么同步这个 skill vault",
+            "导入 Obsidian 前要检查哪些文件",
+            "Skill App Import Manifest 怎么用",
+            "Obsidian vault 导入和 sync snapshot 怎么验证？",
+        ],
+        "aliases_en": [
+            "Obsidian import sync",
+            "skill vault app import manifest",
+            "release bundle sync snapshot validation",
+        ],
+        "canonical_query": "Obsidian import sync skill vault app import manifest release bundle ordered_load_plan_v1 skill-sync-snapshot skill-link-report README 00_Index read-only import skill_patch_allowed False runtime_router_enabled false abort_import load_as_read_only",
+        "invocation_packet_id": "goal-objective-audit-gate",
+        "expected_skill_object_ids": [
+            "dc-master-skill-object",
+            "cinematic-director-skill-object",
+            "cinematic-deoil-skill-object",
+            "yu-seedance-director-skill-object",
+        ],
+        "skill_object_top_n": 4,
+        "expected_search_paths": [
+            "50_Operations/skill-app-import-manifest.json",
+            "70_Guides/skill-release-bundle.zh.md",
+            "README.md",
+            "00_Index.md",
+        ],
+        "search_top_n": 24,
+    },
+    {
         "id": "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
         "language": "zh",
         "aliases_zh": [

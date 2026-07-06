@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 31,
+  "fixture_count": 32,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -996,6 +996,42 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese skill invocation usage question resolves to operator guide, alias registry, invocation packets, skill object notes, and routing playbook evidence without enabling runtime router or installed skill patching.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-OBSIDIAN-IMPORT-SYNC",
+      "alias_id": "ZH-OBSIDIAN-IMPORT-SYNC",
+      "language": "zh",
+      "sample_query_zh": "Obsidian vault 导入和 sync snapshot 怎么验证？",
+      "canonical_query": "Obsidian import sync skill vault app import manifest release bundle ordered_load_plan_v1 skill-sync-snapshot skill-link-report README 00_Index read-only import skill_patch_allowed False runtime_router_enabled false abort_import load_as_read_only",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-app-import-manifest.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md",
+        "00_Index.md"
+      ],
+      "search_top_n": 24,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese Obsidian import/sync question resolves to release bundle, app import manifest, sync snapshot validation, README, and index evidence while keeping the vault read-only and aborting stale imports.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
