@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 13,
+  "alias_count": 14,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -159,6 +159,36 @@
         "20_Source_Registry/blender-case-index.md"
       ],
       "search_top_n": 12
+    },
+    {
+      "id": "ZH-BLENDER-OFFICIAL-TOOLING",
+      "language": "zh",
+      "aliases_zh": [
+        "Blender官方相机和关键帧",
+        "Blender官方工具边界",
+        "相机关键帧资料",
+        "官方文档能不能证明Seedance照做",
+        "Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？"
+      ],
+      "aliases_en": [
+        "Blender official tooling",
+        "camera keyframe API boundary",
+        "not provider capability"
+      ],
+      "canonical_query": "Blender official tooling camera keyframes API previs tool boundary not provider capability Seedance generated adherence source claim routing Do Not Infer source refresh log",
+      "invocation_packet_id": "blender-motion-previs",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 32
     },
     {
       "id": "ZH-ACTING-MICROBEAT",
