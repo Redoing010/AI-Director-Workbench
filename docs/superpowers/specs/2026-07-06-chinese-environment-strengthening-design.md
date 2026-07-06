@@ -1,7 +1,7 @@
 # Chinese Environment Strengthening Design
 
 created_on: 2026-07-06
-status: design_for_review
+status: approved_for_implementation
 
 ## Goal
 
