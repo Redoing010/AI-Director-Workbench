@@ -70,7 +70,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "20_Source_Registry/performance-acting-core.md"
       ],
-      "top_n": 11
+      "top_n": 12
     },
     {
       "id": "craft-term-rights-reference-boundary",
@@ -128,6 +128,17 @@
         "70_Guides/craft-term-registry.zh.md"
       ],
       "top_n": 20
+    },
+    {
+      "id": "zh-performance-translation-gate",
+      "query": "表演资料能不能直接写情绪 performance translation gate prompt safe visible action objective obstacle playable action body_channel no private trauma",
+      "expected_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "50_Operations/performance-translation-gate.json",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 6
     },
     {
       "id": "zh-performance-consent-boundary",

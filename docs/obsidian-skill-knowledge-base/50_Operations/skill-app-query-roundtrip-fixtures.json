@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 15,
+  "fixture_count": 16,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -235,6 +235,39 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese acting-microbeat request resolves to cinematic-director with professional acting source support.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-PERFORMANCE-TRANSLATION-GATE",
+      "alias_id": "ZH-PERFORMANCE-TRANSLATION-GATE",
+      "language": "zh",
+      "sample_query_zh": "表演资料能不能直接写情绪？",
+      "canonical_query": "performance translation gate prompt safe visible action objective obstacle playable action body_channel no private trauma emotion only professional acting source",
+      "invocation_packet_id": "acting-performance-microbeat",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "50_Operations/performance-translation-gate.json",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "search_top_n": 8,
+      "expected_template_ids": [
+        "TPL-CIN-SHOT-CONTRACT"
+      ],
+      "expected_example_ids": [
+        "EX-CIN-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese emotion-only performance question resolves to the performance translation gate, converting acting theory into visible objective, obstacle, playable action, body channel, and endpoint.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
