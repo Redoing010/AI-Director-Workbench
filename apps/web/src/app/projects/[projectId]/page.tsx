@@ -1,5 +1,7 @@
-import { WorkspaceShell } from '../../../components/workspace/WorkspaceShell';
+import { ProjectWorkspaceLoader } from '../../../components/projects/ProjectWorkspaceLoader';
 
-export default function ProjectWorkspacePage() {
-  return <WorkspaceShell locale="zh-CN" projectTitle="Director Test" />;
+export default async function ProjectWorkspacePage(props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
+
+  return <ProjectWorkspaceLoader projectId={params.projectId} />;
 }

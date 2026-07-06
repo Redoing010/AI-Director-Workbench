@@ -5,6 +5,7 @@ export default defineConfig({
     jsx: 'automatic'
   },
   test: {
-    environment: 'jsdom'
+    environment: 'jsdom',
+    exclude: ['node_modules/**', '.next/**', 'e2e/**']
   }
 });
