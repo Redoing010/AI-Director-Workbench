@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "claim_contract": "source_dated_claim_boundary_v1",
-  "claim_count": 23,
+  "claim_count": 24,
   "runtime_router_enabled": false,
   "claims": [
     {
@@ -1217,6 +1217,65 @@
         "observed_end_state is present",
         "human override is documented if used",
         "reserved_for_later prevents future-beat leakage"
+      ]
+    },
+    {
+      "id": "CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
+      "title": "Pending live refresh sources are not current content verification.",
+      "zh_title": "pending_live_refresh 来源不能当作当前正文已核验。",
+      "claim_type": "source_currentness",
+      "source_fact_state": "source-dated",
+      "source_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera"
+      ],
+      "evidence_paths": [
+        "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-refresh-execution-ledger.json",
+        "50_Operations/source-refresh-log.md",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "craft_term_ids": [
+        "source_fact_gate",
+        "blender_previs_tool_boundary"
+      ],
+      "skill_targets": [
+        "dc-master",
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "usable_for": [
+        "source-dated vocabulary from registered official-doc metadata",
+        "routing a refresh task before current-content claims",
+        "blocking overconfident citation of unfetched official docs"
+      ],
+      "not_usable_for": [
+        "current Blender UI/API behavior claims",
+        "same-day current content verification",
+        "Seedance provider capability or generated-output adherence claims",
+        "installed skill patch approval"
+      ],
+      "do_not_infer": [
+        "Do Not Infer current content verification when the web tool did not return page content.",
+        "Do Not Infer provider/runtime behavior from cached official-doc metadata.",
+        "Do Not Infer installed skill patch readiness from a pending live refresh record."
+      ],
+      "currentness_requirement": {
+        "source_fact_state": "source-dated",
+        "refresh_lane": "stable_craft_reference",
+        "source_gate_route": "source-refresh-log"
+      },
+      "output_guardrail": {
+        "require": "pending_live_refresh label, source-dated vocabulary scope, and a successful live refresh before current-content citation",
+        "forbid": "citing cached official-doc metadata as current page-content verification",
+        "route": "source-currentness-registry"
+      },
+      "verification_checks": [
+        "web_fetch_status is pending_live_refresh or refreshed_successfully",
+        "current content claims require refreshed page content",
+        "source-dated vocabulary remains separated from provider/runtime claims"
       ]
     },
     {

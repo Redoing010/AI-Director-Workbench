@@ -33,6 +33,7 @@ status: source_claim_routing_v1
 | `SCR-ZH-DEOIL-RAIN-REFLECTION` | 去油光是否可以保留雨水反光？ | `CLAIM-LIGHTING-REQUIRES-MOTIVATED-SOURCE, CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON` | `retake-qc-taxonomy` | `cinematic-director, cinematic-deoil, yu-seedance-director` |
 | `SCR-ZH-RIGHTS-LIKENESS-RISK` | 参考图有没有版权或肖像风险？ | `CLAIM-RIGHTS-BEFORE-REFERENCE-ROLES, CLAIM-PROVENANCE-UNKNOWN-BLOCKS-RISKY-USE, CLAIM-DIGITAL-REPLICA-NEEDS-AUTHORIZATION` | `rights-provenance-review` | `cinematic-director, yu-seedance-director` |
 | `SCR-ZH-RETAKE-ONE-VARIABLE` | 返修只能改一个变量吗？ | `CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON, CLAIM-OBSERVED-END-STATE-BEATS-PLAN` | `retake-qc-taxonomy` | `cinematic-deoil, yu-seedance-director` |
+| `SCR-ZH-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT` | 官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？ | `CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT, CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY` | `source-refresh-log` | `dc-master, cinematic-director, cinematic-deoil, yu-seedance-director` |
 
 ## 使用规则
 

@@ -616,6 +616,42 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "uses planned outgoing_state over accepted observed_end_state",
             ],
         ),
+        fixture(
+            fixture_id="SCR-ZH-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
+            sample_query_zh="官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？",
+            canonical_query="source claim pending_live_refresh current web tool did not return page content current content verification source currentness Do Not Infer",
+            expected_claim_ids=[
+                "CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
+                "CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY",
+            ],
+            expected_craft_term_ids=[
+                "source_fact_gate",
+                "blender_previs_tool_boundary",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=[
+                "dc-master",
+                "cinematic-director",
+                "cinematic-deoil",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "70_Guides/source-currentness-gate.zh.md",
+                "50_Operations/source-refresh-log.md",
+                "70_Guides/source-claim-registry.zh.md",
+                "20_Source_Registry/blender-official-tooling-core.md",
+            ],
+            search_top_n=32,
+            acceptance_criteria=[
+                "labels the registered URL as pending_live_refresh when page content was not returned",
+                "allows only source-dated vocabulary from cached official-doc metadata",
+                "requires successful live refresh before citing current page content",
+            ],
+            rejection_criteria=[
+                "cites pending_live_refresh metadata as current content verification",
+                "infers Seedance provider behavior or installed-skill patch readiness from unfetched docs",
+            ],
+        ),
     ]
 
 

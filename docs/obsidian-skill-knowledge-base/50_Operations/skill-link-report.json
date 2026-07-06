@@ -4283,7 +4283,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-registry.zh.md",
-      "line": 69,
+      "line": 70,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -4291,7 +4291,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-registry.zh.md",
-      "line": 70,
+      "line": 71,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -4299,7 +4299,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-registry.zh.md",
-      "line": 71,
+      "line": 72,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",
@@ -4307,7 +4307,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-registry.zh.md",
-      "line": 72,
+      "line": 73,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -4315,7 +4315,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-registry.zh.md",
-      "line": 73,
+      "line": 74,
       "raw_target": "30_Production_Frameworks/skill-routing-playbook|Skill Routing Playbook",
       "target": "30_Production_Frameworks/skill-routing-playbook",
       "status": "resolved",
@@ -4331,7 +4331,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-routing.zh.md",
-      "line": 39,
+      "line": 40,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -4339,7 +4339,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-routing.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",

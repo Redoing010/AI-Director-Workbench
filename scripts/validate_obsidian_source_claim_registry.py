@@ -30,6 +30,7 @@ REQUIRED_CLAIM_IDS = {
     "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON",
     "CLAIM-OBSERVED-END-STATE-BEATS-PLAN",
     "CLAIM-SOURCE-REFRESH-BEFORE-PATCH",
+    "CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
     "CLAIM-ACTION-SAFETY-IS-NOT-PROMPT-PERMISSION",
     "CLAIM-PERFORMANCE-CONSENT-NOT-PROMPT-PERMISSION",
 }
@@ -144,8 +145,8 @@ def main() -> int:
 
     if registry.get("claim_count") != len(claims):
         failures.append("claim_count must match claims length")
-    if len(claims) < 20:
-        failures.append("claim_count must be at least 20")
+    if len(claims) < 24:
+        failures.append("claim_count must be at least 24")
 
     claim_ids = {
         str(claim.get("id"))
