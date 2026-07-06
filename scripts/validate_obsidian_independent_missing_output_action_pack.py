@@ -11,6 +11,11 @@ GUIDE_PATH = KB / "70_Guides" / "independent-missing-output-action-pack.zh.md"
 REQUIRED_PENDING_OUTPUTS = {"REG-010", "REG-011", "REG-012"}
 REQUIRED_GUIDE_MARKERS = {
     "缺失独立输出动作包",
+    "S004",
+    "S005",
+    "S006",
+    "phone UI in S005",
+    "S006 opened before accepted S005 observed_end_state",
     "REG-010",
     "REG-011",
     "REG-012",
@@ -67,6 +72,20 @@ def main() -> int:
     if pack.get("output_write_method") != "python3 scripts/import_independent_capture_outputs.py":
         failures.append("output_write_method mismatch")
 
+    clip_boundary = pack.get("clip_boundary")
+    if not isinstance(clip_boundary, dict):
+        failures.append("clip_boundary must be an object")
+        clip_boundary = {}
+    expected_boundary_markers = {
+        "accepted_start": "S004",
+        "current_clip": "S005",
+        "reserved_for_later": "S006",
+    }
+    for key, marker in expected_boundary_markers.items():
+        value = clip_boundary.get(key)
+        if not isinstance(value, str) or marker not in value:
+            failures.append(f"clip_boundary.{key} must contain {marker}")
+
     pending_ids = set(_string_list(pack.get("pending_required_output_ids")))
     for regression_id in sorted(REQUIRED_PENDING_OUTPUTS - pending_ids):
         failures.append(f"missing pending output id: {regression_id}")
@@ -105,6 +124,7 @@ def main() -> int:
             "capture_path",
             "output_path",
             "expected_focus",
+            "clip_boundary_ref",
             "operator_stage",
             "copy_rule",
             "capture_rule",

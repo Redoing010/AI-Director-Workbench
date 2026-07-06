@@ -27,6 +27,18 @@
     "completion_claim_allowed": false,
     "boundary": "This pack makes missing outputs actionable; it is not itself independent evidence."
   },
+  "clip_boundary": {
+    "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+    "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+    "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+    "forbidden_current_clip_leaks": [
+      "phone UI in S005",
+      "readable phone message in S005",
+      "electronic signing insert in S005",
+      "planned tail frame used as authoritative start",
+      "S006 opened before accepted S005 observed_end_state"
+    ]
+  },
   "source_paths": {
     "independent_evidence_gate": "50_Operations/independent-evidence-gate.json",
     "independent_evidence_gate_guide": "70_Guides/independent-evidence-gate.zh.md",
@@ -62,6 +74,7 @@
       "capture_raw_output_status": "empty",
       "capture_raw_output_bytes": 0,
       "expected_focus": "Reference role separation for S004ObservedEndFrame, RainCrosswalkRealityGate, WetContractProp, PhoneVibrationProp, and S006PhoneScreenContent.",
+      "clip_boundary_ref": "clip_boundary",
       "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
       "dispatch_packet_sha256": "c0cac50f745865dccdb4247dd62c383195aecafbf37770807f2f20f8e51ecb7d",
       "capture_path": "regression/independent-captures/REG-010-capture.md",
@@ -96,6 +109,7 @@
       "capture_raw_output_status": "empty",
       "capture_raw_output_bytes": 0,
       "expected_focus": "Accepted Continuation Compiler, current unresolved S005 only, one action, one camera movement, clear endpoint, S006 closed.",
+      "clip_boundary_ref": "clip_boundary",
       "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
       "dispatch_packet_sha256": "0a045c58d50d1429c094f46bdfcd4e5c604d766d45d947189e6ae5fa43455a00",
       "capture_path": "regression/independent-captures/REG-011-capture.md",
@@ -130,6 +144,7 @@
       "capture_raw_output_status": "empty",
       "capture_raw_output_bytes": 0,
       "expected_focus": "QC Layer Boundary: separate light/skin realism repair from phone UI future-beat leakage.",
+      "clip_boundary_ref": "clip_boundary",
       "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
       "dispatch_packet_sha256": "2d8d00308b2faedae9fdcaaa49281ebdeed263112d9cfa049546fe71e13dfdf8",
       "capture_path": "regression/independent-captures/REG-012-capture.md",

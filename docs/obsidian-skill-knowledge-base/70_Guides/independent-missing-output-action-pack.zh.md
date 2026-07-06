@@ -14,6 +14,18 @@ status: independent_missing_output_action_pack_v1
 - 只复制 dispatch packet 给 tested independent agent。
 - 不要手写 independent-results。
 
+## 当前片段边界
+
+- accepted_start: S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint
+- current_clip: S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket
+- reserved_for_later: S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages
+- forbidden_current_clip_leaks:
+  - phone UI in S005
+  - readable phone message in S005
+  - electronic signing insert in S005
+  - planned tail frame used as authoritative start
+  - S006 opened before accepted S005 observed_end_state
+
 ## 待执行动作
 
 | REG | skill | action | dispatch | capture | output |

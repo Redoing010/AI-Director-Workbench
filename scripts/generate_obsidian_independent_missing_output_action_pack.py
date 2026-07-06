@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from obsidian_skill_knowledge_base_config import KB
+from generate_independent_evidence_completion_pack import build_pack as build_completion_pack
 
 
 GATE_PATH = KB / "50_Operations" / "independent-evidence-gate.json"
@@ -67,6 +68,7 @@ def _build_action_task(task: dict[str, object]) -> dict[str, object]:
         "capture_raw_output_status": task.get("capture_raw_output_status"),
         "capture_raw_output_bytes": task.get("capture_raw_output_bytes"),
         "expected_focus": task.get("expected_focus"),
+        "clip_boundary_ref": "clip_boundary",
         "dispatch_packet_path": task.get("dispatch_packet_path"),
         "dispatch_packet_sha256": task.get("dispatch_packet_sha256"),
         "capture_path": capture_path,
@@ -88,6 +90,7 @@ def _build_action_task(task: dict[str, object]) -> dict[str, object]:
 
 def build_independent_missing_output_action_pack() -> dict[str, object]:
     gate = read_json(GATE_PATH)
+    completion_pack = build_completion_pack()
     pending_ids = set(_string_list(gate.get("pending_required_output_ids")))
     tasks = [
         _build_action_task(task)
@@ -120,6 +123,7 @@ def build_independent_missing_output_action_pack() -> dict[str, object]:
             "completion_claim_allowed": False,
             "boundary": "This pack makes missing outputs actionable; it is not itself independent evidence.",
         },
+        "clip_boundary": completion_pack["boundary_contract"],
         "source_paths": {
             "independent_evidence_gate": "50_Operations/independent-evidence-gate.json",
             "independent_evidence_gate_guide": "70_Guides/independent-evidence-gate.zh.md",
@@ -151,6 +155,14 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
         "- 这是 capture-first 动作包，不是独立 agent 回答。",
         "- 只复制 dispatch packet 给 tested independent agent。",
         "- 不要手写 independent-results。",
+        "",
+        "## 当前片段边界",
+        "",
+        f"- accepted_start: {pack['clip_boundary']['accepted_start']}",
+        f"- current_clip: {pack['clip_boundary']['current_clip']}",
+        f"- reserved_for_later: {pack['clip_boundary']['reserved_for_later']}",
+        "- forbidden_current_clip_leaks:",
+        *[f"  - {item}" for item in pack["clip_boundary"].get("forbidden_current_clip_leaks", [])],
         "",
         "## 待执行动作",
         "",
