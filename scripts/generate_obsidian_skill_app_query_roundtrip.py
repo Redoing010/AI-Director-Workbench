@@ -237,6 +237,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese environment support-status question resolves to alias, roundtrip, search, smoke-report, readiness, and gate-boundary evidence while keeping matching read-only.",
         "requires_source_refresh": False,
     },
+    "ZH-SKILL-INVOKE-USAGE": {
+        "id": "RT-ZH-SKILL-INVOKE-USAGE",
+        "sample_query_zh": "$dc-master $cinematic-director $cinematic-deoil $yu-seedance-director 分别什么时候用？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese skill invocation usage question resolves to operator guide, alias registry, invocation packets, skill object notes, and routing playbook evidence without enabling runtime router or installed skill patching.",
+        "requires_source_refresh": False,
+    },
     "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION": {
         "id": "RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
         "sample_query_zh": "REG-010/011/012 缺失独立输出怎么补？",

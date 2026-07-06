@@ -39,7 +39,7 @@ skill search fixtures ok: 37 fixtures
 obsidian source claim routing fixtures ok: 20 fixtures
 obsidian skill app load smoke report ok: 7 stages
 skill search index ok: 99 entries
-obsidian skill links ok: 930 links
+obsidian skill links ok: 938 links
 obsidian skill knowledge base ok: 124 files
 ```
 
@@ -165,7 +165,7 @@ skill search fixtures ok: 37 fixtures
 obsidian source claim routing fixtures ok: 20 fixtures
 obsidian skill app load smoke report ok: 7 stages
 skill search index ok: 99 entries
-obsidian skill links ok: 930 links
+obsidian skill links ok: 938 links
 obsidian skill knowledge base ok: 124 files
 ```
 
@@ -541,7 +541,7 @@ obsidian skill query aliases ok: 31 aliases
 obsidian skill app query roundtrip ok: 31 fixtures
 skill search index ok: 100 entries
 skill knowledge manifest ok: 124 entries
-skill link report ok: 930/930 links
+skill link report ok: 938/938 links
 skill release bundle ok: 8 sections
 skill app import manifest ok: 7 stages
 skill app load smoke report ok: 7 stages
@@ -563,7 +563,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill links ok: 930 links
+obsidian skill links ok: 938 links
 obsidian skill sync snapshot ok: 123 files
 obsidian skill app import manifest ok: 7 stages
 obsidian skill release bundle ok: 8 sections

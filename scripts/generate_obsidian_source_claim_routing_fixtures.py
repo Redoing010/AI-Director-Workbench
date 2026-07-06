@@ -232,7 +232,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "30_Production_Frameworks/continuity-tracking-map.md",
                 "20_Source_Registry/seedance-reference-index.md",
             ],
-            search_top_n=22,
+            search_top_n=23,
             acceptance_criteria=[
                 "names one failed variable",
                 "preserves canon, identity, space, action, style, and endpoint unless the failed variable names them",

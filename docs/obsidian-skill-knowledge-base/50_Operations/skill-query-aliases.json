@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 30,
+  "alias_count": 31,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -867,6 +867,42 @@
         "50_Operations/skill-gate-closure-board.json"
       ],
       "search_top_n": 20
+    },
+    {
+      "id": "ZH-SKILL-INVOKE-USAGE",
+      "language": "zh",
+      "aliases_zh": [
+        "这些 skill 怎么调用",
+        "中文任务应该喊哪个 skill",
+        "dc-master cinematic-director cinematic-deoil yu-seedance-director 怎么分工",
+        "用中文怎么触发对应 skill",
+        "$dc-master $cinematic-director $cinematic-deoil $yu-seedance-director 分别什么时候用？"
+      ],
+      "aliases_en": [
+        "skill invocation usage",
+        "which skill to call",
+        "Chinese skill routing usage"
+      ],
+      "canonical_query": "skill invocation usage Chinese operator guide which skill to call dc-master cinematic-director cinematic-deoil yu-seedance-director dc-master-skill-object cinematic-director-skill-object cinematic-deoil-skill-object yu-seedance-director-skill-object Skill Invocation Packets skill-query-aliases skill-routing-playbook runtime_router_enabled false skill_patch_allowed False retrieval packet not installed runtime route",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "70_Guides/skill-operator-guide.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "50_Operations/skill-invocation-packets.json",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "10_Skills/dc-master-skill-object.md",
+        "10_Skills/cinematic-director-skill-object.md",
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "10_Skills/yu-seedance-director-skill-object.md"
+      ],
+      "search_top_n": 28
     },
     {
       "id": "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",

@@ -42,6 +42,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-POST-GATE-PATCH-PLAN` | dc-master cinematic-director cinematic-deoil yu-seedance-director 门禁后怎么 patch？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-INSTALLED-SKILL-PATCH-READINESS` | 现在能不能 patch 安装态 skill，还差哪些外部输入？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-CHINESE-ENVIRONMENT-SUPPORT-STATUS` | 现在是否能支撑中文环境，还不能做什么？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
+| `RT-ZH-SKILL-INVOKE-USAGE` | $dc-master $cinematic-director $cinematic-deoil $yu-seedance-director 分别什么时候用？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION` | REG-010/011/012 缺失独立输出怎么补？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 | `RT-ZH-HUMAN-DECISION-ACTION` | REG-001/009 人工决策怎么处理？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 

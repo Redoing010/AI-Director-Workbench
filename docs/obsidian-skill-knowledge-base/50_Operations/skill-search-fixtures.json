@@ -361,6 +361,17 @@
       "top_n": 20
     },
     {
+      "id": "zh-skill-invoke-usage",
+      "query": "这些 skill 怎么调用 中文任务 应该喊哪个 skill dc-master cinematic-director cinematic-deoil yu-seedance-director skill invocation packets operator guide skill-query-aliases skill routing playbook skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "70_Guides/skill-operator-guide.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "50_Operations/skill-invocation-packets.json",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "top_n": 28
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

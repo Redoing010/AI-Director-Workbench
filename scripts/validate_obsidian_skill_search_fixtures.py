@@ -95,6 +95,10 @@ REQUIRED_CHINESE_ENVIRONMENT_STATUS_FIXTURE_IDS = {
     "zh-chinese-environment-support-status",
 }
 
+REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS = {
+    "zh-skill-invoke-usage",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -140,6 +144,8 @@ def main() -> int:
         failures.append(f"missing installed skill readiness search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_CHINESE_ENVIRONMENT_STATUS_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing Chinese environment support-status search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing skill invocation usage search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]
