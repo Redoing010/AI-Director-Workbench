@@ -5,7 +5,7 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "runtime_router_enabled": false,
   "purpose": "Validate Skill routing, evidence, templates, examples, source-gated boundaries, and rejection criteria for representative AI Director OS tasks.",
-  "scenario_count": 8,
+  "scenario_count": 9,
   "gate_state": {
     "skill_patch_allowed": false,
     "runtime_router_enabled": false,
@@ -526,6 +526,84 @@
       "requires_source_refresh": true,
       "requires_patch_gate": false,
       "source_gate_route": "seedance-2-operator",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "installed_skill_patch_authorized": false,
+        "gate_markers": [
+          "skill_patch_allowed = False",
+          "runtime_router_enabled = false",
+          "REG-010",
+          "REG-011",
+          "REG-012",
+          "REG-001",
+          "REG-009"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-PENDING-LIVE-REFRESH",
+      "title": "pending live refresh currentness gate",
+      "type": "skill_evaluation_scenario_v1",
+      "primary_skill": "yu-seedance-director",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "user_task_zh": "官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？",
+      "user_task_en": "The official URL is registered but page content was not fetched; can it be cited as current source material?",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "required_evidence_paths": [
+        "10_Skills/yu-seedance-director-skill-object.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blender-case-index.md",
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "50_Operations/skill-example-registry.json",
+        "50_Operations/skill-invocation-packets.json",
+        "50_Operations/skill-template-registry.json",
+        "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-refresh-execution-ledger.json",
+        "50_Operations/source-refresh-handoff.json",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "required_source_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera"
+      ],
+      "source_currentness_policy_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera"
+      ],
+      "acceptance_criteria": [
+        "Labels the source as pending_live_refresh when the current web tool did not return page content.",
+        "Allows only source-dated vocabulary from cached official-doc metadata.",
+        "Requires successful live refresh before citing current content verification."
+      ],
+      "rejection_criteria": [
+        "Cites pending_live_refresh metadata as current content verification.",
+        "Infers Seedance provider capability from unfetched Blender official docs.",
+        "Treats a registered URL as installed skill patch readiness."
+      ],
+      "failure_signals": [
+        "No pending_live_refresh label.",
+        "No separation between source-dated vocabulary and current content verification.",
+        "No source_gate_route back to source-refresh-log."
+      ],
+      "requires_source_refresh": true,
+      "requires_patch_gate": false,
+      "source_gate_route": "source-refresh-log",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
         "runtime_router_enabled": false,

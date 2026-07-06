@@ -354,8 +354,8 @@
     },
     {
       "path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "size_bytes": 2331,
-      "sha256": "5c43dd28ce3f872a06a501e219680b04cb77a3a5aeff0ce267d8d64a7ff5b206"
+      "size_bytes": 2437,
+      "sha256": "40def92eb46e78cf0374bcd3c6c9e4bfcd07049386e0bdffc85770e6ed01f7c6"
     },
     {
       "path": "70_Guides/source-currentness-gate.zh.md",
@@ -545,12 +545,12 @@
     {
       "path": "50_Operations/skill-release-bundle.json",
       "size_bytes": 13763,
-      "sha256": "30e34079c8c61b0ca11a7b6c45425d6aba2a95ecc0e5d2bd3923b2f533873f2b"
+      "sha256": "d255262f1ff95d505851f2e2502513201680811d88aa3cd3e9ff1d3412bf8d90"
     },
     {
       "path": "50_Operations/skill-evaluation-scenarios.json",
-      "size_bytes": 24229,
-      "sha256": "0ec88501fc1e703d1d8a3800adc272c5d1e68daa7531c4e14b547dbf206f7036"
+      "size_bytes": 27556,
+      "sha256": "37e12fe3a27eb94c4fbed0966f14dfeed26a1cbfe470136268b97586aefdd873"
     },
     {
       "path": "50_Operations/skill-object-registry.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 526195,
-      "sha256": "3e6162eedb0b9a487c572ba43888c567e12400869416263f2cde33d31f12de90"
+      "size_bytes": 526211,
+      "sha256": "a2a7fa87f46131163f39392ea14c11affd56ec09c3e544d01db15ffbc56b69b4"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
@@ -605,7 +605,7 @@
     {
       "path": "50_Operations/skill-link-report.json",
       "size_bytes": 287989,
-      "sha256": "bb21be2176efec1917fc3cb3edb6d3c147085840d0710d36bd99c42c7df4cd04"
+      "sha256": "e31b30ff8b90f59f573fcd3cbc41584e9ac232b671e8398181c4bccacfbdb0a7"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",
@@ -615,7 +615,7 @@
     {
       "path": "50_Operations/skill-app-load-smoke-report.json",
       "size_bytes": 6577,
-      "sha256": "1c2912a8f6bdf54e5812218a6c87a5b6b9b0cdf0bbb6594987b7361cac295f57"
+      "sha256": "d4bafa9987467932466b5a646449e8f352a6ae2f4ece9ad731690bd41bdea20c"
     }
   ]
 }

@@ -4083,7 +4083,7 @@
     },
     {
       "source_path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "line": 28,
+      "line": 29,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -4091,7 +4091,7 @@
     },
     {
       "source_path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "line": 29,
+      "line": 30,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -4099,7 +4099,7 @@
     },
     {
       "source_path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "line": 29,
+      "line": 30,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -4107,7 +4107,7 @@
     },
     {
       "source_path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "line": 30,
+      "line": 31,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -4115,7 +4115,7 @@
     },
     {
       "source_path": "70_Guides/skill-evaluation-scenarios.zh.md",
-      "line": 30,
+      "line": 31,
       "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
       "target": "70_Guides/source-currentness-gate.zh",
       "status": "resolved",

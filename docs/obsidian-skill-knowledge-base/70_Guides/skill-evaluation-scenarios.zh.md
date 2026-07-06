@@ -21,6 +21,7 @@ status: skill_evaluation_scenarios_v1
 | `EVAL-BLENDER-PREVIS` | `yu-seedance-director` | `blender-motion-previs` | `False` | `False` |
 | `EVAL-ACTING-MICROBEAT` | `cinematic-director` | `acting-performance-microbeat` | `False` | `False` |
 | `EVAL-PROVIDER-SOURCE-GATE` | `yu-seedance-director` | `provider-source-fact-gate` | `True` | `False` |
+| `EVAL-PENDING-LIVE-REFRESH` | `yu-seedance-director` | `provider-source-fact-gate` | `True` | `False` |
 | `EVAL-PATCH-GATE` | `cinematic-director` | `shot-contract-router` | `True` | `True` |
 
 ## 使用规则

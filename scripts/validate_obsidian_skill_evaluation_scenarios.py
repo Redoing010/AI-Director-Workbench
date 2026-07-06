@@ -16,6 +16,7 @@ REQUIRED_SCENARIO_IDS = {
     "EVAL-BLENDER-PREVIS",
     "EVAL-ACTING-MICROBEAT",
     "EVAL-PROVIDER-SOURCE-GATE",
+    "EVAL-PENDING-LIVE-REFRESH",
     "EVAL-PATCH-GATE",
 }
 
@@ -223,6 +224,20 @@ def main() -> int:
             patch_gate_seen = True
             if scenario.get("requires_patch_gate") is not True:
                 failures.append(f"{scenario_id}: must require patch gate")
+
+        if scenario_id == "EVAL-PENDING-LIVE-REFRESH":
+            if scenario.get("requires_source_refresh") is not True:
+                failures.append(f"{scenario_id}: must require source refresh")
+            if scenario.get("source_gate_route") != "source-refresh-log":
+                failures.append(f"{scenario_id}: source_gate_route must be source-refresh-log")
+            serialized_scenario = json.dumps(scenario, ensure_ascii=False)
+            for marker in [
+                "pending_live_refresh",
+                "current content verification",
+                "source-dated vocabulary",
+            ]:
+                if marker not in serialized_scenario:
+                    failures.append(f"{scenario_id}: missing marker {marker}")
 
     for skill in sorted(TARGET_SKILLS - covered_skills):
         failures.append(f"missing evaluation coverage for skill: {skill}")

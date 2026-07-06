@@ -216,7 +216,7 @@
     "invocation_packet_count": 7,
     "query_alias_count": 12,
     "app_query_roundtrip_count": 12,
-    "skill_evaluation_scenario_count": 8,
+    "skill_evaluation_scenario_count": 9,
     "example_count": 8,
     "template_count": 4,
     "patch_preview_count": 4,
