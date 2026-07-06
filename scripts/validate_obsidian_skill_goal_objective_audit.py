@@ -65,6 +65,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "70_Guides/performance-translation-gate.zh.md",
     "20_Source_Registry/seedance-2.0-import.md",
     "20_Source_Registry/blender-seedance-import.md",
+    "20_Source_Registry/blender-official-tooling-core.md",
+    "30_Production_Frameworks/blender-previs-tooling-map.md",
     "20_Source_Registry/film-studies-core.md",
     "20_Source_Registry/performance-acting-core.md",
     "20_Source_Registry/acting-schools-core.md",

@@ -351,6 +351,14 @@
           "role": "Blender case index"
         },
         {
+          "path": "20_Source_Registry/blender-official-tooling-core.md",
+          "role": "Blender official tooling boundary source"
+        },
+        {
+          "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+          "role": "Blender official tooling to previs map"
+        },
+        {
           "path": "50_Operations/external-source-inventory.json",
           "role": "external source inventory"
         },

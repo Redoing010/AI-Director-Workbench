@@ -349,8 +349,18 @@
           "result": "present"
         },
         {
+          "path": "20_Source_Registry/blender-official-tooling-core.md",
+          "role": "Blender official tooling boundary source",
+          "result": "present"
+        },
+        {
           "path": "30_Production_Frameworks/motion-previs-gate.md",
           "role": "motion-previs boundary",
+          "result": "present"
+        },
+        {
+          "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+          "role": "Blender official tooling to previs map",
           "result": "present"
         },
         {

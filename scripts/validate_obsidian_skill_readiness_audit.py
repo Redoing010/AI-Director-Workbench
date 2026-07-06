@@ -61,6 +61,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "70_Guides/source-claim-routing.zh.md",
     "50_Operations/source-to-skill-traceability.json",
     "50_Operations/source-refresh-log.md",
+    "20_Source_Registry/blender-official-tooling-core.md",
+    "30_Production_Frameworks/blender-previs-tooling-map.md",
     "20_Source_Registry/film-studies-core.md",
     "20_Source_Registry/performance-acting-core.md",
     "40_Patch_Queue/skill-patch-queue.md",

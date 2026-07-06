@@ -159,7 +159,9 @@ def build_objective_clauses() -> list[dict[str, object]]:
             evidence_items=[
                 evidence("20_Source_Registry/blender-seedance-import.md", "Blender workflow import note", "present"),
                 evidence("20_Source_Registry/blender-case-index.md", "Blender case index", "present"),
+                evidence("20_Source_Registry/blender-official-tooling-core.md", "Blender official tooling boundary source", "present"),
                 evidence("30_Production_Frameworks/motion-previs-gate.md", "motion-previs boundary", "present"),
+                evidence("30_Production_Frameworks/blender-previs-tooling-map.md", "Blender official tooling to previs map", "present"),
                 evidence("30_Production_Frameworks/reference-role-boundary-matrix.md", "reference role boundary", "present"),
                 evidence("50_Operations/external-source-inventory.json", "pinned external source inventory", "present"),
             ],

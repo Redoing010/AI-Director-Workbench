@@ -519,13 +519,13 @@
     },
     {
       "path": "50_Operations/skill-goal-objective-audit.json",
-      "size_bytes": 27050,
-      "sha256": "d414d22cce4c42fdf60ed6983f36bcfcf2d0cc060bda7202c8023bce1cd9ebaf"
+      "size_bytes": 27423,
+      "sha256": "b1f44789105ca15e9add3df387606cc290bb4795c0003299287ab89a25f2fc52"
     },
     {
       "path": "50_Operations/skill-readiness-audit.json",
-      "size_bytes": 19974,
-      "sha256": "72d234fcbd255ded9ee11ab68301154c58f66d5892d7675ad86536e829c8b7b5"
+      "size_bytes": 20285,
+      "sha256": "4a1186c6918b07514f1eb80ea9bf179088d0ae7d0cd90e1b36ee3965d2284e79"
     },
     {
       "path": "50_Operations/skill-optimization-registry.json",

@@ -136,6 +136,8 @@ def build_requirements() -> list[dict[str, object]]:
                 evidence("20_Source_Registry/seedance-reference-index.md", "Seedance local reference index"),
                 evidence("20_Source_Registry/blender-seedance-import.md", "Blender workflow import note"),
                 evidence("20_Source_Registry/blender-case-index.md", "Blender case index"),
+                evidence("20_Source_Registry/blender-official-tooling-core.md", "Blender official tooling boundary source"),
+                evidence("30_Production_Frameworks/blender-previs-tooling-map.md", "Blender official tooling to previs map"),
                 evidence("50_Operations/external-source-inventory.json", "external source inventory"),
                 evidence("50_Operations/external-source-manifest.md", "external source manifest"),
                 evidence("50_Operations/source-cache-policy.md", "source cache policy"),
