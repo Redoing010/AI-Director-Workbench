@@ -39,6 +39,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "50_Operations/skill-evaluation-scenarios.json",
     "70_Guides/skill-evaluation-scenarios.zh.md",
     "50_Operations/source-bibliography.json",
+    "50_Operations/source-coverage-audit.json",
+    "70_Guides/source-coverage-audit.zh.md",
     "50_Operations/source-currentness-registry.json",
     "70_Guides/source-currentness-gate.zh.md",
     "50_Operations/craft-term-registry.json",

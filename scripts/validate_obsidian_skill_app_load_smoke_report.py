@@ -78,6 +78,8 @@ def main() -> int:
     gate_counts = {
         "independent_evidence_gate_required_output_count": 3,
         "independent_evidence_gate_pending_output_count": 3,
+        "source_coverage_domain_count": 13,
+        "source_coverage_missing_domain_count": 0,
     }
     for key, expected in gate_counts.items():
         observed = artifact_counts.get(key)
@@ -109,6 +111,8 @@ def main() -> int:
         ("independent_evidence_gate_required_output_count", "generated_independent_evidence_gate_required_output_count"),
         ("independent_evidence_gate_pending_output_count", "generated_independent_evidence_gate_pending_output_count"),
         ("independent_evidence_gate_can_apply_now", "generated_independent_evidence_gate_can_apply_now"),
+        ("source_coverage_domain_count", "generated_source_coverage_domain_count"),
+        ("source_coverage_missing_domain_count", "generated_source_coverage_missing_domain_count"),
     ]:
         if artifact_counts.get(observed_key) != artifact_counts.get(generated_key):
             failures.append(f"{observed_key} mismatch against {generated_key}")

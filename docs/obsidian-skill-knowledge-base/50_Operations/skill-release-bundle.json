@@ -111,6 +111,8 @@
         "50_Operations/external-source-manifest.md",
         "50_Operations/external-source-inventory.json",
         "50_Operations/source-bibliography.json",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
         "50_Operations/source-currentness-registry.json",
         "70_Guides/source-currentness-gate.zh.md",
         "50_Operations/craft-term-registry.json",
@@ -124,6 +126,7 @@
       "acceptance_checks": [
         "external repo commits match pinned inventory",
         "source bibliography keeps source_status and volatility metadata",
+        "source coverage audit confirms required source domains and Do Not Infer boundaries",
         "source currentness registry maps every source to refresh lane and usage gate",
         "craft term registry converts source-backed film/performance vocabulary into prompt-safe translation fields",
         "source claim registry limits evidence statements with usable_for, not_usable_for, currentness, and guardrails",
@@ -186,10 +189,10 @@
     }
   ],
   "artifact_counts": {
-    "required_file_count": 99,
+    "required_file_count": 101,
     "release_section_count": 8,
-    "release_bundle_artifact_path_count": 77,
-    "markdown_search_entry_count_expected": 70,
+    "release_bundle_artifact_path_count": 79,
+    "markdown_search_entry_count_expected": 71,
     "skill_object_count": 4,
     "app_import_stage_count": 7,
     "invocation_packet_count": 7,
@@ -202,6 +205,8 @@
     "independent_evidence_gate_required_output_count": 3,
     "independent_evidence_gate_pending_output_count": 3,
     "independent_evidence_gate_can_apply_now": false,
+    "source_coverage_domain_count": 13,
+    "source_coverage_missing_domain_count": 0,
     "source_currentness_source_count": 46,
     "source_currentness_lane_count": 4
   },

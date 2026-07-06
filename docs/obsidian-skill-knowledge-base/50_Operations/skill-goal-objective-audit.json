@@ -318,6 +318,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "source domain coverage audit",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/source-currentness-registry.json",
           "role": "source currentness and usage-gate registry",
           "result": "present"
@@ -384,6 +394,16 @@
         {
           "path": "50_Operations/skill-release-bundle.json",
           "role": "read-only release handoff bundle",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "source domain coverage audit",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide",
           "result": "present"
         },
         {

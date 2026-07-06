@@ -25,6 +25,7 @@ REQUIRED_TERMS = [
     "Skill Template Library",
     "Skill Invocation Packets",
     "Skill App Import Manifest",
+    "资料覆盖审计",
     "独立证据门禁",
     "validate_obsidian_independent_evidence_gate.py",
     "seedance-2-operator",
@@ -66,6 +67,7 @@ def main() -> int:
         "[[60_Examples/skill-template-library",
         "[[50_Operations/skill-invocation-packets.json",
         "[[50_Operations/skill-app-import-manifest.json",
+        "[[70_Guides/source-coverage-audit.zh",
         "[[70_Guides/independent-evidence-gate.zh",
         "[[50_Operations/source-refresh-log",
     ]

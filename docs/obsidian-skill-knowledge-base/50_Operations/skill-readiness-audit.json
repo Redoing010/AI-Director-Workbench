@@ -208,6 +208,14 @@
           "role": "source-to-skill support graph"
         },
         {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "machine-readable source domain coverage audit"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide"
+        },
+        {
           "path": "50_Operations/source-currentness-registry.json",
           "role": "source currentness and refresh-gate registry"
         },
@@ -322,6 +330,14 @@
           "role": "machine-readable bibliography"
         },
         {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "source domain coverage audit"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide"
+        },
+        {
           "path": "50_Operations/source-currentness-registry.json",
           "role": "source currentness and usage-gate registry"
         },
@@ -378,6 +394,8 @@
     "scripts/generate_obsidian_skill_link_report.py --check",
     "scripts/generate_obsidian_skill_release_bundle.py --check",
     "scripts/validate_obsidian_skill_release_bundle.py",
+    "scripts/generate_obsidian_source_coverage_audit.py --check",
+    "scripts/validate_obsidian_source_coverage_audit.py",
     "scripts/generate_obsidian_source_currentness_registry.py --check",
     "scripts/validate_obsidian_source_currentness_registry.py",
     "scripts/generate_obsidian_craft_term_registry.py --check",

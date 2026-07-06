@@ -66,6 +66,9 @@ def main() -> int:
     )
     for needle in [
         expected_readme_output,
+        "python3 scripts/generate_obsidian_source_coverage_audit.py --write",
+        "python3 scripts/generate_obsidian_source_coverage_audit.py --check",
+        "python3 scripts/validate_obsidian_source_coverage_audit.py",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
         "python3 scripts/validate_obsidian_independent_evidence_gate.py",
@@ -157,6 +160,18 @@ def main() -> int:
         print(source_bibliography_result.stdout, end="")
         print(source_bibliography_result.stderr, end="")
         return source_bibliography_result.returncode
+
+    source_coverage_audit_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_source_coverage_audit.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if source_coverage_audit_result.returncode != 0:
+        print(source_coverage_audit_result.stdout, end="")
+        print(source_coverage_audit_result.stderr, end="")
+        return source_coverage_audit_result.returncode
 
     source_currentness_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_source_currentness_registry.py"],

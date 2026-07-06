@@ -18,6 +18,7 @@ from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_release_bundle import build_release_bundle
 from generate_obsidian_skill_template_registry import build_template_registry
 from generate_obsidian_independent_evidence_gate import build_independent_evidence_gate
+from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
     KB,
@@ -126,6 +127,7 @@ def build_smoke_report() -> dict[str, object]:
     checked_in_goal_objective = read_json("50_Operations/skill-goal-objective-audit.json")
     checked_in_patch_preview = read_json("50_Operations/skill-patch-preview-registry.json")
     checked_in_release_bundle = read_json("50_Operations/skill-release-bundle.json")
+    checked_in_source_coverage = read_json("50_Operations/source-coverage-audit.json")
     checked_in_source_currentness = read_json("50_Operations/source-currentness-registry.json")
     checked_in_craft_terms = read_json("50_Operations/craft-term-registry.json")
     checked_in_source_claims = read_json("50_Operations/source-claim-registry.json")
@@ -196,6 +198,10 @@ def build_smoke_report() -> dict[str, object]:
             "generated_independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
             "independent_evidence_gate_can_apply_now": checked_in_independent_gate.get("can_apply_installed_skill_patch_now"),
             "generated_independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
+            "source_coverage_domain_count": checked_in_source_coverage.get("covered_domain_count"),
+            "generated_source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
+            "source_coverage_missing_domain_count": checked_in_source_coverage.get("missing_domain_count"),
+            "generated_source_coverage_missing_domain_count": build_source_coverage_audit().get("missing_domain_count"),
             "chinese_alias_count": count_chinese_aliases(checked_in_query_aliases),
             "chinese_roundtrip_fixture_count": count_chinese_roundtrips(checked_in_roundtrip),
             "chinese_source_claim_routing_fixture_count": count_chinese_source_claim_routes(checked_in_source_claim_routing),
@@ -216,6 +222,7 @@ def build_smoke_report() -> dict[str, object]:
             "goal_objective_audit_matches_generator": checked_in_goal_objective == build_goal_objective_audit(),
             "patch_preview_registry_matches_generator": checked_in_patch_preview == build_patch_preview_registry(),
             "release_bundle_matches_generator": checked_in_release_bundle == build_release_bundle(),
+            "source_coverage_audit_matches_generator": checked_in_source_coverage == build_source_coverage_audit(),
             "source_currentness_registry_matches_generator": checked_in_source_currentness == build_currentness_registry(),
             "craft_term_registry_matches_generator": checked_in_craft_terms == build_craft_term_registry(),
             "source_claim_registry_matches_generator": checked_in_source_claims == build_source_claim_registry(),

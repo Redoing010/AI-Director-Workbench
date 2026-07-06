@@ -59,7 +59,7 @@
         "30_Production_Frameworks/skill-routing-playbook.md",
         "20_Source_Registry/source-registry.md"
       ],
-      "top_n": 12
+      "top_n": 13
     },
     {
       "id": "craft-term-prompt-safe-translation",
@@ -136,6 +136,15 @@
         "70_Guides/source-claim-registry.zh.md"
       ],
       "top_n": 16
+    },
+    {
+      "id": "zh-source-coverage-professional-acting",
+      "query": "资料覆盖 专业表演 Seedance Blender rights Do Not Infer source coverage audit",
+      "expected_paths": [
+        "70_Guides/source-coverage-audit.zh.md",
+        "50_Operations/source-coverage-audit.json"
+      ],
+      "top_n": 20
     },
     {
       "id": "zh-independent-evidence-gate-reg011",

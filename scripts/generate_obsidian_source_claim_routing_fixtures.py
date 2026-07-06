@@ -99,7 +99,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/blender-case-index.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=14,
+            search_top_n=15,
             acceptance_criteria=[
                 "uses Blender as motion, timing, blocking, camera path, or spatial evidence only",
                 "preserves identity, final style, final lighting, and canon endpoint from shot contract",
@@ -231,7 +231,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "30_Production_Frameworks/continuity-tracking-map.md",
                 "20_Source_Registry/seedance-reference-index.md",
             ],
-            search_top_n=18,
+            search_top_n=19,
             acceptance_criteria=[
                 "names one failed variable",
                 "preserves canon, identity, space, action, style, and endpoint unless the failed variable names them",
@@ -258,7 +258,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "50_Operations/source-refresh-log.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=14,
+            search_top_n=15,
             acceptance_criteria=[
                 "requires dated provider refresh",
                 "keeps papers and GitHub examples out of API-contract claims",
@@ -289,7 +289,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/blender-case-index.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=14,
+            search_top_n=15,
             acceptance_criteria=[
                 "uses Blender as motion, timing, blocking, camera path, or spatial evidence only",
                 "blocks identity, final style, final lighting, and canon endpoint transfer",

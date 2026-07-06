@@ -13,6 +13,7 @@ from generate_obsidian_skill_patch_preview import build_patch_preview_registry
 from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_template_registry import build_template_registry
 from generate_obsidian_independent_evidence_gate import build_independent_evidence_gate
+from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
     KB,
@@ -143,6 +144,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "50_Operations/external-source-manifest.md",
                 "50_Operations/external-source-inventory.json",
                 "50_Operations/source-bibliography.json",
+                "50_Operations/source-coverage-audit.json",
+                "70_Guides/source-coverage-audit.zh.md",
                 "50_Operations/source-currentness-registry.json",
                 "70_Guides/source-currentness-gate.zh.md",
                 "50_Operations/craft-term-registry.json",
@@ -156,6 +159,7 @@ def build_release_sections() -> list[dict[str, object]]:
             acceptance_checks=[
                 "external repo commits match pinned inventory",
                 "source bibliography keeps source_status and volatility metadata",
+                "source coverage audit confirms required source domains and Do Not Infer boundaries",
                 "source currentness registry maps every source to refresh lane and usage gate",
                 "craft term registry converts source-backed film/performance vocabulary into prompt-safe translation fields",
                 "source claim registry limits evidence statements with usable_for, not_usable_for, currentness, and guardrails",
@@ -258,6 +262,8 @@ def build_release_bundle() -> dict[str, object]:
             "independent_evidence_gate_required_output_count": build_independent_evidence_gate().get("required_missing_output_count"),
             "independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
             "independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
+            "source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
+            "source_coverage_missing_domain_count": build_source_coverage_audit().get("missing_domain_count"),
             "source_currentness_source_count": build_currentness_registry().get("source_count"),
             "source_currentness_lane_count": len(build_currentness_registry().get("refresh_lanes", [])),
         },

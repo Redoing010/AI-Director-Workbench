@@ -27,6 +27,8 @@ EXPECTED_REQUIRED_PATHS = {
     "50_Operations/skill-sync-snapshot.json",
     "50_Operations/external-source-inventory.json",
     "50_Operations/source-bibliography.json",
+    "50_Operations/source-coverage-audit.json",
+    "70_Guides/source-coverage-audit.zh.md",
     "50_Operations/source-currentness-registry.json",
     "70_Guides/source-currentness-gate.zh.md",
     "50_Operations/craft-term-registry.json",

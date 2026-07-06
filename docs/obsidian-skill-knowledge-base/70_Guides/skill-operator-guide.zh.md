@@ -31,6 +31,7 @@ status: operator_guide_v1
 - 好例/反例：[[60_Examples/skill-example-library|Skill Example Library]]
 - 输出模板：[[60_Examples/skill-template-library|Skill Template Library]]
 - app 导入顺序：[[50_Operations/skill-app-import-manifest.json|Skill App Import Manifest]]
+- 资料覆盖审计：[[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
 - source 刷新记录：[[50_Operations/source-refresh-log|Source Refresh Log]]
 - 独立证据门禁：[[70_Guides/independent-evidence-gate.zh|独立证据门禁]]
 

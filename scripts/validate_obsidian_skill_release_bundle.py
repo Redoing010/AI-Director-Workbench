@@ -48,6 +48,8 @@ EXPECTED_ARTIFACT_PATHS = {
     "60_Examples/skill-template-library.md",
     "50_Operations/external-source-inventory.json",
     "50_Operations/source-bibliography.json",
+    "50_Operations/source-coverage-audit.json",
+    "70_Guides/source-coverage-audit.zh.md",
     "50_Operations/source-currentness-registry.json",
     "70_Guides/source-currentness-gate.zh.md",
     "50_Operations/craft-term-registry.json",
@@ -184,6 +186,8 @@ def main() -> int:
         "release_section_count": len(EXPECTED_SECTION_IDS),
         "independent_evidence_gate_required_output_count": 3,
         "independent_evidence_gate_pending_output_count": 3,
+        "source_coverage_domain_count": 13,
+        "source_coverage_missing_domain_count": 0,
     }
     for key, expected_value in count_expectations.items():
         if artifact_counts.get(key) != expected_value:

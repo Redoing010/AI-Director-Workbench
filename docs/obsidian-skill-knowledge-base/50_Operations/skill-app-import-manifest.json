@@ -63,6 +63,8 @@
       "required_paths": [
         "50_Operations/external-source-inventory.json",
         "50_Operations/source-bibliography.json",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
         "50_Operations/source-currentness-registry.json",
         "70_Guides/source-currentness-gate.zh.md",
         "50_Operations/craft-term-registry.json",
@@ -75,6 +77,7 @@
       "acceptance_checks": [
         "external repo commits match pinned inventory",
         "bibliography keeps source_status and Do Not Infer boundaries",
+        "source coverage audit covers Seedance, Blender, film studies, professional acting, rights, and AI-video research domains",
         "currentness registry maps every source to a refresh lane and usage gate",
         "craft term registry maps source-backed vocabulary to prompt-safe translations",
         "source claim registry maps source-dated claims to usable_for, not_usable_for, and output guardrails",
