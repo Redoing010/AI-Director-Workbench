@@ -156,6 +156,15 @@
       "top_n": 20
     },
     {
+      "id": "zh-independent-missing-output-action-pack",
+      "query": "REG-010 REG-011 REG-012 缺失独立输出 dispatch capture import 不要手写 independent-results action pack",
+      "expected_paths": [
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/independent-missing-output-action-pack.json"
+      ],
+      "top_n": 20
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

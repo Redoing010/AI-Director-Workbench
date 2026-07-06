@@ -29,6 +29,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "50_Operations/skill-patch-preview-registry.json",
     "50_Operations/independent-evidence-gate.json",
     "70_Guides/independent-evidence-gate.zh.md",
+    "50_Operations/independent-missing-output-action-pack.json",
+    "70_Guides/independent-missing-output-action-pack.zh.md",
     "50_Operations/skill-readiness-audit.json",
     "50_Operations/skill-knowledge-coverage-matrix.md",
     "50_Operations/skill-app-import-manifest.json",

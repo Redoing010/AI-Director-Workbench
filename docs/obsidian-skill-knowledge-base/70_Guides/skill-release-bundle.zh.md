@@ -36,6 +36,8 @@ status: skill_release_bundle_v1
 - `python3 scripts/generate_obsidian_skill_release_bundle.py --write`
 - `python3 scripts/generate_obsidian_skill_release_bundle.py --check`
 - `python3 scripts/validate_obsidian_skill_release_bundle.py`
+- `python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check`
+- `python3 scripts/validate_obsidian_independent_missing_output_action_pack.py`
 - `python3 scripts/generate_obsidian_skill_app_import_manifest.py --check`
 - `python3 scripts/validate_obsidian_skill_app_import_manifest.py`
 - `python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check`

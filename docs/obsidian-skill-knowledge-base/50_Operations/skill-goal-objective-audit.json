@@ -81,6 +81,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing independent output action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide",
+          "result": "present"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "human-readable blocked patch queue",
           "result": "present"
@@ -183,6 +193,16 @@
         {
           "path": "70_Guides/independent-evidence-gate.zh.md",
           "role": "Chinese independent evidence gate guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "machine-readable missing independent output action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide",
           "result": "present"
         }
       ],
@@ -472,6 +492,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "missing independent output action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/skill-search-fixtures.json",
           "role": "search fixtures",
           "result": "present"
@@ -508,6 +538,16 @@
         {
           "path": "70_Guides/independent-evidence-gate.zh.md",
           "role": "Chinese independent output gate guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing output action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing output action guide",
           "result": "present"
         },
         {

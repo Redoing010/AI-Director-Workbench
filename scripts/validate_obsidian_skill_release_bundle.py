@@ -64,6 +64,8 @@ EXPECTED_ARTIFACT_PATHS = {
     "50_Operations/skill-patch-preview-registry.json",
     "50_Operations/independent-evidence-gate.json",
     "70_Guides/independent-evidence-gate.zh.md",
+    "50_Operations/independent-missing-output-action-pack.json",
+    "70_Guides/independent-missing-output-action-pack.zh.md",
     "50_Operations/skill-app-import-manifest.json",
     "50_Operations/skill-app-load-smoke-report.json",
     "50_Operations/skill-knowledge-manifest.json",
@@ -186,6 +188,7 @@ def main() -> int:
         "release_section_count": len(EXPECTED_SECTION_IDS),
         "independent_evidence_gate_required_output_count": 3,
         "independent_evidence_gate_pending_output_count": 3,
+        "independent_missing_output_action_count": 3,
         "source_coverage_domain_count": 13,
         "source_coverage_missing_domain_count": 0,
     }
@@ -203,6 +206,7 @@ def main() -> int:
 
     for command in [
         "python3 scripts/validate_obsidian_skill_release_bundle.py",
+        "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
         "python3 scripts/generate_obsidian_skill_release_bundle.py --check",
         "python3 scripts/validate_obsidian_skill_knowledge_base.py",
     ]:

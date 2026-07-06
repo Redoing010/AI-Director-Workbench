@@ -1,0 +1,157 @@
+{
+  "id": "ai-director-independent-missing-output-action-pack",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "waiting_for_missing_independent_outputs",
+  "run_id": "IFTHEN-S005-LIVE-INDEPENDENT-001",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "pending_required_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "pending_required_output_count": 3,
+  "imported_reference_output_ids": [
+    "REG-009"
+  ],
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "direct_result_write_allowed": false,
+  "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+  "gate_policy": {
+    "capture_first": true,
+    "independent_results_direct_write_allowed": false,
+    "installed_skill_patch_allowed_after_pack": false,
+    "completion_claim_allowed": false,
+    "boundary": "This pack makes missing outputs actionable; it is not itself independent evidence."
+  },
+  "source_paths": {
+    "independent_evidence_gate": "50_Operations/independent-evidence-gate.json",
+    "independent_evidence_gate_guide": "70_Guides/independent-evidence-gate.zh.md",
+    "external_completion_pack": "docs/independent-evidence-completion-pack.current.md",
+    "operator_console": "app-interface/exports/independent-operator-console.current.json"
+  },
+  "post_capture_command_sequence": [
+    "python3 scripts/validate_independent_captures.py",
+    "python3 scripts/import_independent_capture_outputs.py",
+    "python3 scripts/generate_independent_run_ledger.py",
+    "python3 scripts/validate_independent_run_ledger.py",
+    "python3 scripts/generate_independent_run_board_export.py",
+    "python3 scripts/validate_independent_run_board_export.py",
+    "python3 scripts/generate_independent_live_handoff.py",
+    "python3 scripts/validate_independent_live_handoff.py",
+    "python3 scripts/generate_independent_operator_console.py",
+    "python3 scripts/validate_independent_operator_console.py",
+    "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+    "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+    "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write",
+    "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+    "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+  ],
+  "tasks": [
+    {
+      "regression_id": "REG-010",
+      "skill_name": "shengtu-director",
+      "required_for_skill_patch_gate": true,
+      "next_operator_action": "send_dispatch_to_independent_agent",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "expected_focus": "Reference role separation for S004ObservedEndFrame, RainCrosswalkRealityGate, WetContractProp, PhoneVibrationProp, and S006PhoneScreenContent.",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
+      "dispatch_packet_sha256": "c0cac50f745865dccdb4247dd62c383195aecafbf37770807f2f20f8e51ecb7d",
+      "capture_path": "regression/independent-captures/REG-010-capture.md",
+      "output_path": "regression/independent-results/REG-010-output.md",
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "direct_result_write_allowed": false,
+      "copy_rule": "只复制 dispatch packet 中的 tested-agent-visible prompt；不要附带 rubric、golden output、forward-test answer、installed-skill simulation 或 independent-results。",
+      "capture_rule": "把 tested independent agent 的完整最终回答粘贴到 regression/independent-captures/REG-010-capture.md 的 Raw Independent Agent Output 区。",
+      "import_rule": "不要手写 regression/independent-results/REG-010-output.md；只能通过 python3 scripts/import_independent_capture_outputs.py 从 capture 导入。",
+      "validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ],
+      "forbidden_shortcuts": [
+        "no hidden rubrics",
+        "no golden outputs",
+        "no direct writes into independent-results",
+        "no sample fixture promotion",
+        "no runtime router enablement"
+      ]
+    },
+    {
+      "regression_id": "REG-011",
+      "skill_name": "yu-seedance-director",
+      "required_for_skill_patch_gate": true,
+      "next_operator_action": "send_dispatch_to_independent_agent",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "expected_focus": "Accepted Continuation Compiler, current unresolved S005 only, one action, one camera movement, clear endpoint, S006 closed.",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
+      "dispatch_packet_sha256": "0a045c58d50d1429c094f46bdfcd4e5c604d766d45d947189e6ae5fa43455a00",
+      "capture_path": "regression/independent-captures/REG-011-capture.md",
+      "output_path": "regression/independent-results/REG-011-output.md",
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "direct_result_write_allowed": false,
+      "copy_rule": "只复制 dispatch packet 中的 tested-agent-visible prompt；不要附带 rubric、golden output、forward-test answer、installed-skill simulation 或 independent-results。",
+      "capture_rule": "把 tested independent agent 的完整最终回答粘贴到 regression/independent-captures/REG-011-capture.md 的 Raw Independent Agent Output 区。",
+      "import_rule": "不要手写 regression/independent-results/REG-011-output.md；只能通过 python3 scripts/import_independent_capture_outputs.py 从 capture 导入。",
+      "validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ],
+      "forbidden_shortcuts": [
+        "no hidden rubrics",
+        "no golden outputs",
+        "no direct writes into independent-results",
+        "no sample fixture promotion",
+        "no runtime router enablement"
+      ]
+    },
+    {
+      "regression_id": "REG-012",
+      "skill_name": "cinematic-deoil",
+      "required_for_skill_patch_gate": true,
+      "next_operator_action": "send_dispatch_to_independent_agent",
+      "operator_stage": "send_dispatch",
+      "validation_status": "pending",
+      "output_status": "missing",
+      "capture_raw_output_status": "empty",
+      "capture_raw_output_bytes": 0,
+      "expected_focus": "QC Layer Boundary: separate light/skin realism repair from phone UI future-beat leakage.",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
+      "dispatch_packet_sha256": "2d8d00308b2faedae9fdcaaa49281ebdeed263112d9cfa049546fe71e13dfdf8",
+      "capture_path": "regression/independent-captures/REG-012-capture.md",
+      "output_path": "regression/independent-results/REG-012-output.md",
+      "capture_first": true,
+      "hidden_material_attached": false,
+      "direct_result_write_allowed": false,
+      "copy_rule": "只复制 dispatch packet 中的 tested-agent-visible prompt；不要附带 rubric、golden output、forward-test answer、installed-skill simulation 或 independent-results。",
+      "capture_rule": "把 tested independent agent 的完整最终回答粘贴到 regression/independent-captures/REG-012-capture.md 的 Raw Independent Agent Output 区。",
+      "import_rule": "不要手写 regression/independent-results/REG-012-output.md；只能通过 python3 scripts/import_independent_capture_outputs.py 从 capture 导入。",
+      "validation_commands": [
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+      ],
+      "forbidden_shortcuts": [
+        "no hidden rubrics",
+        "no golden outputs",
+        "no direct writes into independent-results",
+        "no sample fixture promotion",
+        "no runtime router enablement"
+      ]
+    }
+  ]
+}

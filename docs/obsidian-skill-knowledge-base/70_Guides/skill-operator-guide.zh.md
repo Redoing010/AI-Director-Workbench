@@ -34,6 +34,7 @@ status: operator_guide_v1
 - 资料覆盖审计：[[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
 - source 刷新记录：[[50_Operations/source-refresh-log|Source Refresh Log]]
 - 独立证据门禁：[[70_Guides/independent-evidence-gate.zh|独立证据门禁]]
+- 缺失独立输出动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]]
 
 ## 选择哪个 Skill
 
@@ -115,6 +116,8 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 python3 scripts/validate_obsidian_skill_operator_guide.py
 python3 scripts/generate_obsidian_independent_evidence_gate.py --check
 python3 scripts/validate_obsidian_independent_evidence_gate.py
+python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check
+python3 scripts/validate_obsidian_independent_missing_output_action_pack.py
 python3 scripts/generate_obsidian_skill_manifest.py --check
 python3 scripts/generate_obsidian_skill_search_index.py --check
 python3 scripts/generate_obsidian_skill_link_report.py --check

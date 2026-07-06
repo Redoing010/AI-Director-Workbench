@@ -76,6 +76,14 @@
           "role": "Chinese independent evidence gate guide"
         },
         {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing independent output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "blocked patch queue"
         },
@@ -198,6 +206,14 @@
         {
           "path": "70_Guides/independent-evidence-gate.zh.md",
           "role": "Chinese independent evidence gate guide"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "missing independent output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide"
         },
         {
           "path": "50_Operations/skill-goal-objective-audit.json",
@@ -377,6 +393,14 @@
           "role": "required independent outputs gate"
         },
         {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing output action guide"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "registry gate notes"
         }
@@ -410,6 +434,8 @@
     "scripts/validate_obsidian_skill_app_load_smoke_report.py",
     "scripts/generate_obsidian_independent_evidence_gate.py --check",
     "scripts/validate_obsidian_independent_evidence_gate.py",
+    "scripts/generate_obsidian_independent_missing_output_action_pack.py --check",
+    "scripts/validate_obsidian_independent_missing_output_action_pack.py",
     "scripts/generate_obsidian_skill_frontmatter_schema.py --check",
     "scripts/validate_obsidian_skill_frontmatter_schema.py",
     "scripts/generate_obsidian_skill_example_registry.py --check",

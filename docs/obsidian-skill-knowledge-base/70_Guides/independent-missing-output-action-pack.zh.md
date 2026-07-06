@@ -1,0 +1,59 @@
+# 缺失独立输出动作包
+
+tags: #independent-evidence #action-pack #obsidian #skills #zh
+
+status: independent_missing_output_action_pack_v1
+
+## 当前状态
+
+- `skill_patch_allowed = False`
+- `runtime_router_enabled = false`
+- 状态：`waiting_for_missing_independent_outputs`
+- 待补独立输出：`REG-010, REG-011, REG-012`
+- 这是 capture-first 动作包，不是独立 agent 回答。
+- 只复制 dispatch packet 给 tested independent agent。
+- 不要手写 independent-results。
+
+## 待执行动作
+
+| REG | skill | action | dispatch | capture | output |
+| --- | --- | --- | --- | --- | --- |
+| `REG-010` | `shengtu-director` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-010-dispatch.md` | `regression/independent-captures/REG-010-capture.md` | `regression/independent-results/REG-010-output.md` |
+| `REG-011` | `yu-seedance-director` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-011-dispatch.md` | `regression/independent-captures/REG-011-capture.md` | `regression/independent-results/REG-011-output.md` |
+| `REG-012` | `cinematic-deoil` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-012-dispatch.md` | `regression/independent-captures/REG-012-capture.md` | `regression/independent-results/REG-012-output.md` |
+
+## 操作边界
+
+- 只复制 dispatch packet 中的 tested-agent-visible prompt。
+- 不发送 rubric、golden output、forward-test answer、installed-skill simulation 或 independent-results。
+- tested agent 的完整最终回答只进入 capture 文件。
+- independent-results 只能由 `python3 scripts/import_independent_capture_outputs.py` 导入。
+- 本动作包不能打开 runtime router，也不能授权 installed skill patch。
+
+## 捕获后命令
+
+```bash
+python3 scripts/validate_independent_captures.py
+python3 scripts/import_independent_capture_outputs.py
+python3 scripts/generate_independent_run_ledger.py
+python3 scripts/validate_independent_run_ledger.py
+python3 scripts/generate_independent_run_board_export.py
+python3 scripts/validate_independent_run_board_export.py
+python3 scripts/generate_independent_live_handoff.py
+python3 scripts/validate_independent_live_handoff.py
+python3 scripts/generate_independent_operator_console.py
+python3 scripts/validate_independent_operator_console.py
+python3 scripts/generate_obsidian_independent_evidence_gate.py --write
+python3 scripts/validate_obsidian_independent_evidence_gate.py
+python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write
+python3 scripts/validate_obsidian_independent_missing_output_action_pack.py
+python3 scripts/validate_ifthen_s005_independent_results.py --require-all
+```
+
+## 验证
+
+```bash
+python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check
+python3 scripts/validate_obsidian_independent_missing_output_action_pack.py
+python3 scripts/validate_ifthen_s005_independent_results.py --require-all
+```

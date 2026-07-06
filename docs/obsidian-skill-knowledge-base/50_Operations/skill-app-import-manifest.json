@@ -147,10 +147,12 @@
         "50_Operations/skill-optimization-registry.json",
         "50_Operations/skill-patch-preview-registry.json",
         "50_Operations/independent-evidence-gate.json",
+        "50_Operations/independent-missing-output-action-pack.json",
         "50_Operations/skill-readiness-audit.json",
         "50_Operations/skill-goal-objective-audit.json",
         "50_Operations/skill-app-load-smoke-report.json",
         "70_Guides/independent-evidence-gate.zh.md",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
         "70_Guides/skill-goal-objective-audit.zh.md",
         "40_Patch_Queue/skill-patch-queue.md",
         "40_Patch_Queue/minimal-patch-scope-proposal.md"
@@ -160,6 +162,7 @@
         "goal objective audit completion_claim_allowed == false",
         "patch preview registry can_apply_now == false",
         "independent evidence gate pending_required_output_count == 3",
+        "independent missing-output action pack lists capture-first REG-010 REG-011 REG-012 actions",
         "app load smoke report proves ordered imports and generated artifact counts",
         "can_apply_now == false for every optimization item",
         "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers"

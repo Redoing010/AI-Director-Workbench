@@ -11,6 +11,7 @@ status: independent_evidence_gate_v1
 - 不能写 installed skills。
 - 不能手写 `regression/independent-results`。
 - 当前缺少独立输出：`REG-010, REG-011, REG-012`。
+- 下一步动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]] / [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]]。
 
 ## 操作顺序
 

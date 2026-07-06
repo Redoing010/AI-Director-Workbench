@@ -27,7 +27,9 @@ REQUIRED_TERMS = [
     "Skill App Import Manifest",
     "资料覆盖审计",
     "独立证据门禁",
+    "缺失独立输出动作包",
     "validate_obsidian_independent_evidence_gate.py",
+    "validate_obsidian_independent_missing_output_action_pack.py",
     "seedance-2-operator",
     "source-gated",
     "skill_patch_allowed = False",
@@ -69,6 +71,7 @@ def main() -> int:
         "[[50_Operations/skill-app-import-manifest.json",
         "[[70_Guides/source-coverage-audit.zh",
         "[[70_Guides/independent-evidence-gate.zh",
+        "[[70_Guides/independent-missing-output-action-pack.zh",
         "[[50_Operations/source-refresh-log",
     ]
     for link in required_links:

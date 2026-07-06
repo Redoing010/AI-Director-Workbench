@@ -11,6 +11,7 @@ GUIDE_PATH = KB / "70_Guides" / "independent-evidence-gate.zh.md"
 REQUIRED_MISSING_OUTPUTS = {"REG-010", "REG-011", "REG-012"}
 REQUIRED_GUIDE_MARKERS = {
     "独立证据门禁",
+    "缺失独立输出动作包",
     "REG-010",
     "REG-011",
     "REG-012",

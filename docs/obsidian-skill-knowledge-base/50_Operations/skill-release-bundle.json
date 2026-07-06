@@ -145,6 +145,8 @@
         "70_Guides/skill-patch-preview.zh.md",
         "50_Operations/independent-evidence-gate.json",
         "70_Guides/independent-evidence-gate.zh.md",
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
         "40_Patch_Queue/skill-patch-queue.md",
         "40_Patch_Queue/minimal-patch-scope-proposal.md"
       ],
@@ -153,6 +155,7 @@
         "completion_claim_allowed == false",
         "patch preview registry can_apply_now == false",
         "independent evidence gate can_apply_installed_skill_patch_now == false",
+        "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
         "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers"
       ]
     },
@@ -189,10 +192,10 @@
     }
   ],
   "artifact_counts": {
-    "required_file_count": 101,
+    "required_file_count": 103,
     "release_section_count": 8,
-    "release_bundle_artifact_path_count": 79,
-    "markdown_search_entry_count_expected": 71,
+    "release_bundle_artifact_path_count": 81,
+    "markdown_search_entry_count_expected": 72,
     "skill_object_count": 4,
     "app_import_stage_count": 7,
     "invocation_packet_count": 7,
@@ -205,6 +208,7 @@
     "independent_evidence_gate_required_output_count": 3,
     "independent_evidence_gate_pending_output_count": 3,
     "independent_evidence_gate_can_apply_now": false,
+    "independent_missing_output_action_count": 3,
     "source_coverage_domain_count": 13,
     "source_coverage_missing_domain_count": 0,
     "source_currentness_source_count": 46,
@@ -214,6 +218,8 @@
     "python3 scripts/generate_obsidian_skill_release_bundle.py --write",
     "python3 scripts/generate_obsidian_skill_release_bundle.py --check",
     "python3 scripts/validate_obsidian_skill_release_bundle.py",
+    "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check",
+    "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
     "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
     "python3 scripts/validate_obsidian_skill_app_import_manifest.py",
     "python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check",

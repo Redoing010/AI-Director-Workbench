@@ -199,6 +199,7 @@ def build_guide(registry: dict[str, object] | None = None) -> str:
         "- 不能写 installed skills。",
         "- 不能手写 `regression/independent-results`。",
         f"- 当前缺少独立输出：`{', '.join(registry['required_missing_output_ids'])}`。",
+        "- 下一步动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]] / [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]]。",
         "",
         "## 操作顺序",
         "",
