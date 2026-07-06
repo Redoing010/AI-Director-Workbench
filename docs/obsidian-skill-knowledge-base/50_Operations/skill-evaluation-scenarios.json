@@ -494,6 +494,7 @@
         "50_Operations/skill-invocation-packets.json",
         "50_Operations/skill-template-registry.json",
         "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-refresh-execution-ledger.json",
         "50_Operations/source-refresh-handoff.json",
         "50_Operations/source-to-skill-traceability.json"
       ],

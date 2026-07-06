@@ -52,15 +52,16 @@
     },
     {
       "id": "provider-source-facts",
-      "query": "Seedance provider API model IDs upload limits source fact gate",
-      "expected_paths": [
-        "70_Guides/source-currentness-gate.zh.md",
-        "20_Source_Registry/ai-video-research-core.md",
-        "50_Operations/source-refresh-handoff.json",
-        "20_Source_Registry/source-registry.md"
-      ],
-      "top_n": 15
-    },
+            "query": "Seedance provider API model IDs upload limits source fact gate",
+            "expected_paths": [
+                "50_Operations/source-refresh-execution-ledger.json",
+                "70_Guides/source-currentness-gate.zh.md",
+                "20_Source_Registry/ai-video-research-core.md",
+                "50_Operations/source-refresh-handoff.json",
+                "20_Source_Registry/source-registry.md"
+            ],
+            "top_n": 20
+        },
     {
       "id": "craft-term-prompt-safe-translation",
       "query": "craft term registry prompt safe translation objective obstacle body channel",

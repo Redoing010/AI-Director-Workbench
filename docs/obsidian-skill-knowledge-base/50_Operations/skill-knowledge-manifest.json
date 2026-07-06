@@ -336,6 +336,11 @@
       "role": "Chinese source refresh handoff guide"
     },
     {
+      "path": "70_Guides/source-refresh-execution-ledger.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese source refresh execution ledger guide"
+    },
+    {
       "path": "70_Guides/source-coverage-audit.zh.md",
       "type": "operator_guide",
       "role": "Chinese source coverage audit guide"
@@ -389,6 +394,11 @@
       "path": "50_Operations/source-refresh-handoff.json",
       "type": "operations",
       "role": "machine-readable source refresh handoff"
+    },
+    {
+      "path": "50_Operations/source-refresh-execution-ledger.json",
+      "type": "operations",
+      "role": "machine-readable source refresh execution ledger"
     },
     {
       "path": "50_Operations/craft-term-registry.json",

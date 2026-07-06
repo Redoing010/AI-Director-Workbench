@@ -269,6 +269,7 @@ def build_packet_entries() -> list[dict[str, object]]:
                 "handoff_to_seedance_2_operator",
             ],
             evidence_paths=[
+                "50_Operations/source-refresh-execution-ledger.json",
                 "50_Operations/source-refresh-handoff.json",
                 "20_Source_Registry/ai-video-research-core.md",
                 "30_Production_Frameworks/skill-routing-playbook.md",
@@ -281,10 +282,12 @@ def build_packet_entries() -> list[dict[str, object]]:
             ],
             expected_skill_object_ids=["yu-seedance-director-skill-object"],
             expected_search_paths=[
+                "50_Operations/source-refresh-execution-ledger.json",
                 "50_Operations/source-refresh-handoff.json",
                 "20_Source_Registry/ai-video-research-core.md",
                 "50_Operations/source-refresh-log.md",
             ],
+            search_top_n=20,
             do_not_infer="Do Not Infer API status, model IDs, upload limits, pricing, regions, rights policy, or execution payloads beyond the active provider surface.",
         ),
     ]

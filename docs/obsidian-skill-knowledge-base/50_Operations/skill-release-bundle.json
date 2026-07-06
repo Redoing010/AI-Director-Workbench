@@ -207,10 +207,10 @@
     }
   ],
   "artifact_counts": {
-    "required_file_count": 113,
+    "required_file_count": 115,
     "release_section_count": 8,
     "release_bundle_artifact_path_count": 89,
-    "markdown_search_entry_count_expected": 77,
+    "markdown_search_entry_count_expected": 78,
     "skill_object_count": 4,
     "app_import_stage_count": 7,
     "invocation_packet_count": 7,

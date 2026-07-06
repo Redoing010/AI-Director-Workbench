@@ -113,11 +113,12 @@ ALIASES: list[dict[str, object]] = [
         "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
         "skill_object_top_n": 1,
         "expected_search_paths": [
+            "50_Operations/source-refresh-execution-ledger.json",
             "50_Operations/source-refresh-handoff.json",
             "20_Source_Registry/ai-video-research-core.md",
             "50_Operations/source-refresh-log.md",
         ],
-        "search_top_n": 12,
+        "search_top_n": 20,
     },
     {
         "id": "ZH-REFERENCE-ROLE-BOUNDARY",
@@ -158,11 +159,12 @@ ALIASES: list[dict[str, object]] = [
         "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
         "skill_object_top_n": 1,
         "expected_search_paths": [
+            "50_Operations/source-refresh-execution-ledger.json",
             "70_Guides/source-currentness-gate.zh.md",
             "50_Operations/source-refresh-log.md",
             "50_Operations/source-refresh-handoff.json",
         ],
-        "search_top_n": 14,
+        "search_top_n": 20,
     },
     {
         "id": "ZH-RIGHTS-PROVENANCE",
@@ -181,11 +183,12 @@ ALIASES: list[dict[str, object]] = [
         "expected_skill_object_ids": ["cinematic-director-skill-object"],
         "skill_object_top_n": 2,
         "expected_search_paths": [
+            "50_Operations/source-refresh-execution-ledger.json",
             "20_Source_Registry/rights-provenance-authorization-core.md",
             "30_Production_Frameworks/rights-clearance-reference-map.md",
             "50_Operations/source-refresh-log.md",
         ],
-        "search_top_n": 14,
+        "search_top_n": 20,
     },
     {
         "id": "ZH-SOURCE-CLAIM-SUPPORT",
@@ -204,11 +207,12 @@ ALIASES: list[dict[str, object]] = [
         "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
         "skill_object_top_n": 2,
         "expected_search_paths": [
+            "50_Operations/source-refresh-execution-ledger.json",
             "70_Guides/source-claim-registry.zh.md",
             "70_Guides/source-claim-routing.zh.md",
             "50_Operations/source-refresh-log.md",
         ],
-        "search_top_n": 14,
+        "search_top_n": 20,
     },
     {
         "id": "ZH-RETAKE-ONE-VARIABLE",
