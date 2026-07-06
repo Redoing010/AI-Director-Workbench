@@ -62,6 +62,8 @@ EXPECTED_ARTIFACT_PATHS = {
     "50_Operations/skill-goal-objective-audit.json",
     "50_Operations/skill-optimization-registry.json",
     "50_Operations/skill-patch-preview-registry.json",
+    "50_Operations/skill-post-gate-patch-plan.json",
+    "70_Guides/skill-post-gate-patch-plan.zh.md",
     "50_Operations/independent-evidence-gate.json",
     "70_Guides/independent-evidence-gate.zh.md",
     "50_Operations/independent-missing-output-action-pack.json",
@@ -195,6 +197,8 @@ def main() -> int:
         "independent_missing_output_action_count": 3,
         "human_decision_action_count": 2,
         "gate_closure_remaining_gate_count": 5,
+        "post_gate_patch_target_skill_count": 4,
+        "post_gate_patch_candidate_block_count": 5,
         "source_coverage_domain_count": 13,
         "source_coverage_missing_domain_count": 0,
     }
@@ -215,6 +219,7 @@ def main() -> int:
         "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
         "python3 scripts/validate_obsidian_human_decision_action_pack.py",
         "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py",
         "python3 scripts/generate_obsidian_skill_release_bundle.py --check",
         "python3 scripts/validate_obsidian_skill_knowledge_base.py",
     ]:
@@ -235,6 +240,8 @@ def main() -> int:
         "REG-009",
         "Skill Gate Closure Board",
         "剩余门禁闭环板",
+        "Post-Gate Patch Plan",
+        "门禁后最小 patch 计划",
     ]:
         if marker not in guide_text:
             failures.append(f"release bundle guide missing marker: {marker}")

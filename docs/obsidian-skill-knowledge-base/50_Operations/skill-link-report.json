@@ -3,11 +3,11 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 740,
-  "resolved_count": 740,
+  "link_count": 756,
+  "resolved_count": 756,
   "unresolved_count": 0,
-  "source_count": 50,
-  "target_count": 106,
+  "source_count": 51,
+  "target_count": 108,
   "links": [
     {
       "source_path": "README.md",
@@ -300,6 +300,14 @@
     {
       "source_path": "README.md",
       "line": 49,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "README.md",
+      "line": 50,
       "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
       "target": "70_Guides/skill-goal-objective-audit.zh",
       "status": "resolved",
@@ -307,7 +315,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
       "target": "70_Guides/skill-app-query-roundtrip.zh",
       "status": "resolved",
@@ -315,7 +323,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "70_Guides/skill-patch-preview.zh|只读 Patch Preview",
       "target": "70_Guides/skill-patch-preview.zh",
       "status": "resolved",
@@ -323,7 +331,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
       "target": "70_Guides/skill-release-bundle.zh",
       "status": "resolved",
@@ -331,7 +339,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
       "target": "70_Guides/skill-evaluation-scenarios.zh",
       "status": "resolved",
@@ -339,7 +347,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 54,
+      "line": 55,
       "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
       "target": "70_Guides/source-currentness-gate.zh",
       "status": "resolved",
@@ -347,7 +355,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
       "target": "70_Guides/source-coverage-audit.zh",
       "status": "resolved",
@@ -355,7 +363,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 56,
+      "line": 57,
       "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
       "target": "70_Guides/craft-term-registry.zh",
       "status": "resolved",
@@ -363,7 +371,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 57,
+      "line": 58,
       "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
       "target": "70_Guides/source-claim-registry.zh",
       "status": "resolved",
@@ -371,7 +379,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 58,
+      "line": 59,
       "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -379,7 +387,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 59,
+      "line": 60,
       "raw_target": "50_Operations/source-cache-policy|Source Cache Policy",
       "target": "50_Operations/source-cache-policy",
       "status": "resolved",
@@ -387,7 +395,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 60,
+      "line": 61,
       "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
       "target": "50_Operations/external-source-manifest",
       "status": "resolved",
@@ -395,7 +403,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 61,
+      "line": 62,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",
@@ -403,7 +411,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 62,
+      "line": 63,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -411,7 +419,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 63,
+      "line": 64,
       "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
       "target": "50_Operations/source-coverage-audit.json",
       "status": "resolved",
@@ -419,7 +427,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 64,
+      "line": 65,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -427,7 +435,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 65,
+      "line": 66,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",
@@ -435,7 +443,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 66,
+      "line": 67,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -443,7 +451,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 67,
+      "line": 68,
       "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
       "target": "50_Operations/source-claim-routing-fixtures.json",
       "status": "resolved",
@@ -451,7 +459,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 68,
+      "line": 69,
       "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -459,7 +467,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 69,
+      "line": 70,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -467,7 +475,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 70,
+      "line": 71,
       "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -475,7 +483,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 71,
+      "line": 72,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -483,7 +491,15 @@
     },
     {
       "source_path": "README.md",
-      "line": 72,
+      "line": 73,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "README.md",
+      "line": 74,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -491,7 +507,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 73,
+      "line": 75,
       "raw_target": "50_Operations/source-cache-rebuild|Source Cache Rebuild",
       "target": "50_Operations/source-cache-rebuild",
       "status": "resolved",
@@ -499,7 +515,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 74,
+      "line": 76,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -507,7 +523,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 75,
+      "line": 77,
       "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
       "target": "50_Operations/obsidian-frontmatter-schema",
       "status": "resolved",
@@ -515,7 +531,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 76,
+      "line": 78,
       "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
       "target": "50_Operations/skill-frontmatter-schema.json",
       "status": "resolved",
@@ -523,7 +539,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 77,
+      "line": 79,
       "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
       "target": "50_Operations/skill-object-note-template",
       "status": "resolved",
@@ -531,7 +547,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 78,
+      "line": 80,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -539,7 +555,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 79,
+      "line": 81,
       "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
       "target": "50_Operations/skill-object-routing-fixtures.json",
       "status": "resolved",
@@ -547,7 +563,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 80,
+      "line": 82,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -555,7 +571,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 81,
+      "line": 83,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -563,7 +579,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 82,
+      "line": 84,
       "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
       "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
       "status": "resolved",
@@ -571,7 +587,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 83,
+      "line": 85,
       "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
       "target": "50_Operations/skill-evaluation-scenarios.json",
       "status": "resolved",
@@ -579,7 +595,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 84,
+      "line": 86,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -587,7 +603,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 85,
+      "line": 87,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -595,7 +611,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 86,
+      "line": 88,
       "raw_target": "50_Operations/skill-knowledge-coverage-matrix|Skill Knowledge Coverage Matrix",
       "target": "50_Operations/skill-knowledge-coverage-matrix",
       "status": "resolved",
@@ -603,7 +619,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 87,
+      "line": 89,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -611,7 +627,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 88,
+      "line": 90,
       "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
       "target": "50_Operations/skill-readiness-audit.json",
       "status": "resolved",
@@ -619,7 +635,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 89,
+      "line": 91,
       "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
       "target": "50_Operations/skill-optimization-registry.json",
       "status": "resolved",
@@ -627,7 +643,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 90,
+      "line": 92,
       "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
       "target": "50_Operations/skill-patch-preview-registry.json",
       "status": "resolved",
@@ -635,7 +651,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 91,
+      "line": 93,
       "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
       "target": "50_Operations/skill-release-bundle.json",
       "status": "resolved",
@@ -643,7 +659,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 92,
+      "line": 94,
       "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
       "target": "50_Operations/skill-knowledge-manifest.json",
       "status": "resolved",
@@ -651,7 +667,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 93,
+      "line": 95,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -659,7 +675,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 94,
+      "line": 96,
       "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
       "target": "50_Operations/skill-search-fixtures.json",
       "status": "resolved",
@@ -667,7 +683,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 95,
+      "line": 97,
       "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
       "target": "50_Operations/skill-link-report.json",
       "status": "resolved",
@@ -675,7 +691,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 96,
+      "line": 98,
       "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
       "target": "50_Operations/skill-sync-snapshot.json",
       "status": "resolved",
@@ -683,7 +699,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 97,
+      "line": 99,
       "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -691,7 +707,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 98,
+      "line": 100,
       "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
       "target": "50_Operations/skill-app-load-smoke-report.json",
       "status": "resolved",
@@ -1140,6 +1156,14 @@
     {
       "source_path": "00_Index.md",
       "line": 94,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "00_Index.md",
+      "line": 95,
       "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
       "target": "70_Guides/skill-goal-objective-audit.zh",
       "status": "resolved",
@@ -1147,7 +1171,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 95,
+      "line": 96,
       "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
       "target": "70_Guides/skill-app-query-roundtrip.zh",
       "status": "resolved",
@@ -1155,7 +1179,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 96,
+      "line": 97,
       "raw_target": "70_Guides/skill-patch-preview.zh|只读 Patch Preview",
       "target": "70_Guides/skill-patch-preview.zh",
       "status": "resolved",
@@ -1163,7 +1187,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 97,
+      "line": 98,
       "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
       "target": "70_Guides/skill-release-bundle.zh",
       "status": "resolved",
@@ -1171,7 +1195,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 98,
+      "line": 99,
       "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
       "target": "70_Guides/skill-evaluation-scenarios.zh",
       "status": "resolved",
@@ -1179,7 +1203,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 99,
+      "line": 100,
       "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
       "target": "70_Guides/source-currentness-gate.zh",
       "status": "resolved",
@@ -1187,7 +1211,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 100,
+      "line": 101,
       "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
       "target": "70_Guides/source-coverage-audit.zh",
       "status": "resolved",
@@ -1195,7 +1219,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 101,
+      "line": 102,
       "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
       "target": "70_Guides/craft-term-registry.zh",
       "status": "resolved",
@@ -1203,7 +1227,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 102,
+      "line": 103,
       "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
       "target": "70_Guides/source-claim-registry.zh",
       "status": "resolved",
@@ -1211,7 +1235,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 103,
+      "line": 104,
       "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -1219,7 +1243,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 107,
+      "line": 108,
       "raw_target": "50_Operations/source-cache-policy|Source Cache Policy",
       "target": "50_Operations/source-cache-policy",
       "status": "resolved",
@@ -1227,7 +1251,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 108,
+      "line": 109,
       "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
       "target": "50_Operations/external-source-manifest",
       "status": "resolved",
@@ -1235,7 +1259,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 109,
+      "line": 110,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",
@@ -1243,7 +1267,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 110,
+      "line": 111,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -1251,7 +1275,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 111,
+      "line": 112,
       "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
       "target": "50_Operations/source-coverage-audit.json",
       "status": "resolved",
@@ -1259,7 +1283,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 112,
+      "line": 113,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -1267,7 +1291,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 113,
+      "line": 114,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",
@@ -1275,7 +1299,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 114,
+      "line": 115,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -1283,7 +1307,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 115,
+      "line": 116,
       "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
       "target": "50_Operations/source-claim-routing-fixtures.json",
       "status": "resolved",
@@ -1291,7 +1315,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 116,
+      "line": 117,
       "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -1299,7 +1323,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 117,
+      "line": 118,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -1307,7 +1331,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 118,
+      "line": 119,
       "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -1315,7 +1339,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 119,
+      "line": 120,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -1323,7 +1347,15 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 120,
+      "line": 121,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "00_Index.md",
+      "line": 122,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -1331,7 +1363,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 121,
+      "line": 123,
       "raw_target": "50_Operations/source-cache-rebuild|Source Cache Rebuild",
       "target": "50_Operations/source-cache-rebuild",
       "status": "resolved",
@@ -1339,7 +1371,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 122,
+      "line": 124,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -1347,7 +1379,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 123,
+      "line": 125,
       "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
       "target": "50_Operations/obsidian-frontmatter-schema",
       "status": "resolved",
@@ -1355,7 +1387,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 124,
+      "line": 126,
       "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
       "target": "50_Operations/skill-frontmatter-schema.json",
       "status": "resolved",
@@ -1363,7 +1395,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 125,
+      "line": 127,
       "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
       "target": "50_Operations/skill-object-note-template",
       "status": "resolved",
@@ -1371,7 +1403,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 126,
+      "line": 128,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -1379,7 +1411,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 127,
+      "line": 129,
       "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
       "target": "50_Operations/skill-object-routing-fixtures.json",
       "status": "resolved",
@@ -1387,7 +1419,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 128,
+      "line": 130,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -1395,7 +1427,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 129,
+      "line": 131,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -1403,7 +1435,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 130,
+      "line": 132,
       "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
       "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
       "status": "resolved",
@@ -1411,7 +1443,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 131,
+      "line": 133,
       "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
       "target": "50_Operations/skill-evaluation-scenarios.json",
       "status": "resolved",
@@ -1419,7 +1451,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 132,
+      "line": 134,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -1427,7 +1459,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 133,
+      "line": 135,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -1435,7 +1467,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 134,
+      "line": 136,
       "raw_target": "50_Operations/skill-knowledge-coverage-matrix|Skill Knowledge Coverage Matrix",
       "target": "50_Operations/skill-knowledge-coverage-matrix",
       "status": "resolved",
@@ -1443,7 +1475,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 135,
+      "line": 137,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -1451,7 +1483,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 136,
+      "line": 138,
       "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
       "target": "50_Operations/skill-readiness-audit.json",
       "status": "resolved",
@@ -1459,7 +1491,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 137,
+      "line": 139,
       "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
       "target": "50_Operations/skill-optimization-registry.json",
       "status": "resolved",
@@ -1467,7 +1499,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 138,
+      "line": 140,
       "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
       "target": "50_Operations/skill-patch-preview-registry.json",
       "status": "resolved",
@@ -1475,7 +1507,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 139,
+      "line": 141,
       "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
       "target": "50_Operations/skill-release-bundle.json",
       "status": "resolved",
@@ -1483,7 +1515,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 140,
+      "line": 142,
       "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
       "target": "50_Operations/skill-knowledge-manifest.json",
       "status": "resolved",
@@ -1491,7 +1523,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 141,
+      "line": 143,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -1499,7 +1531,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 142,
+      "line": 144,
       "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
       "target": "50_Operations/skill-search-fixtures.json",
       "status": "resolved",
@@ -1507,7 +1539,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 143,
+      "line": 145,
       "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
       "target": "50_Operations/skill-link-report.json",
       "status": "resolved",
@@ -1515,7 +1547,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 144,
+      "line": 146,
       "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
       "target": "50_Operations/skill-sync-snapshot.json",
       "status": "resolved",
@@ -1523,7 +1555,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 145,
+      "line": 147,
       "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -1531,7 +1563,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 146,
+      "line": 148,
       "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
       "target": "50_Operations/skill-app-load-smoke-report.json",
       "status": "resolved",
@@ -2743,7 +2775,15 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 45,
+      "line": 40,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-operator-guide.zh.md",
+      "line": 46,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master Skill Object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -2751,7 +2791,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 46,
+      "line": 47,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director Skill Object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -2759,7 +2799,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 47,
+      "line": 48,
       "raw_target": "10_Skills/cinematic-deoil-skill-object|cinematic-deoil Skill Object",
       "target": "10_Skills/cinematic-deoil-skill-object",
       "status": "resolved",
@@ -2767,7 +2807,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 48,
+      "line": 49,
       "raw_target": "10_Skills/yu-seedance-director-skill-object|yu-seedance-director Skill Object",
       "target": "10_Skills/yu-seedance-director-skill-object",
       "status": "resolved",
@@ -2775,7 +2815,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
       "target": "70_Guides/skill-query-aliases.zh",
       "status": "resolved",
@@ -2783,7 +2823,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 54,
+      "line": 55,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -2791,7 +2831,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 56,
+      "line": 57,
       "raw_target": "60_Examples/skill-template-library|Skill Template Library",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2799,7 +2839,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 57,
+      "line": 58,
       "raw_target": "60_Examples/skill-example-library|Skill Example Library",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2807,7 +2847,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 65,
+      "line": 66,
       "raw_target": "60_Examples/skill-template-library#TPL-DC-STORYBOARD-WORKSHOP|TPL-DC-STORYBOARD-WORKSHOP",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2816,7 +2856,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 65,
+      "line": 66,
       "raw_target": "60_Examples/skill-example-library#EX-DC-001|EX-DC-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2825,7 +2865,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 65,
+      "line": 66,
       "raw_target": "60_Examples/skill-example-library#EX-DC-BAD-001|EX-DC-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2834,7 +2874,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 66,
+      "line": 67,
       "raw_target": "60_Examples/skill-template-library#TPL-CIN-SHOT-CONTRACT|TPL-CIN-SHOT-CONTRACT",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2843,7 +2883,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 66,
+      "line": 67,
       "raw_target": "60_Examples/skill-example-library#EX-CIN-001|EX-CIN-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2852,7 +2892,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 66,
+      "line": 67,
       "raw_target": "60_Examples/skill-example-library#EX-CIN-BAD-001|EX-CIN-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2861,7 +2901,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 67,
+      "line": 68,
       "raw_target": "60_Examples/skill-template-library#TPL-DEOIL-RETAKE-QC|TPL-DEOIL-RETAKE-QC",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2870,7 +2910,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 67,
+      "line": 68,
       "raw_target": "60_Examples/skill-example-library#EX-DEOIL-001|EX-DEOIL-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2879,7 +2919,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 67,
+      "line": 68,
       "raw_target": "60_Examples/skill-example-library#EX-DEOIL-BAD-001|EX-DEOIL-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2888,7 +2928,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 68,
+      "line": 69,
       "raw_target": "60_Examples/skill-template-library#TPL-SEE-CURRENT-CLIP|TPL-SEE-CURRENT-CLIP",
       "target": "60_Examples/skill-template-library",
       "status": "resolved",
@@ -2897,7 +2937,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 68,
+      "line": 69,
       "raw_target": "60_Examples/skill-example-library#EX-SEE-001|EX-SEE-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2906,7 +2946,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 68,
+      "line": 69,
       "raw_target": "60_Examples/skill-example-library#EX-SEE-BAD-001|EX-SEE-BAD-001",
       "target": "60_Examples/skill-example-library",
       "status": "resolved",
@@ -2915,7 +2955,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 82,
+      "line": 83,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -2923,7 +2963,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 82,
+      "line": 83,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -2931,7 +2971,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 84,
+      "line": 85,
       "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
       "target": "20_Source_Registry/seedance-reference-index",
       "status": "resolved",
@@ -2939,7 +2979,7 @@
     },
     {
       "source_path": "70_Guides/skill-operator-guide.zh.md",
-      "line": 84,
+      "line": 85,
       "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
       "target": "20_Source_Registry/blender-case-index",
       "status": "resolved",
@@ -3314,6 +3354,30 @@
       "resolved_path": "50_Operations/skill-goal-objective-audit.json"
     },
     {
+      "source_path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+      "line": 9,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Skill Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+      "line": 9,
+      "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
+      "target": "50_Operations/skill-patch-preview-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-patch-preview-registry.json"
+    },
+    {
+      "source_path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+      "line": 9,
+      "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
+      "target": "50_Operations/skill-gate-closure-board.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-gate-closure-board.json"
+    },
+    {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
       "line": 9,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
@@ -3435,7 +3499,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 57,
+      "line": 59,
       "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
       "target": "50_Operations/skill-release-bundle.json",
       "status": "resolved",
@@ -3443,7 +3507,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 58,
+      "line": 60,
       "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -3451,7 +3515,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 58,
+      "line": 60,
       "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
       "target": "50_Operations/skill-app-load-smoke-report.json",
       "status": "resolved",
@@ -3459,7 +3523,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 59,
+      "line": 61,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -3467,7 +3531,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 59,
+      "line": 61,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",
@@ -3475,7 +3539,23 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 60,
+      "line": 62,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "70_Guides/skill-release-bundle.zh.md",
+      "line": 62,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-release-bundle.zh.md",
+      "line": 63,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -3483,7 +3563,7 @@
     },
     {
       "source_path": "70_Guides/skill-release-bundle.zh.md",
-      "line": 60,
+      "line": 63,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -4444,1430 +4524,22 @@
     {
       "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
       "line": 29,
-      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
-      "target": "50_Operations/skill-release-bundle.json",
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
       "status": "resolved",
-      "resolved_path": "50_Operations/skill-release-bundle.json"
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
     },
     {
       "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
       "line": 29,
-      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
-      "target": "70_Guides/skill-release-bundle.zh",
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
     },
     {
       "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
       "line": 29,
-      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
-      "target": "50_Operations/skill-app-import-manifest.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-import-manifest.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 29,
-      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
-      "target": "50_Operations/skill-app-load-smoke-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 30,
-      "raw_target": "20_Source_Registry/seedance-2.0-import|Seedance 2.0 Import",
-      "target": "20_Source_Registry/seedance-2.0-import",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/seedance-2.0-import.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 30,
-      "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
-      "target": "20_Source_Registry/seedance-reference-index",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/seedance-reference-index.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 30,
-      "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
-      "target": "50_Operations/external-source-manifest",
-      "status": "resolved",
-      "resolved_path": "50_Operations/external-source-manifest.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 30,
-      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
-      "target": "50_Operations/external-source-inventory.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/external-source-inventory.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 31,
-      "raw_target": "20_Source_Registry/blender-seedance-import|Blender + Seedance Import",
-      "target": "20_Source_Registry/blender-seedance-import",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/blender-seedance-import.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 31,
-      "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
-      "target": "20_Source_Registry/blender-case-index",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/blender-case-index.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 31,
-      "raw_target": "30_Production_Frameworks/motion-previs-gate|Motion Previs Gate",
-      "target": "30_Production_Frameworks/motion-previs-gate",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/motion-previs-gate.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 31,
-      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
-      "target": "50_Operations/external-source-inventory.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/external-source-inventory.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "20_Source_Registry/film-studies-core|Film Studies Core",
-      "target": "20_Source_Registry/film-studies-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/film-studies-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "20_Source_Registry/cinematography-core|Cinematography Core",
-      "target": "20_Source_Registry/cinematography-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/cinematography-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "20_Source_Registry/editing-continuity-core|Editing Continuity Core",
-      "target": "20_Source_Registry/editing-continuity-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/editing-continuity-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "20_Source_Registry/sound-design-core|Sound Design Core",
-      "target": "20_Source_Registry/sound-design-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/sound-design-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 32,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 33,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 33,
-      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
-      "target": "70_Guides/source-currentness-gate.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 33,
-      "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
-      "target": "50_Operations/source-refresh-log",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-refresh-log.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 33,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 34,
-      "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
-      "target": "50_Operations/source-coverage-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-coverage-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 34,
-      "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
-      "target": "70_Guides/source-coverage-audit.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-coverage-audit.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 34,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 34,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 35,
-      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
-      "target": "50_Operations/craft-term-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/craft-term-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 35,
-      "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
-      "target": "70_Guides/craft-term-registry.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/craft-term-registry.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 35,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 35,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 35,
-      "raw_target": "30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary",
-      "target": "30_Production_Frameworks/shot-contract-field-dictionary",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/shot-contract-field-dictionary.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 36,
-      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
-      "target": "50_Operations/source-claim-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-claim-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 36,
-      "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
-      "target": "70_Guides/source-claim-registry.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-claim-registry.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 36,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 36,
-      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
-      "target": "50_Operations/craft-term-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/craft-term-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 36,
-      "raw_target": "30_Production_Frameworks/skill-routing-playbook|Skill Routing Playbook",
-      "target": "30_Production_Frameworks/skill-routing-playbook",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/skill-routing-playbook.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 37,
-      "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
-      "target": "50_Operations/source-claim-routing-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-claim-routing-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 37,
-      "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
-      "target": "70_Guides/source-claim-routing.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-claim-routing.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 37,
-      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
-      "target": "50_Operations/source-claim-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-claim-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 37,
-      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
-      "target": "50_Operations/craft-term-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/craft-term-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 37,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 38,
-      "raw_target": "20_Source_Registry/directing-screenwriting-core|Directing Screenwriting Core",
-      "target": "20_Source_Registry/directing-screenwriting-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/directing-screenwriting-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 38,
-      "raw_target": "30_Production_Frameworks/script-to-shot-breakdown-map|Script To Shot Breakdown Map",
-      "target": "30_Production_Frameworks/script-to-shot-breakdown-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/script-to-shot-breakdown-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 38,
-      "raw_target": "30_Production_Frameworks/ai-video-os-protocol-map|AI Video OS Protocol Map",
-      "target": "30_Production_Frameworks/ai-video-os-protocol-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/ai-video-os-protocol-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 38,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 38,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 39,
-      "raw_target": "20_Source_Registry/script-supervision-continuity-core|Script Supervision Continuity Core",
-      "target": "20_Source_Registry/script-supervision-continuity-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/script-supervision-continuity-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 39,
-      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
-      "target": "30_Production_Frameworks/continuity-tracking-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 39,
-      "raw_target": "30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary",
-      "target": "30_Production_Frameworks/shot-contract-field-dictionary",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/shot-contract-field-dictionary.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 39,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 39,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 40,
-      "raw_target": "20_Source_Registry/blocking-staging-core|Blocking Staging Core",
-      "target": "20_Source_Registry/blocking-staging-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/blocking-staging-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 40,
-      "raw_target": "30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map",
-      "target": "30_Production_Frameworks/blocking-performance-camera-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/blocking-performance-camera-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 40,
-      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
-      "target": "30_Production_Frameworks/continuity-tracking-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 40,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 40,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "20_Source_Registry/color-management-delivery-core|Color Management Delivery Core",
-      "target": "20_Source_Registry/color-management-delivery-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/color-management-delivery-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "20_Source_Registry/film-production-professional-standards|Film Production Professional Standards",
-      "target": "20_Source_Registry/film-production-professional-standards",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/film-production-professional-standards.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map",
-      "target": "30_Production_Frameworks/color-pipeline-delivery-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/color-pipeline-delivery-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "30_Production_Frameworks/film-craft-qc-checklist|Film Craft QC Checklist",
-      "target": "30_Production_Frameworks/film-craft-qc-checklist",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/film-craft-qc-checklist.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 41,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core",
-      "target": "20_Source_Registry/rights-provenance-authorization-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/rights-provenance-authorization-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "20_Source_Registry/film-production-professional-standards|Film Production Professional Standards",
-      "target": "20_Source_Registry/film-production-professional-standards",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/film-production-professional-standards.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "30_Production_Frameworks/rights-clearance-reference-map|Rights Clearance Reference Map",
-      "target": "30_Production_Frameworks/rights-clearance-reference-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/rights-clearance-reference-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
-      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 42,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 43,
-      "raw_target": "20_Source_Registry/production-design-core|Production Design Core",
-      "target": "20_Source_Registry/production-design-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/production-design-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 43,
-      "raw_target": "30_Production_Frameworks/production-design-to-prompt-map|Production Design To Prompt Map",
-      "target": "30_Production_Frameworks/production-design-to-prompt-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/production-design-to-prompt-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 43,
-      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
-      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 43,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 43,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 44,
-      "raw_target": "20_Source_Registry/performance-acting-core|Performance Acting Core",
-      "target": "20_Source_Registry/performance-acting-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/performance-acting-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 44,
-      "raw_target": "20_Source_Registry/acting-schools-core|Acting Schools Core",
-      "target": "20_Source_Registry/acting-schools-core",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/acting-schools-core.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 44,
-      "raw_target": "30_Production_Frameworks/acting-performance-to-prompt-map|Acting Performance To Prompt Map",
-      "target": "30_Production_Frameworks/acting-performance-to-prompt-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/acting-performance-to-prompt-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 44,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 44,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/ai-video-os-protocol-map|AI Video OS Protocol Map",
-      "target": "30_Production_Frameworks/ai-video-os-protocol-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/ai-video-os-protocol-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/script-to-shot-breakdown-map|Script To Shot Breakdown Map",
-      "target": "30_Production_Frameworks/script-to-shot-breakdown-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/script-to-shot-breakdown-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/cinematography-to-prompt-map|Cinematography To Prompt Map",
-      "target": "30_Production_Frameworks/cinematography-to-prompt-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/cinematography-to-prompt-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map",
-      "target": "30_Production_Frameworks/color-pipeline-delivery-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/color-pipeline-delivery-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/editing-sound-continuity-map|Editing Sound Continuity Map",
-      "target": "30_Production_Frameworks/editing-sound-continuity-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/editing-sound-continuity-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/production-design-to-prompt-map|Production Design To Prompt Map",
-      "target": "30_Production_Frameworks/production-design-to-prompt-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/production-design-to-prompt-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
-      "target": "30_Production_Frameworks/continuity-tracking-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map",
-      "target": "30_Production_Frameworks/blocking-performance-camera-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/blocking-performance-camera-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
-      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/rights-clearance-reference-map|Rights Clearance Reference Map",
-      "target": "30_Production_Frameworks/rights-clearance-reference-map",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/rights-clearance-reference-map.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 45,
-      "raw_target": "30_Production_Frameworks/retake-qc-taxonomy|Retake QC Taxonomy",
-      "target": "30_Production_Frameworks/retake-qc-taxonomy",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/retake-qc-taxonomy.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
-      "target": "50_Operations/obsidian-frontmatter-schema",
-      "status": "resolved",
-      "resolved_path": "50_Operations/obsidian-frontmatter-schema.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
-      "target": "50_Operations/skill-frontmatter-schema.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-frontmatter-schema.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
-      "target": "50_Operations/skill-object-note-template",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-object-note-template.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
-      "target": "50_Operations/skill-object-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-object-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
-      "target": "50_Operations/skill-object-routing-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-object-routing-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
-      "target": "50_Operations/skill-invocation-packets.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-invocation-packets.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
-      "target": "50_Operations/skill-query-aliases.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-query-aliases.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
-      "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-query-roundtrip-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
-      "target": "50_Operations/skill-evaluation-scenarios.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-evaluation-scenarios.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
-      "target": "50_Operations/skill-example-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-example-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
-      "target": "50_Operations/skill-template-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-template-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/skill-operator-guide.zh|中文操作指南",
-      "target": "70_Guides/skill-operator-guide.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
-      "target": "70_Guides/skill-query-aliases.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
-      "target": "70_Guides/skill-app-query-roundtrip.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
-      "target": "70_Guides/skill-evaluation-scenarios.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-evaluation-scenarios.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
-      "target": "70_Guides/skill-release-bundle.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
-      "target": "70_Guides/source-currentness-gate.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
-      "target": "50_Operations/skill-release-bundle.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-release-bundle.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
-      "target": "50_Operations/skill-knowledge-manifest.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-knowledge-manifest.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
-      "target": "50_Operations/skill-search-index.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-search-index.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
-      "target": "50_Operations/skill-search-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-search-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
-      "target": "50_Operations/skill-link-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-link-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
-      "target": "50_Operations/skill-sync-snapshot.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-sync-snapshot.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
-      "target": "50_Operations/skill-app-import-manifest.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-import-manifest.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
-      "target": "50_Operations/skill-app-load-smoke-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
-      "target": "50_Operations/external-source-inventory.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/external-source-inventory.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
-      "target": "50_Operations/skill-optimization-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-optimization-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 46,
-      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
-      "target": "50_Operations/skill-readiness-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-readiness-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 47,
-      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
-      "target": "50_Operations/skill-goal-objective-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 47,
-      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
-      "target": "70_Guides/skill-goal-objective-audit.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 47,
-      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
-      "target": "50_Operations/skill-readiness-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-readiness-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 47,
-      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
-      "target": "50_Operations/skill-app-load-smoke-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 48,
-      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
-      "target": "50_Operations/independent-missing-output-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 48,
-      "raw_target": "70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包",
-      "target": "70_Guides/independent-missing-output-action-pack.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/independent-missing-output-action-pack.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 48,
-      "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
-      "target": "50_Operations/independent-evidence-gate.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/independent-evidence-gate.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 48,
-      "raw_target": "70_Guides/independent-evidence-gate.zh|独立证据门禁",
-      "target": "70_Guides/independent-evidence-gate.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/independent-evidence-gate.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 49,
-      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
-      "target": "50_Operations/human-decision-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/human-decision-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 49,
-      "raw_target": "70_Guides/human-decision-action-pack.zh|人工决策动作包",
-      "target": "70_Guides/human-decision-action-pack.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/human-decision-action-pack.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 49,
-      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
-      "target": "50_Operations/skill-goal-objective-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 49,
-      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
-      "target": "70_Guides/skill-goal-objective-audit.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 50,
-      "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
-      "target": "50_Operations/skill-gate-closure-board.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-gate-closure-board.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 50,
-      "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
-      "target": "70_Guides/skill-gate-closure-board.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-gate-closure-board.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 50,
-      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
-      "target": "50_Operations/independent-missing-output-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 50,
-      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
-      "target": "50_Operations/human-decision-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/human-decision-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 51,
-      "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
-      "target": "50_Operations/source-refresh-log",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-refresh-log.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 51,
-      "raw_target": "20_Source_Registry/source-registry|Source Registry",
-      "target": "20_Source_Registry/source-registry",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/source-registry.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 51,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 52,
-      "raw_target": "40_Patch_Queue/skill-patch-queue|Skill Patch Queue",
-      "target": "40_Patch_Queue/skill-patch-queue",
-      "status": "resolved",
-      "resolved_path": "40_Patch_Queue/skill-patch-queue.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 52,
-      "raw_target": "40_Patch_Queue/minimal-patch-scope-proposal|Minimal Patch Scope Proposal",
-      "target": "40_Patch_Queue/minimal-patch-scope-proposal",
-      "status": "resolved",
-      "resolved_path": "40_Patch_Queue/minimal-patch-scope-proposal.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 58,
-      "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
-      "target": "50_Operations/obsidian-frontmatter-schema",
-      "status": "resolved",
-      "resolved_path": "50_Operations/obsidian-frontmatter-schema.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 59,
-      "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
-      "target": "50_Operations/skill-frontmatter-schema.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-frontmatter-schema.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 60,
-      "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
-      "target": "50_Operations/skill-knowledge-manifest.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-knowledge-manifest.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 61,
-      "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
-      "target": "50_Operations/skill-search-index.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-search-index.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 62,
-      "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
-      "target": "50_Operations/skill-search-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-search-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 63,
-      "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
-      "target": "50_Operations/skill-invocation-packets.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-invocation-packets.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 64,
-      "raw_target": "60_Examples/skill-example-library|Skill Example Library",
-      "target": "60_Examples/skill-example-library",
-      "status": "resolved",
-      "resolved_path": "60_Examples/skill-example-library.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 64,
-      "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
-      "target": "50_Operations/skill-example-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-example-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 65,
-      "raw_target": "60_Examples/skill-template-library|Skill Template Library",
-      "target": "60_Examples/skill-template-library",
-      "status": "resolved",
-      "resolved_path": "60_Examples/skill-template-library.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 65,
-      "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
-      "target": "50_Operations/skill-template-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-template-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 66,
-      "raw_target": "70_Guides/skill-operator-guide.zh|中文操作指南",
-      "target": "70_Guides/skill-operator-guide.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 67,
-      "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
-      "target": "70_Guides/skill-query-aliases.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 67,
-      "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
-      "target": "50_Operations/skill-query-aliases.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-query-aliases.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 68,
-      "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
-      "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-query-roundtrip-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 68,
-      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
-      "target": "70_Guides/skill-app-query-roundtrip.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 69,
-      "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
-      "target": "50_Operations/skill-evaluation-scenarios.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-evaluation-scenarios.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 69,
-      "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
-      "target": "70_Guides/skill-evaluation-scenarios.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-evaluation-scenarios.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 70,
-      "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
-      "target": "50_Operations/skill-link-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-link-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 71,
-      "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
-      "target": "50_Operations/skill-sync-snapshot.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-sync-snapshot.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 72,
-      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
-      "target": "50_Operations/skill-app-import-manifest.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-import-manifest.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 73,
-      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
-      "target": "50_Operations/skill-app-load-smoke-report.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 74,
-      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
-      "target": "50_Operations/skill-release-bundle.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-release-bundle.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 74,
-      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
-      "target": "70_Guides/skill-release-bundle.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 75,
-      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
-      "target": "50_Operations/external-source-inventory.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/external-source-inventory.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 76,
-      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
-      "target": "50_Operations/source-bibliography.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-bibliography.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 77,
-      "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
-      "target": "50_Operations/source-coverage-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-coverage-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 77,
-      "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
-      "target": "70_Guides/source-coverage-audit.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-coverage-audit.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 78,
-      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
-      "target": "50_Operations/source-currentness-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-currentness-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 78,
-      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
-      "target": "70_Guides/source-currentness-gate.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 79,
-      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
-      "target": "50_Operations/craft-term-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/craft-term-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 79,
-      "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
-      "target": "70_Guides/craft-term-registry.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/craft-term-registry.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 80,
-      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
-      "target": "50_Operations/source-claim-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-claim-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 80,
-      "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
-      "target": "70_Guides/source-claim-registry.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-claim-registry.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 81,
-      "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
-      "target": "50_Operations/source-claim-routing-fixtures.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-claim-routing-fixtures.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 81,
-      "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
-      "target": "70_Guides/source-claim-routing.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/source-claim-routing.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 82,
-      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
-      "target": "50_Operations/source-to-skill-traceability.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/source-to-skill-traceability.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 83,
-      "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
-      "target": "50_Operations/skill-optimization-registry.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-optimization-registry.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 84,
       "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
       "target": "50_Operations/skill-patch-preview-registry.json",
       "status": "resolved",
@@ -5875,71 +4547,7 @@
     },
     {
       "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 84,
-      "raw_target": "70_Guides/skill-patch-preview.zh|只读 Patch Preview",
-      "target": "70_Guides/skill-patch-preview.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-patch-preview.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 85,
-      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
-      "target": "50_Operations/skill-readiness-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-readiness-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 86,
-      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
-      "target": "50_Operations/skill-goal-objective-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 86,
-      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
-      "target": "70_Guides/skill-goal-objective-audit.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 87,
-      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
-      "target": "50_Operations/independent-missing-output-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 87,
-      "raw_target": "70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包",
-      "target": "70_Guides/independent-missing-output-action-pack.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/independent-missing-output-action-pack.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 88,
-      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
-      "target": "50_Operations/human-decision-action-pack.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/human-decision-action-pack.json"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 88,
-      "raw_target": "70_Guides/human-decision-action-pack.zh|人工决策动作包",
-      "target": "70_Guides/human-decision-action-pack.zh",
-      "status": "resolved",
-      "resolved_path": "70_Guides/human-decision-action-pack.zh.md"
-    },
-    {
-      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
-      "line": 89,
+      "line": 29,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -5947,7 +4555,1527 @@
     },
     {
       "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 30,
+      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
+      "target": "50_Operations/skill-release-bundle.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-release-bundle.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 30,
+      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
+      "target": "70_Guides/skill-release-bundle.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 30,
+      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
+      "target": "50_Operations/skill-app-import-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-import-manifest.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 30,
+      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
+      "target": "50_Operations/skill-app-load-smoke-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 31,
+      "raw_target": "20_Source_Registry/seedance-2.0-import|Seedance 2.0 Import",
+      "target": "20_Source_Registry/seedance-2.0-import",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/seedance-2.0-import.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 31,
+      "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
+      "target": "20_Source_Registry/seedance-reference-index",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/seedance-reference-index.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 31,
+      "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
+      "target": "50_Operations/external-source-manifest",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-manifest.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 31,
+      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
+      "target": "50_Operations/external-source-inventory.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-inventory.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 32,
+      "raw_target": "20_Source_Registry/blender-seedance-import|Blender + Seedance Import",
+      "target": "20_Source_Registry/blender-seedance-import",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/blender-seedance-import.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 32,
+      "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
+      "target": "20_Source_Registry/blender-case-index",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/blender-case-index.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 32,
+      "raw_target": "30_Production_Frameworks/motion-previs-gate|Motion Previs Gate",
+      "target": "30_Production_Frameworks/motion-previs-gate",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/motion-previs-gate.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 32,
+      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
+      "target": "50_Operations/external-source-inventory.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-inventory.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "20_Source_Registry/film-studies-core|Film Studies Core",
+      "target": "20_Source_Registry/film-studies-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/film-studies-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "20_Source_Registry/cinematography-core|Cinematography Core",
+      "target": "20_Source_Registry/cinematography-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/cinematography-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "20_Source_Registry/editing-continuity-core|Editing Continuity Core",
+      "target": "20_Source_Registry/editing-continuity-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/editing-continuity-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "20_Source_Registry/sound-design-core|Sound Design Core",
+      "target": "20_Source_Registry/sound-design-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/sound-design-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 33,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 34,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 34,
+      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
+      "target": "70_Guides/source-currentness-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 34,
+      "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
+      "target": "50_Operations/source-refresh-log",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-refresh-log.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 34,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 35,
+      "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
+      "target": "50_Operations/source-coverage-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-coverage-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 35,
+      "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
+      "target": "70_Guides/source-coverage-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-coverage-audit.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 35,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 35,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 36,
+      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
+      "target": "50_Operations/craft-term-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/craft-term-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 36,
+      "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
+      "target": "70_Guides/craft-term-registry.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/craft-term-registry.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 36,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 36,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 36,
+      "raw_target": "30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary",
+      "target": "30_Production_Frameworks/shot-contract-field-dictionary",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/shot-contract-field-dictionary.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 37,
+      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
+      "target": "50_Operations/source-claim-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-claim-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 37,
+      "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
+      "target": "70_Guides/source-claim-registry.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-claim-registry.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 37,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 37,
+      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
+      "target": "50_Operations/craft-term-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/craft-term-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 37,
+      "raw_target": "30_Production_Frameworks/skill-routing-playbook|Skill Routing Playbook",
+      "target": "30_Production_Frameworks/skill-routing-playbook",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/skill-routing-playbook.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 38,
+      "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
+      "target": "50_Operations/source-claim-routing-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-claim-routing-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 38,
+      "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
+      "target": "70_Guides/source-claim-routing.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-claim-routing.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 38,
+      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
+      "target": "50_Operations/source-claim-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-claim-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 38,
+      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
+      "target": "50_Operations/craft-term-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/craft-term-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 38,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 39,
+      "raw_target": "20_Source_Registry/directing-screenwriting-core|Directing Screenwriting Core",
+      "target": "20_Source_Registry/directing-screenwriting-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/directing-screenwriting-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 39,
+      "raw_target": "30_Production_Frameworks/script-to-shot-breakdown-map|Script To Shot Breakdown Map",
+      "target": "30_Production_Frameworks/script-to-shot-breakdown-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/script-to-shot-breakdown-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 39,
+      "raw_target": "30_Production_Frameworks/ai-video-os-protocol-map|AI Video OS Protocol Map",
+      "target": "30_Production_Frameworks/ai-video-os-protocol-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/ai-video-os-protocol-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 39,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 39,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 40,
+      "raw_target": "20_Source_Registry/script-supervision-continuity-core|Script Supervision Continuity Core",
+      "target": "20_Source_Registry/script-supervision-continuity-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/script-supervision-continuity-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 40,
+      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
+      "target": "30_Production_Frameworks/continuity-tracking-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 40,
+      "raw_target": "30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary",
+      "target": "30_Production_Frameworks/shot-contract-field-dictionary",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/shot-contract-field-dictionary.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 40,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 40,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 41,
+      "raw_target": "20_Source_Registry/blocking-staging-core|Blocking Staging Core",
+      "target": "20_Source_Registry/blocking-staging-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/blocking-staging-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 41,
+      "raw_target": "30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map",
+      "target": "30_Production_Frameworks/blocking-performance-camera-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/blocking-performance-camera-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 41,
+      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
+      "target": "30_Production_Frameworks/continuity-tracking-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 41,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 41,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "20_Source_Registry/color-management-delivery-core|Color Management Delivery Core",
+      "target": "20_Source_Registry/color-management-delivery-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/color-management-delivery-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "20_Source_Registry/film-production-professional-standards|Film Production Professional Standards",
+      "target": "20_Source_Registry/film-production-professional-standards",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/film-production-professional-standards.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map",
+      "target": "30_Production_Frameworks/color-pipeline-delivery-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/color-pipeline-delivery-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "30_Production_Frameworks/film-craft-qc-checklist|Film Craft QC Checklist",
+      "target": "30_Production_Frameworks/film-craft-qc-checklist",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/film-craft-qc-checklist.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 42,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core",
+      "target": "20_Source_Registry/rights-provenance-authorization-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/rights-provenance-authorization-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "20_Source_Registry/film-production-professional-standards|Film Production Professional Standards",
+      "target": "20_Source_Registry/film-production-professional-standards",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/film-production-professional-standards.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "30_Production_Frameworks/rights-clearance-reference-map|Rights Clearance Reference Map",
+      "target": "30_Production_Frameworks/rights-clearance-reference-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/rights-clearance-reference-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
+      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 43,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 44,
+      "raw_target": "20_Source_Registry/production-design-core|Production Design Core",
+      "target": "20_Source_Registry/production-design-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/production-design-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 44,
+      "raw_target": "30_Production_Frameworks/production-design-to-prompt-map|Production Design To Prompt Map",
+      "target": "30_Production_Frameworks/production-design-to-prompt-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/production-design-to-prompt-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 44,
+      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
+      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 44,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 44,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 45,
+      "raw_target": "20_Source_Registry/performance-acting-core|Performance Acting Core",
+      "target": "20_Source_Registry/performance-acting-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/performance-acting-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 45,
+      "raw_target": "20_Source_Registry/acting-schools-core|Acting Schools Core",
+      "target": "20_Source_Registry/acting-schools-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/acting-schools-core.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 45,
+      "raw_target": "30_Production_Frameworks/acting-performance-to-prompt-map|Acting Performance To Prompt Map",
+      "target": "30_Production_Frameworks/acting-performance-to-prompt-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 45,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 45,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/ai-video-os-protocol-map|AI Video OS Protocol Map",
+      "target": "30_Production_Frameworks/ai-video-os-protocol-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/ai-video-os-protocol-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/script-to-shot-breakdown-map|Script To Shot Breakdown Map",
+      "target": "30_Production_Frameworks/script-to-shot-breakdown-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/script-to-shot-breakdown-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/cinematography-to-prompt-map|Cinematography To Prompt Map",
+      "target": "30_Production_Frameworks/cinematography-to-prompt-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/cinematography-to-prompt-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map",
+      "target": "30_Production_Frameworks/color-pipeline-delivery-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/color-pipeline-delivery-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/editing-sound-continuity-map|Editing Sound Continuity Map",
+      "target": "30_Production_Frameworks/editing-sound-continuity-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/editing-sound-continuity-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/production-design-to-prompt-map|Production Design To Prompt Map",
+      "target": "30_Production_Frameworks/production-design-to-prompt-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/production-design-to-prompt-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map",
+      "target": "30_Production_Frameworks/continuity-tracking-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/continuity-tracking-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map",
+      "target": "30_Production_Frameworks/blocking-performance-camera-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/blocking-performance-camera-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
+      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/rights-clearance-reference-map|Rights Clearance Reference Map",
+      "target": "30_Production_Frameworks/rights-clearance-reference-map",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/rights-clearance-reference-map.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 46,
+      "raw_target": "30_Production_Frameworks/retake-qc-taxonomy|Retake QC Taxonomy",
+      "target": "30_Production_Frameworks/retake-qc-taxonomy",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/retake-qc-taxonomy.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
+      "target": "50_Operations/obsidian-frontmatter-schema",
+      "status": "resolved",
+      "resolved_path": "50_Operations/obsidian-frontmatter-schema.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
+      "target": "50_Operations/skill-frontmatter-schema.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-frontmatter-schema.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
+      "target": "50_Operations/skill-object-note-template",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-object-note-template.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
+      "target": "50_Operations/skill-object-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-object-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
+      "target": "50_Operations/skill-object-routing-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-object-routing-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
+      "target": "50_Operations/skill-invocation-packets.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-invocation-packets.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
+      "target": "50_Operations/skill-query-aliases.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-query-aliases.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
+      "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-query-roundtrip-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
+      "target": "50_Operations/skill-evaluation-scenarios.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-evaluation-scenarios.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
+      "target": "50_Operations/skill-example-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-example-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
+      "target": "50_Operations/skill-template-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-template-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/skill-operator-guide.zh|中文操作指南",
+      "target": "70_Guides/skill-operator-guide.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
+      "target": "70_Guides/skill-query-aliases.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
+      "target": "70_Guides/skill-app-query-roundtrip.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
+      "target": "70_Guides/skill-evaluation-scenarios.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-evaluation-scenarios.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
+      "target": "70_Guides/skill-release-bundle.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
+      "target": "70_Guides/source-currentness-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
+      "target": "50_Operations/skill-release-bundle.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-release-bundle.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
+      "target": "50_Operations/skill-knowledge-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-knowledge-manifest.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
+      "target": "50_Operations/skill-search-index.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-search-index.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
+      "target": "50_Operations/skill-search-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-search-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
+      "target": "50_Operations/skill-link-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-link-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
+      "target": "50_Operations/skill-sync-snapshot.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-sync-snapshot.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
+      "target": "50_Operations/skill-app-import-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-import-manifest.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
+      "target": "50_Operations/skill-app-load-smoke-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
+      "target": "50_Operations/external-source-inventory.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-inventory.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
+      "target": "50_Operations/skill-optimization-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-optimization-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 47,
+      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
+      "target": "50_Operations/skill-readiness-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-readiness-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 48,
+      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
+      "target": "50_Operations/skill-goal-objective-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 48,
+      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
+      "target": "70_Guides/skill-goal-objective-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 48,
+      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
+      "target": "50_Operations/skill-readiness-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-readiness-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 48,
+      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
+      "target": "50_Operations/skill-app-load-smoke-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 49,
+      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
+      "target": "50_Operations/independent-missing-output-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 49,
+      "raw_target": "70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包",
+      "target": "70_Guides/independent-missing-output-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/independent-missing-output-action-pack.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 49,
+      "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
+      "target": "50_Operations/independent-evidence-gate.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/independent-evidence-gate.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 49,
+      "raw_target": "70_Guides/independent-evidence-gate.zh|独立证据门禁",
+      "target": "70_Guides/independent-evidence-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/independent-evidence-gate.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 50,
+      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
+      "target": "50_Operations/human-decision-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/human-decision-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 50,
+      "raw_target": "70_Guides/human-decision-action-pack.zh|人工决策动作包",
+      "target": "70_Guides/human-decision-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/human-decision-action-pack.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 50,
+      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
+      "target": "50_Operations/skill-goal-objective-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 50,
+      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
+      "target": "70_Guides/skill-goal-objective-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 51,
+      "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
+      "target": "50_Operations/skill-gate-closure-board.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-gate-closure-board.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 51,
+      "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
+      "target": "70_Guides/skill-gate-closure-board.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-gate-closure-board.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 51,
+      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
+      "target": "50_Operations/independent-missing-output-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 51,
+      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
+      "target": "50_Operations/human-decision-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/human-decision-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 52,
+      "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
+      "target": "50_Operations/source-refresh-log",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-refresh-log.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 52,
+      "raw_target": "20_Source_Registry/source-registry|Source Registry",
+      "target": "20_Source_Registry/source-registry",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/source-registry.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 52,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 53,
+      "raw_target": "40_Patch_Queue/skill-patch-queue|Skill Patch Queue",
+      "target": "40_Patch_Queue/skill-patch-queue",
+      "status": "resolved",
+      "resolved_path": "40_Patch_Queue/skill-patch-queue.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 53,
+      "raw_target": "40_Patch_Queue/minimal-patch-scope-proposal|Minimal Patch Scope Proposal",
+      "target": "40_Patch_Queue/minimal-patch-scope-proposal",
+      "status": "resolved",
+      "resolved_path": "40_Patch_Queue/minimal-patch-scope-proposal.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 59,
+      "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
+      "target": "50_Operations/obsidian-frontmatter-schema",
+      "status": "resolved",
+      "resolved_path": "50_Operations/obsidian-frontmatter-schema.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 60,
+      "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
+      "target": "50_Operations/skill-frontmatter-schema.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-frontmatter-schema.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 61,
+      "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
+      "target": "50_Operations/skill-knowledge-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-knowledge-manifest.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 62,
+      "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
+      "target": "50_Operations/skill-search-index.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-search-index.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 63,
+      "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
+      "target": "50_Operations/skill-search-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-search-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 64,
+      "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
+      "target": "50_Operations/skill-invocation-packets.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-invocation-packets.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 65,
+      "raw_target": "60_Examples/skill-example-library|Skill Example Library",
+      "target": "60_Examples/skill-example-library",
+      "status": "resolved",
+      "resolved_path": "60_Examples/skill-example-library.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 65,
+      "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
+      "target": "50_Operations/skill-example-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-example-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 66,
+      "raw_target": "60_Examples/skill-template-library|Skill Template Library",
+      "target": "60_Examples/skill-template-library",
+      "status": "resolved",
+      "resolved_path": "60_Examples/skill-template-library.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 66,
+      "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
+      "target": "50_Operations/skill-template-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-template-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 67,
+      "raw_target": "70_Guides/skill-operator-guide.zh|中文操作指南",
+      "target": "70_Guides/skill-operator-guide.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 68,
+      "raw_target": "70_Guides/skill-query-aliases.zh|中文触发词",
+      "target": "70_Guides/skill-query-aliases.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 68,
+      "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
+      "target": "50_Operations/skill-query-aliases.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-query-aliases.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 69,
+      "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
+      "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-query-roundtrip-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 69,
+      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip",
+      "target": "70_Guides/skill-app-query-roundtrip.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 70,
+      "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
+      "target": "50_Operations/skill-evaluation-scenarios.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-evaluation-scenarios.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 70,
+      "raw_target": "70_Guides/skill-evaluation-scenarios.zh|评估场景",
+      "target": "70_Guides/skill-evaluation-scenarios.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-evaluation-scenarios.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 71,
+      "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
+      "target": "50_Operations/skill-link-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-link-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 72,
+      "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
+      "target": "50_Operations/skill-sync-snapshot.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-sync-snapshot.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 73,
+      "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
+      "target": "50_Operations/skill-app-import-manifest.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-import-manifest.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 74,
+      "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
+      "target": "50_Operations/skill-app-load-smoke-report.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-app-load-smoke-report.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 75,
+      "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
+      "target": "50_Operations/skill-release-bundle.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-release-bundle.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 75,
+      "raw_target": "70_Guides/skill-release-bundle.zh|发布交接包",
+      "target": "70_Guides/skill-release-bundle.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-release-bundle.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 76,
+      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
+      "target": "50_Operations/external-source-inventory.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-inventory.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 77,
+      "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
+      "target": "50_Operations/source-bibliography.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-bibliography.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 78,
+      "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
+      "target": "50_Operations/source-coverage-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-coverage-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 78,
+      "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
+      "target": "70_Guides/source-coverage-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-coverage-audit.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 79,
+      "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 79,
+      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
+      "target": "70_Guides/source-currentness-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 80,
+      "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
+      "target": "50_Operations/craft-term-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/craft-term-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 80,
+      "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
+      "target": "70_Guides/craft-term-registry.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/craft-term-registry.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 81,
+      "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
+      "target": "50_Operations/source-claim-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-claim-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 81,
+      "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
+      "target": "70_Guides/source-claim-registry.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-claim-registry.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 82,
+      "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
+      "target": "50_Operations/source-claim-routing-fixtures.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-claim-routing-fixtures.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 82,
+      "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
+      "target": "70_Guides/source-claim-routing.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-claim-routing.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 83,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 84,
+      "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
+      "target": "50_Operations/skill-optimization-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-optimization-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 85,
+      "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
+      "target": "50_Operations/skill-patch-preview-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-patch-preview-registry.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 85,
+      "raw_target": "70_Guides/skill-patch-preview.zh|只读 Patch Preview",
+      "target": "70_Guides/skill-patch-preview.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-patch-preview.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 86,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 86,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 87,
+      "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
+      "target": "50_Operations/skill-readiness-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-readiness-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 88,
+      "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
+      "target": "50_Operations/skill-goal-objective-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 88,
+      "raw_target": "70_Guides/skill-goal-objective-audit.zh|目标审计",
+      "target": "70_Guides/skill-goal-objective-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
       "line": 89,
+      "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
+      "target": "50_Operations/independent-missing-output-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 89,
+      "raw_target": "70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包",
+      "target": "70_Guides/independent-missing-output-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/independent-missing-output-action-pack.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 90,
+      "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
+      "target": "50_Operations/human-decision-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/human-decision-action-pack.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 90,
+      "raw_target": "70_Guides/human-decision-action-pack.zh|人工决策动作包",
+      "target": "70_Guides/human-decision-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/human-decision-action-pack.zh.md"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 91,
+      "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
+      "target": "50_Operations/skill-gate-closure-board.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-gate-closure-board.json"
+    },
+    {
+      "source_path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "line": 91,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",

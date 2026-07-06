@@ -291,6 +291,11 @@
       "role": "Chinese remaining gate closure board guide"
     },
     {
+      "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese post-gate patch plan guide"
+    },
+    {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
       "type": "operator_guide",
       "role": "Chinese goal objective audit guide"
@@ -459,6 +464,11 @@
       "path": "50_Operations/skill-patch-preview-registry.json",
       "type": "operations",
       "role": "machine-readable read-only skill patch preview registry"
+    },
+    {
+      "path": "50_Operations/skill-post-gate-patch-plan.json",
+      "type": "operations",
+      "role": "machine-readable post-gate installed-skill patch plan"
     },
     {
       "path": "50_Operations/skill-release-bundle.json",

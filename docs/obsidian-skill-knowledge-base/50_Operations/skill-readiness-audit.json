@@ -68,6 +68,14 @@
           "role": "read-only installed skill patch preview"
         },
         {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate patch execution plan"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide"
+        },
+        {
           "path": "50_Operations/independent-evidence-gate.json",
           "role": "machine-readable independent evidence gate"
         },
@@ -248,6 +256,14 @@
           "role": "Chinese remaining gate closure guide"
         },
         {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "post-gate patch execution plan"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide"
+        },
+        {
           "path": "50_Operations/skill-goal-objective-audit.json",
           "role": "objective-by-objective completion audit"
         },
@@ -421,6 +437,10 @@
           "role": "read-only patch preview registry"
         },
         {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate patch execution plan"
+        },
+        {
           "path": "50_Operations/independent-evidence-gate.json",
           "role": "required independent outputs gate"
         },
@@ -488,6 +508,8 @@
     "scripts/validate_obsidian_human_decision_action_pack.py",
     "scripts/generate_obsidian_skill_gate_closure_board.py --check",
     "scripts/validate_obsidian_skill_gate_closure_board.py",
+    "scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
+    "scripts/validate_obsidian_skill_post_gate_patch_plan.py",
     "scripts/generate_obsidian_skill_frontmatter_schema.py --check",
     "scripts/validate_obsidian_skill_frontmatter_schema.py",
     "scripts/generate_obsidian_skill_example_registry.py --check",

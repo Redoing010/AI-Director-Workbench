@@ -5,8 +5,8 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "app_import_contract": "ordered_load_plan_v1",
   "stage_count": 7,
-  "imported_path_count": 65,
-  "required_file_count": 107,
+  "imported_path_count": 67,
+  "required_file_count": 109,
   "stage_results": [
     {
       "id": "bootstrap",
@@ -52,17 +52,17 @@
     },
     {
       "id": "governance",
-      "required_path_count": 16,
+      "required_path_count": 18,
       "missing_paths": [],
       "unregistered_paths": [],
       "on_failure": "load_as_read_only"
     }
   ],
   "artifact_counts": {
-    "manifest_entry_count": 107,
-    "generated_manifest_entry_count": 107,
-    "search_entry_count": 79,
-    "generated_search_entry_count": 79,
+    "manifest_entry_count": 109,
+    "generated_manifest_entry_count": 109,
+    "search_entry_count": 81,
+    "generated_search_entry_count": 81,
     "skill_object_count": 4,
     "generated_skill_object_count": 4,
     "invocation_packet_count": 7,
@@ -81,10 +81,14 @@
     "generated_goal_objective_clause_count": 8,
     "patch_preview_count": 4,
     "generated_patch_preview_count": 4,
+    "post_gate_patch_target_skill_count": 4,
+    "generated_post_gate_patch_target_skill_count": 4,
+    "post_gate_patch_candidate_block_count": 5,
+    "generated_post_gate_patch_candidate_block_count": 5,
     "release_section_count": 8,
     "generated_release_section_count": 8,
-    "release_bundle_artifact_path_count": 85,
-    "generated_release_bundle_artifact_path_count": 85,
+    "release_bundle_artifact_path_count": 87,
+    "generated_release_bundle_artifact_path_count": 87,
     "source_currentness_source_count": 46,
     "generated_source_currentness_source_count": 46,
     "source_currentness_lane_count": 4,
@@ -114,8 +118,8 @@
     "chinese_alias_count": 12,
     "chinese_roundtrip_fixture_count": 12,
     "chinese_source_claim_routing_fixture_count": 12,
-    "chinese_search_fixture_count": 10,
-    "zh_guide_count": 17
+    "chinese_search_fixture_count": 11,
+    "zh_guide_count": 18
   },
   "drift_checks": {
     "app_import_manifest_matches_generator": true,
@@ -130,6 +134,7 @@
     "template_registry_matches_generator": true,
     "goal_objective_audit_matches_generator": true,
     "patch_preview_registry_matches_generator": true,
+    "skill_post_gate_patch_plan_matches_generator": true,
     "release_bundle_matches_generator": true,
     "source_coverage_audit_matches_generator": true,
     "source_currentness_registry_matches_generator": true,
@@ -149,6 +154,7 @@
     "goal_overall_status": "in_progress_kb_ready_patch_blocked",
     "goal_completion_claim_allowed": false,
     "patch_preview_can_apply_now": false,
+    "post_gate_patch_current_write_allowed": false,
     "blockers": [
       "skill_patch_allowed = False",
       "REG-010",

@@ -69,6 +69,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
             evidence_items=[
                 evidence("50_Operations/skill-optimization-registry.json", "machine-readable optimization registry", "present"),
                 evidence("50_Operations/skill-patch-preview-registry.json", "read-only patch preview registry", "present"),
+                evidence("50_Operations/skill-post-gate-patch-plan.json", "read-only post-gate patch execution plan", "present"),
+                evidence("70_Guides/skill-post-gate-patch-plan.zh.md", "Chinese post-gate patch execution guide", "present"),
                 evidence("50_Operations/independent-evidence-gate.json", "independent evidence gate", "present"),
                 evidence("70_Guides/independent-evidence-gate.zh.md", "Chinese independent evidence gate guide", "present"),
                 evidence("50_Operations/independent-missing-output-action-pack.json", "capture-first missing independent output action pack", "present"),
@@ -116,6 +118,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
                 evidence("70_Guides/human-decision-action-pack.zh.md", "Chinese human decision action guide", "present"),
                 evidence("50_Operations/skill-gate-closure-board.json", "machine-readable remaining gate closure board", "present"),
                 evidence("70_Guides/skill-gate-closure-board.zh.md", "Chinese remaining gate closure guide", "present"),
+                evidence("50_Operations/skill-post-gate-patch-plan.json", "machine-readable post-gate patch execution plan", "present"),
+                evidence("70_Guides/skill-post-gate-patch-plan.zh.md", "Chinese post-gate patch execution guide", "present"),
             ],
             residual_risk="The vault is a file-based knowledge layer. Runtime app ingestion remains gated and read-only.",
             next_evidence_needed=[
@@ -241,6 +245,7 @@ def build_objective_clauses() -> list[dict[str, object]]:
             evidence_items=[
                 evidence("50_Operations/skill-optimization-registry.json", "blocked optimization registry", "present"),
                 evidence("50_Operations/skill-patch-preview-registry.json", "read-only installed-skill patch preview", "present"),
+                evidence("50_Operations/skill-post-gate-patch-plan.json", "read-only post-gate installed-skill patch plan", "present"),
                 evidence("50_Operations/independent-evidence-gate.json", "pending independent output gate", "present"),
                 evidence("70_Guides/independent-evidence-gate.zh.md", "Chinese independent output gate guide", "present"),
                 evidence("50_Operations/independent-missing-output-action-pack.json", "capture-first missing output action pack", "present"),

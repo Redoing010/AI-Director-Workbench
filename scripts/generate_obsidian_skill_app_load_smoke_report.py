@@ -14,6 +14,7 @@ from generate_obsidian_skill_evaluation_scenarios import build_evaluation_scenar
 from generate_obsidian_skill_goal_objective_audit import build_goal_objective_audit
 from generate_obsidian_skill_invocation_packets import build_packets
 from generate_obsidian_skill_patch_preview import build_patch_preview_registry
+from generate_obsidian_skill_post_gate_patch_plan import build_post_gate_patch_plan
 from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_release_bundle import build_release_bundle
 from generate_obsidian_skill_template_registry import build_template_registry
@@ -131,6 +132,7 @@ def build_smoke_report() -> dict[str, object]:
     checked_in_readiness = read_json("50_Operations/skill-readiness-audit.json")
     checked_in_goal_objective = read_json("50_Operations/skill-goal-objective-audit.json")
     checked_in_patch_preview = read_json("50_Operations/skill-patch-preview-registry.json")
+    checked_in_post_gate_patch_plan = read_json("50_Operations/skill-post-gate-patch-plan.json")
     checked_in_release_bundle = read_json("50_Operations/skill-release-bundle.json")
     checked_in_source_coverage = read_json("50_Operations/source-coverage-audit.json")
     checked_in_source_currentness = read_json("50_Operations/source-currentness-registry.json")
@@ -186,6 +188,10 @@ def build_smoke_report() -> dict[str, object]:
             "generated_goal_objective_clause_count": build_goal_objective_audit().get("clause_count"),
             "patch_preview_count": checked_in_patch_preview.get("preview_count"),
             "generated_patch_preview_count": build_patch_preview_registry().get("preview_count"),
+            "post_gate_patch_target_skill_count": checked_in_post_gate_patch_plan.get("target_skill_count"),
+            "generated_post_gate_patch_target_skill_count": build_post_gate_patch_plan().get("target_skill_count"),
+            "post_gate_patch_candidate_block_count": checked_in_post_gate_patch_plan.get("candidate_block_count"),
+            "generated_post_gate_patch_candidate_block_count": build_post_gate_patch_plan().get("candidate_block_count"),
             "release_section_count": checked_in_release_bundle.get("section_count"),
             "generated_release_section_count": build_release_bundle().get("section_count"),
             "release_bundle_artifact_path_count": checked_in_release_bundle.get("artifact_counts", {}).get("release_bundle_artifact_path_count"),
@@ -235,6 +241,7 @@ def build_smoke_report() -> dict[str, object]:
             "template_registry_matches_generator": checked_in_templates == build_template_registry(),
             "goal_objective_audit_matches_generator": checked_in_goal_objective == build_goal_objective_audit(),
             "patch_preview_registry_matches_generator": checked_in_patch_preview == build_patch_preview_registry(),
+            "skill_post_gate_patch_plan_matches_generator": checked_in_post_gate_patch_plan == build_post_gate_patch_plan(),
             "release_bundle_matches_generator": checked_in_release_bundle == build_release_bundle(),
             "source_coverage_audit_matches_generator": checked_in_source_coverage == build_source_coverage_audit(),
             "source_currentness_registry_matches_generator": checked_in_source_currentness == build_currentness_registry(),
@@ -254,6 +261,7 @@ def build_smoke_report() -> dict[str, object]:
             "goal_overall_status": checked_in_goal_objective.get("overall_goal_status"),
             "goal_completion_claim_allowed": checked_in_goal_objective.get("completion_claim_allowed"),
             "patch_preview_can_apply_now": checked_in_patch_preview.get("can_apply_now"),
+            "post_gate_patch_current_write_allowed": checked_in_post_gate_patch_plan.get("current_write_allowed"),
             "blockers": checked_in_readiness.get("gate_state", {}).get("blocked_by", []),
             "marker": "skill_patch_allowed = False",
         },

@@ -81,6 +81,8 @@ def main() -> int:
         "independent_missing_output_action_count": 3,
         "human_decision_action_count": 2,
         "gate_closure_remaining_gate_count": 5,
+        "post_gate_patch_target_skill_count": 4,
+        "post_gate_patch_candidate_block_count": 5,
         "source_coverage_domain_count": 13,
         "source_coverage_missing_domain_count": 0,
     }
@@ -104,6 +106,8 @@ def main() -> int:
         ("template_count", "generated_template_count"),
         ("goal_objective_clause_count", "generated_goal_objective_clause_count"),
         ("patch_preview_count", "generated_patch_preview_count"),
+        ("post_gate_patch_target_skill_count", "generated_post_gate_patch_target_skill_count"),
+        ("post_gate_patch_candidate_block_count", "generated_post_gate_patch_candidate_block_count"),
         ("release_section_count", "generated_release_section_count"),
         ("release_bundle_artifact_path_count", "generated_release_bundle_artifact_path_count"),
         ("source_currentness_source_count", "generated_source_currentness_source_count"),
@@ -157,6 +161,9 @@ def main() -> int:
 
     if gate_state.get("patch_preview_can_apply_now") is not False:
         failures.append("patch preview can_apply_now must remain false")
+
+    if gate_state.get("post_gate_patch_current_write_allowed") is not False:
+        failures.append("post gate patch current_write_allowed must remain false")
 
     blockers = set(gate_state.get("blockers", []))
     for blocker in REQUIRED_BLOCKERS:

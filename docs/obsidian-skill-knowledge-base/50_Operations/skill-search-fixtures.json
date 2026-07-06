@@ -59,7 +59,7 @@
         "30_Production_Frameworks/skill-routing-playbook.md",
         "20_Source_Registry/source-registry.md"
       ],
-      "top_n": 13
+      "top_n": 15
     },
     {
       "id": "craft-term-prompt-safe-translation",
@@ -181,6 +181,15 @@
         "50_Operations/skill-gate-closure-board.json"
       ],
       "top_n": 20
+    },
+    {
+      "id": "zh-post-gate-patch-plan-pq001-pq005",
+      "query": "PQ-001 PQ-002 PQ-003 PQ-004 PQ-005 门禁后最小 patch 计划 current_write_allowed false 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/skill-post-gate-patch-plan.zh.md",
+        "50_Operations/skill-post-gate-patch-plan.json"
+      ],
+      "top_n": 24
     },
     {
       "id": "patch-gate-blocked",

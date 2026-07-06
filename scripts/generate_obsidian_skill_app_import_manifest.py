@@ -164,6 +164,7 @@ def build_app_import_manifest() -> dict[str, object]:
             required_paths=[
                 "50_Operations/skill-optimization-registry.json",
                 "50_Operations/skill-patch-preview-registry.json",
+                "50_Operations/skill-post-gate-patch-plan.json",
                 "50_Operations/independent-evidence-gate.json",
                 "50_Operations/independent-missing-output-action-pack.json",
                 "50_Operations/human-decision-action-pack.json",
@@ -175,6 +176,7 @@ def build_app_import_manifest() -> dict[str, object]:
                 "70_Guides/independent-missing-output-action-pack.zh.md",
                 "70_Guides/human-decision-action-pack.zh.md",
                 "70_Guides/skill-gate-closure-board.zh.md",
+                "70_Guides/skill-post-gate-patch-plan.zh.md",
                 "70_Guides/skill-goal-objective-audit.zh.md",
                 "40_Patch_Queue/skill-patch-queue.md",
                 "40_Patch_Queue/minimal-patch-scope-proposal.md",
@@ -183,6 +185,7 @@ def build_app_import_manifest() -> dict[str, object]:
                 "overall_status == kb_layer_ready_installed_patch_blocked",
                 "goal objective audit completion_claim_allowed == false",
                 "patch preview registry can_apply_now == false",
+                "post-gate patch plan current_write_allowed == false",
                 "independent evidence gate pending_required_output_count == 3",
                 "independent missing-output action pack lists capture-first REG-010 REG-011 REG-012 actions",
                 "human decision action pack lists dry-run REG-001 REG-009 preview actions",

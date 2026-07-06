@@ -78,6 +78,9 @@ def main() -> int:
         "python3 scripts/generate_obsidian_skill_gate_closure_board.py --write",
         "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
         "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --write",
+        "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
+        "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
         "python3 scripts/validate_obsidian_independent_evidence_gate.py",
@@ -313,6 +316,18 @@ def main() -> int:
         print(gate_closure_board_result.stdout, end="")
         print(gate_closure_board_result.stderr, end="")
         return gate_closure_board_result.returncode
+
+    post_gate_patch_plan_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_skill_post_gate_patch_plan.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if post_gate_patch_plan_result.returncode != 0:
+        print(post_gate_patch_plan_result.stdout, end="")
+        print(post_gate_patch_plan_result.stderr, end="")
+        return post_gate_patch_plan_result.returncode
 
     external_source_inventory_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_external_source_inventory.py"],

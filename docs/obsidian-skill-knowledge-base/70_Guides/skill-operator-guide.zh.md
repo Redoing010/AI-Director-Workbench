@@ -37,6 +37,7 @@ status: operator_guide_v1
 - 缺失独立输出动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]]
 - 人工决策动作包：[[70_Guides/human-decision-action-pack.zh|人工决策动作包]]
 - 剩余门禁闭环板：[[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]
+- 门禁后最小 patch 计划：[[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]
 
 ## 选择哪个 Skill
 
@@ -124,6 +125,8 @@ python3 scripts/generate_obsidian_human_decision_action_pack.py --check
 python3 scripts/validate_obsidian_human_decision_action_pack.py
 python3 scripts/generate_obsidian_skill_gate_closure_board.py --check
 python3 scripts/validate_obsidian_skill_gate_closure_board.py
+python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check
+python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py
 python3 scripts/generate_obsidian_skill_manifest.py --check
 python3 scripts/generate_obsidian_skill_search_index.py --check
 python3 scripts/generate_obsidian_skill_link_report.py --check

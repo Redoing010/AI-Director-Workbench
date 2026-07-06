@@ -71,6 +71,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate patch execution plan",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/independent-evidence-gate.json",
           "role": "independent evidence gate",
           "result": "present"
@@ -243,6 +253,16 @@
         {
           "path": "70_Guides/skill-gate-closure-board.zh.md",
           "role": "Chinese remaining gate closure guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "machine-readable post-gate patch execution plan",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide",
           "result": "present"
         }
       ],
@@ -588,6 +608,11 @@
         {
           "path": "50_Operations/skill-patch-preview-registry.json",
           "role": "read-only installed-skill patch preview",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate installed-skill patch plan",
           "result": "present"
         },
         {
