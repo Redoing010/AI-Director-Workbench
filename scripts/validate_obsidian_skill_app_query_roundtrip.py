@@ -28,6 +28,7 @@ REQUIRED_ROUNDTRIP_IDS = {
     "RT-ZH-PROVIDER-SOURCE-GATE",
     "RT-ZH-REFERENCE-ROLE-BOUNDARY",
     "RT-ZH-SOURCE-CURRENTNESS",
+    "RT-ZH-PENDING-LIVE-REFRESH",
     "RT-ZH-RIGHTS-PROVENANCE",
     "RT-ZH-SOURCE-CLAIM-SUPPORT",
     "RT-ZH-RETAKE-ONE-VARIABLE",
@@ -114,8 +115,8 @@ def main() -> int:
     for fixture_id in sorted(REQUIRED_ROUNDTRIP_IDS - observed_ids):
         failures.append(f"missing Chinese roundtrip fixture: {fixture_id}")
 
-    if len(entries) < 12:
-        failures.append(f"expected at least 12 Chinese roundtrip fixtures; got {len(entries)}")
+    if len(entries) < 13:
+        failures.append(f"expected at least 13 Chinese roundtrip fixtures; got {len(entries)}")
 
     if fixtures.get("fixture_count") != len(entries):
         failures.append("fixture_count must equal fixtures length")

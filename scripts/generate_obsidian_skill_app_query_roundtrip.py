@@ -85,6 +85,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese source-currentness request resolves to source-gated provider fact handling.",
         "requires_source_refresh": True,
     },
+    "ZH-PENDING-LIVE-REFRESH": {
+        "id": "RT-ZH-PENDING-LIVE-REFRESH",
+        "sample_query_zh": "官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese pending-live-refresh request resolves to source-currentness evidence and blocks current-content citation until refresh succeeds.",
+        "requires_source_refresh": True,
+    },
     "ZH-RIGHTS-PROVENANCE": {
         "id": "RT-ZH-RIGHTS-PROVENANCE",
         "sample_query_zh": "这个参考图有没有版权、肖像或 logo 风险？",

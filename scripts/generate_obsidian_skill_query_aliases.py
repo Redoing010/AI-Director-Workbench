@@ -167,6 +167,33 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 20,
     },
     {
+        "id": "ZH-PENDING-LIVE-REFRESH",
+        "language": "zh",
+        "aliases_zh": [
+            "pending_live_refresh",
+            "没有抓到正文",
+            "当前正文核验",
+            "当前资料引用",
+            "官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？",
+        ],
+        "aliases_en": [
+            "pending live refresh",
+            "current content verification",
+            "source-dated vocabulary",
+        ],
+        "canonical_query": "pending_live_refresh current web tool did not return page content current content verification source-dated vocabulary source refresh log Do Not Infer",
+        "invocation_packet_id": "provider-source-fact-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "70_Guides/source-currentness-gate.zh.md",
+            "50_Operations/source-refresh-log.md",
+            "50_Operations/source-refresh-execution-ledger.json",
+            "70_Guides/source-claim-routing.zh.md",
+        ],
+        "search_top_n": 24,
+    },
+    {
         "id": "ZH-RIGHTS-PROVENANCE",
         "language": "zh",
         "aliases_zh": [
