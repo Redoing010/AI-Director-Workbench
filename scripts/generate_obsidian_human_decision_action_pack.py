@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from argparse import Namespace
 from pathlib import Path
+from typing import Optional
 
 from apply_director_goal_review_decision import build_preview
 from generate_director_goal_human_decision_request import build_request
@@ -44,6 +46,102 @@ def read_json(path: Path) -> dict[str, object]:
 
 def normalized_json(data: dict[str, object]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _source_integrity_entry(
+    role: str,
+    path: str,
+    declared_sha256: Optional[str] = None,
+) -> dict[str, object]:
+    full_path = ROOT / path
+    exists = full_path.is_file()
+    actual_sha256 = _sha256(full_path) if exists else ""
+    sha256_matches = None
+    if declared_sha256:
+        sha256_matches = exists and actual_sha256 == declared_sha256
+    return {
+        "role": role,
+        "path": path,
+        "exists": exists,
+        "declared_sha256": declared_sha256 or "",
+        "actual_sha256": actual_sha256,
+        "sha256_matches": sha256_matches,
+    }
+
+
+def _build_source_artifact_integrity(console: dict[str, object]) -> list[dict[str, object]]:
+    source_artifacts = console.get("source_artifacts", {})
+    if not isinstance(source_artifacts, dict):
+        source_artifacts = {}
+
+    entries = [
+        _source_integrity_entry(
+            "human_decision_console_json",
+            str(CONSOLE_PATH.relative_to(ROOT)),
+        )
+    ]
+    for role in [
+        "director_goal_evidence_decision_pack",
+        "director_goal_review_decision_ledger",
+        "current_human_preview_request",
+        "current_human_preview",
+        "markdown_export",
+    ]:
+        artifact = source_artifacts.get(role, {})
+        if not isinstance(artifact, dict):
+            artifact = {}
+        path = str(artifact.get("path", ""))
+        entries.append(
+            _source_integrity_entry(
+                role,
+                path,
+                str(artifact.get("sha256", "")) if artifact.get("sha256") else None,
+            )
+        )
+
+    entries.extend(
+        [
+            _source_integrity_entry(
+                "authorization_request",
+                str(AUTHORIZATION_REQUEST_PATH.relative_to(ROOT)),
+            ),
+            _source_integrity_entry(
+                "ledger_apply_gate",
+                str(LEDGER_APPLY_GATE_PATH.relative_to(ROOT)),
+            ),
+        ]
+    )
+    return entries
+
+
+def _markdown_field(path: Path, field: str) -> str:
+    prefix = f"- {field}: `"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith(prefix) and line.endswith("`"):
+            return line.removeprefix(prefix)[:-1]
+    return ""
+
+
+def _build_authorization_gate() -> dict[str, object]:
+    ready_text = _markdown_field(AUTHORIZATION_REQUEST_PATH, "ready_for_live_decision_request_preview")
+    return {
+        "source_path": str(AUTHORIZATION_REQUEST_PATH.relative_to(ROOT)),
+        "authorization_status": _markdown_field(AUTHORIZATION_REQUEST_PATH, "authorization_status"),
+        "authorization_id": _markdown_field(AUTHORIZATION_REQUEST_PATH, "authorization_id"),
+        "regression_id": _markdown_field(AUTHORIZATION_REQUEST_PATH, "regression_id"),
+        "selected_outcome": _markdown_field(AUTHORIZATION_REQUEST_PATH, "selected_outcome"),
+        "decision_id": _markdown_field(AUTHORIZATION_REQUEST_PATH, "decision_id"),
+        "ready_for_live_decision_request_preview": ready_text == "True",
+        "confirmation_phrase_required": _markdown_field(
+            AUTHORIZATION_REQUEST_PATH,
+            "confirmation_phrase_required",
+        ),
+        "ledger_apply_gate_path": str(LEDGER_APPLY_GATE_PATH.relative_to(ROOT)),
+    }
 
 
 def _decision_role(outcome: str) -> str:
@@ -215,6 +313,8 @@ def build_human_decision_action_pack() -> dict[str, object]:
             "authorization_request": str(AUTHORIZATION_REQUEST_PATH.relative_to(ROOT)),
             "ledger_apply_gate": str(LEDGER_APPLY_GATE_PATH.relative_to(ROOT)),
         },
+        "source_artifact_integrity": _build_source_artifact_integrity(console),
+        "authorization_gate": _build_authorization_gate(),
         "post_decision_preview_command_sequence": POST_DECISION_PREVIEW_COMMAND_SEQUENCE,
         "tasks": tasks,
     }
@@ -258,6 +358,42 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"`{task['next_operator_action']}` | "
             f"`{task['recommendation_confidence']}` |"
         )
+
+    lines.extend(
+        [
+            "",
+            "## Source Artifact Integrity",
+            "",
+            "- machine_field: `source_artifact_integrity`",
+            "",
+            "| role | path | actual_sha256 | sha256_matches |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+    for artifact in pack.get("source_artifact_integrity", []):
+        if not isinstance(artifact, dict):
+            continue
+        lines.append(
+            "| "
+            f"`{artifact['role']}` | "
+            f"`{artifact['path']}` | "
+            f"`{artifact['actual_sha256']}` | "
+            f"`{artifact['sha256_matches']}` |"
+        )
+
+    authorization_gate = pack.get("authorization_gate", {})
+    if not isinstance(authorization_gate, dict):
+        authorization_gate = {}
+    lines.extend(
+        [
+            "",
+            "## Authorization Gate",
+            "",
+            f"- authorization_status: `{authorization_gate.get('authorization_status', '')}`",
+            f"- ready_for_live_decision_request_preview: `{authorization_gate.get('ready_for_live_decision_request_preview')}`",
+            f"- confirmation_phrase_required: `{authorization_gate.get('confirmation_phrase_required', '')}`",
+        ]
+    )
 
     lines.extend(
         [

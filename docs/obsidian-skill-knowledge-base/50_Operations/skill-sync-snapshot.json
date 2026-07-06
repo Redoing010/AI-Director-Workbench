@@ -314,8 +314,8 @@
     },
     {
       "path": "70_Guides/human-decision-action-pack.zh.md",
-      "size_bytes": 4405,
-      "sha256": "c7bd2e68cd1275196e2cef8a0566c3a9626385b3391ab97c830ed0ca4d107181"
+      "size_bytes": 6292,
+      "sha256": "619ee4a85aabb77aa18ac0ddf2a51dafe4139c8afce8a195c8959628b6c67c2a"
     },
     {
       "path": "70_Guides/skill-gate-closure-board.zh.md",
@@ -469,8 +469,8 @@
     },
     {
       "path": "50_Operations/human-decision-action-pack.json",
-      "size_bytes": 11279,
-      "sha256": "c2eed580c81e797b53a18294b87da6fb5b49ab03589fcfe4125dd583a7c69512"
+      "size_bytes": 14749,
+      "sha256": "7578e69cd4d80a8aa05462ad88805ad8a95f533234d545b38b79f8e8775f0522"
     },
     {
       "path": "50_Operations/skill-gate-closure-board.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 520113,
-      "sha256": "f65ceb827f4e2f7fbc185efc820a888313add17018a87941cf67c75882dcb57d"
+      "size_bytes": 522103,
+      "sha256": "7aeb31f2703bfad82ab5e03b93fdb1f234664cfdb1027ecbdc0ff954d11a5dcb"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

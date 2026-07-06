@@ -36,6 +36,83 @@
     "authorization_request": "docs/director-goal-human-verdict-authorization-request.current.md",
     "ledger_apply_gate": "docs/director-goal-human-verdict-ledger-apply-gate.current.md"
   },
+  "source_artifact_integrity": [
+    {
+      "role": "human_decision_console_json",
+      "path": "app-interface/exports/director-goal-human-decision-console.current.json",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "6bf890bb457de9b55b458a3e523a0a66677f4895e03b254935fa36a2e0342e06",
+      "sha256_matches": null
+    },
+    {
+      "role": "director_goal_evidence_decision_pack",
+      "path": "app-interface/exports/director-goal-evidence-decision-pack.current.json",
+      "exists": true,
+      "declared_sha256": "81771ce5d2413b89363c9bbcf8ced6d8824088cb6cebfe044647a887304eb6ed",
+      "actual_sha256": "81771ce5d2413b89363c9bbcf8ced6d8824088cb6cebfe044647a887304eb6ed",
+      "sha256_matches": true
+    },
+    {
+      "role": "director_goal_review_decision_ledger",
+      "path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+      "exists": true,
+      "declared_sha256": "5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea",
+      "actual_sha256": "5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea",
+      "sha256_matches": true
+    },
+    {
+      "role": "current_human_preview_request",
+      "path": "app-interface/exports/director-goal-evidence-decision-request.current.json",
+      "exists": true,
+      "declared_sha256": "3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802",
+      "actual_sha256": "3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802",
+      "sha256_matches": true
+    },
+    {
+      "role": "current_human_preview",
+      "path": "app-interface/exports/director-goal-evidence-decision-preview.current.json",
+      "exists": true,
+      "declared_sha256": "c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3",
+      "actual_sha256": "c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3",
+      "sha256_matches": true
+    },
+    {
+      "role": "markdown_export",
+      "path": "docs/director-goal-human-decision-console.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "ea89f0b6aa5d89c0ad68f34b67ee6815f0a8fc34db26cff0db6774de8d62e360",
+      "sha256_matches": null
+    },
+    {
+      "role": "authorization_request",
+      "path": "docs/director-goal-human-verdict-authorization-request.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "51d4d88b03dae1d91f660c37552683939f9ca4aaddbd60371a0bc02c1ec9a20e",
+      "sha256_matches": null
+    },
+    {
+      "role": "ledger_apply_gate",
+      "path": "docs/director-goal-human-verdict-ledger-apply-gate.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "773ab92efb0716aff7a5f131eab0af160bd590292261dd55df57ec36783bbdc0",
+      "sha256_matches": null
+    }
+  ],
+  "authorization_gate": {
+    "source_path": "docs/director-goal-human-verdict-authorization-request.current.md",
+    "authorization_status": "pending_human_apply_authorization",
+    "authorization_id": "DGHVA-REG-001-record_skill_gap",
+    "regression_id": "REG-001",
+    "selected_outcome": "record_skill_gap",
+    "decision_id": "REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+    "ready_for_live_decision_request_preview": false,
+    "confirmation_phrase_required": "AUTHORIZE_DIRECTOR_GOAL_DECISION::REG-001::record_skill_gap::REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+    "ledger_apply_gate_path": "docs/director-goal-human-verdict-ledger-apply-gate.current.md"
+  },
   "post_decision_preview_command_sequence": [
     "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
     "python3 scripts/validate_director_goal_human_decision_request.py",

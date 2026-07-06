@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import json
 
-from obsidian_skill_knowledge_base_config import KB
+from obsidian_skill_knowledge_base_config import KB, ROOT
 
 
 PACK_PATH = KB / "50_Operations" / "human-decision-action-pack.json"
@@ -31,6 +32,9 @@ REQUIRED_GUIDE_MARKERS = {
     "python3 scripts/validate_director_goal_human_decision_request.py",
     "skill_patch_allowed = False",
     "runtime_router_enabled = false",
+    "source_artifact_integrity",
+    "sha256_matches",
+    "authorization_status",
 }
 
 
@@ -38,6 +42,10 @@ def _string_list(value: object) -> list[str]:
     if not isinstance(value, list):
         return []
     return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def _sha256(path: str) -> str:
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
 def main() -> int:
@@ -78,6 +86,57 @@ def main() -> int:
         failures.append("direct_result_write_allowed must remain false")
     if pack.get("direct_skill_write_allowed") is not False:
         failures.append("direct_skill_write_allowed must remain false")
+
+    source_integrity = pack.get("source_artifact_integrity")
+    if not isinstance(source_integrity, list):
+        failures.append("source_artifact_integrity must be a list")
+        source_integrity = []
+    integrity_by_role = {
+        str(entry.get("role")): entry
+        for entry in source_integrity
+        if isinstance(entry, dict)
+    }
+    for role in [
+        "human_decision_console_json",
+        "director_goal_evidence_decision_pack",
+        "director_goal_review_decision_ledger",
+        "current_human_preview_request",
+        "current_human_preview",
+        "markdown_export",
+        "authorization_request",
+        "ledger_apply_gate",
+    ]:
+        entry = integrity_by_role.get(role)
+        if not isinstance(entry, dict):
+            failures.append(f"source_artifact_integrity missing role: {role}")
+            continue
+        path = str(entry.get("path", ""))
+        if not path or not (ROOT / path).is_file():
+            failures.append(f"{role}: path must point to an existing file")
+            continue
+        if entry.get("exists") is not True:
+            failures.append(f"{role}: exists must be true")
+        if entry.get("actual_sha256") != _sha256(path):
+            failures.append(f"{role}: actual_sha256 mismatch")
+        if entry.get("declared_sha256"):
+            if entry.get("sha256_matches") is not True:
+                failures.append(f"{role}: sha256_matches must be true")
+        else:
+            if entry.get("sha256_matches") is not None:
+                failures.append(f"{role}: sha256_matches must be null when no declared sha exists")
+
+    authorization_gate = pack.get("authorization_gate")
+    if not isinstance(authorization_gate, dict):
+        failures.append("authorization_gate must be an object")
+        authorization_gate = {}
+    if authorization_gate.get("authorization_status") != "pending_human_apply_authorization":
+        failures.append("authorization_gate.authorization_status mismatch")
+    if authorization_gate.get("ready_for_live_decision_request_preview") is not False:
+        failures.append("authorization_gate.ready_for_live_decision_request_preview must be false")
+    if "AUTHORIZE_DIRECTOR_GOAL_DECISION::" not in str(
+        authorization_gate.get("confirmation_phrase_required", "")
+    ):
+        failures.append("authorization_gate confirmation phrase missing")
 
     pending_ids = set(_string_list(pack.get("pending_human_decision_ids")))
     for regression_id in sorted(set(REQUIRED_PENDING_DECISIONS) - pending_ids):

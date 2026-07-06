@@ -22,6 +22,27 @@ status: human_decision_action_pack_v1
 | `REG-001` | `cinematic-director` | `record_skill_gap` | `prepare_human_decision_preview` | `medium_gap_confirmed` |
 | `REG-009` | `cinematic-director` | `promote_as_skill_evidence` | `prepare_human_decision_preview` | `high_with_protocol_followup` |
 
+## Source Artifact Integrity
+
+- machine_field: `source_artifact_integrity`
+
+| role | path | actual_sha256 | sha256_matches |
+| --- | --- | --- | --- |
+| `human_decision_console_json` | `app-interface/exports/director-goal-human-decision-console.current.json` | `6bf890bb457de9b55b458a3e523a0a66677f4895e03b254935fa36a2e0342e06` | `None` |
+| `director_goal_evidence_decision_pack` | `app-interface/exports/director-goal-evidence-decision-pack.current.json` | `81771ce5d2413b89363c9bbcf8ced6d8824088cb6cebfe044647a887304eb6ed` | `True` |
+| `director_goal_review_decision_ledger` | `app-interface/exports/director-goal-review-decision-ledger.current.json` | `5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea` | `True` |
+| `current_human_preview_request` | `app-interface/exports/director-goal-evidence-decision-request.current.json` | `3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802` | `True` |
+| `current_human_preview` | `app-interface/exports/director-goal-evidence-decision-preview.current.json` | `c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3` | `True` |
+| `markdown_export` | `docs/director-goal-human-decision-console.current.md` | `ea89f0b6aa5d89c0ad68f34b67ee6815f0a8fc34db26cff0db6774de8d62e360` | `None` |
+| `authorization_request` | `docs/director-goal-human-verdict-authorization-request.current.md` | `51d4d88b03dae1d91f660c37552683939f9ca4aaddbd60371a0bc02c1ec9a20e` | `None` |
+| `ledger_apply_gate` | `docs/director-goal-human-verdict-ledger-apply-gate.current.md` | `773ab92efb0716aff7a5f131eab0af160bd590292261dd55df57ec36783bbdc0` | `None` |
+
+## Authorization Gate
+
+- authorization_status: `pending_human_apply_authorization`
+- ready_for_live_decision_request_preview: `False`
+- confirmation_phrase_required: `AUTHORIZE_DIRECTOR_GOAL_DECISION::REG-001::record_skill_gap::REG-001-record_skill_gap-DGR-HUMAN-DECISION`
+
 ## 操作边界
 
 - REG-001 推荐 `record_skill_gap`，用于记录 skill/protocol gap。
