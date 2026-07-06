@@ -365,7 +365,7 @@
     {
       "path": "70_Guides/source-refresh-handoff.zh.md",
       "size_bytes": 3026,
-      "sha256": "68f6c8f743cd05b69c89d04925c041989e6d66e2f7711bd3aa59c67a33884322"
+      "sha256": "bceb6d644972d56c4fe333d46f27682df2b8585b8aa6242826336880166e2ae4"
     },
     {
       "path": "70_Guides/source-refresh-execution-ledger.zh.md",
@@ -429,8 +429,8 @@
     },
     {
       "path": "50_Operations/source-refresh-handoff.json",
-      "size_bytes": 15683,
-      "sha256": "32fdaf36154cc3b4737d654c45b6656ae821290fa569f5ef166ba44fbe6bc115"
+      "size_bytes": 15778,
+      "sha256": "a0ef3f4c78cb6726e02a70c685499c785eedb1c54f91c7e255f31d8e4a667d27"
     },
     {
       "path": "50_Operations/source-refresh-execution-ledger.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 523655,
-      "sha256": "5db06b31abee6f758357674e2248671a0146684e211bf85b17c2e1a1e4c76d02"
+      "size_bytes": 523678,
+      "sha256": "c7d21a6185e49d2bd4b6fa95b01261520e738f933e01705ac19a668902943a3e"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

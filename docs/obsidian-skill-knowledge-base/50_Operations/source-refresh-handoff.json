@@ -27,12 +27,12 @@
     "50_Operations/skill-gate-execution-handoff.json"
   ],
   "source_summary": {
-    "source_count": 49,
+    "source_count": 52,
     "lane_counts": {
       "volatile_provider_execution": 2,
       "repo_workflow_cache": 2,
       "policy_and_rights_watch": 8,
-      "stable_craft_reference": 37
+      "stable_craft_reference": 40
     },
     "provider_source_titles": [
       "ByteDance Seedance 2.0 page",
@@ -51,10 +51,10 @@
     ],
     "craft_source_title_sample": [
       "Seedance 2.0: Advancing Video Generation for World Complexity",
-      "Yale Film Analysis Guide",
-      "Yale Mise-en-scene Space",
-      "American Society of Cinematographers",
-      "American Cinema Editors"
+      "Blender Manual Cameras",
+      "Blender Manual Keyframes",
+      "Blender Python API Camera",
+      "Yale Film Analysis Guide"
     ]
   },
   "external_repo_summary": [
@@ -197,6 +197,9 @@
       "refresh_lane": "stable_craft_reference",
       "source_ids": [
         "seedance-20-arxiv-model-card",
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera",
         "yale-film-analysis-guide",
         "yale-mise-en-scene-space",
         "asc-about",
