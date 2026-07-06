@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 25,
+  "alias_count": 26,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -698,6 +698,39 @@
         "50_Operations/independent-evidence-gate.json"
       ],
       "search_top_n": 12
+    },
+    {
+      "id": "ZH-POST-GATE-PATCH-PLAN",
+      "language": "zh",
+      "aliases_zh": [
+        "四个 skill 怎么优化",
+        "门禁后怎么 patch 已安装 skill",
+        "PQ-001 到 PQ-005 怎么应用",
+        "优化建议能不能现在写进 skill",
+        "dc-master cinematic-director cinematic-deoil yu-seedance-director 门禁后怎么 patch？"
+      ],
+      "aliases_en": [
+        "post gate patch plan",
+        "skill optimization patch preview",
+        "PQ-001 PQ-005 installed skill patch blocked"
+      ],
+      "canonical_query": "post gate patch plan skill optimization patch preview registry PQ-001 PQ-002 PQ-003 PQ-004 PQ-005 target skills dc-master cinematic-director cinematic-deoil yu-seedance-director skill gate closure board no installed skill write while blocked explicit human patch authorization skill_patch_allowed False runtime_router_enabled false",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "yu-seedance-director-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-post-gate-patch-plan.json",
+        "70_Guides/skill-post-gate-patch-plan.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "50_Operations/skill-goal-objective-audit.json",
+        "40_Patch_Queue/skill-patch-queue.md"
+      ],
+      "search_top_n": 20
     },
     {
       "id": "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",

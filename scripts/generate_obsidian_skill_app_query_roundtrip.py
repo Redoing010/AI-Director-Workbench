@@ -197,6 +197,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese completion-status question resolves to the goal objective audit, completion blocker, remaining REG gates, and read-only gate closure evidence.",
         "requires_source_refresh": False,
     },
+    "ZH-POST-GATE-PATCH-PLAN": {
+        "id": "RT-ZH-POST-GATE-PATCH-PLAN",
+        "sample_query_zh": "dc-master cinematic-director cinematic-deoil yu-seedance-director 门禁后怎么 patch？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese existing-skill optimization question resolves to the read-only post-gate patch plan and patch preview registry, keeping all installed skill writes blocked until REG gates close and explicit human patch authorization exists.",
+        "requires_source_refresh": False,
+    },
     "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION": {
         "id": "RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
         "sample_query_zh": "REG-010/011/012 缺失独立输出怎么补？",
