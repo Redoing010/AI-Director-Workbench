@@ -234,6 +234,7 @@ def build_currentness_registry() -> dict[str, object]:
             "do_not_infer": "Do Not Infer volatile provider, legal, rights, API, model, price, region, upload, or policy facts from stale notes.",
             "execution_gate": "Use seedance-2-operator before execution when a task depends on active Seedance/provider surfaces.",
             "patch_gate": "Refresh relevant sources before converting any patch queue item into an installed skill diff.",
+            "pending_live_refresh": "When the current web tool did not return page content, only cached official-doc metadata may be used as source-dated vocabulary; do not cite it as current content verification.",
         },
     }
 
@@ -284,6 +285,12 @@ def build_currentness_guide(registry: dict[str, object] | None = None) -> str:
             "- GitHub workflow repo 只能作为 workflow evidence 或 motion-previs evidence，不能当成官方平台合同。",
             "- 法律、版权、肖像、声音、digital replica、license 只能作为风险词汇和检查入口，不能当成 legal advice 或 clearance。",
             "- 电影学、表演、摄影、剪辑、声音、色彩资料可作为稳定 craft vocabulary，但转成 installed skill patch 前仍要刷新相关来源。",
+            "",
+            "## Pending Live Refresh",
+            "",
+            "- `pending_live_refresh` 表示来源 URL 已登记，但 current web tool did not return page content。",
+            "- 这类来源只能使用 cached official-doc metadata 作为 source-dated vocabulary，不能引用为 current content verification。",
+            "- 需要执行、法律/授权判断、provider/API 参数或 installed skill patch 时，必须重新刷新原始页面。",
         ]
     )
 

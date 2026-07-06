@@ -2170,6 +2170,7 @@
     "source_fact_state": "source-dated",
     "do_not_infer": "Do Not Infer volatile provider, legal, rights, API, model, price, region, upload, or policy facts from stale notes.",
     "execution_gate": "Use seedance-2-operator before execution when a task depends on active Seedance/provider surfaces.",
-    "patch_gate": "Refresh relevant sources before converting any patch queue item into an installed skill diff."
+    "patch_gate": "Refresh relevant sources before converting any patch queue item into an installed skill diff.",
+    "pending_live_refresh": "When the current web tool did not return page content, only cached official-doc metadata may be used as source-dated vocabulary; do not cite it as current content verification."
   }
 }

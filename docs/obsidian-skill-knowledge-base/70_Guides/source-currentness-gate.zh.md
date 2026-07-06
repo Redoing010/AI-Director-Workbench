@@ -32,3 +32,9 @@ status: source_currentness_gate_v1
 - GitHub workflow repo 只能作为 workflow evidence 或 motion-previs evidence，不能当成官方平台合同。
 - 法律、版权、肖像、声音、digital replica、license 只能作为风险词汇和检查入口，不能当成 legal advice 或 clearance。
 - 电影学、表演、摄影、剪辑、声音、色彩资料可作为稳定 craft vocabulary，但转成 installed skill patch 前仍要刷新相关来源。
+
+## Pending Live Refresh
+
+- `pending_live_refresh` 表示来源 URL 已登记，但 current web tool did not return page content。
+- 这类来源只能使用 cached official-doc metadata 作为 source-dated vocabulary，不能引用为 current content verification。
+- 需要执行、法律/授权判断、provider/API 参数或 installed skill patch 时，必须重新刷新原始页面。
