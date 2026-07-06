@@ -20,6 +20,18 @@ EXECUTION_BLOCKING_SOURCE_IDS = {
     "runway-model-list",
 }
 
+BLENDER_PENDING_LIVE_REFRESH_SOURCE_IDS = {
+    "blender-manual-cameras",
+    "blender-manual-keyframes",
+    "blender-python-api-camera",
+}
+
+BLENDER_PENDING_LIVE_REFRESH_FAILURE_MARKERS = {
+    "402 Payment Required",
+    "current Codex environment",
+    "no page content",
+}
+
 EXPECTED_GATE_MARKERS = {
     "Do Not Infer",
     "source-dated",
@@ -161,6 +173,20 @@ def main() -> int:
             if refresh_policy.get("max_age_days_for_execution") != 1:
                 failures.append(f"{source_id}: execution max age must be 1 day")
 
+        if source_id in BLENDER_PENDING_LIVE_REFRESH_SOURCE_IDS:
+            if policy.get("web_fetch_status") != "pending_live_refresh":
+                failures.append(f"{source_id}: web_fetch_status must be pending_live_refresh")
+            if policy.get("web_fetch_attempted_on") != "2026-07-06":
+                failures.append(f"{source_id}: web_fetch_attempted_on must be 2026-07-06")
+            failure_reason = str(policy.get("web_fetch_failure_reason", ""))
+            for marker in sorted(BLENDER_PENDING_LIVE_REFRESH_FAILURE_MARKERS):
+                if marker not in failure_reason:
+                    failures.append(
+                        f"{source_id}: web_fetch_failure_reason missing marker: {marker}"
+                    )
+            if usage_gate.get("source_gate_route") != "source-refresh-log":
+                failures.append(f"{source_id}: must remain routed to source-refresh-log")
+
     serialized = json.dumps(registry, ensure_ascii=False)
     for marker in EXPECTED_GATE_MARKERS:
         if marker not in serialized:
@@ -181,6 +207,8 @@ def main() -> int:
         "pending_live_refresh",
         "cached official-doc metadata",
         "current web tool did not return page content",
+        "402 Payment Required",
+        "current Codex environment",
         "source-gated",
         "seedance-2-operator",
         "skill_patch_allowed = False",

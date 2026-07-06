@@ -23,6 +23,18 @@ POLICY_CATEGORIES = {
     "open_license_framework",
 }
 
+BLENDER_PENDING_LIVE_REFRESH_SOURCE_IDS = {
+    "blender-manual-cameras",
+    "blender-manual-keyframes",
+    "blender-python-api-camera",
+}
+
+BLENDER_WEB_FETCH_FAILURE_REASON = (
+    "Live web fetch was attempted in the current Codex environment on 2026-07-06, "
+    "but the web tool returned 402 Payment Required and no page content. Keep this "
+    "source at pending_live_refresh until documentation content is successfully fetched."
+)
+
 
 def refresh_lane_for_source(source: dict[str, object]) -> str:
     category = str(source.get("category", ""))
@@ -148,7 +160,7 @@ def usage_gate_for_source(source: dict[str, object], lane_id: str) -> dict[str, 
 
 def build_source_policy(source: dict[str, object]) -> dict[str, object]:
     lane_id = refresh_lane_for_source(source)
-    return {
+    policy = {
         "source_id": source["id"],
         "title": source["title"],
         "category": source["category"],
@@ -163,6 +175,15 @@ def build_source_policy(source: dict[str, object]) -> dict[str, object]:
         "do_not_infer": source["do_not_infer"],
         "supports_notes": source["supports_notes"],
     }
+    if str(source["id"]) in BLENDER_PENDING_LIVE_REFRESH_SOURCE_IDS:
+        policy.update(
+            {
+                "web_fetch_status": "pending_live_refresh",
+                "web_fetch_attempted_on": "2026-07-06",
+                "web_fetch_failure_reason": BLENDER_WEB_FETCH_FAILURE_REASON,
+            }
+        )
+    return policy
 
 
 def build_refresh_lanes(policies: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -291,8 +312,22 @@ def build_currentness_guide(registry: dict[str, object] | None = None) -> str:
             "- `pending_live_refresh` 表示来源 URL 已登记，但 current web tool did not return page content。",
             "- 这类来源只能使用 cached official-doc metadata 作为 source-dated vocabulary，不能引用为 current content verification。",
             "- 需要执行、法律/授权判断、provider/API 参数或 installed skill patch 时，必须重新刷新原始页面。",
+            "",
+            "| source | attempted on | failure reason |",
+            "| --- | --- | --- |",
         ]
     )
+    for policy in registry.get("source_policies", []):
+        if not isinstance(policy, dict):
+            continue
+        if policy.get("web_fetch_status") != "pending_live_refresh":
+            continue
+        lines.append(
+            "| "
+            f"[{policy.get('title')}]({policy.get('url')}) | "
+            f"{policy.get('web_fetch_attempted_on', '')} | "
+            f"{policy.get('web_fetch_failure_reason', '')} |"
+        )
 
     return "\n".join(lines) + "\n"
 

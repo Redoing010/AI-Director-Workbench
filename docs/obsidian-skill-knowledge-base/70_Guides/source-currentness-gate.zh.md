@@ -38,3 +38,9 @@ status: source_currentness_gate_v1
 - `pending_live_refresh` 表示来源 URL 已登记，但 current web tool did not return page content。
 - 这类来源只能使用 cached official-doc metadata 作为 source-dated vocabulary，不能引用为 current content verification。
 - 需要执行、法律/授权判断、provider/API 参数或 installed skill patch 时，必须重新刷新原始页面。
+
+| source | attempted on | failure reason |
+| --- | --- | --- |
+| [Blender Manual Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. |
+| [Blender Manual Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/index.html) | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. |
+| [Blender Python API Camera](https://docs.blender.org/api/current/bpy.types.Camera.html) | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. |

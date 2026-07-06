@@ -376,7 +376,10 @@
         "30_Production_Frameworks/blender-previs-tooling-map.md",
         "30_Production_Frameworks/motion-previs-gate.md",
         "50_Operations/source-refresh-log.md"
-      ]
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "source_id": "blender-manual-keyframes",
@@ -414,7 +417,10 @@
         "30_Production_Frameworks/blender-previs-tooling-map.md",
         "30_Production_Frameworks/motion-previs-gate.md",
         "50_Operations/source-refresh-log.md"
-      ]
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "source_id": "blender-python-api-camera",
@@ -452,7 +458,10 @@
         "30_Production_Frameworks/blender-previs-tooling-map.md",
         "30_Production_Frameworks/motion-previs-gate.md",
         "50_Operations/source-refresh-log.md"
-      ]
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "source_id": "yale-film-analysis-guide",
