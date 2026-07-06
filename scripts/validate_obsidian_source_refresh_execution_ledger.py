@@ -50,6 +50,30 @@ REQUIRED_GUIDE_MARKERS = {
     "US Copyright Office AI Initiative",
     "Yale Film Analysis Guide",
     "Lee Strasberg Method Acting",
+    "v6.6.0",
+    "source-dated platform facts",
+    "Native Language Start",
+    "accepted generated footage",
+    "25 selected Blender + Seedance cases",
+    "Blender MCP",
+    "curated JSON use-case file",
+}
+
+REQUIRED_REPO_PAGE_SIGNALS = {
+    "emily2040-seedance-20": {
+        "v6.6.0",
+        "source-dated platform facts",
+        "Native Language Start",
+        "accepted generated footage",
+        "Current Status Rule",
+    },
+    "evolink-blender-seedance-workflow": {
+        "25 selected Blender + Seedance cases",
+        "Blender MCP",
+        "curated JSON use-case file",
+        "camera control",
+        "multi-character blocking",
+    },
 }
 
 
@@ -132,6 +156,11 @@ def main() -> int:
             failures.append(f"{source_id}: local_use must be non-empty")
         if not _string_list(entry.get("do_not_infer")):
             failures.append(f"{source_id}: do_not_infer must be non-empty")
+        required_signals = REQUIRED_REPO_PAGE_SIGNALS.get(source_id)
+        if required_signals:
+            observed_signals = set(_string_list(entry.get("repo_page_observed_signals")))
+            for marker in sorted(required_signals - observed_signals):
+                failures.append(f"{source_id}: missing repo page observed signal: {marker}")
 
     forbidden_shortcuts = set(_string_list(pack.get("forbidden_shortcuts")))
     for marker in sorted(REQUIRED_FORBIDDEN_SHORTCUTS - forbidden_shortcuts):

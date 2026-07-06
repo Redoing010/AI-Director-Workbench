@@ -339,8 +339,8 @@
     },
     {
       "path": "70_Guides/source-refresh-execution-ledger.zh.md",
-      "size_bytes": 3620,
-      "sha256": "37d71961c3f425ac983440304c478b3fc7778c5ed71b6c7a99437614ead25a09"
+      "size_bytes": 4129,
+      "sha256": "07ae88020b2084ebe429c59928265d63b66c6f7f89d3ea719aad9e6e82f09a99"
     },
     {
       "path": "70_Guides/source-coverage-audit.zh.md",
@@ -404,8 +404,8 @@
     },
     {
       "path": "50_Operations/source-refresh-execution-ledger.json",
-      "size_bytes": 8301,
-      "sha256": "ee7b3646b5d803c21c32c10f5a3e560fb9738e183acd05bde7b67390554ade0d"
+      "size_bytes": 8956,
+      "sha256": "eba851c786f93e0f08fa7569c057b5cb52ca4e237cb909e81415e86d71626c71"
     },
     {
       "path": "50_Operations/craft-term-registry.json",
@@ -425,7 +425,7 @@
     {
       "path": "50_Operations/source-claim-routing-fixtures.json",
       "size_bytes": 21265,
-      "sha256": "5c362bb17653acf68268548c0a3b5c8b2c8fdefe32585de2557c51e9a3f463cf"
+      "sha256": "3f04ad2106d00437fda6583a1f8deb498532ccc644c1fa6ed3ef6bcc20461b47"
     },
     {
       "path": "50_Operations/independent-evidence-gate.json",
@@ -564,8 +564,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 478400,
-      "sha256": "e1826c06b493c096a18ec03551396392c42c7ba65712f67de1b8620a77b61a01"
+      "size_bytes": 479194,
+      "sha256": "b6e1082e0b40cd6a0160bec855b9b83934094ecf79ba4f212575b9514d482bc0"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

@@ -39,7 +39,14 @@ SOURCE_CHECKS = [
         "title": "Emily2040/seedance-2.0",
         "refresh_lane": "repo_workflow_cache",
         "url": "https://github.com/Emily2040/seedance-2.0",
-        "current_observation": "GitHub repository page was reachable; the repo remains public on main, exposes docs/examples/references/skills/tests, and its README frames a Seedance skill OS with source-dated platform facts, reference roles, sequence state, CJK entry points, and retake workflow. The commit page was reachable and showed recent main-branch commit history, but this sampled web check did not replace a full local git fetch.",
+        "current_observation": "GitHub repository page was reachable; the repo remains public on main, exposes docs/examples/references/skills/tests, and its README frames a Seedance skill OS with source-dated platform facts, reference roles, sequence state, CJK entry points, accepted-footage continuation, and retake workflow. The page identifies v6.6.0 as the current README line, but this sampled web check did not replace a full local git fetch.",
+        "repo_page_observed_signals": [
+            "v6.6.0",
+            "source-dated platform facts",
+            "Native Language Start",
+            "accepted generated footage",
+            "Current Status Rule",
+        ],
         "local_use": "Use as workflow evidence for Seedance sequence, continuation, reference-role, retake, and prompt-governance patterns only.",
         "do_not_infer": [
             "Do not treat the public repo as official Seedance platform contract.",
@@ -51,7 +58,14 @@ SOURCE_CHECKS = [
         "title": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
         "refresh_lane": "repo_workflow_cache",
         "url": "https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
-        "current_observation": "GitHub repository page was reachable; the repo remains public on main and presents curated Blender plus Seedance workflow/use-case material with data, docs, images, media, scripts, multilingual README files, and a curated JSON use-case file.",
+        "current_observation": "GitHub repository page was reachable; the repo remains public on main and presents curated Blender plus Seedance workflow/use-case material with data, docs, images, media, scripts, multilingual README files, and a curated JSON use-case file. The README positions the collection as 25 selected Blender + Seedance cases covering camera control, Blender previs, multi-character blocking, action choreography, Blender MCP, FBX/Mixamo references, and known limitations.",
+        "repo_page_observed_signals": [
+            "25 selected Blender + Seedance cases",
+            "Blender MCP",
+            "curated JSON use-case file",
+            "camera control",
+            "multi-character blocking",
+        ],
         "local_use": "Use as motion-previs evidence for camera path, timing, blocking, and spatial layout before AI-video execution.",
         "do_not_infer": [
             "Do not let Blender previs control identity, final lighting, final style, canon state, or protected likeness.",
@@ -124,6 +138,11 @@ def build_source_refresh_execution_ledger() -> dict[str, object]:
             "current_observation": item["current_observation"],
             "local_use": item["local_use"],
             "do_not_infer": item["do_not_infer"],
+            **(
+                {"repo_page_observed_signals": item["repo_page_observed_signals"]}
+                if "repo_page_observed_signals" in item
+                else {}
+            ),
         }
         for item in SOURCE_CHECKS
     ]
@@ -233,6 +252,27 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"[{item.get('title')}]({item.get('url')}) | "
             f"`{item.get('refresh_lane')}` | "
             f"{item.get('local_use')} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Repo 页面观察信号",
+            "",
+            "| repo | observed signals |",
+            "| --- | --- |",
+        ]
+    )
+    for item in pack.get("source_checks", []):
+        if not isinstance(item, dict):
+            continue
+        signals = item.get("repo_page_observed_signals")
+        if not isinstance(signals, list) or not signals:
+            continue
+        lines.append(
+            "| "
+            f"[{item.get('title')}]({item.get('url')}) | "
+            f"{', '.join(str(signal) for signal in signals)} |"
         )
 
     lines.extend(

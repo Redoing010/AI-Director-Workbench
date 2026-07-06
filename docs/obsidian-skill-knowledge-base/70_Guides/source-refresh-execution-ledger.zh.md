@@ -38,6 +38,13 @@ status: sampled_source_refresh_execution_read_only
 | [Yale Film Analysis Guide](https://filmanalysis.yale.edu/) | `stable_craft_reference` | Use as stable vocabulary support for shot, mise-en-scene, cinematography, editing, sound, blocking, and analysis terminology. |
 | [Lee Strasberg Method Acting](https://strasberg.edu/about/what-is-method-acting/) | `stable_craft_reference` | Use as acting-lineage support that must be translated into ethical, observable performance microbeats for fictional characters. |
 
+## Repo 页面观察信号
+
+| repo | observed signals |
+| --- | --- |
+| [Emily2040/seedance-2.0](https://github.com/Emily2040/seedance-2.0) | v6.6.0, source-dated platform facts, Native Language Start, accepted generated footage, Current Status Rule |
+| [Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases](https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases) | 25 selected Blender + Seedance cases, Blender MCP, curated JSON use-case file, camera control, multi-character blocking |
+
 ## 未完成范围
 
 - full 46-source refresh
