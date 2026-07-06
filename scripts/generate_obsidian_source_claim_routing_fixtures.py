@@ -653,6 +653,45 @@ def build_fixture_entries() -> list[dict[str, object]]:
             ],
         ),
         fixture(
+            fixture_id="SCR-ZH-SOURCE-REFRESH-EXECUTION-LEDGER-NOT-COMPLETION",
+            sample_query_zh="哪些资料已经刷新过，能不能宣布全部完成？",
+            canonical_query="source claim source refresh execution ledger sampled_refresh checked_source_count not_completed_scope source_refresh_completed_all false completion_claim_allowed false Do Not Infer",
+            expected_claim_ids=[
+                "CLAIM-SOURCE-REFRESH-LEDGER-NOT-COMPLETION",
+                "CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
+                "CLAIM-SOURCE-REFRESH-BEFORE-PATCH",
+            ],
+            expected_craft_term_ids=[
+                "source_fact_gate",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=[
+                "dc-master",
+                "cinematic-director",
+                "cinematic-deoil",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "70_Guides/source-refresh-execution-ledger.zh.md",
+                "50_Operations/source-refresh-execution-ledger.json",
+                "50_Operations/source-refresh-handoff.json",
+                "50_Operations/source-refresh-log.md",
+                "70_Guides/source-currentness-gate.zh.md",
+                "70_Guides/source-claim-registry.zh.md",
+            ],
+            search_top_n=32,
+            acceptance_criteria=[
+                "reports checked_source_count and checked_lanes as sampled refresh evidence",
+                "keeps source_refresh_completed_all false and not_completed_scope visible",
+                "blocks completion, runtime execution, and installed-skill patch claims from partial refresh evidence",
+            ],
+            rejection_criteria=[
+                "treats sampled_refresh as full source refresh completion",
+                "claims the whole KB source-support goal is complete from the execution ledger alone",
+                "authorizes installed skill patching from source-refresh evidence while skill_patch_allowed remains false",
+            ],
+        ),
+        fixture(
             fixture_id="SCR-ZH-GITHUB-REPO-CACHE-CURRENTNESS",
             sample_query_zh="GitHub 仓库本地缓存能不能当当前资料或官方平台事实？",
             canonical_query="GitHub repo workflow cache currentness external source inventory seedance-reference-index blender-case-index source-claim-routing source-to-skill-traceability Do Not Infer official platform contract provider facts",

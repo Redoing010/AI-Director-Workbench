@@ -34,6 +34,7 @@ status: source_claim_routing_v1
 | `SCR-ZH-RIGHTS-LIKENESS-RISK` | 参考图有没有版权或肖像风险？ | `CLAIM-RIGHTS-BEFORE-REFERENCE-ROLES, CLAIM-PROVENANCE-UNKNOWN-BLOCKS-RISKY-USE, CLAIM-DIGITAL-REPLICA-NEEDS-AUTHORIZATION` | `rights-provenance-review` | `cinematic-director, yu-seedance-director` |
 | `SCR-ZH-RETAKE-ONE-VARIABLE` | 返修只能改一个变量吗？ | `CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON, CLAIM-OBSERVED-END-STATE-BEATS-PLAN` | `retake-qc-taxonomy` | `cinematic-deoil, yu-seedance-director` |
 | `SCR-ZH-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT` | 官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？ | `CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT, CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY` | `source-refresh-log` | `dc-master, cinematic-director, cinematic-deoil, yu-seedance-director` |
+| `SCR-ZH-SOURCE-REFRESH-EXECUTION-LEDGER-NOT-COMPLETION` | 哪些资料已经刷新过，能不能宣布全部完成？ | `CLAIM-SOURCE-REFRESH-LEDGER-NOT-COMPLETION, CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT, CLAIM-SOURCE-REFRESH-BEFORE-PATCH` | `source-refresh-log` | `dc-master, cinematic-director, cinematic-deoil, yu-seedance-director` |
 | `SCR-ZH-GITHUB-REPO-CACHE-CURRENTNESS` | GitHub 仓库本地缓存能不能当当前资料或官方平台事实？ | `CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT` | `external-source-inventory` | `cinematic-director, yu-seedance-director` |
 
 ## 使用规则

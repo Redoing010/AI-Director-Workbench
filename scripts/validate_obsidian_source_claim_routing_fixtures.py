@@ -28,6 +28,7 @@ REQUIRED_FIXTURE_IDS = {
     "SCR-ZH-PERFORMANCE-CONSENT-BOUNDARY",
     "SCR-ZH-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT",
     "SCR-ZH-GITHUB-REPO-CACHE-CURRENTNESS",
+    "SCR-ZH-SOURCE-REFRESH-EXECUTION-LEDGER-NOT-COMPLETION",
 }
 
 TARGET_SKILLS = {
@@ -118,8 +119,8 @@ def main() -> int:
     if fixtures.get("fixture_count") != len(entries):
         failures.append("fixture_count must equal fixtures length")
 
-    if len(entries) < 19:
-        failures.append(f"expected at least 19 source claim routing fixtures; got {len(entries)}")
+    if len(entries) < 20:
+        failures.append(f"expected at least 20 source claim routing fixtures; got {len(entries)}")
 
     observed_ids = {str(entry.get("id")) for entry in entries if isinstance(entry, dict)}
     for fixture_id in sorted(REQUIRED_FIXTURE_IDS - observed_ids):

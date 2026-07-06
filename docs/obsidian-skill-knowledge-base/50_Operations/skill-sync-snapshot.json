@@ -294,8 +294,8 @@
     },
     {
       "path": "70_Guides/skill-query-aliases.zh.md",
-      "size_bytes": 20938,
-      "sha256": "838bde72258afce3663fae2aab77923614376dfe17670370e03edd18617072bd"
+      "size_bytes": 21947,
+      "sha256": "3c623c74373ac2dd0c3024d0b260396a636d74a4957683d58cf57f4ebc41100b"
     },
     {
       "path": "70_Guides/chinese-environment-strengthening.zh.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "size_bytes": 6110,
-      "sha256": "266a670721896dc526e7a6002ba205647823667241226ad7ad697b844447ca39"
+      "size_bytes": 6300,
+      "sha256": "419ab8ca030c3761cb50e0bc4fc590563b5727317571ba39306f4e102d726fda"
     },
     {
       "path": "70_Guides/skill-patch-preview.zh.md",
@@ -394,13 +394,13 @@
     },
     {
       "path": "70_Guides/source-claim-registry.zh.md",
-      "size_bytes": 5968,
-      "sha256": "1aac47e51aef214a267056b1c517c31ed33fa8e2921a098e35a6f30699c19282"
+      "size_bytes": 6130,
+      "sha256": "1a06a7bc699286a32e6509649767475755c96eba26fb2ca0b537f76ca3cf0548"
     },
     {
       "path": "70_Guides/source-claim-routing.zh.md",
-      "size_bytes": 6572,
-      "sha256": "8e69f818b2251697ca36991f1cbd940617469fd11a45b6168038e8342ae5ca29"
+      "size_bytes": 6921,
+      "sha256": "66c6f015003154e2b0f8fc63ab9dd2597425f9b757df4cf6435d0624caf32cce"
     },
     {
       "path": "50_Operations/source-cache-policy.md",
@@ -454,13 +454,13 @@
     },
     {
       "path": "50_Operations/source-claim-registry.json",
-      "size_bytes": 52110,
-      "sha256": "a54bf15248110a0c26bf02af40433d503ae3b6ad0b805df2058be62e2eae2bd9"
+      "size_bytes": 55016,
+      "sha256": "7443d01d0bfed89499de3eecd0099bdf66014452d94439280835a498b075a708"
     },
     {
       "path": "50_Operations/source-claim-routing-fixtures.json",
-      "size_bytes": 35456,
-      "sha256": "5512d22f071d2b4d21f5652a10bbc89473a3027f93f6bb47f45e8061e15ab1f0"
+      "size_bytes": 37621,
+      "sha256": "6100bda0e2d04786fc761d0f47b57f72c2b5f4c2f578a63c92ae3a98266a6f38"
     },
     {
       "path": "50_Operations/independent-evidence-gate.json",
@@ -550,7 +550,7 @@
     {
       "path": "50_Operations/skill-release-bundle.json",
       "size_bytes": 13763,
-      "sha256": "94cfc8342979fedbaf942d32dde4bb25240d0dfb7545362609f545b9f3b8575c"
+      "sha256": "68f166cd817719cf8441dc6b9e28110ccca881e53a3e11e249a6ff0e1b10d4bb"
     },
     {
       "path": "50_Operations/skill-evaluation-scenarios.json",
@@ -574,13 +574,13 @@
     },
     {
       "path": "50_Operations/skill-query-aliases.json",
-      "size_bytes": 31279,
-      "sha256": "6f0cd1525695b4755c97552fd72e1aa17c1cddb6af869443f3cf77b4f5b2f4c6"
+      "size_bytes": 32814,
+      "sha256": "2a4dfb4c5516a915d7171e23791b705a51ff50df309f198bea6a1bafd2525762"
     },
     {
       "path": "50_Operations/skill-app-query-roundtrip-fixtures.json",
-      "size_bytes": 40002,
-      "sha256": "a905ef9e4d61abd8d27affe5abe37d97c348150f2ed16eee6ba218c1a2ff5ca6"
+      "size_bytes": 41930,
+      "sha256": "c01a3a14e4d18503cbf177251f1a62a69fda64e162301451da0cf9e68c97b4f0"
     },
     {
       "path": "50_Operations/skill-example-registry.json",
@@ -599,18 +599,18 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 569844,
-      "sha256": "ba90f0830e283d663169e0095a62f4e065ef8f76e9ebc20229342fc92361605b"
+      "size_bytes": 570440,
+      "sha256": "72f6a72453c1fdf96d6050071dcc247624893f0fcfdf9a3c1bca6dae6d9b1ae7"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
-      "size_bytes": 14149,
-      "sha256": "6572c2b2d8ee913c5a8a57127259e12720d0cbc9d19db4d2c98debce74724a01"
+      "size_bytes": 14576,
+      "sha256": "4cdb2865d19bddff792c4c05aaa554b150258633188d6d322b48d26221cdab07"
     },
     {
       "path": "50_Operations/skill-link-report.json",
-      "size_bytes": 313644,
-      "sha256": "2015acb27492a88c46d2b20117a8ba0b43b41a33fcbc81288fddeb18fe171e1b"
+      "size_bytes": 315676,
+      "sha256": "9d7ecde2f4db32f2c05322959113198b00bc6b9b657a546f96b5f057db67e025"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",
@@ -620,7 +620,7 @@
     {
       "path": "50_Operations/skill-app-load-smoke-report.json",
       "size_bytes": 6577,
-      "sha256": "384d038e435c7321393cd1ce4013525aeeac8e398ae32f3978ea8c6a44e179b8"
+      "sha256": "46a62cf233d2e6225ef93df811206bfe509a2f4f037d7866d55dbd19c1ce40fa"
     }
   ]
 }

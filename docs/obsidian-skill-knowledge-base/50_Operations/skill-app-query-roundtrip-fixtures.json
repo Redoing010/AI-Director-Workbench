@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 27,
+  "fixture_count": 28,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -477,6 +477,44 @@
       ],
       "requires_source_refresh": true,
       "roundtrip_intent": "Chinese source-refresh handoff question resolves to the read-only refresh queue for provider facts, GitHub repo caches, rights/policy sources, and stable craft references, without writing source logs, external caches, installed skills, runtime router state, or completion claims.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-SOURCE-REFRESH-EXECUTION-LEDGER",
+      "alias_id": "ZH-SOURCE-REFRESH-EXECUTION-LEDGER",
+      "language": "zh",
+      "sample_query_zh": "哪些资料已经刷新过，能不能宣布全部完成？",
+      "canonical_query": "source refresh execution ledger sampled_refresh checked_source_count not_completed_scope source_refresh_completed_all false completion_claim_allowed false source-refresh-execution-ledger source-refresh-handoff source-refresh-log source currentness Do Not Infer installed skill patch blocked",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/source-refresh-execution-ledger.json",
+        "70_Guides/source-refresh-execution-ledger.zh.md",
+        "50_Operations/source-refresh-handoff.json",
+        "70_Guides/source-refresh-handoff.zh.md",
+        "50_Operations/source-refresh-log.md",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "search_top_n": 30,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": true,
+      "roundtrip_intent": "Chinese source-refresh execution-ledger question resolves to sampled refresh evidence, checked-source counts, pending scopes, and completion-claim blockers; it must not treat sampled checks as full source refresh, installed skill patch authorization, or goal completion.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

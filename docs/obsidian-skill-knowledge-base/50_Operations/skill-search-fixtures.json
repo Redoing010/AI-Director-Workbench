@@ -266,6 +266,15 @@
       "top_n": 12
     },
     {
+      "id": "zh-source-refresh-execution-ledger",
+      "query": "资料刷新执行台账 sampled_refresh checked_source_count not_completed_scope source_refresh_completed_all false completion_claim_allowed false 不能宣布全部完成",
+      "expected_paths": [
+        "70_Guides/source-refresh-execution-ledger.zh.md",
+        "50_Operations/source-refresh-execution-ledger.json"
+      ],
+      "top_n": 12
+    },
+    {
       "id": "zh-goal-objective-audit-completion-blocked",
       "query": "为什么不能宣布总目标完成 目标审计 OBJ-008 completion_claim_allowed skill-goal-objective-audit.json REG-010 REG-011 REG-012",
       "expected_paths": [

@@ -55,6 +55,7 @@ status: source_claim_registry_v1
 | `CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON` | retake_governance | cinematic-deoil, yu-seedance-director | external-source-inventory |
 | `CLAIM-OBSERVED-END-STATE-BEATS-PLAN` | retake_governance | cinematic-director, yu-seedance-director | external-source-inventory |
 | `CLAIM-PENDING-LIVE-REFRESH-NOT-CURRENT-CONTENT` | source_currentness | dc-master, cinematic-director, cinematic-deoil, yu-seedance-director | source-refresh-log |
+| `CLAIM-SOURCE-REFRESH-LEDGER-NOT-COMPLETION` | source_currentness | dc-master, cinematic-director, cinematic-deoil, yu-seedance-director | source-refresh-log |
 | `CLAIM-SOURCE-REFRESH-BEFORE-PATCH` | patch_gate | dc-master, cinematic-director, cinematic-deoil, yu-seedance-director | source-currentness-registry |
 
 ## 输出原则

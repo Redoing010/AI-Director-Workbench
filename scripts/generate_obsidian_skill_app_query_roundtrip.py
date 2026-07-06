@@ -125,6 +125,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese source-refresh handoff question resolves to the read-only refresh queue for provider facts, GitHub repo caches, rights/policy sources, and stable craft references, without writing source logs, external caches, installed skills, runtime router state, or completion claims.",
         "requires_source_refresh": True,
     },
+    "ZH-SOURCE-REFRESH-EXECUTION-LEDGER": {
+        "id": "RT-ZH-SOURCE-REFRESH-EXECUTION-LEDGER",
+        "sample_query_zh": "哪些资料已经刷新过，能不能宣布全部完成？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-refresh execution-ledger question resolves to sampled refresh evidence, checked-source counts, pending scopes, and completion-claim blockers; it must not treat sampled checks as full source refresh, installed skill patch authorization, or goal completion.",
+        "requires_source_refresh": True,
+    },
     "ZH-PROVIDER-SOURCE-GATE": {
         "id": "RT-ZH-PROVIDER-SOURCE-GATE",
         "sample_query_zh": "模型ID",

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "claim_contract": "source_dated_claim_boundary_v1",
-  "claim_count": 24,
+  "claim_count": 25,
   "runtime_router_enabled": false,
   "claims": [
     {
@@ -1276,6 +1276,70 @@
         "web_fetch_status is pending_live_refresh or refreshed_successfully",
         "current content claims require refreshed page content",
         "source-dated vocabulary remains separated from provider/runtime claims"
+      ]
+    },
+    {
+      "id": "CLAIM-SOURCE-REFRESH-LEDGER-NOT-COMPLETION",
+      "title": "A sampled source refresh ledger is not full source-refresh completion evidence.",
+      "zh_title": "抽样资料刷新执行台账不是全量刷新完成证明。",
+      "claim_type": "source_currentness",
+      "source_fact_state": "source-dated",
+      "source_ids": [
+        "bytedance-seedance-20-page",
+        "emily2040-seedance-20",
+        "evolink-blender-seedance-workflow",
+        "blender-manual-cameras",
+        "no-fakes-act-2025",
+        "yale-film-analysis-guide",
+        "lee-strasberg-method-acting"
+      ],
+      "evidence_paths": [
+        "50_Operations/source-refresh-execution-ledger.json",
+        "70_Guides/source-refresh-execution-ledger.zh.md",
+        "50_Operations/source-refresh-handoff.json",
+        "50_Operations/source-refresh-log.md",
+        "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "craft_term_ids": [
+        "source_fact_gate"
+      ],
+      "skill_targets": [
+        "dc-master",
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "usable_for": [
+        "reporting sampled source-refresh evidence",
+        "separating checked_source_count from full source-refresh completion",
+        "blocking completion, execution, or installed-skill patch claims from partial refresh evidence"
+      ],
+      "not_usable_for": [
+        "claiming every source in the bibliography has been refreshed",
+        "claiming provider/API/legal/repo facts are current beyond their checked source rows",
+        "marking the full Obsidian Skill KB goal complete",
+        "authorizing installed skill patches"
+      ],
+      "do_not_infer": [
+        "Do Not Infer full source-refresh completion from sampled_refresh coverage.",
+        "Do Not Infer completion_claim_allowed from checked_source_count.",
+        "Do Not Infer installed skill patch readiness from a source refresh execution ledger."
+      ],
+      "currentness_requirement": {
+        "source_fact_state": "source-dated",
+        "refresh_lane": "stable_craft_reference",
+        "source_gate_route": "source-refresh-log"
+      },
+      "output_guardrail": {
+        "require": "source_refresh_completed_all = false, coverage_scope = sampled_refresh, checked_source_count, and not_completed_scope before any completion-status answer",
+        "forbid": "using sampled source checks as full refresh completion, execution readiness, or installed skill patch authorization",
+        "route": "source-refresh-execution-ledger"
+      },
+      "verification_checks": [
+        "source_refresh_completed_all remains false unless all sources are refreshed",
+        "not_completed_scope remains visible in completion-status answers",
+        "completion_claim_allowed remains false"
       ]
     },
     {
