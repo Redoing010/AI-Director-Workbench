@@ -17,6 +17,12 @@ status: goal_objective_audit_v1
 - 缺少独立输出：`REG-010`, `REG-011`, `REG-012`
 - 等待人工决定：`REG-001`, `REG-009`
 
+## 预检已就绪但仍缺外部输入
+
+- `remaining_external_input_count = 5`
+- `obsidian_action_packs_ready_for_external_inputs = true` 表示 Obsidian 动作包、dispatch 哈希、capture 模板和人审来源完整性已经可校验。
+- 这不等于总目标完成；仍必须补齐独立 agent 输出和人工导演决策。
+
 ## 条款摘要
 
 | 条款 | 状态 | 证据强度 | 说明 |

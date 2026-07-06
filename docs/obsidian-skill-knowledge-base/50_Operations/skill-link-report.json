@@ -3859,7 +3859,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 38,
+      "line": 44,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -3867,7 +3867,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 38,
+      "line": 44,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -3875,7 +3875,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 39,
+      "line": 45,
       "raw_target": "50_Operations/performance-translation-gate.json|Performance Translation Gate",
       "target": "50_Operations/performance-translation-gate.json",
       "status": "resolved",
@@ -3883,7 +3883,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 39,
+      "line": 45,
       "raw_target": "70_Guides/performance-translation-gate.zh|表演翻译门禁",
       "target": "70_Guides/performance-translation-gate.zh",
       "status": "resolved",
@@ -3891,7 +3891,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 47,
+      "line": 53,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -3899,7 +3899,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 47,
+      "line": 53,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",

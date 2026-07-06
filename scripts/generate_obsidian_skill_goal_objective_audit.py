@@ -9,6 +9,7 @@ from obsidian_skill_knowledge_base_config import KB
 
 AUDIT_PATH = KB / "50_Operations" / "skill-goal-objective-audit.json"
 GUIDE_PATH = KB / "70_Guides" / "skill-goal-objective-audit.zh.md"
+READINESS_AUDIT_PATH = KB / "50_Operations" / "skill-readiness-audit.json"
 
 
 def evidence(path: str, role: str, result: str) -> dict[str, str]:
@@ -284,6 +285,7 @@ def build_objective_clauses() -> list[dict[str, object]]:
 
 def build_goal_objective_audit() -> dict[str, object]:
     clauses = build_objective_clauses()
+    readiness_audit = read_json(READINESS_AUDIT_PATH)
     return {
         "id": "ai-director-skill-goal-objective-audit",
         "version": "v1",
@@ -310,6 +312,7 @@ def build_goal_objective_audit() -> dict[str, object]:
                 "REG-009",
             ],
         },
+        "gate_preflight_state": readiness_audit.get("gate_preflight_state", {}),
         "audit_policy": {
             "treat_missing_evidence_as_incomplete": True,
             "do_not_count_patch_queue_as_installed_patch": True,
@@ -342,6 +345,12 @@ def build_goal_objective_guide(audit: dict[str, object] | None = None) -> str:
         "- `runtime_router_enabled = false`",
         "- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`",
         "- 等待人工决定：`REG-001`, `REG-009`",
+        "",
+        "## 预检已就绪但仍缺外部输入",
+        "",
+        f"- `remaining_external_input_count = {audit.get('gate_preflight_state', {}).get('remaining_external_input_count', '')}`",
+        "- `obsidian_action_packs_ready_for_external_inputs = true` 表示 Obsidian 动作包、dispatch 哈希、capture 模板和人审来源完整性已经可校验。",
+        "- 这不等于总目标完成；仍必须补齐独立 agent 输出和人工导演决策。",
         "",
         "## 条款摘要",
         "",

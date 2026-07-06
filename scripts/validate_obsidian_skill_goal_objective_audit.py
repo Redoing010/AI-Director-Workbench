@@ -82,6 +82,12 @@ EXPECTED_BLOCKERS = {
 }
 
 
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
 def _load_audit() -> dict[str, object]:
     return json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
 
@@ -123,6 +129,49 @@ def main() -> int:
         failures.append("skill_patch_allowed must be false")
     if gate_state.get("runtime_router_enabled") is not False:
         failures.append("runtime_router_enabled must be false")
+
+    preflight_state = audit.get("gate_preflight_state")
+    if not isinstance(preflight_state, dict):
+        failures.append("gate_preflight_state must be an object")
+        preflight_state = {}
+    for field in [
+        "independent_dispatch_preflight_ready",
+        "human_decision_preflight_ready",
+        "obsidian_action_packs_ready_for_external_inputs",
+    ]:
+        if preflight_state.get(field) is not True:
+            failures.append(f"gate_preflight_state.{field} must be true")
+    if preflight_state.get("installed_skill_patch_still_blocked") is not True:
+        failures.append("gate_preflight_state.installed_skill_patch_still_blocked must be true")
+    if preflight_state.get("completion_claim_allowed") is not False:
+        failures.append("gate_preflight_state.completion_claim_allowed must be false")
+    if preflight_state.get("remaining_external_input_count") != 5:
+        failures.append("gate_preflight_state.remaining_external_input_count must equal 5")
+    remaining_external_inputs = preflight_state.get("remaining_external_inputs")
+    if not isinstance(remaining_external_inputs, dict):
+        failures.append("gate_preflight_state.remaining_external_inputs must be an object")
+        remaining_external_inputs = {}
+    if set(_string_list(remaining_external_inputs.get("independent_agent_outputs"))) != {
+        "REG-010",
+        "REG-011",
+        "REG-012",
+    }:
+        failures.append("gate_preflight_state independent_agent_outputs mismatch")
+    if set(_string_list(remaining_external_inputs.get("human_director_decisions"))) != {
+        "REG-001",
+        "REG-009",
+    }:
+        failures.append("gate_preflight_state human_director_decisions mismatch")
+    preflight_evidence = " ".join(_string_list(preflight_state.get("preflight_evidence")))
+    for marker in [
+        "dispatch_packet_ready",
+        "source_prompt_sha256_matches",
+        "capture_template_ready",
+        "source_artifact_integrity",
+        "authorization_gate",
+    ]:
+        if marker not in preflight_evidence:
+            failures.append(f"gate_preflight_state missing evidence marker: {marker}")
 
     blockers = {
         str(item)
@@ -196,6 +245,8 @@ def main() -> int:
         "REG-012",
         "REG-001",
         "REG-009",
+        "预检已就绪",
+        "remaining_external_input_count",
         "表演翻译门禁",
         "Performance Translation Gate",
     ]:
