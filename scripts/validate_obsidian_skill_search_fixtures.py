@@ -103,6 +103,10 @@ REQUIRED_OBSIDIAN_IMPORT_SYNC_FIXTURE_IDS = {
     "zh-obsidian-import-sync",
 }
 
+REQUIRED_SOURCE_BIBLIOGRAPHY_MAP_FIXTURE_IDS = {
+    "zh-source-bibliography-map",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -152,6 +156,8 @@ def main() -> int:
         failures.append(f"missing skill invocation usage search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_OBSIDIAN_IMPORT_SYNC_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing Obsidian import sync search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_SOURCE_BIBLIOGRAPHY_MAP_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing source bibliography map search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

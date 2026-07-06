@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 32,
+  "fixture_count": 33,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -358,7 +358,7 @@
         "30_Production_Frameworks/cinematography-to-prompt-map.md",
         "70_Guides/source-claim-routing.zh.md"
       ],
-      "search_top_n": 12,
+      "search_top_n": 13,
       "expected_template_ids": [
         "TPL-CIN-SHOT-CONTRACT"
       ],
@@ -439,6 +439,45 @@
       ],
       "requires_source_refresh": true,
       "roundtrip_intent": "Chinese source-coverage question resolves to the read-only coverage audit, traceability, and source-refresh handoff for the four target skills, without treating coverage as installed skill patch permission.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-SOURCE-BIBLIOGRAPHY-MAP",
+      "alias_id": "ZH-SOURCE-BIBLIOGRAPHY-MAP",
+      "language": "zh",
+      "sample_query_zh": "所有 source bibliography 和 traceability 怎么看？",
+      "canonical_query": "source bibliography evidence support map source-to-skill traceability source coverage audit source registry Seedance Blender film studies professional acting rights AI-video research Do Not Infer source-dated skill support dc-master cinematic-director cinematic-deoil yu-seedance-director skill_patch_allowed False runtime_router_enabled false",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
+        "20_Source_Registry/source-registry.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 28,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": true,
+      "roundtrip_intent": "Chinese source-bibliography question resolves to source bibliography, source-to-skill traceability, source coverage audit, and source registry evidence for Seedance, Blender, film studies, professional acting, rights, and AI-video research without authorizing provider facts, runtime routing, or installed skill patches.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
@@ -671,7 +710,7 @@
         "20_Source_Registry/blender-case-index.md",
         "50_Operations/source-refresh-log.md"
       ],
-      "search_top_n": 16,
+      "search_top_n": 17,
       "expected_template_ids": [
         "TPL-SEE-CURRENT-CLIP"
       ],

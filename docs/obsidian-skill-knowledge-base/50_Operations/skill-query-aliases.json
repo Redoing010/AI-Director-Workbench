@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 32,
+  "alias_count": 33,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -333,7 +333,7 @@
         "30_Production_Frameworks/cinematography-to-prompt-map.md",
         "70_Guides/source-claim-routing.zh.md"
       ],
-      "search_top_n": 12
+      "search_top_n": 13
     },
     {
       "id": "ZH-PERFORMANCE-TRANSLATION-GATE",
@@ -399,6 +399,41 @@
         "50_Operations/skill-knowledge-coverage-matrix.md"
       ],
       "search_top_n": 30
+    },
+    {
+      "id": "ZH-SOURCE-BIBLIOGRAPHY-MAP",
+      "language": "zh",
+      "aliases_zh": [
+        "资料清单在哪里",
+        "参考文献和证据怎么查",
+        "哪些资料支撑四个 skill",
+        "电影学 表演 Seedance Blender 资料支撑表",
+        "所有 source bibliography 和 traceability 怎么看？"
+      ],
+      "aliases_en": [
+        "source bibliography map",
+        "source evidence support map",
+        "which sources support which skills"
+      ],
+      "canonical_query": "source bibliography evidence support map source-to-skill traceability source coverage audit source registry Seedance Blender film studies professional acting rights AI-video research Do Not Infer source-dated skill support dc-master cinematic-director cinematic-deoil yu-seedance-director skill_patch_allowed False runtime_router_enabled false",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
+        "20_Source_Registry/source-registry.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 28
     },
     {
       "id": "ZH-SOURCE-REFRESH-HANDOFF",
@@ -616,7 +651,7 @@
         "20_Source_Registry/blender-case-index.md",
         "50_Operations/source-refresh-log.md"
       ],
-      "search_top_n": 16
+      "search_top_n": 17
     },
     {
       "id": "ZH-PENDING-LIVE-REFRESH",

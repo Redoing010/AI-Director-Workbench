@@ -117,6 +117,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese source-coverage question resolves to the read-only coverage audit, traceability, and source-refresh handoff for the four target skills, without treating coverage as installed skill patch permission.",
         "requires_source_refresh": True,
     },
+    "ZH-SOURCE-BIBLIOGRAPHY-MAP": {
+        "id": "RT-ZH-SOURCE-BIBLIOGRAPHY-MAP",
+        "sample_query_zh": "所有 source bibliography 和 traceability 怎么看？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-bibliography question resolves to source bibliography, source-to-skill traceability, source coverage audit, and source registry evidence for Seedance, Blender, film studies, professional acting, rights, and AI-video research without authorizing provider facts, runtime routing, or installed skill patches.",
+        "requires_source_refresh": True,
+    },
     "ZH-SOURCE-REFRESH-HANDOFF": {
         "id": "RT-ZH-SOURCE-REFRESH-HANDOFF",
         "sample_query_zh": "Seedance、Blender、版权和电影学资料刷新顺序怎么走？",

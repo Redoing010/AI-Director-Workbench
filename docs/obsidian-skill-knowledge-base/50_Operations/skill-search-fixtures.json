@@ -103,7 +103,7 @@
         "30_Production_Frameworks/cinematography-to-prompt-map.md",
         "70_Guides/source-claim-routing.zh.md"
       ],
-      "top_n": 12
+      "top_n": 13
     },
     {
       "id": "craft-term-rights-reference-boundary",
@@ -148,7 +148,7 @@
         "20_Source_Registry/blender-case-index.md",
         "50_Operations/source-refresh-log.md"
       ],
-      "top_n": 16
+      "top_n": 17
     },
     {
       "id": "zh-deoil-real-light",
@@ -381,6 +381,19 @@
         "00_Index.md"
       ],
       "top_n": 24
+    },
+    {
+      "id": "zh-source-bibliography-map",
+      "query": "资料清单 参考文献 证据 支撑四个 skill source bibliography source-to-skill traceability source coverage audit Seedance Blender film studies professional acting rights AI-video research Do Not Infer source-dated",
+      "expected_paths": [
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
+        "20_Source_Registry/source-registry.md"
+      ],
+      "top_n": 28
     },
     {
       "id": "patch-gate-blocked",
