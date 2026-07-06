@@ -42,3 +42,5 @@ status: goal_objective_audit_v1
 只要 `OBJ-008` 仍是 `blocked`，本目标就只能报告为：知识库层已经推进，installed skill patch 未解锁。
 
 需要继续推进时，优先补齐：`REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009`，然后再做最小 patch diff 和重新验证。
+
+具体闭环顺序见 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] 和 [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]。

@@ -33,6 +33,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "70_Guides/independent-missing-output-action-pack.zh.md",
     "50_Operations/human-decision-action-pack.json",
     "70_Guides/human-decision-action-pack.zh.md",
+    "50_Operations/skill-gate-closure-board.json",
+    "70_Guides/skill-gate-closure-board.zh.md",
     "50_Operations/skill-readiness-audit.json",
     "50_Operations/skill-knowledge-coverage-matrix.md",
     "50_Operations/skill-app-import-manifest.json",

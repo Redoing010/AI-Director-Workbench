@@ -32,6 +32,7 @@ REQUIRED_REG_FIXTURE_IDS = {
     "zh-independent-evidence-gate-reg011",
     "zh-independent-missing-output-action-pack",
     "zh-human-decision-action-pack-reg001-reg009",
+    "zh-skill-gate-closure-board-reg010-reg009",
 }
 
 REQUIRED_SOURCE_COVERAGE_FIXTURE_IDS = {

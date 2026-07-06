@@ -22,6 +22,7 @@ from generate_obsidian_independent_missing_output_action_pack import (
     build_independent_missing_output_action_pack,
 )
 from generate_obsidian_human_decision_action_pack import build_human_decision_action_pack
+from generate_obsidian_skill_gate_closure_board import build_gate_closure_board
 from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
@@ -140,6 +141,7 @@ def build_smoke_report() -> dict[str, object]:
     checked_in_independent_gate = read_json("50_Operations/independent-evidence-gate.json")
     checked_in_independent_action_pack = read_json("50_Operations/independent-missing-output-action-pack.json")
     checked_in_human_decision_action_pack = read_json("50_Operations/human-decision-action-pack.json")
+    checked_in_gate_closure_board = read_json("50_Operations/skill-gate-closure-board.json")
 
     imported_paths = sorted(
         {
@@ -208,6 +210,8 @@ def build_smoke_report() -> dict[str, object]:
             "generated_independent_missing_output_action_count": build_independent_missing_output_action_pack().get("pending_required_output_count"),
             "human_decision_action_count": checked_in_human_decision_action_pack.get("pending_human_decision_count"),
             "generated_human_decision_action_count": build_human_decision_action_pack().get("pending_human_decision_count"),
+            "gate_closure_remaining_gate_count": checked_in_gate_closure_board.get("remaining_gate_count"),
+            "generated_gate_closure_remaining_gate_count": build_gate_closure_board().get("remaining_gate_count"),
             "source_coverage_domain_count": checked_in_source_coverage.get("covered_domain_count"),
             "generated_source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
             "source_coverage_missing_domain_count": checked_in_source_coverage.get("missing_domain_count"),
@@ -240,6 +244,7 @@ def build_smoke_report() -> dict[str, object]:
             "independent_evidence_gate_matches_generator": checked_in_independent_gate == build_independent_evidence_gate(),
             "independent_missing_output_action_pack_matches_generator": checked_in_independent_action_pack == build_independent_missing_output_action_pack(),
             "human_decision_action_pack_matches_generator": checked_in_human_decision_action_pack == build_human_decision_action_pack(),
+            "skill_gate_closure_board_matches_generator": checked_in_gate_closure_board == build_gate_closure_board(),
         },
         "gate_state": {
             "app_import_skill_patch_allowed": checked_in_import_manifest.get("gate_state", {}).get("skill_patch_allowed"),

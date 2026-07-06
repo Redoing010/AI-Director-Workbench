@@ -1,0 +1,385 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from obsidian_skill_knowledge_base_config import KB
+
+
+GOAL_AUDIT_PATH = KB / "50_Operations" / "skill-goal-objective-audit.json"
+READINESS_AUDIT_PATH = KB / "50_Operations" / "skill-readiness-audit.json"
+INDEPENDENT_GATE_PATH = KB / "50_Operations" / "independent-evidence-gate.json"
+INDEPENDENT_ACTION_PACK_PATH = KB / "50_Operations" / "independent-missing-output-action-pack.json"
+HUMAN_ACTION_PACK_PATH = KB / "50_Operations" / "human-decision-action-pack.json"
+BOARD_PATH = KB / "50_Operations" / "skill-gate-closure-board.json"
+GUIDE_PATH = KB / "70_Guides" / "skill-gate-closure-board.zh.md"
+
+FORBIDDEN_SHORTCUTS = [
+    "no direct installed skill patch",
+    "no runtime router enablement",
+    "no canon write",
+    "no direct independent-results write",
+    "no decision ledger write from board",
+    "no completion claim",
+]
+
+
+def read_json(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def normalized_json(data: dict[str, object]) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def _task_summaries(tasks: object) -> list[dict[str, object]]:
+    if not isinstance(tasks, list):
+        return []
+    summaries: list[dict[str, object]] = []
+    for task in tasks:
+        if not isinstance(task, dict):
+            continue
+        summary: dict[str, object] = {
+            "regression_id": task.get("regression_id"),
+            "skill_name": task.get("skill_name"),
+            "next_operator_action": task.get("next_operator_action"),
+        }
+        for key in [
+            "dispatch_packet_path",
+            "capture_path",
+            "output_path",
+            "request_preview_command",
+            "request_validation_command",
+            "recommended_outcome",
+        ]:
+            if task.get(key):
+                summary[key] = task.get(key)
+        summaries.append(summary)
+    return summaries
+
+
+def _phase(
+    *,
+    phase_id: str,
+    title: str,
+    regression_ids: list[str],
+    source_action_pack: str,
+    operator_contract: str,
+    completion_evidence: list[str],
+    validation_commands: list[str],
+    forbidden_shortcuts: list[str],
+    patch_apply_allowed_by_board: bool = False,
+) -> dict[str, object]:
+    return {
+        "id": phase_id,
+        "title": title,
+        "regression_ids": regression_ids,
+        "source_action_pack": source_action_pack,
+        "operator_contract": operator_contract,
+        "completion_evidence": completion_evidence,
+        "validation_commands": validation_commands,
+        "writes_allowed_by_board": False,
+        "patch_apply_allowed_by_board": patch_apply_allowed_by_board,
+        "forbidden_shortcuts": forbidden_shortcuts,
+    }
+
+
+def build_gate_closure_board() -> dict[str, object]:
+    goal_audit = read_json(GOAL_AUDIT_PATH)
+    readiness_audit = read_json(READINESS_AUDIT_PATH)
+    independent_gate = read_json(INDEPENDENT_GATE_PATH)
+    independent_pack = read_json(INDEPENDENT_ACTION_PACK_PATH)
+    human_pack = read_json(HUMAN_ACTION_PACK_PATH)
+
+    independent_ids = sorted(
+        set(_string_list(independent_pack.get("pending_required_output_ids")))
+        or set(_string_list(independent_gate.get("pending_required_output_ids")))
+    )
+    human_ids = sorted(_string_list(human_pack.get("pending_human_decision_ids")))
+
+    closure_sequence = [
+        _phase(
+            phase_id="capture_independent_outputs",
+            title="Capture missing independent outputs before skill patch evaluation.",
+            regression_ids=independent_ids,
+            source_action_pack="50_Operations/independent-missing-output-action-pack.json",
+            operator_contract=(
+                "Use the action pack to dispatch only tested-agent-visible prompts, "
+                "paste raw tested-agent output into capture files, then import through the capture importer."
+            ),
+            completion_evidence=[
+                "all REG-010 REG-011 REG-012 capture files contain raw tested-agent final answers",
+                "python3 scripts/import_independent_capture_outputs.py succeeds",
+                "python3 scripts/validate_ifthen_s005_independent_results.py --require-all succeeds",
+                "50_Operations/independent-evidence-gate.json no longer reports pending required outputs",
+            ],
+            validation_commands=[
+                "python3 scripts/validate_independent_captures.py",
+                "python3 scripts/import_independent_capture_outputs.py",
+                "python3 scripts/validate_ifthen_s005_independent_results.py --require-all",
+                "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+                "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+                "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write",
+                "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+            ],
+            forbidden_shortcuts=[
+                "no hidden rubrics",
+                "no golden outputs",
+                "no direct independent-results write",
+                "no sample fixture promotion",
+            ],
+        ),
+        _phase(
+            phase_id="review_human_decisions",
+            title="Review pending human director decisions as dry-run previews first.",
+            regression_ids=human_ids,
+            source_action_pack="50_Operations/human-decision-action-pack.json",
+            operator_contract=(
+                "Use the action pack to prepare dry-run decision previews; ledger writes require a separate explicit apply action."
+            ),
+            completion_evidence=[
+                "REG-001 has a human-approved decision recorded in the review decision ledger",
+                "REG-009 has a human-approved decision recorded in the review decision ledger",
+                "human decision console pending count becomes zero",
+                "50_Operations/human-decision-action-pack.json no longer reports pending human decisions",
+            ],
+            validation_commands=[
+                "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+                "python3 scripts/validate_director_goal_human_decision_request.py",
+                "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+                "python3 scripts/validate_director_goal_human_decision_request.py",
+                "python3 scripts/validate_director_goal_human_decision_console.py",
+                "python3 scripts/generate_obsidian_human_decision_action_pack.py --write",
+                "python3 scripts/validate_obsidian_human_decision_action_pack.py",
+            ],
+            forbidden_shortcuts=[
+                "no decision ledger write from board",
+                "no live apply from Obsidian action pack",
+                "no sample fixture promotion",
+                "no direct skill patch",
+            ],
+        ),
+        _phase(
+            phase_id="recheck_skill_patch_allowed",
+            title="Regenerate audits and recheck the patch gate after upstream evidence changes.",
+            regression_ids=[*independent_ids, *human_ids],
+            source_action_pack="50_Operations/skill-gate-closure-board.json",
+            operator_contract=(
+                "Only after independent outputs and human decisions are truly recorded, regenerate audits and inspect gate state."
+            ),
+            completion_evidence=[
+                "50_Operations/skill-readiness-audit.json is regenerated from current evidence",
+                "50_Operations/skill-goal-objective-audit.json is regenerated from current evidence",
+                "skill_patch_allowed changes only through validated upstream evidence",
+                "installed skill patch still requires separate human-approved patch execution",
+            ],
+            validation_commands=[
+                "python3 scripts/generate_obsidian_skill_readiness_audit.py --write",
+                "python3 scripts/validate_obsidian_skill_readiness_audit.py",
+                "python3 scripts/generate_obsidian_skill_goal_objective_audit.py --write",
+                "python3 scripts/validate_obsidian_skill_goal_objective_audit.py",
+                "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
+                "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+            ],
+            forbidden_shortcuts=FORBIDDEN_SHORTCUTS,
+        ),
+    ]
+
+    return {
+        "id": "ai-director-skill-gate-closure-board",
+        "version": "v1",
+        "generated_on": "2026-07-06",
+        "vault_root": "docs/obsidian-skill-knowledge-base",
+        "status": "remaining_gates_actionable_not_closed",
+        "overall_goal_status": goal_audit.get("overall_goal_status"),
+        "readiness_overall_status": readiness_audit.get("overall_status"),
+        "completion_claim_allowed": False,
+        "skill_patch_allowed": False,
+        "runtime_router_enabled": False,
+        "installed_skill_patch_authorized": False,
+        "can_apply_installed_skill_patch_now": independent_gate.get("can_apply_installed_skill_patch_now"),
+        "remaining_gate_count": len(independent_ids) + len(human_ids),
+        "remaining_independent_output_ids": independent_ids,
+        "remaining_independent_output_count": len(independent_ids),
+        "remaining_human_decision_ids": human_ids,
+        "remaining_human_decision_count": len(human_ids),
+        "source_audits": {
+            "goal_objective_audit": "50_Operations/skill-goal-objective-audit.json",
+            "readiness_audit": "50_Operations/skill-readiness-audit.json",
+            "independent_evidence_gate": "50_Operations/independent-evidence-gate.json",
+        },
+        "source_action_packs": {
+            "independent_missing_output_action_pack": "50_Operations/independent-missing-output-action-pack.json",
+            "human_decision_action_pack": "50_Operations/human-decision-action-pack.json",
+        },
+        "gate_state": {
+            "blockers": [
+                "skill_patch_allowed = False",
+                *independent_ids,
+                *human_ids,
+            ],
+            "missing_independent_outputs": independent_ids,
+            "pending_human_decisions": human_ids,
+        },
+        "source_task_summaries": {
+            "independent_missing_outputs": _task_summaries(independent_pack.get("tasks")),
+            "human_decisions": _task_summaries(human_pack.get("tasks")),
+        },
+        "closure_sequence": closure_sequence,
+        "forbidden_shortcuts": FORBIDDEN_SHORTCUTS,
+        "next_operator_actions": [
+            {
+                "id": "open_independent_missing_output_action_pack",
+                "action": "Review 50_Operations/independent-missing-output-action-pack.json and its Chinese guide before any independent capture work.",
+                "validation": "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+            },
+            {
+                "id": "open_human_decision_action_pack",
+                "action": "Review 50_Operations/human-decision-action-pack.json and its Chinese guide before any human decision preview work.",
+                "validation": "python3 scripts/validate_obsidian_human_decision_action_pack.py",
+            },
+            {
+                "id": "keep_closure_board_current",
+                "action": "After upstream evidence changes, run python3 scripts/generate_obsidian_skill_gate_closure_board.py --check and python3 scripts/validate_obsidian_skill_gate_closure_board.py.",
+                "validation": "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+            },
+        ],
+        "board_policy": {
+            "read_only": True,
+            "writes_ledger": False,
+            "writes_independent_results": False,
+            "writes_canon": False,
+            "writes_installed_skills": False,
+            "enables_runtime_router": False,
+            "boundary": "This board consolidates remaining gates; it does not close them.",
+        },
+    }
+
+
+def build_guide(board: dict[str, object] | None = None) -> str:
+    if board is None:
+        board = build_gate_closure_board()
+
+    independent_ids = ", ".join(f"`{item}`" for item in board.get("remaining_independent_output_ids", []))
+    human_ids = ", ".join(f"`{item}`" for item in board.get("remaining_human_decision_ids", []))
+
+    lines = [
+        "# Skill Gate Closure Board",
+        "",
+        "tags: #gate-closure #obsidian #skills #zh #read-only",
+        "",
+        "status: skill_gate_closure_board_v1",
+        "",
+        "## 剩余门禁闭环板",
+        "",
+        "这份说明对应 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]]，把缺失独立输出、人工决策、readiness audit 和 goal audit 合成一个只读入口。",
+        "",
+        "它不是 ledger，不是 independent-results，不是 runtime router，也不是 installed skill patch。",
+        "",
+        "## 当前状态",
+        "",
+        "- `completion_claim_allowed = false`",
+        "- `skill_patch_allowed = False`",
+        "- `runtime_router_enabled = false`",
+        "- `installed_skill_patch_authorized = false`",
+        f"- 待补独立输出：{independent_ids}",
+        f"- 待人工决策：{human_ids}",
+        "",
+        "## 来源动作包",
+        "",
+        "- [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]] / [[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]]",
+        "- [[50_Operations/human-decision-action-pack.json|Human Decision Action Pack]] / [[70_Guides/human-decision-action-pack.zh|人工决策动作包]]",
+        "- [[50_Operations/independent-evidence-gate.json|Independent Evidence Gate]]",
+        "- [[50_Operations/skill-readiness-audit.json|Skill Readiness Audit]]",
+        "- [[50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit]]",
+        "",
+        "## 闭环顺序",
+        "",
+        "| 顺序 | phase | REG | source |",
+        "| --- | --- | --- | --- |",
+    ]
+    for index, phase in enumerate(board.get("closure_sequence", []), start=1):
+        if not isinstance(phase, dict):
+            continue
+        regression_ids = ", ".join(f"`{item}`" for item in phase.get("regression_ids", []))
+        lines.append(
+            f"| {index} | `{phase.get('id')}` | {regression_ids} | `{phase.get('source_action_pack')}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 禁止捷径",
+            "",
+            "- 不要写 independent-results。",
+            "- 不要写 decision ledger。",
+            "- 不要 patch installed skills。",
+            "- 不要写 canon。",
+            "- 不要启用 runtime router。",
+            "- 不要宣布目标完成。",
+            "",
+            "## 验证",
+            "",
+            "```bash",
+            "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
+            "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+            "python3 scripts/validate_obsidian_skill_knowledge_base.py",
+            "```",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def read_existing(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate or check the Obsidian skill gate closure board."
+    )
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+
+    generated_board = build_gate_closure_board()
+    generated_guide = build_guide(generated_board)
+
+    if args.write:
+        BOARD_PATH.write_text(normalized_json(generated_board), encoding="utf-8")
+        GUIDE_PATH.write_text(generated_guide, encoding="utf-8")
+        print(f"wrote {BOARD_PATH.relative_to(KB)}")
+        print(f"wrote {GUIDE_PATH.relative_to(KB)}")
+        return 0
+
+    if args.check:
+        failures: list[str] = []
+        if not BOARD_PATH.exists():
+            failures.append("skill gate closure board is missing")
+        elif read_existing(BOARD_PATH) != generated_board:
+            failures.append("skill gate closure board is out of date")
+        if not GUIDE_PATH.exists():
+            failures.append("skill gate closure board guide is missing")
+        elif GUIDE_PATH.read_text(encoding="utf-8") != generated_guide:
+            failures.append("skill gate closure board guide is out of date")
+        if failures:
+            for failure in failures:
+                print(failure)
+            print("run: python3 scripts/generate_obsidian_skill_gate_closure_board.py --write")
+            return 1
+        print("skill gate closure board ok: 5 remaining gates")
+        return 0
+
+    print(normalized_json(generated_board), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

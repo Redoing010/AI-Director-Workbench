@@ -174,6 +174,15 @@
       "top_n": 20
     },
     {
+      "id": "zh-skill-gate-closure-board-reg010-reg009",
+      "query": "REG-010 REG-011 REG-012 REG-001 REG-009 剩余门禁闭环板 closure board 不要写 independent-results decision ledger installed skills",
+      "expected_paths": [
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-gate-closure-board.json"
+      ],
+      "top_n": 20
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

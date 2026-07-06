@@ -75,6 +75,9 @@ def main() -> int:
         "python3 scripts/generate_obsidian_human_decision_action_pack.py --write",
         "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
         "python3 scripts/validate_obsidian_human_decision_action_pack.py",
+        "python3 scripts/generate_obsidian_skill_gate_closure_board.py --write",
+        "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
+        "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
         "python3 scripts/validate_obsidian_independent_evidence_gate.py",
@@ -298,6 +301,18 @@ def main() -> int:
         print(human_decision_action_pack_result.stdout, end="")
         print(human_decision_action_pack_result.stderr, end="")
         return human_decision_action_pack_result.returncode
+
+    gate_closure_board_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_skill_gate_closure_board.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if gate_closure_board_result.returncode != 0:
+        print(gate_closure_board_result.stdout, end="")
+        print(gate_closure_board_result.stderr, end="")
+        return gate_closure_board_result.returncode
 
     external_source_inventory_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_external_source_inventory.py"],

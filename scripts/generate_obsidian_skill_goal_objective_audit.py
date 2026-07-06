@@ -75,6 +75,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
                 evidence("70_Guides/independent-missing-output-action-pack.zh.md", "Chinese missing independent output action guide", "present"),
                 evidence("50_Operations/human-decision-action-pack.json", "dry-run human decision action pack", "present"),
                 evidence("70_Guides/human-decision-action-pack.zh.md", "Chinese human decision action guide", "present"),
+                evidence("50_Operations/skill-gate-closure-board.json", "remaining gate closure board", "present"),
+                evidence("70_Guides/skill-gate-closure-board.zh.md", "Chinese remaining gate closure guide", "present"),
                 evidence("40_Patch_Queue/skill-patch-queue.md", "human-readable blocked patch queue", "present"),
                 evidence("40_Patch_Queue/minimal-patch-scope-proposal.md", "future minimal patch scope", "present"),
                 evidence("50_Operations/skill-readiness-audit.json", "readiness gate state", "present"),
@@ -112,6 +114,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
                 evidence("70_Guides/independent-missing-output-action-pack.zh.md", "Chinese missing independent output action guide", "present"),
                 evidence("50_Operations/human-decision-action-pack.json", "machine-readable human decision action pack", "present"),
                 evidence("70_Guides/human-decision-action-pack.zh.md", "Chinese human decision action guide", "present"),
+                evidence("50_Operations/skill-gate-closure-board.json", "machine-readable remaining gate closure board", "present"),
+                evidence("70_Guides/skill-gate-closure-board.zh.md", "Chinese remaining gate closure guide", "present"),
             ],
             residual_risk="The vault is a file-based knowledge layer. Runtime app ingestion remains gated and read-only.",
             next_evidence_needed=[
@@ -218,6 +222,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
                 evidence("70_Guides/independent-missing-output-action-pack.zh.md", "Chinese missing independent output action guide", "present"),
                 evidence("50_Operations/human-decision-action-pack.json", "human decision action pack", "present"),
                 evidence("70_Guides/human-decision-action-pack.zh.md", "Chinese human decision action guide", "present"),
+                evidence("50_Operations/skill-gate-closure-board.json", "remaining gate closure board", "present"),
+                evidence("70_Guides/skill-gate-closure-board.zh.md", "Chinese remaining gate closure guide", "present"),
                 evidence("50_Operations/skill-search-fixtures.json", "search fixtures", "present"),
             ],
             residual_risk="The app-facing path is read-only and does not enable runtime routing.",
@@ -241,6 +247,8 @@ def build_objective_clauses() -> list[dict[str, object]]:
                 evidence("70_Guides/independent-missing-output-action-pack.zh.md", "Chinese missing output action guide", "present"),
                 evidence("50_Operations/human-decision-action-pack.json", "human decision action pack", "present"),
                 evidence("70_Guides/human-decision-action-pack.zh.md", "Chinese human decision action guide", "present"),
+                evidence("50_Operations/skill-gate-closure-board.json", "remaining gate closure board", "present"),
+                evidence("70_Guides/skill-gate-closure-board.zh.md", "Chinese remaining gate closure guide", "present"),
                 evidence("50_Operations/skill-readiness-audit.json", "blocked readiness state", "present"),
                 evidence("40_Patch_Queue/skill-patch-queue.md", "blocked patch queue", "present"),
             ],
@@ -346,6 +354,8 @@ def build_goal_objective_guide(audit: dict[str, object] | None = None) -> str:
             "只要 `OBJ-008` 仍是 `blocked`，本目标就只能报告为：知识库层已经推进，installed skill patch 未解锁。",
             "",
             "需要继续推进时，优先补齐：`REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009`，然后再做最小 patch diff 和重新验证。",
+            "",
+            "具体闭环顺序见 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] 和 [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]。",
         ]
     )
 

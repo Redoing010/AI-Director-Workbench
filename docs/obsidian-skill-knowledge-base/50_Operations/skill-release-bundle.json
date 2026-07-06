@@ -149,6 +149,8 @@
         "70_Guides/independent-missing-output-action-pack.zh.md",
         "50_Operations/human-decision-action-pack.json",
         "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
         "40_Patch_Queue/skill-patch-queue.md",
         "40_Patch_Queue/minimal-patch-scope-proposal.md"
       ],
@@ -159,6 +161,7 @@
         "independent evidence gate can_apply_installed_skill_patch_now == false",
         "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
         "human decision action pack keeps dry-run preview actions for REG-001 REG-009",
+        "skill gate closure board sequences the remaining gates without ledger, result, canon, router, or installed skill writes",
         "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers"
       ]
     },
@@ -195,10 +198,10 @@
     }
   ],
   "artifact_counts": {
-    "required_file_count": 105,
+    "required_file_count": 107,
     "release_section_count": 8,
-    "release_bundle_artifact_path_count": 83,
-    "markdown_search_entry_count_expected": 73,
+    "release_bundle_artifact_path_count": 85,
+    "markdown_search_entry_count_expected": 74,
     "skill_object_count": 4,
     "app_import_stage_count": 7,
     "invocation_packet_count": 7,
@@ -213,6 +216,7 @@
     "independent_evidence_gate_can_apply_now": false,
     "independent_missing_output_action_count": 3,
     "human_decision_action_count": 2,
+    "gate_closure_remaining_gate_count": 5,
     "source_coverage_domain_count": 13,
     "source_coverage_missing_domain_count": 0,
     "source_currentness_source_count": 46,
@@ -226,6 +230,8 @@
     "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
     "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
     "python3 scripts/validate_obsidian_human_decision_action_pack.py",
+    "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
+    "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
     "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
     "python3 scripts/validate_obsidian_skill_app_import_manifest.py",
     "python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check",

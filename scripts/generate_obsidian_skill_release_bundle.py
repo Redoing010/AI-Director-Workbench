@@ -17,6 +17,7 @@ from generate_obsidian_independent_missing_output_action_pack import (
     build_independent_missing_output_action_pack,
 )
 from generate_obsidian_human_decision_action_pack import build_human_decision_action_pack
+from generate_obsidian_skill_gate_closure_board import build_gate_closure_board
 from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
@@ -186,6 +187,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "70_Guides/independent-missing-output-action-pack.zh.md",
                 "50_Operations/human-decision-action-pack.json",
                 "70_Guides/human-decision-action-pack.zh.md",
+                "50_Operations/skill-gate-closure-board.json",
+                "70_Guides/skill-gate-closure-board.zh.md",
                 "40_Patch_Queue/skill-patch-queue.md",
                 "40_Patch_Queue/minimal-patch-scope-proposal.md",
             ],
@@ -196,6 +199,7 @@ def build_release_sections() -> list[dict[str, object]]:
                 "independent evidence gate can_apply_installed_skill_patch_now == false",
                 "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
                 "human decision action pack keeps dry-run preview actions for REG-001 REG-009",
+                "skill gate closure board sequences the remaining gates without ledger, result, canon, router, or installed skill writes",
                 "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers",
             ],
         ),
@@ -274,6 +278,7 @@ def build_release_bundle() -> dict[str, object]:
             "independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
             "independent_missing_output_action_count": build_independent_missing_output_action_pack().get("pending_required_output_count"),
             "human_decision_action_count": build_human_decision_action_pack().get("pending_human_decision_count"),
+            "gate_closure_remaining_gate_count": build_gate_closure_board().get("remaining_gate_count"),
             "source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
             "source_coverage_missing_domain_count": build_source_coverage_audit().get("missing_domain_count"),
             "source_currentness_source_count": build_currentness_registry().get("source_count"),
@@ -287,6 +292,8 @@ def build_release_bundle() -> dict[str, object]:
             "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
             "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
             "python3 scripts/validate_obsidian_human_decision_action_pack.py",
+            "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
+            "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
             "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
             "python3 scripts/validate_obsidian_skill_app_import_manifest.py",
             "python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check",
@@ -377,6 +384,7 @@ def build_release_guide(bundle: dict[str, object] | None = None) -> str:
             "",
             "- 先读 [[50_Operations/skill-release-bundle.json|Skill Release Bundle]]，再按分段读取 artifact paths。",
             "- app 可以读取 [[50_Operations/skill-app-import-manifest.json|Skill App Import Manifest]] 和 [[50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report]]，但仍保持只读。",
+            "- 剩余门禁的单一入口是 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] 和 [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]。",
             "- 所有来源事实继续回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。",
             "- 只有当 `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。",
         ]

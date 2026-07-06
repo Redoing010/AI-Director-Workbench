@@ -286,6 +286,11 @@
       "role": "Chinese human decision action guide"
     },
     {
+      "path": "70_Guides/skill-gate-closure-board.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese remaining gate closure board guide"
+    },
+    {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
       "type": "operator_guide",
       "role": "Chinese goal objective audit guide"
@@ -394,6 +399,11 @@
       "path": "50_Operations/human-decision-action-pack.json",
       "type": "operations",
       "role": "machine-readable human decision action pack"
+    },
+    {
+      "path": "50_Operations/skill-gate-closure-board.json",
+      "type": "operations",
+      "role": "machine-readable remaining gate closure board"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",

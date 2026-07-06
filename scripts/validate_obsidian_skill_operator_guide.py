@@ -29,9 +29,11 @@ REQUIRED_TERMS = [
     "独立证据门禁",
     "缺失独立输出动作包",
     "人工决策动作包",
+    "剩余门禁闭环板",
     "validate_obsidian_independent_evidence_gate.py",
     "validate_obsidian_independent_missing_output_action_pack.py",
     "validate_obsidian_human_decision_action_pack.py",
+    "validate_obsidian_skill_gate_closure_board.py",
     "seedance-2-operator",
     "source-gated",
     "skill_patch_allowed = False",
@@ -75,6 +77,7 @@ def main() -> int:
         "[[70_Guides/independent-evidence-gate.zh",
         "[[70_Guides/independent-missing-output-action-pack.zh",
         "[[70_Guides/human-decision-action-pack.zh",
+        "[[70_Guides/skill-gate-closure-board.zh",
         "[[50_Operations/source-refresh-log",
     ]
     for link in required_links:

@@ -5,8 +5,8 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "app_import_contract": "ordered_load_plan_v1",
   "stage_count": 7,
-  "imported_path_count": 63,
-  "required_file_count": 105,
+  "imported_path_count": 65,
+  "required_file_count": 107,
   "stage_results": [
     {
       "id": "bootstrap",
@@ -52,17 +52,17 @@
     },
     {
       "id": "governance",
-      "required_path_count": 14,
+      "required_path_count": 16,
       "missing_paths": [],
       "unregistered_paths": [],
       "on_failure": "load_as_read_only"
     }
   ],
   "artifact_counts": {
-    "manifest_entry_count": 105,
-    "generated_manifest_entry_count": 105,
-    "search_entry_count": 77,
-    "generated_search_entry_count": 77,
+    "manifest_entry_count": 107,
+    "generated_manifest_entry_count": 107,
+    "search_entry_count": 79,
+    "generated_search_entry_count": 79,
     "skill_object_count": 4,
     "generated_skill_object_count": 4,
     "invocation_packet_count": 7,
@@ -83,8 +83,8 @@
     "generated_patch_preview_count": 4,
     "release_section_count": 8,
     "generated_release_section_count": 8,
-    "release_bundle_artifact_path_count": 83,
-    "generated_release_bundle_artifact_path_count": 83,
+    "release_bundle_artifact_path_count": 85,
+    "generated_release_bundle_artifact_path_count": 85,
     "source_currentness_source_count": 46,
     "generated_source_currentness_source_count": 46,
     "source_currentness_lane_count": 4,
@@ -105,6 +105,8 @@
     "generated_independent_missing_output_action_count": 3,
     "human_decision_action_count": 2,
     "generated_human_decision_action_count": 2,
+    "gate_closure_remaining_gate_count": 5,
+    "generated_gate_closure_remaining_gate_count": 5,
     "source_coverage_domain_count": 13,
     "generated_source_coverage_domain_count": 13,
     "source_coverage_missing_domain_count": 0,
@@ -112,8 +114,8 @@
     "chinese_alias_count": 12,
     "chinese_roundtrip_fixture_count": 12,
     "chinese_source_claim_routing_fixture_count": 12,
-    "chinese_search_fixture_count": 9,
-    "zh_guide_count": 16
+    "chinese_search_fixture_count": 10,
+    "zh_guide_count": 17
   },
   "drift_checks": {
     "app_import_manifest_matches_generator": true,
@@ -136,7 +138,8 @@
     "source_claim_routing_fixtures_match_generator": true,
     "independent_evidence_gate_matches_generator": true,
     "independent_missing_output_action_pack_matches_generator": true,
-    "human_decision_action_pack_matches_generator": true
+    "human_decision_action_pack_matches_generator": true,
+    "skill_gate_closure_board_matches_generator": true
   },
   "gate_state": {
     "app_import_skill_patch_allowed": false,

@@ -40,6 +40,8 @@ status: skill_release_bundle_v1
 - `python3 scripts/validate_obsidian_independent_missing_output_action_pack.py`
 - `python3 scripts/generate_obsidian_human_decision_action_pack.py --check`
 - `python3 scripts/validate_obsidian_human_decision_action_pack.py`
+- `python3 scripts/generate_obsidian_skill_gate_closure_board.py --check`
+- `python3 scripts/validate_obsidian_skill_gate_closure_board.py`
 - `python3 scripts/generate_obsidian_skill_app_import_manifest.py --check`
 - `python3 scripts/validate_obsidian_skill_app_import_manifest.py`
 - `python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check`
@@ -54,5 +56,6 @@ status: skill_release_bundle_v1
 
 - 先读 [[50_Operations/skill-release-bundle.json|Skill Release Bundle]]，再按分段读取 artifact paths。
 - app 可以读取 [[50_Operations/skill-app-import-manifest.json|Skill App Import Manifest]] 和 [[50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report]]，但仍保持只读。
+- 剩余门禁的单一入口是 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] 和 [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]。
 - 所有来源事实继续回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。
 - 只有当 `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。
