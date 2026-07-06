@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese task phrase -> source-dated claim -> craft term -> source gate -> evidence path routing without enabling runtime routing.",
-  "fixture_count": 12,
+  "fixture_count": 13,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -403,6 +403,53 @@
       "rejection_criteria": [
         "uses emotion words as final performance instruction",
         "asks actor/model subject to use private trauma"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-BLOCKING-PERFORMANCE-CAMERA",
+      "language": "zh",
+      "sample_query_zh": "演员走位和镜头运动先看谁？要不要先写 blocking_contract？",
+      "canonical_query": "source claim blocking performance camera actor path camera actor coordination occlusion coverage priority mise en scene body channel prompt safe translation",
+      "expected_claim_ids": [
+        "CLAIM-FILM-TERMS-NOT-STYLE-RULES",
+        "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR"
+      ],
+      "expected_craft_term_ids": [
+        "mise_en_scene",
+        "deep_staging",
+        "camera_actor_coordination",
+        "body_channel"
+      ],
+      "expected_source_gate_route": "craft-term-registry",
+      "expected_skill_targets": [
+        "dc-master",
+        "cinematic-director",
+        "cinematic-deoil",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "70_Guides/craft-term-registry.zh.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "search_top_n": 28,
+      "acceptance_criteria": [
+        "defines actor path, stop mark, occlusion risk, and coverage priority before camera movement",
+        "routes performance body channel through blocking_contract and camera_actor_coordination",
+        "keeps light and realism QC focused on readability instead of hiding blocking problems"
+      ],
+      "rejection_criteria": [
+        "chooses a camera move before the actor/object trigger is named",
+        "uses cinematic mise-en-scene or emotional acting as a final prompt instruction"
       ],
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

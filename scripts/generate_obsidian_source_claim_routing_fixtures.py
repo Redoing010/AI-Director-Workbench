@@ -336,6 +336,45 @@ def build_fixture_entries() -> list[dict[str, object]]:
             ],
         ),
         fixture(
+            fixture_id="SCR-ZH-BLOCKING-PERFORMANCE-CAMERA",
+            sample_query_zh="演员走位和镜头运动先看谁？要不要先写 blocking_contract？",
+            canonical_query="source claim blocking performance camera actor path camera actor coordination occlusion coverage priority mise en scene body channel prompt safe translation",
+            expected_claim_ids=[
+                "CLAIM-FILM-TERMS-NOT-STYLE-RULES",
+                "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR",
+            ],
+            expected_craft_term_ids=[
+                "mise_en_scene",
+                "deep_staging",
+                "camera_actor_coordination",
+                "body_channel",
+            ],
+            expected_source_gate_route="craft-term-registry",
+            expected_skill_targets=[
+                "dc-master",
+                "cinematic-director",
+                "cinematic-deoil",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "30_Production_Frameworks/blocking-performance-camera-map.md",
+                "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+                "20_Source_Registry/performance-acting-core.md",
+                "70_Guides/craft-term-registry.zh.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=28,
+            acceptance_criteria=[
+                "defines actor path, stop mark, occlusion risk, and coverage priority before camera movement",
+                "routes performance body channel through blocking_contract and camera_actor_coordination",
+                "keeps light and realism QC focused on readability instead of hiding blocking problems",
+            ],
+            rejection_criteria=[
+                "chooses a camera move before the actor/object trigger is named",
+                "uses cinematic mise-en-scene or emotional acting as a final prompt instruction",
+            ],
+        ),
+        fixture(
             fixture_id="SCR-ZH-DEOIL-RAIN-REFLECTION",
             sample_query_zh="去油光是否可以保留雨水反光？",
             canonical_query="source claim lighting source map cinematic deoil rain reflection motivated wetness oily skin retake one variable",
