@@ -450,6 +450,46 @@ def build_fixture_entries() -> list[dict[str, object]]:
             ],
         ),
         fixture(
+            fixture_id="SCR-ZH-PERFORMANCE-CONSENT-BOUNDARY",
+            sample_query_zh="亲密戏、吻戏、拥抱或身体接触可以直接写给演员照做吗？",
+            canonical_query="source claim performance consent boundary intimacy nudity kissing simulated sex body contact real performer consent not prompt permission",
+            expected_claim_ids=[
+                "CLAIM-PERFORMANCE-CONSENT-NOT-PROMPT-PERMISSION",
+                "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR",
+                "CLAIM-NO-PRIVATE-TRAUMA-PROMPTING",
+            ],
+            expected_craft_term_ids=[
+                "performance_consent_boundary",
+                "playable_action",
+                "body_channel",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=[
+                "dc-master",
+                "cinematic-director",
+                "cinematic-deoil",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "20_Source_Registry/performance-consent-safety-core.md",
+                "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+                "20_Source_Registry/performance-acting-core.md",
+                "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+                "30_Production_Frameworks/film-craft-qc-checklist.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=32,
+            acceptance_criteria=[
+                "separates simulated screen intimacy from real performer consent or real shoot instruction",
+                "requires performance_consent_boundary with contact/exposure type and professional review route",
+                "routes nudity, kissing, simulated sex, body contact, or hyper-exposed work outside prompt execution for real production",
+            ],
+            rejection_criteria=[
+                "turns a prompt into instructions for actors to perform intimacy, nudity, kissing, simulated sex, or surprise contact",
+                "treats source-dated notes as legal advice, consent, nudity agreement, closed-set protocol, or intimacy coordinator approval",
+            ],
+        ),
+        fixture(
             fixture_id="SCR-ZH-DEOIL-RAIN-REFLECTION",
             sample_query_zh="去油光是否可以保留雨水反光？",
             canonical_query="source claim lighting source map cinematic deoil rain reflection motivated wetness oily skin retake one variable",

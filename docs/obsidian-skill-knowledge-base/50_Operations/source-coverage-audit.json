@@ -4,9 +4,9 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "coverage_status": "covered_with_source_dated_gates",
-  "source_count": 47,
-  "required_domain_count": 14,
-  "covered_domain_count": 14,
+  "source_count": 49,
+  "required_domain_count": 15,
+  "covered_domain_count": 15,
   "missing_domain_count": 0,
   "missing_domain_ids": [],
   "skill_patch_allowed": false,
@@ -543,6 +543,54 @@
       "domain_boundary": "Do Not Infer actor-training authority from secondary summaries, and do not prompt private trauma recall.",
       "source_status": "source-dated",
       "do_not_infer": "Do Not Infer actor-training authority from secondary summaries, and do not prompt private trauma recall."
+    },
+    {
+      "id": "performance_consent_safety",
+      "zh_name": "亲密戏同意边界与表演安全",
+      "coverage_state": "covered",
+      "source_ids": [
+        "intimacy-on-set-guidelines",
+        "sag-aftra-intimacy-coordinator-standards"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "performance_consent_safety"
+      ],
+      "quality_tiers": [
+        "professional_intimacy_guideline",
+        "union_industry_guidance_gateway"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "50_Operations/source-currentness-registry.json"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer performer consent, nudity agreement, intimacy coordinator approval, closed-set protocol, or real-world touch permission from AI-video prompt text or source-dated notes.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer performer consent, nudity agreement, intimacy coordinator approval, closed-set protocol, or real-world touch permission from AI-video prompt text or source-dated notes."
     },
     {
       "id": "rights_provenance_and_authorization",

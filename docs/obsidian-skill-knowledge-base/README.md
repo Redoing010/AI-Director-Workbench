@@ -24,6 +24,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[20_Source_Registry/color-management-delivery-core|Color Management Delivery Core]]
 - [[20_Source_Registry/sound-design-core|Sound Design Core]]
 - [[20_Source_Registry/acting-schools-core|Acting Schools Core]]
+- [[20_Source_Registry/performance-consent-safety-core|Performance Consent Safety Core]]
 - [[20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core]]
 - [[20_Source_Registry/stunt-action-safety-core|Stunt Action Safety Core]]
 - [[20_Source_Registry/ai-video-research-core|AI Video Research Core]]
@@ -31,6 +32,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary]]
 - [[30_Production_Frameworks/cinematography-to-prompt-map|Cinematography To Prompt Map]]
 - [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]]
+- [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]]
 - [[30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map]]
 - [[30_Production_Frameworks/editing-sound-continuity-map|Editing Sound Continuity Map]]
 - [[30_Production_Frameworks/film-craft-qc-checklist|Film Craft QC Checklist]]
@@ -139,7 +141,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 119 files
+obsidian skill knowledge base ok: 121 files
 ```
 
 Refresh/check the machine-readable manifest:

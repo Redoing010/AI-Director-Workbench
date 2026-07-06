@@ -165,6 +165,22 @@ DOMAIN_DEFINITIONS: list[dict[str, object]] = [
         "domain_boundary": "Do Not Infer actor-training authority from secondary summaries, and do not prompt private trauma recall.",
     },
     {
+        "id": "performance_consent_safety",
+        "zh_name": "亲密戏同意边界与表演安全",
+        "required_source_ids": [
+            "intimacy-on-set-guidelines",
+            "sag-aftra-intimacy-coordinator-standards",
+        ],
+        "evidence_paths": [
+            "20_Source_Registry/performance-consent-safety-core.md",
+            "20_Source_Registry/performance-acting-core.md",
+            "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+            "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+            "30_Production_Frameworks/film-craft-qc-checklist.md",
+        ],
+        "domain_boundary": "Do Not Infer performer consent, nudity agreement, intimacy coordinator approval, closed-set protocol, or real-world touch permission from AI-video prompt text or source-dated notes.",
+    },
+    {
         "id": "rights_provenance_and_authorization",
         "zh_name": "权利、来源、授权与数字替身",
         "required_source_ids": [

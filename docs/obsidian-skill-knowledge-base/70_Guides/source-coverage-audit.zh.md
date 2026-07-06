@@ -7,8 +7,8 @@ status: source_coverage_audit_v1
 ## 当前状态
 
 - 覆盖状态：`covered_with_source_dated_gates`
-- 资料源数量：`47`
-- 必需资料域：`14`
+- 资料源数量：`49`
+- 必需资料域：`15`
 - 缺失资料域：`0`
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
@@ -30,6 +30,7 @@ status: source_coverage_audit_v1
 | `color_management_and_delivery` | 色彩管理与交付 | 3 | `covered` |
 | `production_design_and_costume` | 美术、置景与服装 | 2 | `covered` |
 | `professional_acting` | 专业表演与演员训练 | 4 | `covered` |
+| `performance_consent_safety` | 亲密戏同意边界与表演安全 | 2 | `covered` |
 | `rights_provenance_and_authorization` | 权利、来源、授权与数字替身 | 5 | `covered` |
 | `ai_video_research_and_benchmarks` | AI 视频研究与评测 | 5 | `covered` |
 

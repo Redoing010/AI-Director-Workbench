@@ -30,6 +30,7 @@ REQUIRED_CLAIM_IDS = {
     "CLAIM-OBSERVED-END-STATE-BEATS-PLAN",
     "CLAIM-SOURCE-REFRESH-BEFORE-PATCH",
     "CLAIM-ACTION-SAFETY-IS-NOT-PROMPT-PERMISSION",
+    "CLAIM-PERFORMANCE-CONSENT-NOT-PROMPT-PERMISSION",
 }
 
 REQUIRED_CLAIM_TYPES = {
@@ -46,6 +47,7 @@ REQUIRED_CLAIM_TYPES = {
     "retake_governance",
     "patch_gate",
     "stunt_action_safety",
+    "performance_consent_safety",
 }
 
 TARGET_SKILLS = {

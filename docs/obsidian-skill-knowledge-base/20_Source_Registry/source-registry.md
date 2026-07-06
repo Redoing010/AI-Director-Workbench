@@ -42,6 +42,8 @@ Every volatile claim must carry:
 | Neighborhood Playhouse Meisner | https://www.neighborhoodplayhouse.org/ | institute source for Meisner-based actor training and partner-triggered response | low-medium |
 | Atlantic Acting School Practical Aesthetics | https://atlanticactingschool.org/ | institute source for Practical Aesthetics / Atlantic Technique | low-medium |
 | MICHA Michael Chekhov | https://www.michaelchekhov.org/ | organization source for psycho-physical Michael Chekhov technique | low-medium |
+| Intimacy On Set Guidelines | https://www.intimacyonset.com/intimacy-on-set-guidelines/ | professional guidance source for intimacy, simulated sex, nudity, closed set, agreed physical touch, plain-word choreography, and `performance_consent_boundary` language | medium |
+| SAG-AFTRA Intimacy Coordinator Standards Gateway | https://www.intimacyonset.com/sag-aftra-standards-and-protocols-for-the-use-of-intimacy-coordinators/ | industry-guidance gateway for intimacy coordinator standards and hyper-exposed performer safety support; official SAG source needs refresh before real production claims | medium |
 | NO FAKES Act of 2025 | https://www.congress.gov/bill/119th-congress/senate-bill/1367 | official legislation tracker for AI digital-replica policy watch | high |
 | US Copyright Office AI Initiative | https://www.copyright.gov/ai/ | official hub for AI/copyright reports, registration guidance, digital replicas, copyrightability, and training-policy materials | high |
 | USCO AI Registration Guidance | https://www.copyright.gov/ai/ai_policy_guidance.pdf | official policy statement for works containing AI-generated material, human authorship, disclosure, and registration boundaries | high |
@@ -91,6 +93,7 @@ Every volatile claim must carry:
 | [[20_Source_Registry/sound-design-core|Sound Design Core]] | maps film sound vocabulary into prompt-safe sound contracts |
 | [[20_Source_Registry/production-design-core|Production Design Core]] | maps set, prop, costume, material, and graphic-design continuity into prompt-safe contracts |
 | [[20_Source_Registry/acting-schools-core|Acting Schools Core]] | records acting lineage source status and prompt-safe translation boundaries |
+| [[20_Source_Registry/performance-consent-safety-core|Performance Consent Safety Core]] | maps intimacy, nudity, kissing, body contact, and hyper-exposed work into `performance_consent_boundary` |
 | [[20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core]] | maps copyright, likeness, open-license, AI-generated-material, and provenance sources into `rights_clearance_contract` |
 | [[20_Source_Registry/film-production-professional-standards|Film Production Professional Standards]] | records professional production boundaries for future source expansion |
 | [[20_Source_Registry/stunt-action-safety-core|Stunt Action Safety Core]] | maps CSATF safety bulletin source status into `action_safety_boundary` and `safety_boundary` prompt-safe fields |

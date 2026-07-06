@@ -40,6 +40,7 @@ status: source_claim_registry_v1
 | `CLAIM-ACTING-TO-VISIBLE-BEHAVIOR` | acting_performance | dc-master, cinematic-director, yu-seedance-director | source-refresh-log |
 | `CLAIM-NO-PRIVATE-TRAUMA-PROMPTING` | acting_performance | cinematic-director, cinematic-deoil | source-refresh-log |
 | `CLAIM-ACTION-SAFETY-IS-NOT-PROMPT-PERMISSION` | stunt_action_safety | dc-master, cinematic-director, yu-seedance-director | source-refresh-log |
+| `CLAIM-PERFORMANCE-CONSENT-NOT-PROMPT-PERMISSION` | performance_consent_safety | dc-master, cinematic-director, cinematic-deoil, yu-seedance-director | source-refresh-log |
 | `CLAIM-LIGHTING-REQUIRES-MOTIVATED-SOURCE` | lighting_qc | cinematic-director, cinematic-deoil | source-refresh-log |
 | `CLAIM-CONTINUITY-REQUIRES-NAMED-LOCKS` | continuity | dc-master, cinematic-director, yu-seedance-director | source-refresh-log |
 | `CLAIM-SYNC-ONLY-BLOCKS-MUSIC-AMBIENCE` | sound_delivery | cinematic-director, yu-seedance-director | source-refresh-log |

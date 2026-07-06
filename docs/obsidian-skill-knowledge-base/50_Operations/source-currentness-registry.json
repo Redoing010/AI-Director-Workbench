@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "source_currentness_contract": "source_dated_refresh_gate_v1",
-  "source_count": 47,
+  "source_count": 49,
   "refresh_lanes": [
     {
       "id": "volatile_provider_execution",
@@ -89,7 +89,7 @@
     {
       "id": "stable_craft_reference",
       "purpose": "Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches.",
-      "source_count": 35,
+      "source_count": 37,
       "source_ids": [
         "seedance-20-arxiv-model-card",
         "yale-film-analysis-guide",
@@ -119,6 +119,8 @@
         "cinema-audio-society-about",
         "ebu-r128-loudness",
         "csatf-safety-bulletins",
+        "intimacy-on-set-guidelines",
+        "sag-aftra-intimacy-coordinator-standards",
         "cinetechbench",
         "filmaster",
         "camera-artist",
@@ -1685,6 +1687,87 @@
         "20_Source_Registry/stunt-action-safety-core.md",
         "20_Source_Registry/film-production-professional-standards.md",
         "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "intimacy-on-set-guidelines",
+      "title": "Intimacy On Set Guidelines",
+      "category": "performance_consent_safety",
+      "quality_tier": "professional_intimacy_guideline",
+      "url": "https://www.intimacyonset.com/intimacy-on-set-guidelines/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional guidance source for intimacy, simulated sex, nudity, closed set, agreed physical touch, plain-word choreography, modesty barriers, and performance consent boundaries.",
+      "do_not_infer": "Do not treat guidelines as legal advice, union contract text, intimacy coordinator availability, performer consent, nudity agreement, or permission to direct real performers.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "sag-aftra-intimacy-coordinator-standards",
+      "title": "SAG-AFTRA Standards and Protocols for the Use of Intimacy Coordinators Gateway",
+      "category": "performance_consent_safety",
+      "quality_tier": "union_industry_guidance_gateway",
+      "url": "https://www.intimacyonset.com/sag-aftra-standards-and-protocols-for-the-use-of-intimacy-coordinators/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Gateway to SAG-AFTRA intimacy-coordinator standards language for hyper-exposed work, performer vulnerability, safety net, and specialized support boundaries.",
+      "do_not_infer": "Do not infer current SAG-AFTRA policy, contract obligations, training accreditation, legal compliance, performer consent, or production permission without refreshing the official SAG-AFTRA source.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
         "30_Production_Frameworks/film-craft-qc-checklist.md",
         "50_Operations/source-refresh-log.md"
       ]

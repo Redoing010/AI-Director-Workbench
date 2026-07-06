@@ -8,8 +8,8 @@
     "boundary": "Do Not Infer provider, legal, API, actor-training, or runtime behavior beyond each source's scope.",
     "patch_gate": "skill_patch_allowed = False"
   },
-  "source_count": 47,
-  "entry_count": 47,
+  "source_count": 49,
+  "entry_count": 49,
   "entries": [
     {
       "source_id": "bytedance-seedance-20-page",
@@ -1214,6 +1214,79 @@
       ],
       "do_not_infer": "Do not treat safety bulletins as legal advice, a complete regulation set, stunt coordination, production safety clearance, or permission to direct real performers into hazardous action.",
       "local_use": "Industry safety-bulletin source for stunts, specialized activities, edged/projectile props, long/successive takes, and performer physical-activity boundaries in AI-video action design."
+    },
+    {
+      "source_id": "intimacy-on-set-guidelines",
+      "source_title": "Intimacy On Set Guidelines",
+      "source_category": "performance_consent_safety",
+      "quality_tier": "professional_intimacy_guideline",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master",
+        "cinematic-deoil"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat guidelines as legal advice, union contract text, intimacy coordinator availability, performer consent, nudity agreement, or permission to direct real performers.",
+      "local_use": "Professional guidance source for intimacy, simulated sex, nudity, closed set, agreed physical touch, plain-word choreography, modesty barriers, and performance consent boundaries."
+    },
+    {
+      "source_id": "sag-aftra-intimacy-coordinator-standards",
+      "source_title": "SAG-AFTRA Standards and Protocols for the Use of Intimacy Coordinators Gateway",
+      "source_category": "performance_consent_safety",
+      "quality_tier": "union_industry_guidance_gateway",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-currentness-registry.json"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not infer current SAG-AFTRA policy, contract obligations, training accreditation, legal compliance, performer consent, or production permission without refreshing the official SAG-AFTRA source.",
+      "local_use": "Gateway to SAG-AFTRA intimacy-coordinator standards language for hyper-exposed work, performer vulnerability, safety net, and specialized support boundaries."
     },
     {
       "source_id": "cinetechbench",

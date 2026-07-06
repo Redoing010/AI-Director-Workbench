@@ -574,6 +574,53 @@ def build_terms() -> list[dict[str, object]]:
             ],
         ),
         term(
+            term_id="performance_consent_boundary",
+            term_name="performance consent boundary",
+            zh_label="表演同意/亲密戏边界",
+            category="performance_consent_safety",
+            source_ids=[
+                "intimacy-on-set-guidelines",
+                "sag-aftra-intimacy-coordinator-standards",
+                "lee-strasberg-method-acting",
+            ],
+            source_paths=[
+                "20_Source_Registry/performance-consent-safety-core.md",
+                "20_Source_Registry/performance-acting-core.md",
+            ],
+            framework_paths=[
+                "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+                "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+                "30_Production_Frameworks/film-craft-qc-checklist.md",
+            ],
+            skill_targets=["dc-master", "cinematic-director", "cinematic-deoil", "yu-seedance-director"],
+            field_targets=[
+                "performance_consent_boundary",
+                "performance_contract",
+                "blocking_contract",
+                "avoid_items",
+            ],
+            prompt_instruction="Label intimacy, nudity, kissing, simulated sex, or body contact as fictional screen staging only; name touch/exposure type, visible blocking, and real-performer consent boundary.",
+            observable_output="The shot package can stage fictional intimacy while blocking real performer consent claims, surprise contact, coercive instruction, and private trauma pressure.",
+            avoid="Do not write prompts as instructions for real performers to perform intimacy, nudity, kissing, simulated sex, or nonconsensual contact.",
+            bad_translation=[
+                "让演员直接吻上去",
+                "spontaneous touching for realism",
+                "make the actor relive trauma",
+                "real nudity permission implied",
+            ],
+            do_not_infer=[
+                "Do Not Infer real performer consent from an AI-video prompt.",
+                "Do Not Infer intimacy coordinator approval, nudity rider, closed-set protocol, or legal compliance from source-dated notes.",
+                "Do Not Infer stronger acting requires private trauma recall or unsafe emotional pressure.",
+            ],
+            quality_checks=[
+                "simulated screen intimacy and real performer instruction are separated",
+                "contact or exposure type is named",
+                "real_performer_consent_not_inferred is explicit",
+                "professional review route is outside AI-video prompt execution",
+            ],
+        ),
+        term(
             term_id="prop_state_continuity",
             term_name="prop state continuity",
             zh_label="道具状态连续性",

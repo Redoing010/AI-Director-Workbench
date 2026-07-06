@@ -27,12 +27,12 @@
     "50_Operations/skill-gate-execution-handoff.json"
   ],
   "source_summary": {
-    "source_count": 47,
+    "source_count": 49,
     "lane_counts": {
       "volatile_provider_execution": 2,
       "repo_workflow_cache": 2,
       "policy_and_rights_watch": 8,
-      "stable_craft_reference": 35
+      "stable_craft_reference": 37
     },
     "provider_source_titles": [
       "ByteDance Seedance 2.0 page",
@@ -224,6 +224,8 @@
         "cinema-audio-society-about",
         "ebu-r128-loudness",
         "csatf-safety-bulletins",
+        "intimacy-on-set-guidelines",
+        "sag-aftra-intimacy-coordinator-standards",
         "cinetechbench",
         "filmaster",
         "camera-artist",

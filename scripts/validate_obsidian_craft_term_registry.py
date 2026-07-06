@@ -34,6 +34,7 @@ REQUIRED_TERM_IDS = {
     "source_fact_gate",
     "retake_one_variable",
     "action_safety_boundary",
+    "performance_consent_boundary",
 }
 
 REQUIRED_CATEGORIES = {
@@ -47,6 +48,7 @@ REQUIRED_CATEGORIES = {
     "rights_provenance",
     "ai_video_source_gate",
     "stunt_action_safety",
+    "performance_consent_safety",
 }
 
 TARGET_SKILLS = {

@@ -55,6 +55,8 @@ given circumstances
 
 Performance prompting should describe fictional, observable behavior only. It should not instruct a real actor or model subject to use personal trauma, invasive emotional recall, or unsafe physical strain.
 
+If the behavior involves intimacy, nudity, kissing, simulated sex, body contact, or hyper-exposed performance, route through [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]] and add `performance_consent_boundary`.
+
 ## Shot Contract Fields
 
 ```json
@@ -94,6 +96,7 @@ She keeps the letter folded in both hands; after hearing the offscreen chair scr
 - `yu-seedance-director`: compress performance into one executable current-clip behavior.
 - `cinematic-deoil`: ensure performance readability is not destroyed by fake beauty light or waxy skin.
 - Route actor paths, marks, and camera coordination through [[30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map]] when body movement defines the shot.
+- Route intimacy, nudity, kissing, simulated sex, and body contact through [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]] before prompt compression.
 
 ## Rule
 

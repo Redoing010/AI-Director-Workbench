@@ -141,6 +141,11 @@
       "role": "acting lineage source map"
     },
     {
+      "path": "20_Source_Registry/performance-consent-safety-core.md",
+      "type": "source_card",
+      "role": "performance consent safety source"
+    },
+    {
       "path": "20_Source_Registry/rights-provenance-authorization-core.md",
       "type": "source_card",
       "role": "rights provenance and authorization source"
@@ -209,6 +214,11 @@
       "path": "30_Production_Frameworks/action-safety-to-prompt-map.md",
       "type": "production_framework",
       "role": "action safety prompt map"
+    },
+    {
+      "path": "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+      "type": "production_framework",
+      "role": "performance consent prompt map"
     },
     {
       "path": "30_Production_Frameworks/color-pipeline-delivery-map.md",

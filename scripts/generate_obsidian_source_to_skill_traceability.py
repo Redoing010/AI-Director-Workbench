@@ -414,6 +414,29 @@ TRACE_MAP: dict[str, dict[str, object]] = {
         ],
         "patch_queue_items": ["PQ-001", "PQ-003", "PQ-005"],
     },
+    "intimacy-on-set-guidelines": {
+        "skill_targets": ["cinematic-director", "yu-seedance-director", "dc-master", "cinematic-deoil"],
+        "knowledge_targets": [
+            "20_Source_Registry/performance-consent-safety-core.md",
+            "20_Source_Registry/performance-acting-core.md",
+            "20_Source_Registry/film-production-professional-standards.md",
+            "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+            "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+            "30_Production_Frameworks/film-craft-qc-checklist.md",
+        ],
+        "patch_queue_items": ["PQ-001", "PQ-003", "PQ-005"],
+    },
+    "sag-aftra-intimacy-coordinator-standards": {
+        "skill_targets": ["cinematic-director", "yu-seedance-director", "dc-master"],
+        "knowledge_targets": [
+            "20_Source_Registry/performance-consent-safety-core.md",
+            "20_Source_Registry/film-production-professional-standards.md",
+            "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+            "30_Production_Frameworks/film-craft-qc-checklist.md",
+            "50_Operations/source-currentness-registry.json",
+        ],
+        "patch_queue_items": ["PQ-001", "PQ-003", "PQ-005"],
+    },
     "cinetechbench": {
         "skill_targets": ["cinematic-director", "cinematic-deoil"],
         "knowledge_targets": [

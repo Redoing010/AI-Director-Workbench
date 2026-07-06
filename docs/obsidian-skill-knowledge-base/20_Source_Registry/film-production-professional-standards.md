@@ -52,6 +52,12 @@ brief
 - Professional packages should carry `action_safety_boundary` / `safety_boundary` whenever a fall, fight, impact, weapon-like prop, vehicle, fire, water, animal, rig, or long/successive take enters the workflow.
 - Route detailed action-risk translation through [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]].
 
+## Performance Consent Boundary
+
+- Intimacy, nudity, kissing, simulated sex, body contact, and hyper-exposed performance require a `performance_consent_boundary` before prompt compression.
+- AI-video prompts may stage fictional screen intimacy, but must not become real performer instructions, nudity agreements, closed-set approval, intimacy coordinator approval, or real-world consent claims.
+- Route detailed intimacy/contact translation through [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]].
+
 ## Color Management Boundary
 
 - ACES is a professional color management and interchange reference, not a text-prompt magic word.
@@ -74,6 +80,7 @@ brief
 - `cinematic-deoil` can flag picture/QC failures but does not certify delivery.
 - `dc-master` should preserve show-look and color-continuity notes across storyboard rows without claiming ACES delivery compliance.
 - `dc-master`, `cinematic-director`, and `yu-seedance-director` must preserve action safety boundary language when compiling simulated high-risk action.
+- `dc-master`, `cinematic-director`, `cinematic-deoil`, and `yu-seedance-director` must preserve performance consent boundary language when compiling intimacy, nudity, kissing, simulated sex, body contact, or hyper-exposed performance.
 - Future system layers should separate prompt QC from delivery QC.
 
 ## AI Likeness Boundary

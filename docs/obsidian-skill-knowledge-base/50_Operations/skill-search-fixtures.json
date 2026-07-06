@@ -70,7 +70,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "20_Source_Registry/performance-acting-core.md"
       ],
-      "top_n": 9
+      "top_n": 10
     },
     {
       "id": "craft-term-rights-reference-boundary",
@@ -81,7 +81,7 @@
         "30_Production_Frameworks/reference-role-boundary-matrix.md",
         "70_Guides/craft-term-registry.zh.md"
       ],
-      "top_n": 12
+      "top_n": 13
     },
     {
       "id": "source-claim-provider-boundary",
@@ -128,6 +128,16 @@
         "70_Guides/craft-term-registry.zh.md"
       ],
       "top_n": 20
+    },
+    {
+      "id": "zh-performance-consent-boundary",
+      "query": "亲密戏 吻戏 身体接触 演员照做 performance consent boundary simulated screen intimacy",
+      "expected_paths": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 25
     },
     {
       "id": "zh-source-currentness-do-not-infer",

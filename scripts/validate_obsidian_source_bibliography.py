@@ -55,6 +55,8 @@ REQUIRED_SOURCE_IDS = {
     "multi-robot-moving-actors-filming",
     "before-the-shutter-3d-portrait-planning",
     "csatf-safety-bulletins",
+    "intimacy-on-set-guidelines",
+    "sag-aftra-intimacy-coordinator-standards",
 }
 
 REQUIRED_CATEGORIES = {
@@ -81,6 +83,7 @@ REQUIRED_CATEGORIES = {
     "screenwriting_evaluation",
     "script_supervision_professional",
     "stunt_action_safety",
+    "performance_consent_safety",
 }
 
 REQUIRED_URLS = {
@@ -131,6 +134,8 @@ REQUIRED_URLS = {
     "https://arxiv.org/abs/2404.03103",
     "https://arxiv.org/abs/2605.30318",
     "https://www.csatf.org/production-affairs-safety/safety-bulletins/",
+    "https://www.intimacyonset.com/intimacy-on-set-guidelines/",
+    "https://www.intimacyonset.com/sag-aftra-standards-and-protocols-for-the-use-of-intimacy-coordinators/",
 }
 
 

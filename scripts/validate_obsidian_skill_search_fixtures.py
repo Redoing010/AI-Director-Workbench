@@ -25,6 +25,7 @@ REQUIRED_CHINESE_FIXTURE_IDS = {
     "zh-seedance-current-clip",
     "zh-reference-role-boundary",
     "zh-acting-visible-endpoint",
+    "zh-performance-consent-boundary",
     "zh-source-currentness-do-not-infer",
 }
 

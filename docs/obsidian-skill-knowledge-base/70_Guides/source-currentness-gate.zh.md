@@ -24,7 +24,7 @@ status: source_currentness_gate_v1
 | `volatile_provider_execution` | 2 | Provider/API/model-surface facts that can block execution unless refreshed immediately. |
 | `repo_workflow_cache` | 2 | Pinned GitHub workflow caches used as evidence, not official platform contracts. |
 | `policy_and_rights_watch` | 8 | Legal, rights, likeness, copyright, and license sources that require current review before clearance claims. |
-| `stable_craft_reference` | 35 | Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches. |
+| `stable_craft_reference` | 37 | Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches. |
 
 ## 执行前硬规则
 

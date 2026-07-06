@@ -11,6 +11,7 @@ tags: #acting #performance #blocking #subtext
 | Neighborhood Playhouse, Meisner Technique | https://www.neighborhoodplayhouse.org/ | institute source checked 2026-07-06 | truthful response, repetition, listening, partner-triggered behavior |
 | Atlantic Acting School, Practical Aesthetics | https://atlanticactingschool.org/ | institute source checked 2026-07-06 | action-based script analysis, physical/analytical tools, learn-by-doing training |
 | MICHA, Michael Chekhov Technique | https://www.michaelchekhov.org/ | organization source checked 2026-07-06 | psycho-physical acting, movement and imagination, inner life to outer event |
+| Intimacy On Set Guidelines | https://www.intimacyonset.com/intimacy-on-set-guidelines/ | professional guideline checked 2026-07-06 | intimacy, nudity, kissing, simulated sex, and physical-touch boundaries for fictional screen behavior |
 | Stanislavski system overview | https://en.wikipedia.org/wiki/Stanislavski%27s_system | secondary overview; replace with primary text excerpt later if needed | objectives, tasks, given circumstances, through-line, obstacles |
 | Given circumstances overview | https://en.wikipedia.org/wiki/Given_circumstances | secondary overview; replace with primary text excerpt later if needed | time/place/personal situation as conditions for action |
 | Meisner technique overview | https://en.wikipedia.org/wiki/Meisner_technique | secondary background; replaced locally by Neighborhood Playhouse institute source | response to the other actor, listening, repetition, spontaneous behavior |
@@ -59,6 +60,8 @@ given circumstances
 ## Technique Boundary
 
 Do not prompt private trauma, real performer memory, or actor self-harm processes. For AI video, acting systems are used only as a translation scaffold for fictional circumstances and visible screen behavior.
+
+When intimacy, nudity, kissing, simulated sex, or body contact appears, add [[20_Source_Registry/performance-consent-safety-core|Performance Consent Safety Core]] and `performance_consent_boundary` before prompt compression. Do not infer real performer consent from an AI-video prompt.
 
 ## Mapping To Skills
 

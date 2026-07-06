@@ -48,6 +48,7 @@ status: craft_term_registry_v1
 | `lighting_source_map` | 光源来源图 | cinematography_lighting | cinematic-director, cinematic-deoil | light_contract, lighting_source_map |
 | `camera_actor_coordination` | 摄影机与演员协同 | cinematography_lighting | cinematic-director, yu-seedance-director | camera_actor_coordination, blocking_contract, camera_contract |
 | `action_safety_boundary` | 动作安全边界 | stunt_action_safety | dc-master, cinematic-director, yu-seedance-director | action_contract, blocking_contract, safety_boundary, avoid_items |
+| `performance_consent_boundary` | 表演同意/亲密戏边界 | performance_consent_safety | dc-master, cinematic-director, cinematic-deoil, yu-seedance-director | performance_consent_boundary, performance_contract, blocking_contract, avoid_items |
 | `prop_state_continuity` | 道具状态连续性 | production_design | dc-master, cinematic-director, yu-seedance-director | production_design_contract, prop_state_continuity |
 | `costume_continuity` | 服装连续性 | production_design | dc-master, cinematic-director, yu-seedance-director | production_design_contract, wardrobe_makeup_continuity, subject_lock |
 | `color_pipeline_contract` | 色彩流程合约 | color_delivery | dc-master, cinematic-director, cinematic-deoil | color_pipeline_contract, color_pipeline_boundary |

@@ -15,6 +15,7 @@ Give future skill patches a single craft-level checklist before a prompt or shot
 | performance | emotion is converted to objective, obstacle, action, body channel, endpoint | `cinematic-director` |
 | blocking and staging | actor path, movement cue, marks/anchors, staging depth, occlusion risk, and camera coordination are explicit | `cinematic-director`, `dc-master`, `yu-seedance-director` |
 | action safety boundary | `action_safety_boundary`, `safety_boundary`, `simulated_action_only`, risk type, and real-performer instruction block are explicit for falls, fights, weapon-like props, long/successive takes, or hazardous action | [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]] |
+| performance consent boundary | `performance_consent_boundary`, `simulated_screen_intimacy_only`, contact/exposure type, and real-performer consent block are explicit for intimacy, nudity, kissing, simulated sex, body contact, or hyper-exposed performance | [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]] |
 | cinematography | camera has dramatic justification, path, and endpoint | `cinematic-director` |
 | composition | subject placement, negative space, and frame boundary are intentional | `cinematic-director` |
 | lighting | every highlight and shadow has a source and exposure logic | `cinematic-deoil` |
@@ -43,4 +44,4 @@ Give future skill patches a single craft-level checklist before a prompt or shot
 
 ## Rule
 
-Do not use a passing prompt-lint check to claim full craft readiness. Craft readiness requires story, camera, performance, action safety boundary, reference, rights/provenance, continuity, sound, color pipeline, and source-fact gates to be covered for the task scope.
+Do not use a passing prompt-lint check to claim full craft readiness. Craft readiness requires story, camera, performance, action safety boundary, performance consent boundary, reference, rights/provenance, continuity, sound, color pipeline, and source-fact gates to be covered for the task scope.

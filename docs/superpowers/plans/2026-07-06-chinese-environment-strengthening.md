@@ -17,10 +17,10 @@
 - Current implementation baseline verified during this plan update:
   - `python3 scripts/validate_obsidian_skill_query_aliases.py` -> `obsidian skill query aliases ok: 12 aliases`
   - `python3 scripts/validate_obsidian_skill_app_query_roundtrip.py` -> `obsidian skill app query roundtrip ok: 12 fixtures`
-  - `python3 scripts/validate_obsidian_source_claim_routing_fixtures.py` -> `obsidian source claim routing fixtures ok: 12 fixtures`
-  - `python3 scripts/validate_obsidian_skill_search_fixtures.py` -> `skill search fixtures ok: 22 fixtures`
+  - `python3 scripts/validate_obsidian_source_claim_routing_fixtures.py` -> `obsidian source claim routing fixtures ok: 16 fixtures`
+  - `python3 scripts/validate_obsidian_skill_search_fixtures.py` -> `skill search fixtures ok: 23 fixtures`
   - `python3 scripts/validate_obsidian_skill_app_load_smoke_report.py` -> `obsidian skill app load smoke report ok: 7 stages`
-  - `python3 scripts/validate_obsidian_skill_knowledge_base.py` -> `obsidian skill knowledge base ok: 117 files`
+  - `python3 scripts/validate_obsidian_skill_knowledge_base.py` -> `obsidian skill knowledge base ok: 121 files`
 
 ## File Structure
 
@@ -45,9 +45,9 @@ The implementation is accepted only when these minimums are true:
 ```text
 chinese_alias_count >= 12
 chinese_roundtrip_fixture_count >= 12
-chinese_source_claim_routing_fixture_count >= 12
-chinese_search_fixture_count >= 5
-zh_guide_count >= 12
+chinese_source_claim_routing_fixture_count >= 16
+chinese_search_fixture_count >= 13
+zh_guide_count >= 22
 runtime_router_enabled = false
 skill_patch_allowed = False
 installed skill SKILL.md files untouched
@@ -83,9 +83,19 @@ RT-ZH-RIGHTS-PROVENANCE
 RT-ZH-SOURCE-CLAIM-SUPPORT
 RT-ZH-RETAKE-ONE-VARIABLE
 
+SCR-SEEDANCE-PROVIDER-CURRENTNESS
+SCR-BLENDER-PREVIS-BOUNDARY
+SCR-ACTING-VISIBLE-BEHAVIOR
+SCR-LIGHTING-DEOIL-QC
+SCR-RIGHTS-REFERENCE-PRECHECK
+SCR-RETAKE-ONE-VARIABLE
 SCR-ZH-SEEDANCE-PARAM-CURRENTNESS
 SCR-ZH-BLENDER-IDENTITY-BLOCK
 SCR-ZH-ACTING-NO-EMOTION-ONLY
+SCR-ZH-BLOCKING-PERFORMANCE-CAMERA
+SCR-ZH-GROUP-MOTION-PREVIS
+SCR-ZH-ACTION-SAFETY-BOUNDARY
+SCR-ZH-PERFORMANCE-CONSENT-BOUNDARY
 SCR-ZH-DEOIL-RAIN-REFLECTION
 SCR-ZH-RIGHTS-LIKENESS-RISK
 SCR-ZH-RETAKE-ONE-VARIABLE
@@ -94,6 +104,7 @@ zh-deoil-real-light
 zh-seedance-current-clip
 zh-reference-role-boundary
 zh-acting-visible-endpoint
+zh-performance-consent-boundary
 zh-source-currentness-do-not-infer
 ```
 
@@ -152,8 +163,8 @@ Expected:
 ```text
 obsidian skill query aliases ok: 12 aliases
 obsidian skill app query roundtrip ok: 12 fixtures
-obsidian source claim routing fixtures ok: 12 fixtures
-skill search fixtures ok: 22 fixtures
+obsidian source claim routing fixtures ok: 16 fixtures
+skill search fixtures ok: 23 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
@@ -286,8 +297,8 @@ python3 scripts/validate_obsidian_source_claim_routing_fixtures.py
 Expected:
 
 ```text
-source claim routing fixtures ok: 12 fixtures
-obsidian source claim routing fixtures ok: 12 fixtures
+source claim routing fixtures ok: 16 fixtures
+obsidian source claim routing fixtures ok: 16 fixtures
 ```
 
 - [ ] **Step 2: Verify the source-claim validator enforces Chinese production fixtures**
@@ -298,6 +309,10 @@ In `scripts/validate_obsidian_source_claim_routing_fixtures.py`, `REQUIRED_FIXTU
     "SCR-ZH-SEEDANCE-PARAM-CURRENTNESS",
     "SCR-ZH-BLENDER-IDENTITY-BLOCK",
     "SCR-ZH-ACTING-NO-EMOTION-ONLY",
+    "SCR-ZH-BLOCKING-PERFORMANCE-CAMERA",
+    "SCR-ZH-GROUP-MOTION-PREVIS",
+    "SCR-ZH-ACTION-SAFETY-BOUNDARY",
+    "SCR-ZH-PERFORMANCE-CONSENT-BOUNDARY",
     "SCR-ZH-DEOIL-RAIN-REFLECTION",
     "SCR-ZH-RIGHTS-LIKENESS-RISK",
     "SCR-ZH-RETAKE-ONE-VARIABLE",
@@ -306,8 +321,8 @@ In `scripts/validate_obsidian_source_claim_routing_fixtures.py`, `REQUIRED_FIXTU
 It must also enforce:
 
 ```python
-    if len(entries) < 12:
-        failures.append(f"expected at least 12 source claim routing fixtures; got {len(entries)}")
+    if len(entries) < 16:
+        failures.append(f"expected at least 16 source claim routing fixtures; got {len(entries)}")
 ```
 
 - [ ] **Step 3: Verify mixed Chinese search fixtures**
@@ -321,7 +336,7 @@ python3 scripts/validate_obsidian_skill_search_fixtures.py
 Expected:
 
 ```text
-skill search fixtures ok: 22 fixtures
+skill search fixtures ok: 23 fixtures
 ```
 
 - [ ] **Step 4: Verify the required Chinese search fixture IDs**
@@ -405,7 +420,7 @@ Expected:
 
 ```text
 obsidian skill links ok:
-obsidian skill knowledge base ok: 117 files
+obsidian skill knowledge base ok: 121 files
 ```
 
 The link validator prints the final link count after `ok:`; any positive count is acceptable.
@@ -443,9 +458,9 @@ In `scripts/validate_obsidian_skill_app_load_smoke_report.py`, `minimum_counts` 
     minimum_counts = {
         "chinese_alias_count": 12,
         "chinese_roundtrip_fixture_count": 12,
-        "chinese_source_claim_routing_fixture_count": 12,
-        "chinese_search_fixture_count": 5,
-        "zh_guide_count": 12,
+        "chinese_source_claim_routing_fixture_count": 16,
+        "chinese_search_fixture_count": 13,
+        "zh_guide_count": 22,
     }
 ```
 
@@ -518,8 +533,8 @@ Expected:
 ```text
 obsidian skill query aliases ok: 12 aliases
 obsidian skill app query roundtrip ok: 12 fixtures
-obsidian source claim routing fixtures ok: 12 fixtures
-skill search fixtures ok: 22 fixtures
+obsidian source claim routing fixtures ok: 16 fixtures
+skill search fixtures ok: 23 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
@@ -534,7 +549,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill knowledge base ok: 117 files
+obsidian skill knowledge base ok: 121 files
 ```
 
 - [ ] **Step 3: Run no-installed-skill-edit checks**
@@ -587,12 +602,12 @@ Expected:
 - [ ] The spec is marked `approved_for_implementation`.
 - [ ] Chinese alias count is at least 12.
 - [ ] Chinese roundtrip fixture count is at least 12.
-- [ ] Chinese source-claim routing fixture count is at least 12.
-- [ ] Chinese search fixture count is at least 5.
-- [ ] Chinese guide count is at least 12.
+- [ ] Chinese source-claim routing fixture count is at least 16.
+- [ ] Chinese search fixture count is at least 13.
+- [ ] Chinese guide count is at least 22.
 - [ ] `skill_patch_allowed = False` remains present in aliases, roundtrip fixtures, source-claim routing fixtures, smoke report, and guides.
 - [ ] `runtime_router_enabled = false` remains present in aliases, roundtrip fixtures, source-claim routing fixtures, smoke report, and guides.
-- [ ] Full KB validation passes with `117 files`.
+- [ ] Full KB validation passes with `121 files`.
 - [ ] Installed skill no-edit checks are empty.
 - [ ] Overall goal remains in progress because independent outputs and human gate decisions are still pending.
 
@@ -601,7 +616,7 @@ Expected:
 - Chinese alias expansion: covered by Task 2 and required alias IDs.
 - Chinese roundtrip fixtures: covered by Task 2 and required roundtrip IDs.
 - Chinese search fixtures: covered by Task 3 and required mixed Chinese fixture IDs.
-- Source claim routing in Chinese: covered by Task 3 and required `SCR-ZH-*` IDs.
+- Source claim routing in Chinese: covered by Task 3 and required `SCR-*` fixture IDs.
 - Chinese operator guide update: covered by Task 4.
 - Smoke and audit counts: covered by Task 5.
 - Error handling and validator failures: covered by Tasks 2 through 6.
