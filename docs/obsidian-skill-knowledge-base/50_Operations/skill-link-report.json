@@ -3,8 +3,8 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 805,
-  "resolved_count": 805,
+  "link_count": 806,
+  "resolved_count": 806,
   "unresolved_count": 0,
   "source_count": 55,
   "target_count": 116,
@@ -4147,55 +4147,7 @@
     },
     {
       "source_path": "50_Operations/external-source-manifest.md",
-      "line": 23,
-      "raw_target": "20_Source_Registry/seedance-2.0-import|Seedance 2.0 Import",
-      "target": "20_Source_Registry/seedance-2.0-import",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/seedance-2.0-import.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 24,
-      "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
-      "target": "20_Source_Registry/seedance-reference-index",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/seedance-reference-index.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 25,
-      "raw_target": "20_Source_Registry/blender-seedance-import|Blender + Seedance Import",
-      "target": "20_Source_Registry/blender-seedance-import",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/blender-seedance-import.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 26,
-      "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
-      "target": "20_Source_Registry/blender-case-index",
-      "status": "resolved",
-      "resolved_path": "20_Source_Registry/blender-case-index.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 27,
-      "raw_target": "30_Production_Frameworks/motion-previs-gate|Motion Previs Gate",
-      "target": "30_Production_Frameworks/motion-previs-gate",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/motion-previs-gate.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 28,
-      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
-      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
-      "status": "resolved",
-      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
-    },
-    {
-      "source_path": "50_Operations/external-source-manifest.md",
-      "line": 29,
+      "line": 21,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",
@@ -4203,7 +4155,63 @@
     },
     {
       "source_path": "50_Operations/external-source-manifest.md",
+      "line": 32,
+      "raw_target": "20_Source_Registry/seedance-2.0-import|Seedance 2.0 Import",
+      "target": "20_Source_Registry/seedance-2.0-import",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/seedance-2.0-import.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 33,
+      "raw_target": "20_Source_Registry/seedance-reference-index|Seedance Reference Index",
+      "target": "20_Source_Registry/seedance-reference-index",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/seedance-reference-index.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 34,
+      "raw_target": "20_Source_Registry/blender-seedance-import|Blender + Seedance Import",
+      "target": "20_Source_Registry/blender-seedance-import",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/blender-seedance-import.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 35,
+      "raw_target": "20_Source_Registry/blender-case-index|Blender Case Index",
+      "target": "20_Source_Registry/blender-case-index",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/blender-case-index.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 36,
+      "raw_target": "30_Production_Frameworks/motion-previs-gate|Motion Previs Gate",
+      "target": "30_Production_Frameworks/motion-previs-gate",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/motion-previs-gate.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
       "line": 37,
+      "raw_target": "30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix",
+      "target": "30_Production_Frameworks/reference-role-boundary-matrix",
+      "status": "resolved",
+      "resolved_path": "30_Production_Frameworks/reference-role-boundary-matrix.md"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 38,
+      "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
+      "target": "50_Operations/external-source-inventory.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/external-source-inventory.json"
+    },
+    {
+      "source_path": "50_Operations/external-source-manifest.md",
+      "line": 46,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",

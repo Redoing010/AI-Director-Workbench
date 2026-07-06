@@ -7,20 +7,44 @@ from generate_obsidian_external_source_inventory import build_inventory
 
 
 INVENTORY_PATH = KB / "50_Operations" / "external-source-inventory.json"
+MANIFEST_PATH = KB / "50_Operations" / "external-source-manifest.md"
 
 EXPECTED_SOURCES = {
     "Emily2040/seedance-2.0": {
+        "upstream": "https://github.com/Emily2040/seedance-2.0.git",
         "commit": "e5d1a4972eba7d82ccf482970d6ef14083f77a17",
         "tracked_file_count": 194,
         "required_paths": [
+            "README.md",
             "SKILL.md",
             "references/api-status.md",
             "references/continuation-handoff.md",
             "references/reference-transfer-contract.md",
             "examples/sequence-airport-arrival/project-state.json",
         ],
+        "required_marker_paths": {
+            "README.md": [
+                "source-dated platform facts",
+                "Native Language Start",
+                "accepted generated footage",
+                "Current Status Rule",
+            ],
+            "SKILL.md": [
+                "Sequence Gate",
+                "Do not write a continuation prompt",
+            ],
+            "references/continuation-handoff.md": [
+                "accepted footage",
+                "reserved future beats",
+            ],
+            "references/reference-transfer-contract.md": [
+                "what transfers",
+                "must not transfer",
+            ],
+        },
     },
     "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases": {
+        "upstream": "https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases.git",
         "commit": "11afd4e945fef3a0b368d9c5b5d3756f8f7217c7",
         "tracked_file_count": 70,
         "required_paths": [
@@ -30,13 +54,40 @@ EXPECTED_SOURCES = {
             "docs/usecase-originality-audit.md",
             "media/case1.mp4",
         ],
+        "required_marker_paths": {
+            "README.md": [
+                "25 selected Blender + Seedance cases",
+                "Blender MCP",
+                "reference video",
+            ],
+            "blender-seedance-usecase-curated.json": [
+                "camera control",
+                "Agentic Blender MCP",
+                "reference video",
+            ],
+            "docs/usecase-originality-audit.md": [
+                "Keep",
+                "Blender MCP",
+            ],
+        },
     },
 }
+
+REQUIRED_MANIFEST_MARKERS = [
+    "Cache Integrity Signals",
+    "origin matches upstream",
+    "worktree clean",
+    "selected paths present",
+    "marker checks pass",
+]
 
 
 def main() -> int:
     if not INVENTORY_PATH.is_file():
         print(f"missing external source inventory: {INVENTORY_PATH.relative_to(KB)}")
+        return 1
+    if not MANIFEST_PATH.is_file():
+        print(f"missing external source manifest: {MANIFEST_PATH.relative_to(KB)}")
         return 1
 
     inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
@@ -59,6 +110,8 @@ def main() -> int:
         if source is None:
             failures.append(f"missing source: {source_id}")
             continue
+        if source.get("upstream") != expected["upstream"]:
+            failures.append(f"{source_id}: upstream mismatch")
         if source.get("commit") != expected["commit"]:
             failures.append(f"{source_id}: commit mismatch")
         if source.get("tracked_file_count") != expected["tracked_file_count"]:
@@ -67,6 +120,45 @@ def main() -> int:
         for path in expected["required_paths"]:
             if path not in selected_paths:
                 failures.append(f"{source_id}: missing selected path {path}")
+
+        cache_integrity = source.get("cache_integrity")
+        if not isinstance(cache_integrity, dict):
+            failures.append(f"{source_id}: cache_integrity must be an object")
+            cache_integrity = {}
+        if cache_integrity.get("origin_url") != expected["upstream"]:
+            failures.append(f"{source_id}: origin_url mismatch")
+        if cache_integrity.get("origin_matches_upstream") is not True:
+            failures.append(f"{source_id}: origin_matches_upstream must be true")
+        if cache_integrity.get("worktree_clean") is not True:
+            failures.append(f"{source_id}: worktree_clean must be true")
+        if cache_integrity.get("selected_paths_all_present") is not True:
+            failures.append(f"{source_id}: selected_paths_all_present must be true")
+        if cache_integrity.get("selected_path_count") != len(expected["required_paths"]):
+            failures.append(f"{source_id}: selected_path_count mismatch")
+        if not isinstance(cache_integrity.get("selected_path_total_size_bytes"), int):
+            failures.append(f"{source_id}: selected_path_total_size_bytes must be an int")
+
+        marker_checks = {
+            item.get("path"): item
+            for item in source.get("marker_checks", [])
+            if isinstance(item, dict)
+        }
+        for path, required_markers in expected["required_marker_paths"].items():
+            marker_check = marker_checks.get(path)
+            if marker_check is None:
+                failures.append(f"{source_id}: missing marker check for {path}")
+                continue
+            if marker_check.get("all_required_markers_present") is not True:
+                failures.append(f"{source_id}: marker check failed for {path}")
+            observed_markers = set(marker_check.get("required_markers", []))
+            for marker in required_markers:
+                if marker not in observed_markers:
+                    failures.append(f"{source_id}: marker {marker} missing from marker check {path}")
+
+    manifest_text = MANIFEST_PATH.read_text(encoding="utf-8")
+    for marker in REQUIRED_MANIFEST_MARKERS:
+        if marker not in manifest_text:
+            failures.append(f"external source manifest missing marker: {marker}")
 
     if failures:
         for failure in failures:

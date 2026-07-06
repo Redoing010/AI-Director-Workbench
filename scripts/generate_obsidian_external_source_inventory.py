@@ -17,12 +17,33 @@ SOURCES = [
         "local_cache_path": "external-sources/seedance-2.0",
         "role": "Seedance sequence state, reference workflow, retake protocol, prompt governance",
         "selected_paths": [
+            "README.md",
             "SKILL.md",
             "references/api-status.md",
             "references/continuation-handoff.md",
             "references/reference-transfer-contract.md",
             "examples/sequence-airport-arrival/project-state.json",
         ],
+        "marker_checks": {
+            "README.md": [
+                "source-dated platform facts",
+                "Native Language Start",
+                "accepted generated footage",
+                "Current Status Rule",
+            ],
+            "SKILL.md": [
+                "Sequence Gate",
+                "Do not write a continuation prompt",
+            ],
+            "references/continuation-handoff.md": [
+                "accepted footage",
+                "reserved future beats",
+            ],
+            "references/reference-transfer-contract.md": [
+                "what transfers",
+                "must not transfer",
+            ],
+        },
     },
     {
         "id": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
@@ -36,6 +57,22 @@ SOURCES = [
             "docs/usecase-originality-audit.md",
             "media/case1.mp4",
         ],
+        "marker_checks": {
+            "README.md": [
+                "25 selected Blender + Seedance cases",
+                "Blender MCP",
+                "reference video",
+            ],
+            "blender-seedance-usecase-curated.json": [
+                "camera control",
+                "Agentic Blender MCP",
+                "reference video",
+            ],
+            "docs/usecase-originality-audit.md": [
+                "Keep",
+                "Blender MCP",
+            ],
+        },
     },
 ]
 
@@ -63,6 +100,22 @@ def file_size(repo: Path, path: str) -> int:
     return (repo / path).stat().st_size
 
 
+def marker_checks(repo: Path, checks: dict[str, list[str]]) -> list[dict[str, object]]:
+    results: list[dict[str, object]] = []
+    for path, required_markers in checks.items():
+        text = (repo / path).read_text(encoding="utf-8")
+        missing_markers = [marker for marker in required_markers if marker not in text]
+        results.append(
+            {
+                "path": path,
+                "required_markers": required_markers,
+                "missing_markers": missing_markers,
+                "all_required_markers_present": not missing_markers,
+            }
+        )
+    return results
+
+
 def build_inventory() -> dict[str, object]:
     sources: list[dict[str, object]] = []
     for source in SOURCES:
@@ -76,6 +129,11 @@ def build_inventory() -> dict[str, object]:
                     "size_bytes": file_size(repo, selected_path),
                 }
             )
+        selected_path_total_size_bytes = sum(
+            int(item["size_bytes"]) for item in selected_paths
+        )
+        origin_url = git_output(repo, "remote", "get-url", "origin")
+        worktree_status = git_output(repo, "status", "--short")
 
         sources.append(
             {
@@ -85,6 +143,18 @@ def build_inventory() -> dict[str, object]:
                 "commit": git_output(repo, "rev-parse", "HEAD"),
                 "tracked_file_count": len(files),
                 "selected_paths": selected_paths,
+                "cache_integrity": {
+                    "origin_url": origin_url,
+                    "origin_matches_upstream": origin_url == source["upstream"],
+                    "worktree_clean": worktree_status == "",
+                    "selected_path_count": len(selected_paths),
+                    "selected_paths_all_present": all(
+                        (repo / str(item["path"])).is_file()
+                        for item in selected_paths
+                    ),
+                    "selected_path_total_size_bytes": selected_path_total_size_bytes,
+                },
+                "marker_checks": marker_checks(repo, source["marker_checks"]),
                 "role": source["role"],
                 "commit_policy": "ignored local cache; commit text inventory and derived notes only",
             }

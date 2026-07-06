@@ -16,6 +16,15 @@ Keep imported external evidence reproducible without committing the full `extern
 | Emily2040/seedance-2.0 | https://github.com/Emily2040/seedance-2.0.git | `external-sources/seedance-2.0` | `e5d1a4972eba7d82ccf482970d6ef14083f77a17` | about 38M | do not vendor full clone unless explicitly requested | sequence state, reference workflow, retake protocol, prompt governance |
 | Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases | https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases.git | `external-sources/awesome-blender-seedance-workflow-usecases` | `11afd4e945fef3a0b368d9c5b5d3756f8f7217c7` | about 538M | do not vendor full clone; media-heavy local cache only | Blender motion previs evidence for camera path, timing, blocking, spatial layout |
 
+## Cache Integrity Signals
+
+The generated [[50_Operations/external-source-inventory.json|External Source Inventory]] records per-repo cache integrity, so the Obsidian KB can prove the imported cache is stable without committing the full clones.
+
+| source | origin matches upstream | worktree clean | selected paths present | marker checks pass |
+| --- | --- | --- | --- | --- |
+| Emily2040/seedance-2.0 | true | true | true | README, SKILL, continuation handoff, and reference-transfer markers present |
+| Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases | true | true | true | README, curated JSON, and originality-audit markers present |
+
 ## Durable Imported Notes
 
 | note | imports |
