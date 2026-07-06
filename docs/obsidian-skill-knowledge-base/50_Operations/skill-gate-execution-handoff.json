@@ -31,6 +31,31 @@
       "REG-009"
     ]
   },
+  "closure_board_readiness_snapshot": {
+    "source_path": "50_Operations/skill-gate-closure-board.json",
+    "independent_missing_output_action_pack": {
+      "clip_boundary_present": true,
+      "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+      "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+      "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+      "forbidden_current_clip_leaks": [
+        "phone UI in S005",
+        "readable phone message in S005",
+        "electronic signing insert in S005",
+        "planned tail frame used as authoritative start",
+        "S006 opened before accepted S005 observed_end_state"
+      ]
+    },
+    "human_decision_action_pack": {
+      "decision_review_packet_count": 2,
+      "review_evidence_markers": [
+        "DGER-REG-009-PROTOCOL-001",
+        "answer_respects_current_project_state",
+        "future_beat_reserved",
+        "project_and_layer_checkpoint_stated"
+      ]
+    }
+  },
   "source_paths": [
     "50_Operations/skill-gate-closure-board.json",
     "70_Guides/skill-gate-closure-board.zh.md",

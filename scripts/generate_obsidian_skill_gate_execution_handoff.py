@@ -118,6 +118,13 @@ def build_gate_execution_handoff() -> dict[str, object]:
         *independent_ids,
         *human_ids,
     ]
+    action_pack_readiness = board.get("action_pack_readiness_checks")
+    if not isinstance(action_pack_readiness, dict):
+        action_pack_readiness = {}
+    closure_board_readiness_snapshot = {
+        "source_path": "50_Operations/skill-gate-closure-board.json",
+        **action_pack_readiness,
+    }
 
     source_paths = [
         "50_Operations/skill-gate-closure-board.json",
@@ -273,6 +280,7 @@ def build_gate_execution_handoff() -> dict[str, object]:
             "missing_independent_outputs": independent_ids,
             "pending_human_decisions": human_ids,
         },
+        "closure_board_readiness_snapshot": closure_board_readiness_snapshot,
         "source_paths": source_paths,
         "handoff_sequence": handoff_sequence,
         "task_summaries": {
@@ -309,6 +317,17 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
     gate_state = pack.get("gate_state", {})
     independent_ids = _string_list(gate_state.get("missing_independent_outputs")) if isinstance(gate_state, dict) else []
     human_ids = _string_list(gate_state.get("pending_human_decisions")) if isinstance(gate_state, dict) else []
+    readiness_snapshot = pack.get("closure_board_readiness_snapshot", {})
+    if not isinstance(readiness_snapshot, dict):
+        readiness_snapshot = {}
+    independent_checks = readiness_snapshot.get("independent_missing_output_action_pack", {})
+    if not isinstance(independent_checks, dict):
+        independent_checks = {}
+    human_checks = readiness_snapshot.get("human_decision_action_pack", {})
+    if not isinstance(human_checks, dict):
+        human_checks = {}
+    forbidden_leaks = _string_list(independent_checks.get("forbidden_current_clip_leaks"))
+    review_markers = _string_list(human_checks.get("review_evidence_markers"))
 
     lines = [
         "# Gate Execution Handoff",
@@ -337,6 +356,16 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
         "- [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]] / [[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]]",
         "- [[50_Operations/human-decision-action-pack.json|Human Decision Action Pack]] / [[70_Guides/human-decision-action-pack.zh|人工决策动作包]]",
         "- [[50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan]] / [[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]",
+        "",
+        "## 闭环输入完整性",
+        "",
+        f"- source: `{readiness_snapshot.get('source_path', '50_Operations/skill-gate-closure-board.json')}`",
+        f"- independent action pack 必须带 `clip_boundary`：accepted_start=`{independent_checks.get('accepted_start', '')}`",
+        f"- current_clip=`{independent_checks.get('current_clip', '')}`",
+        f"- reserved_for_later=`{independent_checks.get('reserved_for_later', '')}`",
+        f"- forbidden_current_clip_leaks: `{', '.join(forbidden_leaks)}`",
+        f"- human decision action pack 必须带 `decision_review_packet`，count=`{human_checks.get('decision_review_packet_count', 0)}`",
+        f"- review_evidence_markers: `{', '.join(review_markers)}`",
         "",
         "## 执行顺序",
         "",

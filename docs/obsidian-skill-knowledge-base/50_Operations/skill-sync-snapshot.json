@@ -294,8 +294,8 @@
     },
     {
       "path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "size_bytes": 2394,
-      "sha256": "4adf283fb9b70dcdd3d784922f05c6ef8b0ab8eef9fb518551b73299e7b3ee57"
+      "size_bytes": 3296,
+      "sha256": "205957023601770dbc4692dcf872805a10a380e65e7b0a8994ca6307a9a6e548"
     },
     {
       "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
@@ -449,8 +449,8 @@
     },
     {
       "path": "50_Operations/skill-gate-execution-handoff.json",
-      "size_bytes": 13003,
-      "sha256": "864e59dc90bfe303523a5e93ad7e666755176aabfabf91be4438f4d9f88809fc"
+      "size_bytes": 14122,
+      "sha256": "34472cd34f3b861a4c81769459d069ef8781569ecb261b16d3213c5afd6fee89"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
@@ -564,8 +564,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 475870,
-      "sha256": "1271f62f0337324c594caa54c0bca06fdf35127dcaa21f895ec707c73d7d22d5"
+      "size_bytes": 478400,
+      "sha256": "e1826c06b493c096a18ec03551396392c42c7ba65712f67de1b8620a77b61a01"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

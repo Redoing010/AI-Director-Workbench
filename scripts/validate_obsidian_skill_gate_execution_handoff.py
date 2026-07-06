@@ -48,6 +48,7 @@ REQUIRED_FORBIDDEN_SHORTCUTS = {
 REQUIRED_GUIDE_MARKERS = {
     "Gate Execution Handoff",
     "门禁执行交接包",
+    "闭环输入完整性",
     "REG-010",
     "REG-011",
     "REG-012",
@@ -59,6 +60,11 @@ REQUIRED_GUIDE_MARKERS = {
     "Post-Gate Patch Plan",
     "skill_patch_allowed = False",
     "runtime_router_enabled = false",
+    "clip_boundary",
+    "decision_review_packet",
+    "future_beat_reserved",
+    "project_and_layer_checkpoint_stated",
+    "DGER-REG-009-PROTOCOL-001",
     "不要写 independent-results",
     "不要写 decision ledger",
     "不要 patch installed skills",
@@ -140,6 +146,47 @@ def main() -> int:
         failures.append("missing_independent_outputs mismatch")
     if set(_string_list(gate_state.get("pending_human_decisions"))) != REQUIRED_HUMAN_DECISIONS:
         failures.append("pending_human_decisions mismatch")
+
+    readiness_snapshot = pack.get("closure_board_readiness_snapshot")
+    if not isinstance(readiness_snapshot, dict):
+        failures.append("closure_board_readiness_snapshot must be an object")
+        readiness_snapshot = {}
+    if readiness_snapshot.get("source_path") != "50_Operations/skill-gate-closure-board.json":
+        failures.append("closure_board_readiness_snapshot source_path mismatch")
+
+    independent_checks = readiness_snapshot.get("independent_missing_output_action_pack")
+    if not isinstance(independent_checks, dict):
+        failures.append("readiness snapshot independent_missing_output_action_pack must be an object")
+        independent_checks = {}
+    if independent_checks.get("clip_boundary_present") is not True:
+        failures.append("readiness snapshot clip_boundary_present must be true")
+    for key, marker in [
+        ("accepted_start", "S004"),
+        ("current_clip", "S005"),
+        ("reserved_for_later", "S006"),
+    ]:
+        value = str(independent_checks.get(key, ""))
+        if marker not in value:
+            failures.append(f"readiness snapshot {key} must contain {marker}")
+    forbidden_leaks = set(_string_list(independent_checks.get("forbidden_current_clip_leaks")))
+    for marker in ["phone UI in S005", "S006 opened before accepted S005 observed_end_state"]:
+        if marker not in forbidden_leaks:
+            failures.append(f"readiness snapshot missing forbidden leak marker: {marker}")
+
+    human_checks = readiness_snapshot.get("human_decision_action_pack")
+    if not isinstance(human_checks, dict):
+        failures.append("readiness snapshot human_decision_action_pack must be an object")
+        human_checks = {}
+    if human_checks.get("decision_review_packet_count") != 2:
+        failures.append("readiness snapshot decision_review_packet_count must equal 2")
+    review_markers = set(_string_list(human_checks.get("review_evidence_markers")))
+    for marker in [
+        "future_beat_reserved",
+        "project_and_layer_checkpoint_stated",
+        "DGER-REG-009-PROTOCOL-001",
+    ]:
+        if marker not in review_markers:
+            failures.append(f"readiness snapshot missing review evidence marker: {marker}")
 
     source_paths = set(_string_list(pack.get("source_paths")))
     for path in sorted(REQUIRED_SOURCE_PATHS - source_paths):

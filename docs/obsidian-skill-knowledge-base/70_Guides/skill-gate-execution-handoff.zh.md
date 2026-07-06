@@ -25,6 +25,16 @@ status: gate_execution_handoff_v1
 - [[50_Operations/human-decision-action-pack.json|Human Decision Action Pack]] / [[70_Guides/human-decision-action-pack.zh|人工决策动作包]]
 - [[50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan]] / [[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]
 
+## 闭环输入完整性
+
+- source: `50_Operations/skill-gate-closure-board.json`
+- independent action pack 必须带 `clip_boundary`：accepted_start=`S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint`
+- current_clip=`S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket`
+- reserved_for_later=`S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages`
+- forbidden_current_clip_leaks: `phone UI in S005, readable phone message in S005, electronic signing insert in S005, planned tail frame used as authoritative start, S006 opened before accepted S005 observed_end_state`
+- human decision action pack 必须带 `decision_review_packet`，count=`2`
+- review_evidence_markers: `DGER-REG-009-PROTOCOL-001, answer_respects_current_project_state, future_beat_reserved, project_and_layer_checkpoint_stated`
+
 ## 执行顺序
 
 | 顺序 | phase | REG | action |
