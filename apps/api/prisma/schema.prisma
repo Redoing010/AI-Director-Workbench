@@ -23,6 +23,7 @@ model User {
   locale      String       @default("zh-CN")
   createdAt   DateTime     @default(now())
   memberships Membership[]
+  preferences UserPreference[]
 }
 
 model Membership {
@@ -50,10 +51,48 @@ model Project {
   createdAt             DateTime        @default(now())
   updatedAt             DateTime        @updatedAt
   workspace             Workspace       @relation(fields: [workspaceId], references: [id])
+  inputContents         InputContent[]
   scripts               ScriptDocument[]
   scenes                Scene[]
   generationRuns        GenerationRun[]
+  analysisResults       AnalysisResult[]
+  generatedPrompts      GeneratedPrompt[]
   jobs                  Job[]
+  skillBindings         SkillBinding[]
+}
+
+model InputContent {
+  id             String   @id @default(cuid())
+  workspaceId    String
+  projectId      String
+  contentKind    String
+  title          String
+  rawText        String
+  metadata       Json
+  analysisStatus String   @default("pending")
+  createdBy      String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  project        Project  @relation(fields: [projectId], references: [id])
+
+  @@index([workspaceId, projectId, contentKind])
+  @@index([analysisStatus])
+}
+
+model UserPreference {
+  id                  String   @id @default(cuid())
+  workspaceId         String
+  userId              String
+  locale              String   @default("zh-CN")
+  defaultProviderId   String   @default("mock")
+  defaultModelName    String   @default("mock-director-v1")
+  defaultPromptFormat String   @default("general")
+  settings            Json
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  user                User     @relation(fields: [userId], references: [id])
+
+  @@unique([workspaceId, userId])
 }
 
 model ScriptDocument {
@@ -168,6 +207,8 @@ model GenerationRun {
   modelName        String
   promptTemplateId String
   inputSnapshotId  String
+  skillIds         Json
+  parameters       Json
   inputHash        String
   outputHash       String?
   status           String
@@ -181,7 +222,133 @@ model GenerationRun {
   createdAt        DateTime  @default(now())
   completedAt      DateTime?
   project          Project   @relation(fields: [projectId], references: [id])
+  analysisResults  AnalysisResult[]
+  generatedPrompts GeneratedPrompt[]
   jobs             Job[]
+}
+
+model AnalysisResult {
+  id              String        @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  inputSnapshotId String
+  generationRunId String
+  providerId      String
+  modelName       String
+  inputKind       String
+  summary         String
+  problems        Json
+  missingInfo     Json
+  suggestions     Json
+  professionalAdvice Json
+  skillIds        Json
+  skillMatches    Json
+  copyReadyPrompt String
+  createdBy       String
+  createdAt       DateTime      @default(now())
+  project         Project       @relation(fields: [projectId], references: [id])
+  generationRun   GenerationRun @relation(fields: [generationRunId], references: [id])
+
+  @@index([workspaceId, projectId, createdAt])
+  @@index([generationRunId])
+}
+
+model GeneratedPrompt {
+  id                String        @id @default(cuid())
+  workspaceId       String
+  projectId         String
+  shotId            String
+  promptPackageId   String
+  generationRunId   String
+  providerId        String
+  modelName         String
+  targetModelFamily String
+  chinesePrompt     String
+  modelFormats      Json
+  skillIds          Json          @default("[]")
+  lockedPromptFields Json          @default("[]")
+  versionSource     String        @default("model_generated")
+  editedFromPromptPackageId String?
+  editedPromptFields Json         @default("[]")
+  editSummary       Json          @default("[]")
+  qaStatus          String
+  qaReportId        String?
+  qaSummary         Json          @default("[]")
+  deliveryStatus    String
+  createdBy         String
+  createdAt         DateTime      @default(now())
+  project           Project       @relation(fields: [projectId], references: [id])
+  generationRun     GenerationRun @relation(fields: [generationRunId], references: [id])
+
+  @@index([workspaceId, projectId, createdAt])
+  @@index([shotId])
+  @@index([generationRunId])
+}
+
+model Skill {
+  id          String         @id @default(cuid())
+  workspaceId String
+  name        String
+  category    String
+  description String
+  prompt      String
+  status      String         @default("active")
+  version     Int            @default(1)
+  createdBy   String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  bindings    SkillBinding[]
+}
+
+model SkillBinding {
+  id          String   @id @default(cuid())
+  workspaceId String
+  projectId   String
+  skillId     String
+  targetType  String
+  targetId    String
+  createdBy   String
+  createdAt   DateTime @default(now())
+  project     Project  @relation(fields: [projectId], references: [id])
+  skill       Skill    @relation(fields: [skillId], references: [id])
+}
+
+model PromptTemplate {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  name              String
+  category          String
+  taskType          String
+  targetModelFamily String
+  templateText      String
+  variables         Json
+  qualityCriteria   Json
+  status            String   @default("active")
+  version           Int      @default(1)
+  createdBy         String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([workspaceId, taskType, status])
+}
+
+model ModelProfile {
+  id                  String   @id @default(cuid())
+  workspaceId          String?
+  providerId          String
+  providerLabel       String
+  modelName           String
+  displayName         String
+  taskTypes           Json
+  capabilities        Json
+  supportedParameters Json
+  defaultParameters   Json
+  apiKeyEnvVar        String?
+  enabled             Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([workspaceId, providerId, modelName])
 }
 
 model Job {

@@ -1,41 +1,112 @@
 import cors from '@fastify/cors';
+import { sampleShotPackage } from '@aidir/core';
 import Fastify from 'fastify';
-import { MemoryGenerationRunRepository } from './repositories/generation-runs';
+import { FileAnalysisResultRepository, MemoryAnalysisResultRepository } from './repositories/analysis-results';
+import { FileGeneratedPromptRepository, MemoryGeneratedPromptRepository } from './repositories/generated-prompts';
+import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './repositories/generation-runs';
+import { FileInputContentRepository, MemoryInputContentRepository } from './repositories/input-contents';
 import { MemoryJobRepository } from './repositories/jobs';
-import { MemoryProjectRepository } from './repositories/projects';
-import { MemoryScriptRepository } from './repositories/scripts';
+import { MemoryModelProfileRepository } from './repositories/model-profiles';
+import { FileProjectRepository, MemoryProjectRepository } from './repositories/projects';
+import { MemoryPromptTemplateRepository } from './repositories/prompt-templates';
+import { FileScriptRepository, MemoryScriptRepository } from './repositories/scripts';
+import { FileShotPackageRepository, MemoryShotPackageRepository } from './repositories/shot-packages';
+import { FileSkillRepository, MemorySkillRepository } from './repositories/skills';
+import { FileUserPreferenceRepository, MemoryUserPreferenceRepository } from './repositories/user-preferences';
+import { FileVersionRepository, MemoryVersionRepository } from './repositories/versions';
 import { exportRoutes } from './routes/export';
+import { generatedPromptRoutes } from './routes/generated-prompts';
+import { generationRunRoutes } from './routes/generation-runs';
 import { healthRoutes } from './routes/health';
+import { inputContentRoutes } from './routes/input-contents';
+import { intakeRoutes } from './routes/intake';
 import { jobRoutes } from './routes/jobs';
+import { modelProfileRoutes } from './routes/model-profiles';
 import { packageGovernanceRoutes } from './routes/package-governance';
 import { packageRoutes } from './routes/packages';
+import { promptPackageRoutes } from './routes/prompt-package';
+import { promptTemplateRoutes } from './routes/prompt-templates';
 import { projectRoutes } from './routes/projects';
 import { qaRoutes } from './routes/qa';
 import { scriptRoutes } from './routes/scripts';
+import { skillRoutes } from './routes/skills';
+import { userPreferenceRoutes } from './routes/user-preferences';
 import { versionRoutes } from './routes/versions';
+import { analysisResultRoutes } from './routes/analysis-results';
 
 export type ServerOptions = {
   useMemoryStore?: boolean;
+  dataDir?: string;
 };
 
-export function createServer(_options: ServerOptions = {}) {
+export function createServer(options: ServerOptions = {}) {
   const app = Fastify({ logger: false });
-  const projectRepo = new MemoryProjectRepository();
-  const scriptRepo = new MemoryScriptRepository();
-  const generationRunRepo = new MemoryGenerationRunRepository();
+  const useFileStore = Boolean(options.dataDir) && !options.useMemoryStore;
+  const projectRepo = useFileStore ? new FileProjectRepository(options.dataDir!) : new MemoryProjectRepository();
+  const analysisResultRepo = useFileStore
+    ? new FileAnalysisResultRepository(options.dataDir!)
+    : new MemoryAnalysisResultRepository();
+  const scriptRepo = useFileStore ? new FileScriptRepository(options.dataDir!) : new MemoryScriptRepository();
+  const generationRunRepo = useFileStore
+    ? new FileGenerationRunRepository(options.dataDir!)
+    : new MemoryGenerationRunRepository();
+  const generatedPromptRepo = useFileStore
+    ? new FileGeneratedPromptRepository(options.dataDir!)
+    : new MemoryGeneratedPromptRepository();
+  const inputContentRepo = useFileStore
+    ? new FileInputContentRepository(options.dataDir!)
+    : new MemoryInputContentRepository();
   const jobRepo = new MemoryJobRepository();
+  const modelProfileRepo = new MemoryModelProfileRepository();
+  const promptTemplateRepo = new MemoryPromptTemplateRepository();
+  const shotPackageRepo = useFileStore
+    ? new FileShotPackageRepository(options.dataDir!)
+    : new MemoryShotPackageRepository();
+  const skillRepo = useFileStore ? new FileSkillRepository(options.dataDir!) : new MemorySkillRepository();
+  const userPreferenceRepo = useFileStore
+    ? new FileUserPreferenceRepository(options.dataDir!)
+    : new MemoryUserPreferenceRepository();
+  const versionRepo = useFileStore ? new FileVersionRepository(options.dataDir!) : new MemoryVersionRepository();
+
+  if (versionRepo.list({ entityType: 'package', entityId: sampleShotPackage.packageId }).length === 0) {
+    versionRepo.create({
+      entityType: 'package',
+      entityId: sampleShotPackage.packageId,
+      snapshot: sampleShotPackage,
+      reason: 'demo package seed',
+      createdBy: 'system'
+    });
+  }
 
   app.register(cors, { origin: true });
   app.register(healthRoutes);
   app.register(async (scoped) => {
-    await projectRoutes(scoped, projectRepo);
+    await projectRoutes(scoped, projectRepo, scriptRepo, shotPackageRepo);
+    await analysisResultRoutes(scoped, analysisResultRepo);
+    await inputContentRoutes(scoped, inputContentRepo);
+    await generatedPromptRoutes(scoped, generatedPromptRepo);
+    await intakeRoutes(scoped, generationRunRepo, analysisResultRepo, skillRepo, modelProfileRepo);
+    await modelProfileRoutes(scoped, modelProfileRepo);
+    await promptTemplateRoutes(scoped, promptTemplateRepo);
+    await skillRoutes(scoped, skillRepo);
+    await userPreferenceRoutes(scoped, userPreferenceRepo);
     await scriptRoutes(scoped, scriptRepo);
-    await packageRoutes(scoped, jobRepo, generationRunRepo);
+    await packageRoutes(scoped, jobRepo, generationRunRepo, shotPackageRepo, skillRepo, modelProfileRepo);
+    await promptPackageRoutes(
+      scoped,
+      jobRepo,
+      generationRunRepo,
+      shotPackageRepo,
+      generatedPromptRepo,
+      skillRepo,
+      modelProfileRepo
+    );
     await jobRoutes(scoped, jobRepo);
+    await generationRunRoutes(scoped, generationRunRepo);
     await qaRoutes(scoped);
-    await exportRoutes(scoped);
-    await packageGovernanceRoutes(scoped);
-    await versionRoutes(scoped);
+    await exportRoutes(scoped, shotPackageRepo);
+    await packageGovernanceRoutes(scoped, shotPackageRepo, versionRepo);
+    await versionRoutes(scoped, versionRepo);
   });
 
   return app;

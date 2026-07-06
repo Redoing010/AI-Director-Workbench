@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import type { MemoryScriptRepository } from '../repositories/scripts';
+import type { ScriptRepository } from '../repositories/scripts';
 
 const ImportScriptSchema = z.object({
   projectId: z.string(),
@@ -9,7 +9,7 @@ const ImportScriptSchema = z.object({
   canonicalText: z.string().min(1)
 });
 
-export async function scriptRoutes(app: FastifyInstance, repo: MemoryScriptRepository) {
+export async function scriptRoutes(app: FastifyInstance, repo: ScriptRepository) {
   app.post('/api/scripts/import', async (request, reply) => {
     const input = ImportScriptSchema.parse(request.body);
     const script = repo.create(input);
