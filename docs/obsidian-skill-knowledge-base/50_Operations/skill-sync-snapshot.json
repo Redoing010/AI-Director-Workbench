@@ -289,8 +289,8 @@
     },
     {
       "path": "70_Guides/skill-gate-closure-board.zh.md",
-      "size_bytes": 2167,
-      "sha256": "63cce3edbd6ebe649333771bf6d80587af9c61b3c47feaca71316641cc09fb87"
+      "size_bytes": 2619,
+      "sha256": "4aeb3c814bc006cfddca00dd9479955550769a2ce4822123651d85a6638397fc"
     },
     {
       "path": "70_Guides/skill-gate-execution-handoff.zh.md",
@@ -444,8 +444,8 @@
     },
     {
       "path": "50_Operations/skill-gate-closure-board.json",
-      "size_bytes": 10752,
-      "sha256": "4bcee0271d66f60d01c6518bf355d5aa6fc4c58efa82753d5649ebeac920e8a5"
+      "size_bytes": 12525,
+      "sha256": "59aead691113d89cdb384c54f39266a783919ed89df619cea825f91d497d22c7"
     },
     {
       "path": "50_Operations/skill-gate-execution-handoff.json",
@@ -564,13 +564,13 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 473977,
-      "sha256": "36120f2178c0033a6abf7c538140e3c5e02bff495e818b5e41fbfed66a24339c"
+      "size_bytes": 475870,
+      "sha256": "1271f62f0337324c594caa54c0bca06fdf35127dcaa21f895ec707c73d7d22d5"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
       "size_bytes": 8039,
-      "sha256": "f06f78c16bf935d5416535437e275ffb93f3ed1441a5ed604b7633fa6812eb71"
+      "sha256": "092e5461314b7a6fffe41ba26f612a8c9a11063fad1b73a8c5bc9450bb30a8bc"
     },
     {
       "path": "50_Operations/skill-link-report.json",

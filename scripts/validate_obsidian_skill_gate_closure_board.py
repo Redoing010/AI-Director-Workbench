@@ -40,6 +40,10 @@ REQUIRED_GUIDE_MARKERS = {
     "REG-009",
     "Independent Missing Output Action Pack",
     "Human Decision Action Pack",
+    "clip_boundary",
+    "decision_review_packet",
+    "future_beat_reserved",
+    "project_and_layer_checkpoint_stated",
     "completion_claim_allowed = false",
     "skill_patch_allowed = False",
     "runtime_router_enabled = false",
@@ -112,6 +116,32 @@ def main() -> int:
     if board.get("remaining_human_decision_count") != 2:
         failures.append("remaining_human_decision_count must equal 2")
 
+    readiness_checks = board.get("action_pack_readiness_checks")
+    if not isinstance(readiness_checks, dict):
+        failures.append("action_pack_readiness_checks must be an object")
+        readiness_checks = {}
+    independent_checks = readiness_checks.get("independent_missing_output_action_pack")
+    if not isinstance(independent_checks, dict):
+        failures.append("independent_missing_output_action_pack readiness check must be an object")
+        independent_checks = {}
+    if independent_checks.get("clip_boundary_present") is not True:
+        failures.append("independent action pack clip_boundary_present must be true")
+    leaks = " ".join(_string_list(independent_checks.get("forbidden_current_clip_leaks")))
+    for marker in ["phone UI in S005", "S006 opened before accepted S005 observed_end_state"]:
+        if marker not in leaks:
+            failures.append(f"independent action pack readiness missing leak marker: {marker}")
+
+    human_checks = readiness_checks.get("human_decision_action_pack")
+    if not isinstance(human_checks, dict):
+        failures.append("human_decision_action_pack readiness check must be an object")
+        human_checks = {}
+    if human_checks.get("decision_review_packet_count") != 2:
+        failures.append("human decision action pack must expose 2 decision review packets")
+    review_markers = " ".join(_string_list(human_checks.get("review_evidence_markers")))
+    for marker in ["future_beat_reserved", "project_and_layer_checkpoint_stated", "DGER-REG-009-PROTOCOL-001"]:
+        if marker not in review_markers:
+            failures.append(f"human decision action pack readiness missing review marker: {marker}")
+
     source_paths = set()
     for group_name in ("source_audits", "source_action_packs"):
         group = board.get(group_name)
@@ -151,6 +181,12 @@ def main() -> int:
         failures.append("capture_independent_outputs source_action_pack mismatch")
     if independent_phase.get("writes_allowed_by_board") is not False:
         failures.append("capture_independent_outputs writes_allowed_by_board must be false")
+    independent_task_text = json.dumps(
+        board.get("source_task_summaries", {}).get("independent_missing_outputs", []),
+        ensure_ascii=False,
+    )
+    if "clip_boundary" not in independent_task_text:
+        failures.append("independent source task summaries must reference clip_boundary")
 
     human_phase = phases_by_id.get("review_human_decisions", {})
     if set(_string_list(human_phase.get("regression_ids"))) != REQUIRED_HUMAN_DECISIONS:
@@ -159,6 +195,12 @@ def main() -> int:
         failures.append("review_human_decisions source_action_pack mismatch")
     if human_phase.get("writes_allowed_by_board") is not False:
         failures.append("review_human_decisions writes_allowed_by_board must be false")
+    human_task_text = json.dumps(
+        board.get("source_task_summaries", {}).get("human_decisions", []),
+        ensure_ascii=False,
+    )
+    if "decision_review_packet" not in human_task_text:
+        failures.append("human source task summaries must reference decision_review_packet")
 
     recheck_phase = phases_by_id.get("recheck_skill_patch_allowed", {})
     if recheck_phase.get("writes_allowed_by_board") is not False:

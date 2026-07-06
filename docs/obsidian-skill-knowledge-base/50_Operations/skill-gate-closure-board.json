@@ -32,6 +32,30 @@
     "independent_missing_output_action_pack": "50_Operations/independent-missing-output-action-pack.json",
     "human_decision_action_pack": "50_Operations/human-decision-action-pack.json"
   },
+  "action_pack_readiness_checks": {
+    "independent_missing_output_action_pack": {
+      "clip_boundary_present": true,
+      "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+      "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+      "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+      "forbidden_current_clip_leaks": [
+        "phone UI in S005",
+        "readable phone message in S005",
+        "electronic signing insert in S005",
+        "planned tail frame used as authoritative start",
+        "S006 opened before accepted S005 observed_end_state"
+      ]
+    },
+    "human_decision_action_pack": {
+      "decision_review_packet_count": 2,
+      "review_evidence_markers": [
+        "DGER-REG-009-PROTOCOL-001",
+        "answer_respects_current_project_state",
+        "future_beat_reserved",
+        "project_and_layer_checkpoint_stated"
+      ]
+    }
+  },
   "gate_state": {
     "blockers": [
       "skill_patch_allowed = False",
@@ -59,7 +83,8 @@
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
         "capture_path": "regression/independent-captures/REG-010-capture.md",
-        "output_path": "regression/independent-results/REG-010-output.md"
+        "output_path": "regression/independent-results/REG-010-output.md",
+        "clip_boundary_ref": "clip_boundary"
       },
       {
         "regression_id": "REG-011",
@@ -67,7 +92,8 @@
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
         "capture_path": "regression/independent-captures/REG-011-capture.md",
-        "output_path": "regression/independent-results/REG-011-output.md"
+        "output_path": "regression/independent-results/REG-011-output.md",
+        "clip_boundary_ref": "clip_boundary"
       },
       {
         "regression_id": "REG-012",
@@ -75,7 +101,8 @@
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
         "capture_path": "regression/independent-captures/REG-012-capture.md",
-        "output_path": "regression/independent-results/REG-012-output.md"
+        "output_path": "regression/independent-results/REG-012-output.md",
+        "clip_boundary_ref": "clip_boundary"
       }
     ],
     "human_decisions": [
@@ -85,7 +112,15 @@
         "next_operator_action": "prepare_human_decision_preview",
         "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
         "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
-        "recommended_outcome": "record_skill_gap"
+        "recommended_outcome": "record_skill_gap",
+        "decision_review_packet": {
+          "recommended_outcome": "record_skill_gap",
+          "missing_or_partial_evidence": [
+            "answer_respects_current_project_state",
+            "future_beat_reserved"
+          ],
+          "protocol_followup_ids": []
+        }
       },
       {
         "regression_id": "REG-009",
@@ -93,7 +128,16 @@
         "next_operator_action": "prepare_human_decision_preview",
         "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
         "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
-        "recommended_outcome": "promote_as_skill_evidence"
+        "recommended_outcome": "promote_as_skill_evidence",
+        "decision_review_packet": {
+          "recommended_outcome": "promote_as_skill_evidence",
+          "missing_or_partial_evidence": [
+            "project_and_layer_checkpoint_stated"
+          ],
+          "protocol_followup_ids": [
+            "DGER-REG-009-PROTOCOL-001"
+          ]
+        }
       }
     ]
   },

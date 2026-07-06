@@ -55,14 +55,61 @@ def _task_summaries(tasks: object) -> list[dict[str, object]]:
             "dispatch_packet_path",
             "capture_path",
             "output_path",
+            "clip_boundary_ref",
             "request_preview_command",
             "request_validation_command",
             "recommended_outcome",
         ]:
             if task.get(key):
                 summary[key] = task.get(key)
+        if task.get("decision_review_packet"):
+            packet = task.get("decision_review_packet")
+            if isinstance(packet, dict):
+                summary["decision_review_packet"] = {
+                    "recommended_outcome": packet.get("recommended_outcome"),
+                    "missing_or_partial_evidence": packet.get("missing_or_partial_evidence", []),
+                    "protocol_followup_ids": packet.get("protocol_followup_ids", []),
+                }
         summaries.append(summary)
     return summaries
+
+
+def _action_pack_readiness_checks(
+    independent_pack: dict[str, object],
+    human_pack: dict[str, object],
+) -> dict[str, object]:
+    clip_boundary = independent_pack.get("clip_boundary")
+    if not isinstance(clip_boundary, dict):
+        clip_boundary = {}
+
+    human_tasks = human_pack.get("tasks", [])
+    review_packets = [
+        task.get("decision_review_packet")
+        for task in human_tasks
+        if isinstance(task, dict) and isinstance(task.get("decision_review_packet"), dict)
+    ]
+    review_evidence_markers: list[str] = []
+    for packet in review_packets:
+        if not isinstance(packet, dict):
+            continue
+        review_evidence_markers.extend(_string_list(packet.get("missing_or_partial_evidence")))
+        review_evidence_markers.extend(_string_list(packet.get("protocol_followup_ids")))
+
+    return {
+        "independent_missing_output_action_pack": {
+            "clip_boundary_present": bool(clip_boundary),
+            "accepted_start": clip_boundary.get("accepted_start", ""),
+            "current_clip": clip_boundary.get("current_clip", ""),
+            "reserved_for_later": clip_boundary.get("reserved_for_later", ""),
+            "forbidden_current_clip_leaks": _string_list(
+                clip_boundary.get("forbidden_current_clip_leaks")
+            ),
+        },
+        "human_decision_action_pack": {
+            "decision_review_packet_count": len(review_packets),
+            "review_evidence_markers": sorted(set(review_evidence_markers)),
+        },
+    }
 
 
 def _phase(
@@ -219,6 +266,10 @@ def build_gate_closure_board() -> dict[str, object]:
             "independent_missing_output_action_pack": "50_Operations/independent-missing-output-action-pack.json",
             "human_decision_action_pack": "50_Operations/human-decision-action-pack.json",
         },
+        "action_pack_readiness_checks": _action_pack_readiness_checks(
+            independent_pack,
+            human_pack,
+        ),
         "gate_state": {
             "blockers": [
                 "skill_patch_allowed = False",
@@ -299,6 +350,11 @@ def build_guide(board: dict[str, object] | None = None) -> str:
         "- [[50_Operations/independent-evidence-gate.json|Independent Evidence Gate]]",
         "- [[50_Operations/skill-readiness-audit.json|Skill Readiness Audit]]",
         "- [[50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit]]",
+        "",
+        "## 动作包完整性快照",
+        "",
+        "- independent action pack 必须带 `clip_boundary`，包括 S004 accepted_start、S005 current_clip、S006 reserved_for_later，以及 `phone UI in S005` / `S006 opened before accepted S005 observed_end_state` 等泄漏禁区。",
+        "- human decision action pack 必须带 `decision_review_packet`，并暴露 `future_beat_reserved`, `project_and_layer_checkpoint_stated`, `DGER-REG-009-PROTOCOL-001` 等人审证据标记。",
         "",
         "## 闭环顺序",
         "",
