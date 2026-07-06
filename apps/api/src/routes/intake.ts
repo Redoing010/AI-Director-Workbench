@@ -93,7 +93,7 @@ export async function intakeRoutes(
     };
     const appliedSkillIds =
       input.skillIds.length > 0 ? input.skillIds : analysis.skillMatches.map((skill) => skill.skillId);
-    const run = generationRuns.create({
+    const run = await generationRuns.create({
       workspaceId: input.workspaceId,
       projectId: input.projectId,
       targetType: 'creative_intake',

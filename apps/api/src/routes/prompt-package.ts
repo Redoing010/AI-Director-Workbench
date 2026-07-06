@@ -498,7 +498,7 @@ async function compileShotPromptPackage(input: {
   );
   const outputHash = hashText(JSON.stringify(promptPackage));
 
-  const run = generationRuns.create({
+  const run = await generationRuns.create({
     workspaceId: requestInput.workspaceId,
     projectId: requestInput.projectId,
     targetType: 'shot',

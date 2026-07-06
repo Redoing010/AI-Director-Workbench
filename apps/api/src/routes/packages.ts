@@ -58,7 +58,7 @@ export async function packageRoutes(
       shot: { ...input.shot, shotId: params.shotId }
     });
 
-    const run = generationRuns.create({
+    const run = await generationRuns.create({
       workspaceId: input.workspaceId,
       projectId: input.projectId,
       targetType: 'shot',

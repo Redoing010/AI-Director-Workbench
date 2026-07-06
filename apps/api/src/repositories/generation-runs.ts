@@ -24,25 +24,31 @@ export type GenerationRunRecord = {
   createdBy: string;
 };
 
+type MaybePromise<T> = T | Promise<T>;
+
 export type GenerationRunRepository = {
-  create(input: Omit<GenerationRunRecord, 'generationRunId'>): GenerationRunRecord;
-  find(generationRunId: string): GenerationRunRecord | null;
+  create(input: Omit<GenerationRunRecord, 'generationRunId'>): MaybePromise<GenerationRunRecord>;
+  find(generationRunId: string): MaybePromise<GenerationRunRecord | null>;
   list(input: {
     workspaceId?: string | undefined;
     projectId?: string | undefined;
     targetType?: string | undefined;
     targetId?: string | undefined;
     taskType?: string | undefined;
-  }): GenerationRunRecord[];
+  }): MaybePromise<GenerationRunRecord[]>;
 };
 
 type CreateGenerationRunInput = Parameters<GenerationRunRepository['create']>[0];
 
 function nextGenerationRunNumberFrom(runs: Iterable<GenerationRunRecord>): number {
+  return nextGenerationRunNumberFromIds(Array.from(runs, (run) => run.generationRunId));
+}
+
+function nextGenerationRunNumberFromIds(ids: Iterable<string>): number {
   let maxRunNumber = 0;
 
-  for (const run of runs) {
-    const match = /^run_(\d+)$/.exec(run.generationRunId);
+  for (const id of ids) {
+    const match = /^run_(\d+)$/.exec(id);
 
     if (match) {
       maxRunNumber = Math.max(maxRunNumber, Number(match[1]));
@@ -131,5 +137,128 @@ export class FileGenerationRunRepository implements GenerationRunRepository {
 
   private persist() {
     writeFileSync(this.filePath, JSON.stringify(Array.from(this.runs.values()), null, 2));
+  }
+}
+
+type PrismaGenerationRunRecord = Omit<GenerationRunRecord, 'generationRunId'> & {
+  id: string;
+  createdAt: Date;
+  completedAt: Date | null;
+  errorCode: string | null;
+  errorMessage: string | null;
+  skillIds: unknown;
+  parameters: unknown;
+};
+
+type PrismaGenerationRunFindManyInput = {
+  where?: {
+    workspaceId?: string | undefined;
+    projectId?: string | undefined;
+    targetType?: string | undefined;
+    targetId?: string | undefined;
+    taskType?: string | undefined;
+  };
+  select?: { id?: boolean };
+  orderBy?: { createdAt?: 'asc' | 'desc' };
+};
+
+type PrismaGenerationRunClient = {
+  generationRun: {
+    create(input: { data: Record<string, unknown> }): Promise<PrismaGenerationRunRecord>;
+    findUnique(input: { where: { id: string } }): Promise<PrismaGenerationRunRecord | null>;
+    findMany(input?: PrismaGenerationRunFindManyInput): Promise<Array<PrismaGenerationRunRecord | { id: string }>>;
+  };
+};
+
+function coerceStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+function coerceRecord(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return {};
+  }
+
+  return value as Record<string, unknown>;
+}
+
+function toGenerationRunRecord(record: PrismaGenerationRunRecord): GenerationRunRecord {
+  return {
+    generationRunId: record.id,
+    workspaceId: record.workspaceId,
+    projectId: record.projectId,
+    targetType: record.targetType,
+    targetId: record.targetId,
+    taskType: record.taskType,
+    providerId: record.providerId,
+    modelName: record.modelName,
+    promptTemplateId: record.promptTemplateId,
+    inputSnapshotId: record.inputSnapshotId,
+    skillIds: coerceStringArray(record.skillIds),
+    parameters: coerceRecord(record.parameters),
+    inputHash: record.inputHash,
+    outputHash: record.outputHash,
+    status: record.status,
+    tokenInput: record.tokenInput,
+    tokenOutput: record.tokenOutput,
+    estimatedCost: record.estimatedCost,
+    latencyMs: record.latencyMs,
+    createdBy: record.createdBy
+  };
+}
+
+function toPrismaGenerationRunData(record: GenerationRunRecord): Record<string, unknown> {
+  const { generationRunId, ...data } = record;
+
+  return {
+    id: generationRunId,
+    ...data,
+    completedAt: null,
+    errorCode: null,
+    errorMessage: null,
+    createdAt: new Date()
+  };
+}
+
+function generationRunWhere(input: Parameters<GenerationRunRepository['list']>[0]) {
+  return {
+    ...(input.workspaceId ? { workspaceId: input.workspaceId } : {}),
+    ...(input.projectId ? { projectId: input.projectId } : {}),
+    ...(input.targetType ? { targetType: input.targetType } : {}),
+    ...(input.targetId ? { targetId: input.targetId } : {}),
+    ...(input.taskType ? { taskType: input.taskType } : {})
+  };
+}
+
+export class PrismaGenerationRunRepository implements GenerationRunRepository {
+  constructor(private readonly db: PrismaGenerationRunClient) {}
+
+  async create(input: CreateGenerationRunInput): Promise<GenerationRunRecord> {
+    const id = await this.nextGenerationRunId();
+    const record = createGenerationRunRecord(input, id);
+    const stored = await this.db.generationRun.create({
+      data: toPrismaGenerationRunData(record)
+    });
+
+    return toGenerationRunRecord(stored);
+  }
+
+  async find(generationRunId: string): Promise<GenerationRunRecord | null> {
+    const record = await this.db.generationRun.findUnique({ where: { id: generationRunId } });
+    return record ? toGenerationRunRecord(record) : null;
+  }
+
+  async list(input: Parameters<GenerationRunRepository['list']>[0]): Promise<GenerationRunRecord[]> {
+    const records = (await this.db.generationRun.findMany({
+      where: generationRunWhere(input),
+      orderBy: { createdAt: 'desc' }
+    })) as PrismaGenerationRunRecord[];
+
+    return records.map(toGenerationRunRecord);
+  }
+
+  private async nextGenerationRunId(): Promise<string> {
+    const records = (await this.db.generationRun.findMany({ select: { id: true } })) as Array<{ id: string }>;
+    return `run_${nextGenerationRunNumberFromIds(records.map((record) => record.id))}`;
   }
 }

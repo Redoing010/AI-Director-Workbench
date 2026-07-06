@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 describe('prisma schema', () => {
-  const schema = readFileSync('apps/api/prisma/schema.prisma', 'utf8');
+  const schemaPath = join(dirname(fileURLToPath(import.meta.url)), '../prisma/schema.prisma');
+  const schema = readFileSync(schemaPath, 'utf8');
   const modelBlock = (modelName: string) => schema.match(new RegExp(`model ${modelName} \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
 
   it('contains the P0 governance entities', () => {

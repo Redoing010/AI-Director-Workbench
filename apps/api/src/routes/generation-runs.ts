@@ -14,12 +14,12 @@ export async function generationRunRoutes(app: FastifyInstance, repo: Generation
       })
       .parse(request.query);
 
-    return repo.list(query);
+    return await repo.list(query);
   });
 
   app.get('/api/generation-runs/:generationRunId', async (request, reply) => {
     const params = z.object({ generationRunId: z.string() }).parse(request.params);
-    const run = repo.find(params.generationRunId);
+    const run = await repo.find(params.generationRunId);
 
     if (!run) {
       return reply.code(404).send({ error: 'generation_run_not_found' });
