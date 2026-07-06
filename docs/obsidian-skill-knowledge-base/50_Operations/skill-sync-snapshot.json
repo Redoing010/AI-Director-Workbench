@@ -284,8 +284,8 @@
     },
     {
       "path": "70_Guides/human-decision-action-pack.zh.md",
-      "size_bytes": 2005,
-      "sha256": "3e3924231e6dab1e45847821a98ab04287a738416291e166795925b9d73757a9"
+      "size_bytes": 2519,
+      "sha256": "c0ac6e11b1438d7c7b8564a0052d6a787ddccbd56164b3afedc4917cd6f6264d"
     },
     {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
@@ -394,8 +394,8 @@
     },
     {
       "path": "50_Operations/human-decision-action-pack.json",
-      "size_bytes": 6648,
-      "sha256": "8a69fcc381880ed1f2ce63c9eeffbc7a953493140da6a4ec3f50c3a90c53a18a"
+      "size_bytes": 8528,
+      "sha256": "6e4b37f629c35b427c337a6350cc5f8ee5b93bd9406f21fd9f894989203a1cc8"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
@@ -504,8 +504,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 394343,
-      "sha256": "6614fa11a35d15768eb2117f93743ff44347fd8878de8fcc2a3a6657d8662bb1"
+      "size_bytes": 394899,
+      "sha256": "104485d70998a4b843453bed564e837bccbde16777deccce1b90189838987814"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

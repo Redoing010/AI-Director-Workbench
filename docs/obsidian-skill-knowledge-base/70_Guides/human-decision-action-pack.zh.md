@@ -29,6 +29,13 @@ status: human_decision_action_pack_v1
 - 任何 live ledger apply 都必须由独立的显式 apply 动作触发。
 - 本动作包不能写 canon、不能写 independent-results、不能生成 prompt、不能改 installed skills。
 
+## Dry-Run Preview 摘要
+
+| REG | dry_run | applied | target ledger | next action |
+| --- | --- | --- | --- | --- |
+| `REG-001` | `True` | `False` | `app-interface/exports/director-goal-review-decision-ledger.current.json` | Dry run only; review the decision preview before recording a human director judgement. |
+| `REG-009` | `True` | `False` | `app-interface/exports/director-goal-review-decision-ledger.current.json` | Dry run only; review the decision preview before recording a human director judgement. |
+
 ## 预览命令
 
 ```bash

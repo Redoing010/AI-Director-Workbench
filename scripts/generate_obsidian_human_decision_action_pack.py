@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import argparse
 import json
+from argparse import Namespace
 from pathlib import Path
 
+from apply_director_goal_review_decision import build_preview
+from generate_director_goal_human_decision_request import build_request
 from obsidian_skill_knowledge_base_config import KB, ROOT
 
 
@@ -66,6 +69,43 @@ def _recorded_decisions_by_id(ledger: dict[str, object]) -> dict[str, dict[str, 
     }
 
 
+def _dry_run_preview_summary(regression_id: str, recommended_outcome: str) -> dict[str, object]:
+    request = build_request(
+        Namespace(
+            regression_id=regression_id,
+            review_outcome=recommended_outcome,
+            decision_id="",
+            reviewer_id="human-director-pending",
+            review_time="pending-human-director-approval",
+            notes=["HUMAN_DIRECTOR_DECISION_CONSOLE", "OBSIDIAN_DRY_RUN_PREVIEW"],
+            decision_summary="",
+            override_reason="",
+            live=False,
+            output="",
+        )
+    )
+    preview = build_preview(request, applied=False)
+    return {
+        "decision_id": request["decision_id"],
+        "request_schema_version": request["schema_version"],
+        "request_review_outcome": request["review_outcome"],
+        "request_dry_run": request["dry_run"],
+        "request_sample_fixture": request["sample_fixture"],
+        "preview_schema_version": preview["schema_version"],
+        "preview_applied": preview["applied"],
+        "target_ledger_path": preview["target_ledger_path"],
+        "next_operator_action": preview["next_operator_action"],
+        "safety_checks": {
+            "ledger_write_only": preview["safety_checks"]["ledger_write_only"],
+            "capture_not_written": preview["safety_checks"]["capture_not_written"],
+            "result_not_written": preview["safety_checks"]["result_not_written"],
+            "canon_not_written": preview["safety_checks"]["canon_not_written"],
+            "skill_not_written": preview["safety_checks"]["skill_not_written"],
+            "sample_fixture_not_applied": preview["safety_checks"]["sample_fixture_not_applied"],
+        },
+    }
+
+
 def _build_task(card: dict[str, object], recorded_decision: dict[str, object] | None) -> dict[str, object]:
     regression_id = str(card.get("regression_id", ""))
     recommended_outcome = str(card.get("recommended_outcome", ""))
@@ -84,6 +124,7 @@ def _build_task(card: dict[str, object], recorded_decision: dict[str, object] | 
         "allowed_outcomes": card.get("allowed_outcomes", []),
         "recorded_decision_exists": recorded_decision is not None,
         "recorded_decision_id": recorded_decision.get("decision_id", "") if recorded_decision else "",
+        "dry_run_preview": _dry_run_preview_summary(regression_id, recommended_outcome),
         "request_preview_command": (
             "python3 scripts/generate_director_goal_human_decision_request.py "
             f"--regression-id {regression_id} --review-outcome {recommended_outcome}"
@@ -207,6 +248,30 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             "- REG-009 推荐 `promote_as_skill_evidence`，用于记录 cinematic-director 信心证据，但仍保留 protocol followup。",
             "- 任何 live ledger apply 都必须由独立的显式 apply 动作触发。",
             "- 本动作包不能写 canon、不能写 independent-results、不能生成 prompt、不能改 installed skills。",
+            "",
+            "## Dry-Run Preview 摘要",
+            "",
+            "| REG | dry_run | applied | target ledger | next action |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+    )
+    for task in pack.get("tasks", []):
+        if not isinstance(task, dict):
+            continue
+        preview = task.get("dry_run_preview", {})
+        if not isinstance(preview, dict):
+            preview = {}
+        lines.append(
+            "| "
+            f"`{task['regression_id']}` | "
+            f"`{preview.get('request_dry_run')}` | "
+            f"`{preview.get('preview_applied')}` | "
+            f"`{preview.get('target_ledger_path')}` | "
+            f"{preview.get('next_operator_action', '')} |"
+        )
+
+    lines.extend(
+        [
             "",
             "## 预览命令",
             "",

@@ -111,6 +111,33 @@ def main() -> int:
             failures.append(f"{regression_id}: canon_write_allowed must be false")
         if task.get("direct_result_write_allowed") is not False:
             failures.append(f"{regression_id}: direct_result_write_allowed must be false")
+        preview = task.get("dry_run_preview")
+        if not isinstance(preview, dict):
+            failures.append(f"{regression_id}: dry_run_preview must be an object")
+            preview = {}
+        if preview.get("request_dry_run") is not True:
+            failures.append(f"{regression_id}: dry_run_preview request_dry_run must be true")
+        if preview.get("request_sample_fixture") is not False:
+            failures.append(f"{regression_id}: dry_run_preview request_sample_fixture must be false")
+        if preview.get("preview_applied") is not False:
+            failures.append(f"{regression_id}: dry_run_preview preview_applied must be false")
+        if preview.get("target_ledger_path") != "app-interface/exports/director-goal-review-decision-ledger.current.json":
+            failures.append(f"{regression_id}: dry_run_preview ledger path mismatch")
+        safety_checks = preview.get("safety_checks")
+        if not isinstance(safety_checks, dict):
+            failures.append(f"{regression_id}: dry_run_preview safety_checks must be an object")
+            safety_checks = {}
+        for check_name in [
+            "capture_not_written",
+            "result_not_written",
+            "canon_not_written",
+            "skill_not_written",
+            "sample_fixture_not_applied",
+        ]:
+            if safety_checks.get(check_name) is not True:
+                failures.append(f"{regression_id}: dry_run_preview safety check failed: {check_name}")
+        if "Dry run only" not in str(preview.get("next_operator_action", "")):
+            failures.append(f"{regression_id}: dry_run_preview next action must stay dry-run only")
 
         for field in [
             "project_id",

@@ -73,6 +73,25 @@
       ],
       "recorded_decision_exists": false,
       "recorded_decision_id": "",
+      "dry_run_preview": {
+        "decision_id": "REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+        "request_schema_version": "ai-video-director-goal-review-decision-v1",
+        "request_review_outcome": "record_skill_gap",
+        "request_dry_run": true,
+        "request_sample_fixture": false,
+        "preview_schema_version": "ai-video-director-goal-review-decision-preview-v1",
+        "preview_applied": false,
+        "target_ledger_path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+        "next_operator_action": "Dry run only; review the decision preview before recording a human director judgement.",
+        "safety_checks": {
+          "ledger_write_only": true,
+          "capture_not_written": true,
+          "result_not_written": true,
+          "canon_not_written": true,
+          "skill_not_written": true,
+          "sample_fixture_not_applied": true
+        }
+      },
       "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
       "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
       "ledger_apply_gate": [
@@ -127,6 +146,25 @@
       ],
       "recorded_decision_exists": false,
       "recorded_decision_id": "",
+      "dry_run_preview": {
+        "decision_id": "REG-009-promote_as_skill_evidence-DGR-HUMAN-DECISION",
+        "request_schema_version": "ai-video-director-goal-review-decision-v1",
+        "request_review_outcome": "promote_as_skill_evidence",
+        "request_dry_run": true,
+        "request_sample_fixture": false,
+        "preview_schema_version": "ai-video-director-goal-review-decision-preview-v1",
+        "preview_applied": false,
+        "target_ledger_path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+        "next_operator_action": "Dry run only; review the decision preview before recording a human director judgement.",
+        "safety_checks": {
+          "ledger_write_only": true,
+          "capture_not_written": true,
+          "result_not_written": true,
+          "canon_not_written": true,
+          "skill_not_written": true,
+          "sample_fixture_not_applied": true
+        }
+      },
       "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
       "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
       "ledger_apply_gate": [
