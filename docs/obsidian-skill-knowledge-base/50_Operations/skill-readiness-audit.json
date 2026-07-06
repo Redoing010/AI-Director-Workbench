@@ -25,6 +25,32 @@
       "REG-009"
     ]
   },
+  "gate_preflight_state": {
+    "independent_dispatch_preflight_ready": true,
+    "human_decision_preflight_ready": true,
+    "obsidian_action_packs_ready_for_external_inputs": true,
+    "installed_skill_patch_still_blocked": true,
+    "completion_claim_allowed": false,
+    "remaining_external_input_count": 5,
+    "remaining_external_inputs": {
+      "independent_agent_outputs": [
+        "REG-010",
+        "REG-011",
+        "REG-012"
+      ],
+      "human_director_decisions": [
+        "REG-001",
+        "REG-009"
+      ]
+    },
+    "preflight_evidence": [
+      "independent dispatch_packet_ready = True for REG-010 REG-011 REG-012",
+      "independent source_prompt_sha256_matches = True for REG-010 REG-011 REG-012",
+      "independent capture_template_ready = True for REG-010 REG-011 REG-012",
+      "human source_artifact_integrity has matching declared source hashes",
+      "human authorization_gate exists and ready_for_live_decision_request_preview = False"
+    ]
+  },
   "requirement_count": 6,
   "requirements": [
     {

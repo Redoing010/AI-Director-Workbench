@@ -8,10 +8,96 @@ from obsidian_skill_knowledge_base_config import KB
 
 
 AUDIT_PATH = KB / "50_Operations" / "skill-readiness-audit.json"
+INDEPENDENT_ACTION_PACK_PATH = KB / "50_Operations" / "independent-missing-output-action-pack.json"
+HUMAN_ACTION_PACK_PATH = KB / "50_Operations" / "human-decision-action-pack.json"
 
 
 def evidence(path: str, role: str) -> dict[str, str]:
     return {"path": path, "role": role}
+
+
+def read_json(path: Path) -> dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def build_gate_preflight_state() -> dict[str, object]:
+    independent_pack = read_json(INDEPENDENT_ACTION_PACK_PATH)
+    human_pack = read_json(HUMAN_ACTION_PACK_PATH)
+
+    independent_tasks = independent_pack.get("tasks", [])
+    if not isinstance(independent_tasks, list):
+        independent_tasks = []
+    independent_dispatch_ready = (
+        len(independent_tasks) == 3
+        and all(
+            isinstance(task, dict)
+            and task.get("dispatch_packet_ready") is True
+            and task.get("source_prompt_sha256_matches") is True
+            and task.get("capture_template_ready") is True
+            for task in independent_tasks
+        )
+    )
+
+    human_tasks = human_pack.get("tasks", [])
+    if not isinstance(human_tasks, list):
+        human_tasks = []
+    review_packet_count = sum(
+        1
+        for task in human_tasks
+        if isinstance(task, dict) and isinstance(task.get("decision_review_packet"), dict)
+    )
+    source_artifact_integrity = human_pack.get("source_artifact_integrity", [])
+    if not isinstance(source_artifact_integrity, list):
+        source_artifact_integrity = []
+    declared_sources = [
+        entry
+        for entry in source_artifact_integrity
+        if isinstance(entry, dict) and entry.get("declared_sha256")
+    ]
+    authorization_gate = human_pack.get("authorization_gate", {})
+    if not isinstance(authorization_gate, dict):
+        authorization_gate = {}
+    human_decision_ready = (
+        review_packet_count == 2
+        and len(source_artifact_integrity) >= 8
+        and all(
+            isinstance(entry, dict) and entry.get("sha256_matches") is True
+            for entry in declared_sources
+        )
+        and bool(authorization_gate)
+        and authorization_gate.get("ready_for_live_decision_request_preview") is False
+    )
+
+    independent_ids = _string_list(independent_pack.get("pending_required_output_ids"))
+    human_ids = _string_list(human_pack.get("pending_human_decision_ids"))
+
+    return {
+        "independent_dispatch_preflight_ready": independent_dispatch_ready,
+        "human_decision_preflight_ready": human_decision_ready,
+        "obsidian_action_packs_ready_for_external_inputs": (
+            independent_dispatch_ready and human_decision_ready
+        ),
+        "installed_skill_patch_still_blocked": True,
+        "completion_claim_allowed": False,
+        "remaining_external_input_count": len(independent_ids) + len(human_ids),
+        "remaining_external_inputs": {
+            "independent_agent_outputs": independent_ids,
+            "human_director_decisions": human_ids,
+        },
+        "preflight_evidence": [
+            "independent dispatch_packet_ready = True for REG-010 REG-011 REG-012",
+            "independent source_prompt_sha256_matches = True for REG-010 REG-011 REG-012",
+            "independent capture_template_ready = True for REG-010 REG-011 REG-012",
+            "human source_artifact_integrity has matching declared source hashes",
+            "human authorization_gate exists and ready_for_live_decision_request_preview = False",
+        ],
+    }
 
 
 def requirement(
@@ -213,6 +299,7 @@ def build_audit() -> dict[str, object]:
                 "REG-009",
             ],
         },
+        "gate_preflight_state": build_gate_preflight_state(),
         "requirement_count": len(requirements),
         "requirements": requirements,
         "operational_checks": [

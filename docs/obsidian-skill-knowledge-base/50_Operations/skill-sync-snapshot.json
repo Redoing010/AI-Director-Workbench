@@ -524,8 +524,8 @@
     },
     {
       "path": "50_Operations/skill-readiness-audit.json",
-      "size_bytes": 20285,
-      "sha256": "4a1186c6918b07514f1eb80ea9bf179088d0ae7d0cd90e1b36ee3965d2284e79"
+      "size_bytes": 21272,
+      "sha256": "c3f2bffd75a77ab6714e8a33a524d0f20780c978cb271db29338739627dd62a5"
     },
     {
       "path": "50_Operations/skill-optimization-registry.json",
