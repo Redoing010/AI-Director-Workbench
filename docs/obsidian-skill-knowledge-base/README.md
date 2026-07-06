@@ -54,6 +54,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[70_Guides/skill-release-bundle.zh|发布交接包]]
 - [[70_Guides/skill-evaluation-scenarios.zh|评估场景]]
 - [[70_Guides/source-currentness-gate.zh|资料时效性门禁]]
+- [[70_Guides/source-refresh-handoff.zh|资料刷新交接包]]
 - [[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
 - [[70_Guides/craft-term-registry.zh|电影/表演术语注册表]]
 - [[70_Guides/source-claim-registry.zh|资料声明注册表]]
@@ -64,6 +65,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[50_Operations/source-bibliography.json|Source Bibliography]]
 - [[50_Operations/source-coverage-audit.json|Source Coverage Audit]]
 - [[50_Operations/source-currentness-registry.json|Source Currentness Registry]]
+- [[50_Operations/source-refresh-handoff.json|Source Refresh Handoff]]
 - [[50_Operations/craft-term-registry.json|Craft Term Registry]]
 - [[50_Operations/source-claim-registry.json|Source Claim Registry]]
 - [[50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures]]
@@ -131,7 +133,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 111 files
+obsidian skill knowledge base ok: 113 files
 ```
 
 Refresh/check the machine-readable manifest:
@@ -199,6 +201,9 @@ python3 scripts/validate_obsidian_source_coverage_audit.py
 python3 scripts/generate_obsidian_source_currentness_registry.py --write
 python3 scripts/generate_obsidian_source_currentness_registry.py --check
 python3 scripts/validate_obsidian_source_currentness_registry.py
+python3 scripts/generate_obsidian_source_refresh_handoff.py --write
+python3 scripts/generate_obsidian_source_refresh_handoff.py --check
+python3 scripts/validate_obsidian_source_refresh_handoff.py
 python3 scripts/generate_obsidian_craft_term_registry.py --write
 python3 scripts/generate_obsidian_craft_term_registry.py --check
 python3 scripts/validate_obsidian_craft_term_registry.py

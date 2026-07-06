@@ -1,0 +1,360 @@
+{
+  "id": "ai-director-source-refresh-handoff",
+  "title": "Source Refresh Handoff",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "source_refresh_handoff_read_only",
+  "read_only": true,
+  "completion_claim_allowed": false,
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "installed_skill_patch_authorized": false,
+  "gate_markers": [
+    "skill_patch_allowed = False",
+    "runtime_router_enabled = false",
+    "completion_claim_allowed = false"
+  ],
+  "overall_goal_status": "in_progress_kb_ready_patch_blocked",
+  "gate_execution_status": "remaining_gate_execution_handoff_read_only",
+  "source_paths": [
+    "50_Operations/source-currentness-registry.json",
+    "70_Guides/source-currentness-gate.zh.md",
+    "50_Operations/source-refresh-log.md",
+    "50_Operations/source-bibliography.json",
+    "50_Operations/external-source-inventory.json",
+    "50_Operations/skill-goal-objective-audit.json",
+    "50_Operations/skill-gate-execution-handoff.json"
+  ],
+  "source_summary": {
+    "source_count": 46,
+    "lane_counts": {
+      "volatile_provider_execution": 2,
+      "repo_workflow_cache": 2,
+      "policy_and_rights_watch": 8,
+      "stable_craft_reference": 34
+    },
+    "provider_source_titles": [
+      "ByteDance Seedance 2.0 page",
+      "Runway API model list"
+    ],
+    "repo_source_titles": [
+      "Emily2040/seedance-2.0",
+      "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases"
+    ],
+    "rights_source_titles": [
+      "NO FAKES Act of 2025",
+      "US Copyright Office AI Initiative",
+      "USCO AI Registration Guidance",
+      "USCO AI Digital Replicas Report",
+      "USCO AI Copyrightability Report"
+    ],
+    "craft_source_title_sample": [
+      "Seedance 2.0: Advancing Video Generation for World Complexity",
+      "Yale Film Analysis Guide",
+      "Yale Mise-en-scene Space",
+      "American Society of Cinematographers",
+      "American Cinema Editors"
+    ]
+  },
+  "external_repo_summary": [
+    {
+      "id": "Emily2040/seedance-2.0",
+      "upstream": "https://github.com/Emily2040/seedance-2.0.git",
+      "local_cache_path": "external-sources/seedance-2.0",
+      "commit": "e5d1a4972eba7d82ccf482970d6ef14083f77a17",
+      "tracked_file_count": 194,
+      "role": "Seedance sequence state, reference workflow, retake protocol, prompt governance",
+      "commit_policy": "ignored local cache; commit text inventory and derived notes only"
+    },
+    {
+      "id": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+      "upstream": "https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases.git",
+      "local_cache_path": "external-sources/awesome-blender-seedance-workflow-usecases",
+      "commit": "11afd4e945fef3a0b368d9c5b5d3756f8f7217c7",
+      "tracked_file_count": 70,
+      "role": "Blender motion previs evidence for camera path, timing, blocking, and spatial layout",
+      "commit_policy": "ignored local cache; commit text inventory and derived notes only"
+    }
+  ],
+  "refresh_queue": [
+    {
+      "id": "refresh_volatile_provider_execution",
+      "title": "Refresh volatile provider execution surfaces before runtime claims.",
+      "refresh_lane": "volatile_provider_execution",
+      "source_ids": [
+        "bytedance-seedance-20-page",
+        "runway-model-list"
+      ],
+      "purpose": "Recheck provider/API/model/price/upload/region facts before any Seedance or provider execution claim.",
+      "operator_action": "manual_web_or_official_docs_refresh_required",
+      "source_paths": [
+        "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-refresh-log.md",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_source_currentness_registry.py --check",
+        "python3 scripts/validate_obsidian_source_currentness_registry.py"
+      ],
+      "completion_evidence": [
+        "dated provider source URL is recorded in Source Refresh Log",
+        "provider fact remains source-gated with Do Not Infer boundary",
+        "seedance-2-operator verifies current execution surface before package claims"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "refresh_repo_workflow_cache",
+      "title": "Refresh pinned GitHub workflow caches before import or patch claims.",
+      "refresh_lane": "repo_workflow_cache",
+      "source_ids": [
+        "emily2040-seedance-20",
+        "evolink-blender-seedance-workflow"
+      ],
+      "purpose": "Recheck Emily2040/seedance-2.0 and Evolink Blender+Seedance commits before treating repo notes as current evidence.",
+      "operator_action": "manual_git_fetch_or_network_refresh_required",
+      "source_paths": [
+        "50_Operations/external-source-inventory.json",
+        "50_Operations/external-source-manifest.md",
+        "50_Operations/source-cache-rebuild.md",
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/blender-seedance-import.md"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_external_source_inventory.py --check",
+        "python3 scripts/validate_obsidian_external_source_inventory.py"
+      ],
+      "completion_evidence": [
+        "external repo upstream URLs and commit hashes are refreshed or explicitly kept",
+        "local cache path remains outside normal commits",
+        "repo evidence is not treated as official provider contract"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "refresh_policy_and_rights_watch",
+      "title": "Refresh rights, likeness, copyright, license, and policy watch sources.",
+      "refresh_lane": "policy_and_rights_watch",
+      "source_ids": [
+        "no-fakes-act-2025",
+        "usco-ai-initiative-page",
+        "usco-ai-registration-guidance",
+        "usco-ai-digital-replicas-report",
+        "usco-ai-copyrightability-report",
+        "usco-ai-training-report",
+        "usco-derivative-works-circular-14",
+        "creative-commons-licenses"
+      ],
+      "purpose": "Recheck official or license sources before rights, likeness, copyright, or clearance claims.",
+      "operator_action": "manual_official_policy_refresh_required",
+      "source_paths": [
+        "50_Operations/source-currentness-registry.json",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-claim-registry.json"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_source_claim_registry.py --check",
+        "python3 scripts/validate_obsidian_source_claim_registry.py",
+        "python3 scripts/generate_obsidian_source_currentness_registry.py --check",
+        "python3 scripts/validate_obsidian_source_currentness_registry.py"
+      ],
+      "completion_evidence": [
+        "rights and likeness claims remain not legal advice",
+        "project-specific authorization is separated from source vocabulary",
+        "Do Not Infer boundary remains attached to rights source claims"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "refresh_stable_craft_reference",
+      "title": "Refresh stable film, acting, sound, color, and AI-video craft references before skill patches.",
+      "refresh_lane": "stable_craft_reference",
+      "source_ids": [
+        "seedance-20-arxiv-model-card",
+        "yale-film-analysis-guide",
+        "yale-mise-en-scene-space",
+        "asc-about",
+        "american-cinema-editors-about",
+        "art-directors-guild-production-design",
+        "costume-designers-guild-costume-design",
+        "dga-craft-directing",
+        "academy-nicholl-scoring-rubric",
+        "bvr-script-supervisor-berufsbild",
+        "lee-strasberg-method-acting",
+        "stanislavski-system-overview",
+        "meisner-technique-overview",
+        "stella-adler-overview",
+        "practical-aesthetics-overview",
+        "michael-chekhov-overview",
+        "neighborhood-playhouse-meisner",
+        "atlantic-acting-school-practical-aesthetics",
+        "micha-michael-chekhov-technique",
+        "aces-color-management-docs",
+        "smpte-aces-standards-suite",
+        "aces-amf-specification",
+        "aces-common-lut-format",
+        "aces-output-transform-structure",
+        "opencolorio-color-management",
+        "cinema-audio-society-about",
+        "ebu-r128-loudness",
+        "cinetechbench",
+        "filmaster",
+        "camera-artist",
+        "av-phys-bench",
+        "multi-robot-moving-actors-filming",
+        "before-the-shutter-3d-portrait-planning",
+        "seed20-general-model-card"
+      ],
+      "purpose": "Recheck stable craft sources when they will support installed-skill patch language or new source-card claims.",
+      "operator_action": "manual_reference_spot_check_required",
+      "source_paths": [
+        "50_Operations/source-bibliography.json",
+        "50_Operations/craft-term-registry.json",
+        "50_Operations/source-to-skill-traceability.json",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/film-studies-core.md"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_craft_term_registry.py --check",
+        "python3 scripts/validate_obsidian_craft_term_registry.py",
+        "python3 scripts/generate_obsidian_source_to_skill_traceability.py --check",
+        "python3 scripts/validate_obsidian_source_to_skill_traceability.py"
+      ],
+      "completion_evidence": [
+        "craft references are source-dated before patch use",
+        "film and acting vocabulary remains support evidence, not mandatory style rules",
+        "source-to-skill traceability still maps craft evidence to target skills"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "regenerate_source_evidence_layer",
+      "title": "Regenerate source evidence artifacts after any refresh.",
+      "refresh_lane": null,
+      "source_ids": [],
+      "purpose": "Rebuild currentness, bibliography, coverage, claim, traceability, manifest, search, app import, release, and sync outputs from refreshed source evidence.",
+      "operator_action": "regenerate_read_only_obsidian_source_artifacts",
+      "source_paths": [
+        "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-coverage-audit.json",
+        "50_Operations/source-claim-registry.json",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_source_bibliography.py --write",
+        "python3 scripts/validate_obsidian_source_bibliography.py",
+        "python3 scripts/generate_obsidian_source_currentness_registry.py --write",
+        "python3 scripts/validate_obsidian_source_currentness_registry.py",
+        "python3 scripts/generate_obsidian_source_coverage_audit.py --write",
+        "python3 scripts/validate_obsidian_source_coverage_audit.py",
+        "python3 scripts/generate_obsidian_source_claim_registry.py --write",
+        "python3 scripts/validate_obsidian_source_claim_registry.py",
+        "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+      ],
+      "completion_evidence": [
+        "source evidence layer is regenerated from refreshed source facts",
+        "Obsidian link and search layers are rebuilt after source changes",
+        "full KB validator passes before any patch claim"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "inspect_patch_gate_after_refresh",
+      "title": "Inspect patch and completion gates after source refresh.",
+      "refresh_lane": null,
+      "source_ids": [],
+      "purpose": "Confirm source refresh does not by itself unlock installed skill patching or objective completion.",
+      "operator_action": "read_only_gate_reinspection",
+      "source_paths": [
+        "50_Operations/skill-goal-objective-audit.json",
+        "50_Operations/skill-gate-execution-handoff.json",
+        "50_Operations/skill-post-gate-patch-plan.json"
+      ],
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_skill_goal_objective_audit.py --check",
+        "python3 scripts/validate_obsidian_skill_goal_objective_audit.py",
+        "python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+        "python3 scripts/validate_obsidian_skill_gate_execution_handoff.py",
+        "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
+        "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py"
+      ],
+      "completion_evidence": [
+        "skill_patch_allowed remains false unless explicit gate artifacts change",
+        "completion_claim_allowed remains false while OBJ-008 is blocked",
+        "source refresh evidence is separated from independent-output and human-decision gates"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no provider fact from stale cache",
+        "no repo fact without commit refresh",
+        "no rights or likeness claim without dated source",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no completion claim"
+      ]
+    }
+  ],
+  "write_policy": {
+    "writes_source_refresh_log": false,
+    "writes_external_source_cache": false,
+    "writes_installed_skills": false,
+    "enables_runtime_router": false,
+    "writes_completion_claim": false
+  },
+  "forbidden_shortcuts": [
+    "no provider fact from stale cache",
+    "no repo fact without commit refresh",
+    "no rights or likeness claim without dated source",
+    "no installed skill patch",
+    "no runtime router enablement",
+    "no completion claim"
+  ],
+  "validation_commands": [
+    "python3 scripts/generate_obsidian_source_refresh_handoff.py --check",
+    "python3 scripts/validate_obsidian_source_refresh_handoff.py",
+    "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+  ]
+}

@@ -487,7 +487,6 @@
         "20_Source_Registry/blender-case-index.md",
         "20_Source_Registry/seedance-2.0-import.md",
         "20_Source_Registry/seedance-reference-index.md",
-        "20_Source_Registry/source-registry.md",
         "30_Production_Frameworks/motion-previs-gate.md",
         "30_Production_Frameworks/reference-role-boundary-matrix.md",
         "30_Production_Frameworks/skill-routing-playbook.md",
@@ -495,6 +494,7 @@
         "50_Operations/skill-invocation-packets.json",
         "50_Operations/skill-template-registry.json",
         "50_Operations/source-currentness-registry.json",
+        "50_Operations/source-refresh-handoff.json",
         "50_Operations/source-to-skill-traceability.json"
       ],
       "required_source_ids": [

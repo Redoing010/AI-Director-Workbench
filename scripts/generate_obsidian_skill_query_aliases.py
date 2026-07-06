@@ -113,7 +113,7 @@ ALIASES: list[dict[str, object]] = [
         "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
         "skill_object_top_n": 1,
         "expected_search_paths": [
-            "20_Source_Registry/source-registry.md",
+            "50_Operations/source-refresh-handoff.json",
             "20_Source_Registry/ai-video-research-core.md",
             "50_Operations/source-refresh-log.md",
         ],
@@ -160,7 +160,7 @@ ALIASES: list[dict[str, object]] = [
         "expected_search_paths": [
             "70_Guides/source-currentness-gate.zh.md",
             "50_Operations/source-refresh-log.md",
-            "20_Source_Registry/source-registry.md",
+            "50_Operations/source-refresh-handoff.json",
         ],
         "search_top_n": 14,
     },

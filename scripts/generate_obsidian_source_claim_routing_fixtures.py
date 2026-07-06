@@ -97,7 +97,8 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "30_Production_Frameworks/motion-previs-gate.md",
                 "30_Production_Frameworks/reference-role-boundary-matrix.md",
                 "20_Source_Registry/blender-case-index.md",
-                "70_Guides/source-claim-registry.zh.md",
+                "70_Guides/source-claim-routing.zh.md",
+                "50_Operations/source-refresh-handoff.json",
             ],
             search_top_n=16,
             acceptance_criteria=[
@@ -287,7 +288,8 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "30_Production_Frameworks/motion-previs-gate.md",
                 "30_Production_Frameworks/reference-role-boundary-matrix.md",
                 "20_Source_Registry/blender-case-index.md",
-                "70_Guides/source-claim-registry.zh.md",
+                "70_Guides/source-claim-routing.zh.md",
+                "50_Operations/source-refresh-handoff.json",
             ],
             search_top_n=16,
             acceptance_criteria=[

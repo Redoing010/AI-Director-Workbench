@@ -56,7 +56,7 @@
       "expected_paths": [
         "70_Guides/source-currentness-gate.zh.md",
         "20_Source_Registry/ai-video-research-core.md",
-        "30_Production_Frameworks/skill-routing-playbook.md",
+        "50_Operations/source-refresh-handoff.json",
         "20_Source_Registry/source-registry.md"
       ],
       "top_n": 15
