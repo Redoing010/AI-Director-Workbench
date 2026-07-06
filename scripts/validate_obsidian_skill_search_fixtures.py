@@ -91,6 +91,10 @@ REQUIRED_INSTALLED_SKILL_READINESS_FIXTURE_IDS = {
     "zh-installed-skill-patch-readiness",
 }
 
+REQUIRED_INDEPENDENT_CAPTURE_IMPORT_READINESS_FIXTURE_IDS = {
+    "zh-independent-capture-import-readiness",
+}
+
 REQUIRED_CHINESE_ENVIRONMENT_STATUS_FIXTURE_IDS = {
     "zh-chinese-environment-support-status",
 }
@@ -150,6 +154,8 @@ def main() -> int:
         failures.append(f"missing GitHub repo cache currentness search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_INSTALLED_SKILL_READINESS_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing installed skill readiness search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_INDEPENDENT_CAPTURE_IMPORT_READINESS_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing independent capture/import readiness search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_CHINESE_ENVIRONMENT_STATUS_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing Chinese environment support-status search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SKILL_INVOKE_USAGE_FIXTURE_IDS - fixture_ids):
