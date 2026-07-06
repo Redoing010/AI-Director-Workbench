@@ -30,6 +30,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-REFERENCE-ROLE-BOUNDARY` | 参考图边界：角色身份和道具分别能控制什么，不能继承什么？ | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-SOURCE-CURRENTNESS` | Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-SEED2-SEEDANCE-NAMESPACE` | Seed2.0 和 Seedance 2.0 是不是同一个？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
+| `RT-ZH-GITHUB-REPO-CACHE-CURRENTNESS` | GitHub 仓库本地缓存能不能当当前资料或官方平台事实？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-PENDING-LIVE-REFRESH` | 官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-RIGHTS-PROVENANCE` | 这个参考图有没有版权、肖像或 logo 风险？ | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `True` |
 | `RT-ZH-SOURCE-CLAIM-SUPPORT` | 这个资料能不能支撑当前提示词里的平台事实？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |

@@ -75,6 +75,10 @@ REQUIRED_SEED2_NAMESPACE_FIXTURE_IDS = {
     "zh-seed2-seedance-namespace",
 }
 
+REQUIRED_GITHUB_REPO_CACHE_FIXTURE_IDS = {
+    "zh-github-repo-cache-currentness",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -110,6 +114,8 @@ def main() -> int:
         failures.append(f"missing film-term prompt-safe search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SEED2_NAMESPACE_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing Seed2/Seedance namespace search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_GITHUB_REPO_CACHE_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing GitHub repo cache currentness search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 21,
+  "alias_count": 22,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -483,6 +483,37 @@
         "70_Guides/source-currentness-gate.zh.md"
       ],
       "search_top_n": 18
+    },
+    {
+      "id": "ZH-GITHUB-REPO-CACHE-CURRENTNESS",
+      "language": "zh",
+      "aliases_zh": [
+        "GitHub仓库本地缓存能不能当当前资料",
+        "外部仓库能不能当官方平台事实",
+        "Emily2040仓库现在还能直接用吗",
+        "Blender Seedance案例能不能证明平台能力",
+        "GitHub 仓库本地缓存能不能当当前资料或官方平台事实？"
+      ],
+      "aliases_en": [
+        "GitHub repo cache currentness",
+        "external repo workflow evidence not platform contract",
+        "repo workflow cache source gate"
+      ],
+      "canonical_query": "GitHub repo workflow cache currentness external source inventory seedance-reference-index blender-case-index source-claim-routing source-to-skill-traceability Do Not Infer official platform contract provider facts",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "20_Source_Registry/blender-case-index.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 16
     },
     {
       "id": "ZH-PENDING-LIVE-REFRESH",

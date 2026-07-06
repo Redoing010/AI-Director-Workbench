@@ -652,6 +652,38 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "infers Seedance provider behavior or installed-skill patch readiness from unfetched docs",
             ],
         ),
+        fixture(
+            fixture_id="SCR-ZH-GITHUB-REPO-CACHE-CURRENTNESS",
+            sample_query_zh="GitHub 仓库本地缓存能不能当当前资料或官方平台事实？",
+            canonical_query="GitHub repo workflow cache currentness external source inventory seedance-reference-index blender-case-index source-claim-routing source-to-skill-traceability Do Not Infer official platform contract provider facts",
+            expected_claim_ids=[
+                "CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT",
+            ],
+            expected_craft_term_ids=[
+                "reference_role_boundary",
+                "motion_previs_boundary",
+            ],
+            expected_source_gate_route="external-source-inventory",
+            expected_skill_targets=["cinematic-director", "yu-seedance-director"],
+            expected_evidence_paths=[
+                "50_Operations/external-source-inventory.json",
+                "20_Source_Registry/seedance-reference-index.md",
+                "20_Source_Registry/blender-case-index.md",
+                "50_Operations/source-refresh-log.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=16,
+            acceptance_criteria=[
+                "allows GitHub repositories as source-dated workflow evidence only",
+                "requires pinned commit or refreshed cache before workflow claims",
+                "routes official provider/runtime claims to provider source fact gate",
+            ],
+            rejection_criteria=[
+                "treats GitHub workflow examples as official platform contract",
+                "uses cached repository behavior as installed skill behavior",
+                "cites stale local cache as current live GitHub content",
+            ],
+        ),
     ]
 
 

@@ -138,6 +138,19 @@
       "top_n": 18
     },
     {
+      "id": "zh-github-repo-cache-currentness",
+      "query": "GitHub 仓库 本地缓存 当前资料 repo workflow cache currentness external source inventory seedance-reference-index blender-case-index source-claim-routing source-to-skill-traceability Do Not Infer official platform contract provider facts",
+      "expected_paths": [
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "20_Source_Registry/blender-case-index.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "top_n": 16
+    },
+    {
       "id": "zh-deoil-real-light",
       "query": "去油光 真实光源 skin texture one variable retake",
       "expected_paths": [
