@@ -37,6 +37,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese oily-skin or floating-light request resolves to cinematic-deoil, one-variable retake template, and QC evidence.",
         "requires_source_refresh": False,
     },
+    "ZH-DEOIL-MOTIVATED-WETNESS": {
+        "id": "RT-ZH-DEOIL-MOTIVATED-WETNESS",
+        "sample_query_zh": "去油光是否可以保留雨水反光？",
+        "expected_template_ids": ["TPL-DEOIL-RETAKE-QC"],
+        "expected_example_ids": ["EX-DEOIL-001"],
+        "roundtrip_intent": "Chinese motivated-wetness question resolves to cinematic-deoil plus source-claim evidence, preserving rain, sweat, tears, or story wetness when physically justified.",
+        "requires_source_refresh": False,
+    },
     "ZH-SEE-CURRENT-CLIP": {
         "id": "RT-ZH-SEE-CURRENT-CLIP",
         "sample_query_zh": "当前片段",

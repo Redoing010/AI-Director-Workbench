@@ -35,6 +35,7 @@ REQUIRED_ROUNDTRIP_IDS = {
     "RT-ZH-RETAKE-ONE-VARIABLE",
     "RT-ZH-GOAL-OBJECTIVE-AUDIT",
     "RT-ZH-PERFORMANCE-TRANSLATION-GATE",
+    "RT-ZH-DEOIL-MOTIVATED-WETNESS",
 }
 
 EXPECTED_GATE_MARKERS = {
@@ -118,8 +119,8 @@ def main() -> int:
     for fixture_id in sorted(REQUIRED_ROUNDTRIP_IDS - observed_ids):
         failures.append(f"missing Chinese roundtrip fixture: {fixture_id}")
 
-    if len(entries) < 16:
-        failures.append(f"expected at least 16 Chinese roundtrip fixtures; got {len(entries)}")
+    if len(entries) < 17:
+        failures.append(f"expected at least 17 Chinese roundtrip fixtures; got {len(entries)}")
 
     if fixtures.get("fixture_count") != len(entries):
         failures.append("fixture_count must equal fixtures length")

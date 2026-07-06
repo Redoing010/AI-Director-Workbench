@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 16,
+  "fixture_count": 17,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -107,6 +107,39 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese oily-skin or floating-light request resolves to cinematic-deoil, one-variable retake template, and QC evidence.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-DEOIL-MOTIVATED-WETNESS",
+      "alias_id": "ZH-DEOIL-MOTIVATED-WETNESS",
+      "language": "zh",
+      "sample_query_zh": "去油光是否可以保留雨水反光？",
+      "canonical_query": "cinematic-deoil motivated wetness story_wetness rain reflection sweat tears lighting_source_map source claim registry retake one variable preserve justified gloss no beauty shine",
+      "invocation_packet_id": "photographic-realism-qc",
+      "expected_skill_object_ids": [
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "70_Guides/source-claim-routing.zh.md",
+        "70_Guides/source-claim-registry.zh.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "10_Skills/cinematic-deoil-skill-object.md"
+      ],
+      "search_top_n": 12,
+      "expected_template_ids": [
+        "TPL-DEOIL-RETAKE-QC"
+      ],
+      "expected_example_ids": [
+        "EX-DEOIL-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese motivated-wetness question resolves to cinematic-deoil plus source-claim evidence, preserving rain, sweat, tears, or story wetness when physically justified.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

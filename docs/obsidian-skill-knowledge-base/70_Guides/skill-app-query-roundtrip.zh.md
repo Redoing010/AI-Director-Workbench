@@ -17,6 +17,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-DC-WORKSHOP` | 分镜工作坊 | `deep-storyboard-workshop` | `TPL-DC-STORYBOARD-WORKSHOP` | `EX-DC-001` | `False` |
 | `RT-ZH-CIN-DIAGNOSIS` | 项目诊断卡 | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-DEOIL-QC` | 去油光 | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
+| `RT-ZH-DEOIL-MOTIVATED-WETNESS` | 去油光是否可以保留雨水反光？ | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
 | `RT-ZH-SEE-CURRENT-CLIP` | 当前片段 | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-BLENDER-PREVIS` | Blender预演 | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-BLENDER-OFFICIAL-TOOLING` | Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？ | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |

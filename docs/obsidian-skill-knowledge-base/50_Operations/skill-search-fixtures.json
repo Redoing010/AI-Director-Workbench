@@ -103,6 +103,17 @@
       "top_n": 16
     },
     {
+      "id": "zh-deoil-motivated-wetness",
+      "query": "去油光是否可以保留雨水反光 motivated wetness story_wetness lighting_source_map source claim registry cinematic-deoil retake one variable skin_finish failed layer forbidden_light",
+      "expected_paths": [
+        "70_Guides/source-claim-routing.zh.md",
+        "70_Guides/source-claim-registry.zh.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "10_Skills/cinematic-deoil-skill-object.md"
+      ],
+      "top_n": 12
+    },
+    {
       "id": "zh-seedance-current-clip",
       "query": "Seedance 当前片段 S005 续写 不提前打开 S006 current clip continuation",
       "expected_paths": [
