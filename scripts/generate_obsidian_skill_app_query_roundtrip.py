@@ -53,6 +53,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese Blender-previs request resolves to Seedance execution routing while preserving motion-previs boundaries.",
         "requires_source_refresh": False,
     },
+    "ZH-BLENDER-OFFICIAL-TOOLING": {
+        "id": "RT-ZH-BLENDER-OFFICIAL-TOOLING",
+        "sample_query_zh": "Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese Blender official-tooling question resolves to motion-previs/source-claim boundaries and blocks using Blender docs as Seedance provider capability proof.",
+        "requires_source_refresh": True,
+    },
     "ZH-ACTING-MICROBEAT": {
         "id": "RT-ZH-ACTING-MICROBEAT",
         "sample_query_zh": "表演微节拍",

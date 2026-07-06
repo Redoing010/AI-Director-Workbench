@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 13,
+  "fixture_count": 14,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -170,6 +170,40 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese Blender-previs request resolves to Seedance execution routing while preserving motion-previs boundaries.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-BLENDER-OFFICIAL-TOOLING",
+      "alias_id": "ZH-BLENDER-OFFICIAL-TOOLING",
+      "language": "zh",
+      "sample_query_zh": "Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？",
+      "canonical_query": "Blender official tooling camera keyframes API previs tool boundary not provider capability Seedance generated adherence source claim routing Do Not Infer source refresh log",
+      "invocation_packet_id": "blender-motion-previs",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "search_top_n": 32,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": true,
+      "roundtrip_intent": "Chinese Blender official-tooling question resolves to motion-previs/source-claim boundaries and blocks using Blender docs as Seedance provider capability proof.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
