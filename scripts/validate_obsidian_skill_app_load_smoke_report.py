@@ -67,8 +67,8 @@ def main() -> int:
         "chinese_alias_count": 12,
         "chinese_roundtrip_fixture_count": 12,
         "chinese_source_claim_routing_fixture_count": 17,
-        "chinese_search_fixture_count": 5,
-        "zh_guide_count": 12,
+        "chinese_search_fixture_count": 14,
+        "zh_guide_count": 22,
     }
     for key, minimum in minimum_counts.items():
         observed = artifact_counts.get(key)
