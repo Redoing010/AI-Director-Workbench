@@ -21,6 +21,12 @@ FORBIDDEN_SHORTCUTS = [
     "no completion claim",
 ]
 
+BLENDER_WEB_FETCH_FAILURE_REASON = (
+    "Live web fetch was attempted in the current Codex environment on 2026-07-06, "
+    "but the web tool returned 402 Payment Required and no page content. Keep this "
+    "source at pending_live_refresh until documentation content is successfully fetched."
+)
+
 SOURCE_CHECKS = [
     {
         "source_id": "bytedance-seedance-20-page",
@@ -78,6 +84,8 @@ SOURCE_CHECKS = [
         "refresh_lane": "stable_craft_reference",
         "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
         "web_fetch_status": "pending_live_refresh",
+        "web_fetch_attempted_on": CHECKED_ON,
+        "web_fetch_failure_reason": BLENDER_WEB_FETCH_FAILURE_REASON,
         "current_observation": "Official Blender camera documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
         "local_use": "Use cached official-doc source metadata for camera lens, field of view, safe areas, background image, and composition-guide terminology used by motion-previs shot contracts.",
         "do_not_infer": [
@@ -91,6 +99,8 @@ SOURCE_CHECKS = [
         "refresh_lane": "stable_craft_reference",
         "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html",
         "web_fetch_status": "pending_live_refresh",
+        "web_fetch_attempted_on": CHECKED_ON,
+        "web_fetch_failure_reason": BLENDER_WEB_FETCH_FAILURE_REASON,
         "current_observation": "Official Blender keyframe documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
         "local_use": "Use cached official-doc source metadata for keyframe, interpolation, editing, and keying-set vocabulary used to describe camera/blocking timing evidence.",
         "do_not_infer": [
@@ -104,6 +114,8 @@ SOURCE_CHECKS = [
         "refresh_lane": "stable_craft_reference",
         "url": "https://docs.blender.org/api/current/bpy.types.Camera.html",
         "web_fetch_status": "pending_live_refresh",
+        "web_fetch_attempted_on": CHECKED_ON,
+        "web_fetch_failure_reason": BLENDER_WEB_FETCH_FAILURE_REASON,
         "current_observation": "Official Blender Python API Camera URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
         "local_use": "Use cached official-doc source metadata for Camera data fields such as lens, angle, sensor, depth of field, background images, composition guides, safe areas, and view-frame references.",
         "do_not_infer": [
@@ -185,6 +197,16 @@ def build_source_refresh_execution_ledger() -> dict[str, object]:
             **(
                 {"web_fetch_status": item["web_fetch_status"]}
                 if "web_fetch_status" in item
+                else {}
+            ),
+            **(
+                {"web_fetch_attempted_on": item["web_fetch_attempted_on"]}
+                if "web_fetch_attempted_on" in item
+                else {}
+            ),
+            **(
+                {"web_fetch_failure_reason": item["web_fetch_failure_reason"]}
+                if "web_fetch_failure_reason" in item
                 else {}
             ),
         }
@@ -303,8 +325,8 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             "",
             "## 网页刷新状态",
             "",
-            "| source | web fetch status | observation |",
-            "| --- | --- | --- |",
+            "| source | web fetch status | attempted on | failure reason | observation |",
+            "| --- | --- | --- | --- | --- |",
         ]
     )
     for item in pack.get("source_checks", []):
@@ -317,6 +339,8 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             "| "
             f"[{item.get('title')}]({item.get('url')}) | "
             f"`{status}` / pending live refresh | "
+            f"{item.get('web_fetch_attempted_on', '')} | "
+            f"{item.get('web_fetch_failure_reason', '')} | "
             f"{item.get('current_observation')} |"
         )
 

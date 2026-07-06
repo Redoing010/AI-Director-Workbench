@@ -64,12 +64,20 @@ REQUIRED_GUIDE_MARKERS = {
     "Blender Manual Keyframes",
     "Blender Python API Camera",
     "pending live refresh",
+    "402 Payment Required",
+    "current Codex environment",
 }
 
 REQUIRED_BLENDER_OFFICIAL_DOC_IDS = {
     "blender-manual-cameras",
     "blender-manual-keyframes",
     "blender-python-api-camera",
+}
+
+REQUIRED_BLENDER_WEB_FAILURE_MARKERS = {
+    "402 Payment Required",
+    "no page content",
+    "current Codex environment",
 }
 
 REQUIRED_REPO_PAGE_SIGNALS = {
@@ -179,6 +187,14 @@ def main() -> int:
                 failures.append(f"{source_id}: Blender official docs must be stable_craft_reference")
             if entry.get("web_fetch_status") != "pending_live_refresh":
                 failures.append(f"{source_id}: web_fetch_status must be pending_live_refresh")
+            if entry.get("web_fetch_attempted_on") != "2026-07-06":
+                failures.append(f"{source_id}: web_fetch_attempted_on must be 2026-07-06")
+            failure_reason = str(entry.get("web_fetch_failure_reason", ""))
+            for marker in sorted(REQUIRED_BLENDER_WEB_FAILURE_MARKERS):
+                if marker not in failure_reason:
+                    failures.append(
+                        f"{source_id}: web_fetch_failure_reason missing marker: {marker}"
+                    )
             if "web tool did not return page content" not in str(entry.get("current_observation", "")):
                 failures.append(f"{source_id}: current_observation must record blocked web fetch")
 

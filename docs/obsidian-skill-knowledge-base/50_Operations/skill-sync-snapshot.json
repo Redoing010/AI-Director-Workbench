@@ -369,8 +369,8 @@
     },
     {
       "path": "70_Guides/source-refresh-execution-ledger.zh.md",
-      "size_bytes": 6208,
-      "sha256": "56d18b54ac171a1f94a3c0c30352bf460d554756dca5acf3939bac2a8d032e19"
+      "size_bytes": 7014,
+      "sha256": "db3333754fb078a571ba575a7ff48ae579b0a5938761d2eecc89e46babbff9be"
     },
     {
       "path": "70_Guides/source-coverage-audit.zh.md",
@@ -434,8 +434,8 @@
     },
     {
       "path": "50_Operations/source-refresh-execution-ledger.json",
-      "size_bytes": 12092,
-      "sha256": "26b3b1a0e80baeed4a7b084ec3e954609f54a7ff5b5f50eb050af24c2cfef802"
+      "size_bytes": 13058,
+      "sha256": "825c5177f4f3c8b54c8dd6e938922954229af058edb461aa57a5cd2013f91d32"
     },
     {
       "path": "50_Operations/craft-term-registry.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 527222,
-      "sha256": "00aaec2a81f78df817abdbc331e5d297690c8a928db021401338d71950c1b138"
+      "size_bytes": 527764,
+      "sha256": "7b14b64ec2b95ceb217d09914f2eada8871b2c4bfcb8c27b60360d711b84ac93"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

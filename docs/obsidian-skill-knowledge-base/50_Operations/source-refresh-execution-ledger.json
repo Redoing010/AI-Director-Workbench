@@ -92,7 +92,9 @@
         "Do not infer Seedance provider behavior, final render fidelity, or generated-video adherence from Blender camera controls.",
         "Do not cite current Blender camera UI behavior until live documentation content is refreshed successfully."
       ],
-      "web_fetch_status": "pending_live_refresh"
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "checked_on": "2026-07-06",
@@ -106,7 +108,9 @@
         "Do not infer character performance quality, Seedance motion compliance, or provider reference-video support from Blender keyframe vocabulary.",
         "Do not cite current Blender keyframe UI behavior until live documentation content is refreshed successfully."
       ],
-      "web_fetch_status": "pending_live_refresh"
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "checked_on": "2026-07-06",
@@ -120,7 +124,9 @@
         "Do not infer that an automated Blender scene or Camera API field guarantees downstream AI-video output behavior.",
         "Do not cite current Blender API fields until live documentation content is refreshed successfully."
       ],
-      "web_fetch_status": "pending_live_refresh"
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
     },
     {
       "checked_on": "2026-07-06",

@@ -43,11 +43,11 @@ status: sampled_source_refresh_execution_read_only
 
 ## 网页刷新状态
 
-| source | web fetch status | observation |
-| --- | --- | --- |
-| [Blender Manual Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | `pending_live_refresh` / pending live refresh | Official Blender camera documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
-| [Blender Manual Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/index.html) | `pending_live_refresh` / pending live refresh | Official Blender keyframe documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
-| [Blender Python API Camera](https://docs.blender.org/api/current/bpy.types.Camera.html) | `pending_live_refresh` / pending live refresh | Official Blender Python API Camera URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
+| source | web fetch status | attempted on | failure reason | observation |
+| --- | --- | --- | --- | --- |
+| [Blender Manual Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | `pending_live_refresh` / pending live refresh | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. | Official Blender camera documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
+| [Blender Manual Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/index.html) | `pending_live_refresh` / pending live refresh | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. | Official Blender keyframe documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
+| [Blender Python API Camera](https://docs.blender.org/api/current/bpy.types.Camera.html) | `pending_live_refresh` / pending live refresh | 2026-07-06 | Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched. | Official Blender Python API Camera URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification. |
 
 ## Repo 页面观察信号
 
