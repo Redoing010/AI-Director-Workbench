@@ -51,6 +51,7 @@ Therefore this knowledge base is a safe evidence and planning layer, not a runti
 - [[20_Source_Registry/acting-schools-core|Acting Schools Core]]
 - [[20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core]]
 - [[20_Source_Registry/film-production-professional-standards|Film Production Professional Standards]]
+- [[20_Source_Registry/stunt-action-safety-core|Stunt Action Safety Core]]
 - [[20_Source_Registry/ai-video-research-core|AI Video Research Core]]
 
 ### Production Frameworks
@@ -64,6 +65,7 @@ Therefore this knowledge base is a safe evidence and planning layer, not a runti
 - [[30_Production_Frameworks/production-design-to-prompt-map|Production Design To Prompt Map]]
 - [[30_Production_Frameworks/continuity-tracking-map|Continuity Tracking Map]]
 - [[30_Production_Frameworks/blocking-performance-camera-map|Blocking Performance Camera Map]]
+- [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]]
 - [[30_Production_Frameworks/color-pipeline-delivery-map|Color Pipeline Delivery Map]]
 - [[30_Production_Frameworks/film-craft-qc-checklist|Film Craft QC Checklist]]
 - [[30_Production_Frameworks/reference-role-boundary-matrix|Reference Role Boundary Matrix]]

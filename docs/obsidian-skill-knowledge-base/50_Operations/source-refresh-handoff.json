@@ -27,12 +27,12 @@
     "50_Operations/skill-gate-execution-handoff.json"
   ],
   "source_summary": {
-    "source_count": 46,
+    "source_count": 47,
     "lane_counts": {
       "volatile_provider_execution": 2,
       "repo_workflow_cache": 2,
       "policy_and_rights_watch": 8,
-      "stable_craft_reference": 34
+      "stable_craft_reference": 35
     },
     "provider_source_titles": [
       "ByteDance Seedance 2.0 page",
@@ -223,6 +223,7 @@
         "opencolorio-color-management",
         "cinema-audio-society-about",
         "ebu-r128-loudness",
+        "csatf-safety-bulletins",
         "cinetechbench",
         "filmaster",
         "camera-artist",

@@ -29,6 +29,7 @@ REQUIRED_CLAIM_IDS = {
     "CLAIM-RETAKE-ONE-VARIABLE-PRESERVES-CANON",
     "CLAIM-OBSERVED-END-STATE-BEATS-PLAN",
     "CLAIM-SOURCE-REFRESH-BEFORE-PATCH",
+    "CLAIM-ACTION-SAFETY-IS-NOT-PROMPT-PERMISSION",
 }
 
 REQUIRED_CLAIM_TYPES = {
@@ -44,6 +45,7 @@ REQUIRED_CLAIM_TYPES = {
     "rights_provenance",
     "retake_governance",
     "patch_gate",
+    "stunt_action_safety",
 }
 
 TARGET_SKILLS = {

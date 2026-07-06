@@ -8,8 +8,8 @@
     "boundary": "Do Not Infer provider, legal, API, actor-training, or runtime behavior beyond each source's scope.",
     "patch_gate": "skill_patch_allowed = False"
   },
-  "source_count": 46,
-  "entry_count": 46,
+  "source_count": 47,
+  "entry_count": 47,
   "entries": [
     {
       "source_id": "bytedance-seedance-20-page",
@@ -1178,6 +1178,42 @@
       ],
       "do_not_infer": "Do not force EBU R 128 onto every film/AI-video job or claim compliance without measured audio, target platform requirements, and delivery QC.",
       "local_use": "Audio delivery reference for loudness, LUFS, loudness range, true peak, and keeping prompt sound contracts separate from mastering/QC claims."
+    },
+    {
+      "source_id": "csatf-safety-bulletins",
+      "source_title": "Contract Services Safety Bulletins",
+      "source_category": "stunt_action_safety",
+      "quality_tier": "industry_labor_management_safety_guidelines",
+      "checked_on": "2026-07-06",
+      "source_volatility": "medium",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "do_not_infer": "Do not treat safety bulletins as legal advice, a complete regulation set, stunt coordination, production safety clearance, or permission to direct real performers into hazardous action.",
+      "local_use": "Industry safety-bulletin source for stunts, specialized activities, edged/projectile props, long/successive takes, and performer physical-activity boundaries in AI-video action design."
     },
     {
       "source_id": "cinetechbench",

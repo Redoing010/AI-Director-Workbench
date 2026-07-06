@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "source_currentness_contract": "source_dated_refresh_gate_v1",
-  "source_count": 46,
+  "source_count": 47,
   "refresh_lanes": [
     {
       "id": "volatile_provider_execution",
@@ -89,7 +89,7 @@
     {
       "id": "stable_craft_reference",
       "purpose": "Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches.",
-      "source_count": 34,
+      "source_count": 35,
       "source_ids": [
         "seedance-20-arxiv-model-card",
         "yale-film-analysis-guide",
@@ -118,6 +118,7 @@
         "opencolorio-color-management",
         "cinema-audio-society-about",
         "ebu-r128-loudness",
+        "csatf-safety-bulletins",
         "cinetechbench",
         "filmaster",
         "camera-artist",
@@ -1644,6 +1645,46 @@
         "20_Source_Registry/sound-design-core.md",
         "20_Source_Registry/film-production-professional-standards.md",
         "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "csatf-safety-bulletins",
+      "title": "Contract Services Safety Bulletins",
+      "category": "stunt_action_safety",
+      "quality_tier": "industry_labor_management_safety_guidelines",
+      "url": "https://www.csatf.org/production-affairs-safety/safety-bulletins/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Industry safety-bulletin source for stunts, specialized activities, edged/projectile props, long/successive takes, and performer physical-activity boundaries in AI-video action design.",
+      "do_not_infer": "Do not treat safety bulletins as legal advice, a complete regulation set, stunt coordination, production safety clearance, or permission to direct real performers into hazardous action.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
         "30_Production_Frameworks/film-craft-qc-checklist.md",
         "50_Operations/source-refresh-log.md"
       ]

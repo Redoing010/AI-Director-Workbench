@@ -22,6 +22,7 @@ REQUIRED_DOMAIN_IDS = {
     "professional_acting",
     "rights_provenance_and_authorization",
     "ai_video_research_and_benchmarks",
+    "stunt_action_safety",
 }
 
 REQUIRED_MARKERS = [
@@ -31,6 +32,7 @@ REQUIRED_MARKERS = [
     "电影学",
     "专业表演",
     "rights",
+    "动作安全",
     "Do Not Infer",
     "skill_patch_allowed = False",
 ]

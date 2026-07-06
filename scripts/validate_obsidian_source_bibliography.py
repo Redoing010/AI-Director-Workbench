@@ -54,6 +54,7 @@ REQUIRED_SOURCE_IDS = {
     "av-phys-bench",
     "multi-robot-moving-actors-filming",
     "before-the-shutter-3d-portrait-planning",
+    "csatf-safety-bulletins",
 }
 
 REQUIRED_CATEGORIES = {
@@ -79,6 +80,7 @@ REQUIRED_CATEGORIES = {
     "directing_professional",
     "screenwriting_evaluation",
     "script_supervision_professional",
+    "stunt_action_safety",
 }
 
 REQUIRED_URLS = {
@@ -128,6 +130,7 @@ REQUIRED_URLS = {
     "https://arxiv.org/abs/2605.07061",
     "https://arxiv.org/abs/2404.03103",
     "https://arxiv.org/abs/2605.30318",
+    "https://www.csatf.org/production-affairs-safety/safety-bulletins/",
 }
 
 

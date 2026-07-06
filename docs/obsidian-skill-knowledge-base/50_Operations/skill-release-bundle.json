@@ -207,10 +207,10 @@
     }
   ],
   "artifact_counts": {
-    "required_file_count": 117,
+    "required_file_count": 119,
     "release_section_count": 8,
     "release_bundle_artifact_path_count": 89,
-    "markdown_search_entry_count_expected": 79,
+    "markdown_search_entry_count_expected": 81,
     "skill_object_count": 4,
     "app_import_stage_count": 7,
     "invocation_packet_count": 7,
@@ -229,9 +229,9 @@
     "independent_missing_output_action_count": 3,
     "human_decision_action_count": 2,
     "gate_closure_remaining_gate_count": 5,
-    "source_coverage_domain_count": 13,
+    "source_coverage_domain_count": 14,
     "source_coverage_missing_domain_count": 0,
-    "source_currentness_source_count": 46,
+    "source_currentness_source_count": 47,
     "source_currentness_lane_count": 4
   },
   "validation_commands": [

@@ -402,6 +402,18 @@ TRACE_MAP: dict[str, dict[str, object]] = {
         ],
         "patch_queue_items": ["PQ-005"],
     },
+    "csatf-safety-bulletins": {
+        "skill_targets": ["cinematic-director", "yu-seedance-director", "dc-master"],
+        "knowledge_targets": [
+            "20_Source_Registry/stunt-action-safety-core.md",
+            "20_Source_Registry/film-production-professional-standards.md",
+            "30_Production_Frameworks/action-safety-to-prompt-map.md",
+            "30_Production_Frameworks/blocking-performance-camera-map.md",
+            "30_Production_Frameworks/film-craft-qc-checklist.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "patch_queue_items": ["PQ-001", "PQ-003", "PQ-005"],
+    },
     "cinetechbench": {
         "skill_targets": ["cinematic-director", "cinematic-deoil"],
         "knowledge_targets": [

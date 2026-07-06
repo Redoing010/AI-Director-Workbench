@@ -2,7 +2,7 @@
   "id": "ai-director-source-bibliography",
   "version": "v1",
   "generated_on": "2026-07-06",
-  "source_count": 46,
+  "source_count": 47,
   "sources": [
     {
       "id": "bytedance-seedance-20-page",
@@ -666,6 +666,25 @@
         "20_Source_Registry/sound-design-core.md",
         "20_Source_Registry/film-production-professional-standards.md",
         "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "id": "csatf-safety-bulletins",
+      "title": "Contract Services Safety Bulletins",
+      "category": "stunt_action_safety",
+      "url": "https://www.csatf.org/production-affairs-safety/safety-bulletins/",
+      "quality_tier": "industry_labor_management_safety_guidelines",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "local_use": "Industry safety-bulletin source for stunts, specialized activities, edged/projectile props, long/successive takes, and performer physical-activity boundaries in AI-video action design.",
+      "do_not_infer": "Do not treat safety bulletins as legal advice, a complete regulation set, stunt coordination, production safety clearance, or permission to direct real performers into hazardous action.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
         "30_Production_Frameworks/film-craft-qc-checklist.md",
         "50_Operations/source-refresh-log.md"
       ]

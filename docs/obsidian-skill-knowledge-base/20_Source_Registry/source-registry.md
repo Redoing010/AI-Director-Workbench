@@ -58,6 +58,7 @@ Every volatile claim must carry:
 | OpenColorIO | https://opencolorio.org/ | color pipeline tooling reference for motion picture production, VFX, animation, configs, and application interoperability | low-medium |
 | Cinema Audio Society | https://cinemaaudiosociety.org/about-us/ | professional sound-mixing organization source for production/post mixers, foley, ADR, scoring, and sound as a narrative tool | low-medium |
 | EBU R 128 | https://tech.ebu.ch/publications/r128/ | official loudness normalisation and permitted maximum-level recommendation for audio delivery boundary language | low-medium |
+| Contract Services Safety Bulletins | https://www.csatf.org/production-affairs-safety/safety-bulletins/ | industry labor-management safety guidance source for stunts, specialized activities, weapon-like props, long/successive takes, and action_safety_boundary language | medium |
 | CineTechBench | https://arxiv.org/abs/2505.15145 | AI-video cinematography technique benchmark | low-medium |
 | FilMaster | https://arxiv.org/abs/2506.18899 | AI film-generation research on camera language and rhythm | low-medium |
 | Camera Artist | https://arxiv.org/abs/2604.09195 | agentic cinematography/storyboard continuity research signal | low-medium |
@@ -92,6 +93,7 @@ Every volatile claim must carry:
 | [[20_Source_Registry/acting-schools-core|Acting Schools Core]] | records acting lineage source status and prompt-safe translation boundaries |
 | [[20_Source_Registry/rights-provenance-authorization-core|Rights Provenance Authorization Core]] | maps copyright, likeness, open-license, AI-generated-material, and provenance sources into `rights_clearance_contract` |
 | [[20_Source_Registry/film-production-professional-standards|Film Production Professional Standards]] | records professional production boundaries for future source expansion |
+| [[20_Source_Registry/stunt-action-safety-core|Stunt Action Safety Core]] | maps CSATF safety bulletin source status into `action_safety_boundary` and `safety_boundary` prompt-safe fields |
 | [[20_Source_Registry/ai-video-research-core|AI Video Research Core]] | records current AI-video research signals without treating them as provider contracts |
 | [[50_Operations/source-cache-policy|Source Cache Policy]] | records whether full external clones should be committed, ignored, or replaced by manifests |
 | [[50_Operations/external-source-manifest|External Source Manifest]] | text-only manifest for external source cache URLs, commits, sizes, and roles |
@@ -116,4 +118,4 @@ Every volatile claim must carry:
 
 ## Claim Boundary
 
-Do not treat third-party wrappers, community posts, GitHub READMEs, or old local memory as official platform contracts. Use them for workflow patterns unless the active surface publishes current API docs.
+Do not treat third-party wrappers, community posts, GitHub READMEs, old local memory, or safety-bulletin notes as official platform contracts, legal advice, production safety clearance, or real-performer permission. Use them for workflow patterns and source-dated boundaries unless the active surface or real production process publishes current authority.

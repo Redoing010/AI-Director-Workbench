@@ -202,7 +202,7 @@ def main() -> int:
         "gate_execution_handoff_phase_count": 5,
         "post_gate_patch_target_skill_count": 4,
         "post_gate_patch_candidate_block_count": 5,
-        "source_coverage_domain_count": 13,
+        "source_coverage_domain_count": 14,
         "source_coverage_missing_domain_count": 0,
     }
     for key, expected_value in count_expectations.items():

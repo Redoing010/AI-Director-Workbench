@@ -7,8 +7,8 @@ status: source_coverage_audit_v1
 ## 当前状态
 
 - 覆盖状态：`covered_with_source_dated_gates`
-- 资料源数量：`46`
-- 必需资料域：`13`
+- 资料源数量：`47`
+- 必需资料域：`14`
 - 缺失资料域：`0`
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
@@ -25,6 +25,7 @@ status: source_coverage_audit_v1
 | `cinematography` | 摄影与镜头语言 | 2 | `covered` |
 | `editing_and_script_supervision` | 剪辑、场记与连续性 | 2 | `covered` |
 | `blocking_and_staging` | 走位、调度与遮挡风险 | 2 | `covered` |
+| `stunt_action_safety` | 动作安全与真实拍摄边界 | 1 | `covered` |
 | `sound_design_and_delivery` | 声音设计与响度交付 | 2 | `covered` |
 | `color_management_and_delivery` | 色彩管理与交付 | 3 | `covered` |
 | `production_design_and_costume` | 美术、置景与服装 | 2 | `covered` |

@@ -98,6 +98,18 @@ DOMAIN_DEFINITIONS: list[dict[str, object]] = [
         "domain_boundary": "Do Not Infer complex group motion can be solved by text-only prompting when coverage priority is unclear.",
     },
     {
+        "id": "stunt_action_safety",
+        "zh_name": "动作安全与真实拍摄边界",
+        "required_source_ids": ["csatf-safety-bulletins"],
+        "evidence_paths": [
+            "20_Source_Registry/stunt-action-safety-core.md",
+            "20_Source_Registry/film-production-professional-standards.md",
+            "30_Production_Frameworks/action-safety-to-prompt-map.md",
+            "30_Production_Frameworks/film-craft-qc-checklist.md",
+        ],
+        "domain_boundary": "Do Not Infer stunt coordination, legal clearance, set safety, or real-performer permission from an AI-video prompt or source-dated safety note.",
+    },
+    {
         "id": "sound_design_and_delivery",
         "zh_name": "声音设计与响度交付",
         "required_source_ids": ["cinema-audio-society-about", "ebu-r128-loudness"],

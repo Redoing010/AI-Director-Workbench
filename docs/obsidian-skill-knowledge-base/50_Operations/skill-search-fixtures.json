@@ -10,7 +10,7 @@
         "30_Production_Frameworks/retake-qc-taxonomy.md",
         "20_Source_Registry/seedance-reference-index.md"
       ],
-      "top_n": 8
+      "top_n": 9
     },
     {
       "id": "blender-motion-previs-camera-path",
@@ -70,7 +70,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "20_Source_Registry/performance-acting-core.md"
       ],
-      "top_n": 8
+      "top_n": 9
     },
     {
       "id": "craft-term-rights-reference-boundary",
@@ -81,7 +81,7 @@
         "30_Production_Frameworks/reference-role-boundary-matrix.md",
         "70_Guides/craft-term-registry.zh.md"
       ],
-      "top_n": 11
+      "top_n": 12
     },
     {
       "id": "source-claim-provider-boundary",
@@ -118,7 +118,7 @@
         "30_Production_Frameworks/reference-role-boundary-matrix.md",
         "70_Guides/source-claim-routing.zh.md"
       ],
-      "top_n": 18
+      "top_n": 20
     },
     {
       "id": "zh-acting-visible-endpoint",
@@ -127,7 +127,7 @@
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "70_Guides/craft-term-registry.zh.md"
       ],
-      "top_n": 18
+      "top_n": 20
     },
     {
       "id": "zh-source-currentness-do-not-infer",

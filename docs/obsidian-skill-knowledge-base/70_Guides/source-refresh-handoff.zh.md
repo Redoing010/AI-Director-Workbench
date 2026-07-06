@@ -25,7 +25,7 @@ status: source_refresh_handoff_v1
 | `volatile_provider_execution` | 2 | 供应商/API/model/price/upload/region 等执行事实，执行前必须刷新。 |
 | `repo_workflow_cache` | 2 | Emily2040/seedance-2.0 与 Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases 的 GitHub workflow cache。 |
 | `policy_and_rights_watch` | 8 | 版权、肖像、授权、license 与政策来源。 |
-| `stable_craft_reference` | 34 | 电影学、专业表演、摄影、声音、色彩与 AI-video 研究参考。 |
+| `stable_craft_reference` | 35 | 电影学、专业表演、摄影、声音、色彩与 AI-video 研究参考。 |
 
 ## 外部 repo
 

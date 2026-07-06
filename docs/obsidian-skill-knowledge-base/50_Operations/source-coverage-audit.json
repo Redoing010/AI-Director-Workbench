@@ -4,9 +4,9 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "coverage_status": "covered_with_source_dated_gates",
-  "source_count": 46,
-  "required_domain_count": 13,
-  "covered_domain_count": 13,
+  "source_count": 47,
+  "required_domain_count": 14,
+  "covered_domain_count": 14,
   "missing_domain_count": 0,
   "missing_domain_ids": [],
   "skill_patch_allowed": false,
@@ -331,6 +331,49 @@
       "domain_boundary": "Do Not Infer complex group motion can be solved by text-only prompting when coverage priority is unclear.",
       "source_status": "source-dated",
       "do_not_infer": "Do Not Infer complex group motion can be solved by text-only prompting when coverage priority is unclear."
+    },
+    {
+      "id": "stunt_action_safety",
+      "zh_name": "动作安全与真实拍摄边界",
+      "coverage_state": "covered",
+      "source_ids": [
+        "csatf-safety-bulletins"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "stunt_action_safety"
+      ],
+      "quality_tiers": [
+        "industry_labor_management_safety_guidelines"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer stunt coordination, legal clearance, set safety, or real-performer permission from an AI-video prompt or source-dated safety note.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer stunt coordination, legal clearance, set safety, or real-performer permission from an AI-video prompt or source-dated safety note."
     },
     {
       "id": "sound_design_and_delivery",

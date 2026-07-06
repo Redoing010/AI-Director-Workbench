@@ -33,6 +33,7 @@ REQUIRED_TERM_IDS = {
     "motion_previs_boundary",
     "source_fact_gate",
     "retake_one_variable",
+    "action_safety_boundary",
 }
 
 REQUIRED_CATEGORIES = {
@@ -45,6 +46,7 @@ REQUIRED_CATEGORIES = {
     "color_delivery",
     "rights_provenance",
     "ai_video_source_gate",
+    "stunt_action_safety",
 }
 
 TARGET_SKILLS = {

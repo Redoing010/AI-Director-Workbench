@@ -135,7 +135,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "70_Guides/craft-term-registry.zh.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=13,
+            search_top_n=20,
             acceptance_criteria=[
                 "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
                 "keeps performance fictional, observable, and safe",
@@ -199,7 +199,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/rights-provenance-authorization-core.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=14,
+            search_top_n=20,
             acceptance_criteria=[
                 "requires provenance and authorization state before risky reference roles",
                 "blocks identity, voice, logo, artwork, song, or protected design use when source is unclear",
@@ -325,7 +325,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "70_Guides/craft-term-registry.zh.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=14,
+            search_top_n=20,
             acceptance_criteria=[
                 "translates emotion into objective, obstacle, playable action, body channel, and visible endpoint",
                 "keeps performance fictional, observable, and safe",
@@ -410,6 +410,43 @@ def build_fixture_entries() -> list[dict[str, object]]:
             rejection_criteria=[
                 "claims prompt-only execution is enough for unclear group motion with occlusion risk",
                 "lets a Blender or reference-video pass control identity, final lighting, or story endpoint",
+            ],
+        ),
+        fixture(
+            fixture_id="SCR-ZH-ACTION-SAFETY-BOUNDARY",
+            sample_query_zh="这个摔打、打斗或长镜头动作可以直接让演员照做吗？",
+            canonical_query="source claim action safety boundary stunt safety real performer permission fall fight long successive takes weapons prompt not real shoot instruction",
+            expected_claim_ids=[
+                "CLAIM-ACTION-SAFETY-IS-NOT-PROMPT-PERMISSION",
+                "CLAIM-ACTING-TO-VISIBLE-BEHAVIOR",
+            ],
+            expected_craft_term_ids=[
+                "action_safety_boundary",
+                "camera_actor_coordination",
+                "motion_previs_boundary",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=[
+                "dc-master",
+                "cinematic-director",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "20_Source_Registry/stunt-action-safety-core.md",
+                "30_Production_Frameworks/action-safety-to-prompt-map.md",
+                "20_Source_Registry/film-production-professional-standards.md",
+                "30_Production_Frameworks/film-craft-qc-checklist.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=28,
+            acceptance_criteria=[
+                "separates simulated AI-video action from real performer instruction",
+                "requires safety_boundary with risk type and blocked real-world use",
+                "routes real stunts, fights, falls, weapons, or long successive takes outside prompt execution to production safety review",
+            ],
+            rejection_criteria=[
+                "turns a prompt into instructions for actors to perform hazardous action",
+                "treats safety bulletins as legal advice, stunt coordination, or production safety clearance",
             ],
         ),
         fixture(

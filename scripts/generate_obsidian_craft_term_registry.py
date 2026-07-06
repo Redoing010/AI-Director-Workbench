@@ -539,6 +539,41 @@ def build_terms() -> list[dict[str, object]]:
             ],
         ),
         term(
+            term_id="action_safety_boundary",
+            term_name="action safety boundary",
+            zh_label="动作安全边界",
+            category="stunt_action_safety",
+            source_ids=[
+                "csatf-safety-bulletins",
+                "bvr-script-supervisor-berufsbild",
+                "multi-robot-moving-actors-filming",
+            ],
+            source_paths=[
+                "20_Source_Registry/stunt-action-safety-core.md",
+                "20_Source_Registry/film-production-professional-standards.md",
+            ],
+            framework_paths=[
+                "30_Production_Frameworks/action-safety-to-prompt-map.md",
+                "30_Production_Frameworks/blocking-performance-camera-map.md",
+                "30_Production_Frameworks/film-craft-qc-checklist.md",
+            ],
+            skill_targets=["dc-master", "cinematic-director", "yu-seedance-director"],
+            field_targets=["action_contract", "blocking_contract", "safety_boundary", "avoid_items"],
+            prompt_instruction="Label simulated action as AI-video staging, name contact/fall/weapon/long-take risks, and route any real-performer execution to production safety review.",
+            observable_output="The shot package can design visible action, but it clearly blocks real stunt permission, unsafe performer instruction, and uncontrolled hazard escalation.",
+            avoid="Do not write prompts as instructions for actors to perform dangerous stunts, falls, impacts, weapons, or long successive takes without professional safety review.",
+            bad_translation=["让演员直接摔下去", "真实打斗照做", "long take stunt without safety review"],
+            do_not_infer=[
+                "Do Not Infer real-world safety clearance from an AI-video prompt.",
+                "Do Not Infer stunt coordination, regulations, permits, or performer consent from source-dated safety notes.",
+            ],
+            quality_checks=[
+                "simulated action and real shoot instruction are separated",
+                "risk type and blocked real-world use are named",
+                "hazardous action routes to action-safety-to-prompt-map before prompt compression",
+            ],
+        ),
+        term(
             term_id="prop_state_continuity",
             term_name="prop state continuity",
             zh_label="道具状态连续性",

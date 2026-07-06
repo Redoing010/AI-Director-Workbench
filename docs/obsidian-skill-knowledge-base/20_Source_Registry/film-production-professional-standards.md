@@ -18,6 +18,7 @@ tags: #film-production #professional-standards #delivery #qc
 - output-transform reference: https://docs.acescentral.com/system-components/output-transforms/technical-details/rendering-overview/ (`ACES Output Transform Structure`, checked 2026-07-06)
 - pipeline tooling reference: https://opencolorio.org/ (`OpenColorIO`, checked 2026-07-06)
 - audio delivery reference: https://tech.ebu.ch/publications/r128/ (`EBU R 128`, checked 2026-07-06)
+- action safety reference: https://www.csatf.org/production-affairs-safety/safety-bulletins/ (`Contract Services Safety Bulletins`, checked 2026-07-06)
 
 ## Production Spine
 
@@ -43,6 +44,14 @@ brief
 | localization | subtitle, SDH, forced narrative, dubbing guide, cultural notes |
 | delivery/QC | frame rate, aspect ratio, crop, color, loudness, captions, metadata, naming |
 
+## Action Safety Boundary
+
+- Contract Services Safety Bulletins are source-dated production safety guidance for areas such as stunts, specialized activities, weapon-like props, and long/successive takes.
+- They are not legal advice, not a complete regulation set, and not a substitute for stunt coordinator, safety officer, production safety review, permits, performer consent, or applicable regulations.
+- AI-video prompts may design `simulated_action_only` screen action, but must not become real performer instructions.
+- Professional packages should carry `action_safety_boundary` / `safety_boundary` whenever a fall, fight, impact, weapon-like prop, vehicle, fire, water, animal, rig, or long/successive take enters the workflow.
+- Route detailed action-risk translation through [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]].
+
 ## Color Management Boundary
 
 - ACES is a professional color management and interchange reference, not a text-prompt magic word.
@@ -64,6 +73,7 @@ brief
 - `yu-seedance-director` compiles only the current generation prompt, not the delivery package.
 - `cinematic-deoil` can flag picture/QC failures but does not certify delivery.
 - `dc-master` should preserve show-look and color-continuity notes across storyboard rows without claiming ACES delivery compliance.
+- `dc-master`, `cinematic-director`, and `yu-seedance-director` must preserve action safety boundary language when compiling simulated high-risk action.
 - Future system layers should separate prompt QC from delivery QC.
 
 ## AI Likeness Boundary

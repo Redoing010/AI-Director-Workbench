@@ -151,6 +151,11 @@
       "role": "production standards source"
     },
     {
+      "path": "20_Source_Registry/stunt-action-safety-core.md",
+      "type": "source_card",
+      "role": "stunt and action safety source"
+    },
+    {
       "path": "20_Source_Registry/ai-video-research-core.md",
       "type": "source_card",
       "role": "AI-video research source map"
@@ -199,6 +204,11 @@
       "path": "30_Production_Frameworks/blocking-performance-camera-map.md",
       "type": "production_framework",
       "role": "blocking performance camera map"
+    },
+    {
+      "path": "30_Production_Frameworks/action-safety-to-prompt-map.md",
+      "type": "production_framework",
+      "role": "action safety prompt map"
     },
     {
       "path": "30_Production_Frameworks/color-pipeline-delivery-map.md",
