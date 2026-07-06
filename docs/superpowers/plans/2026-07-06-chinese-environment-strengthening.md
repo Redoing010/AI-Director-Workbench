@@ -18,9 +18,9 @@
   - `python3 scripts/validate_obsidian_skill_query_aliases.py` -> `obsidian skill query aliases ok: 12 aliases`
   - `python3 scripts/validate_obsidian_skill_app_query_roundtrip.py` -> `obsidian skill app query roundtrip ok: 12 fixtures`
   - `python3 scripts/validate_obsidian_source_claim_routing_fixtures.py` -> `obsidian source claim routing fixtures ok: 12 fixtures`
-  - `python3 scripts/validate_obsidian_skill_search_fixtures.py` -> `skill search fixtures ok: 20 fixtures`
+  - `python3 scripts/validate_obsidian_skill_search_fixtures.py` -> `skill search fixtures ok: 22 fixtures`
   - `python3 scripts/validate_obsidian_skill_app_load_smoke_report.py` -> `obsidian skill app load smoke report ok: 7 stages`
-  - `python3 scripts/validate_obsidian_skill_knowledge_base.py` -> `obsidian skill knowledge base ok: 107 files`
+  - `python3 scripts/validate_obsidian_skill_knowledge_base.py` -> `obsidian skill knowledge base ok: 111 files`
 
 ## File Structure
 
@@ -153,7 +153,7 @@ Expected:
 obsidian skill query aliases ok: 12 aliases
 obsidian skill app query roundtrip ok: 12 fixtures
 obsidian source claim routing fixtures ok: 12 fixtures
-skill search fixtures ok: 20 fixtures
+skill search fixtures ok: 22 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
@@ -321,7 +321,7 @@ python3 scripts/validate_obsidian_skill_search_fixtures.py
 Expected:
 
 ```text
-skill search fixtures ok: 20 fixtures
+skill search fixtures ok: 22 fixtures
 ```
 
 - [ ] **Step 4: Verify the required Chinese search fixture IDs**
@@ -405,7 +405,7 @@ Expected:
 
 ```text
 obsidian skill links ok:
-obsidian skill knowledge base ok: 107 files
+obsidian skill knowledge base ok: 111 files
 ```
 
 The link validator prints the final link count after `ok:`; any positive count is acceptable.
@@ -519,7 +519,7 @@ Expected:
 obsidian skill query aliases ok: 12 aliases
 obsidian skill app query roundtrip ok: 12 fixtures
 obsidian source claim routing fixtures ok: 12 fixtures
-skill search fixtures ok: 20 fixtures
+skill search fixtures ok: 22 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
@@ -534,7 +534,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill knowledge base ok: 107 files
+obsidian skill knowledge base ok: 111 files
 ```
 
 - [ ] **Step 3: Run no-installed-skill-edit checks**
@@ -592,7 +592,7 @@ Expected:
 - [ ] Chinese guide count is at least 12.
 - [ ] `skill_patch_allowed = False` remains present in aliases, roundtrip fixtures, source-claim routing fixtures, smoke report, and guides.
 - [ ] `runtime_router_enabled = false` remains present in aliases, roundtrip fixtures, source-claim routing fixtures, smoke report, and guides.
-- [ ] Full KB validation passes with `107 files`.
+- [ ] Full KB validation passes with `111 files`.
 - [ ] Installed skill no-edit checks are empty.
 - [ ] Overall goal remains in progress because independent outputs and human gate decisions are still pending.
 
