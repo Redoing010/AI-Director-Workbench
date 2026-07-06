@@ -494,8 +494,8 @@
     },
     {
       "path": "50_Operations/source-refresh-log.md",
-      "size_bytes": 21623,
-      "sha256": "3318190b701fa8c308263545a1cdf7f029b6139543eba65ec5a223097449e764"
+      "size_bytes": 22038,
+      "sha256": "1f98898f3edb6a9616bfb14eb8cc0f89f71d98493ceff5cca1f3c2b9f02a523c"
     },
     {
       "path": "50_Operations/obsidian-frontmatter-schema.md",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 525347,
-      "sha256": "cc911022556a55f20fc55938a982a927f38c66796b67f7ff89c015363459126d"
+      "size_bytes": 525449,
+      "sha256": "d82801037b72e15e1283a743976204c7afafca045b7cd3f8bf6066480bb686b7"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

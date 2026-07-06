@@ -808,6 +808,8 @@ REQUIRED_STRINGS = {
         "Blender Manual Cameras",
         "Blender Manual Keyframes",
         "Blender Python API Camera",
+        "pending_live_refresh",
+        "current web tool did not return page content",
         "Do Not Infer",
     ],
     "50_Operations/source-refresh-handoff.json": [
