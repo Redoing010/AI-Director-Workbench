@@ -125,6 +125,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese one-variable retake request resolves to cinematic-deoil and retake continuity evidence.",
         "requires_source_refresh": False,
     },
+    "ZH-GOAL-OBJECTIVE-AUDIT": {
+        "id": "RT-ZH-GOAL-OBJECTIVE-AUDIT",
+        "sample_query_zh": "为什么不能宣布总目标完成？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese completion-status question resolves to the goal objective audit, completion blocker, remaining REG gates, and read-only gate closure evidence.",
+        "requires_source_refresh": False,
+    },
 }
 
 

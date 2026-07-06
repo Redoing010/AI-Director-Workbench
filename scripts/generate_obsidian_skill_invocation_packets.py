@@ -290,6 +290,38 @@ def build_packet_entries() -> list[dict[str, object]]:
             search_top_n=20,
             do_not_infer="Do Not Infer API status, model IDs, upload limits, pricing, regions, rights policy, or execution payloads beyond the active provider surface.",
         ),
+        packet(
+            packet_id="goal-objective-audit-gate",
+            query="yu-seedance-director goal objective audit completion claim blocked OBJ-008 installed skill patch gate REG-010 REG-011 REG-012 skill-goal-objective-audit.json independent evidence gate closure board",
+            primary_skill="yu-seedance-director",
+            secondary_skills=["cinematic-director", "dc-master", "cinematic-deoil"],
+            routing_reason="Use when the user asks whether the full Obsidian Skill KB goal can be declared complete, why completion is blocked, or which gate evidence remains missing.",
+            required_inputs=["current_goal_objective", "gate_state", "requested_completion_claim_optional"],
+            output_contract=[
+                "goal_objective_audit",
+                "clause_status_map",
+                "completion_claim_blocker",
+                "next_gate_evidence_needed",
+            ],
+            evidence_paths=[
+                "50_Operations/skill-goal-objective-audit.json",
+                "70_Guides/skill-goal-objective-audit.zh.md",
+                "50_Operations/skill-gate-closure-board.json",
+                "50_Operations/independent-evidence-gate.json",
+                "50_Operations/human-decision-action-pack.json",
+                "50_Operations/skill-readiness-audit.json",
+            ],
+            source_ids=[],
+            expected_skill_object_ids=["yu-seedance-director-skill-object"],
+            expected_search_paths=[
+                "50_Operations/skill-goal-objective-audit.json",
+                "70_Guides/skill-goal-objective-audit.zh.md",
+                "50_Operations/skill-gate-closure-board.json",
+                "50_Operations/independent-evidence-gate.json",
+            ],
+            search_top_n=12,
+            do_not_infer="Do Not Infer completion from KB readiness, patch queues, or passing search fixtures; OBJ-008 remains blocked until installed-skill patch gates are explicitly unlocked.",
+        ),
     ]
 
 

@@ -23,6 +23,7 @@ EXPECTED_PACKET_IDS = {
     "blender-motion-previs",
     "acting-performance-microbeat",
     "provider-source-fact-gate",
+    "goal-objective-audit-gate",
 }
 
 EXPECTED_SKILLS = {

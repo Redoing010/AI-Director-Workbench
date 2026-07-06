@@ -291,6 +291,34 @@ ALIASES: list[dict[str, object]] = [
         ],
         "search_top_n": 14,
     },
+    {
+        "id": "ZH-GOAL-OBJECTIVE-AUDIT",
+        "language": "zh",
+        "aliases_zh": [
+            "目标审计",
+            "为什么不能宣布完成",
+            "总目标完成了吗",
+            "OBJ-008 为什么 blocked",
+            "还缺哪些 REG 门禁",
+            "为什么不能宣布总目标完成？",
+        ],
+        "aliases_en": [
+            "goal objective audit",
+            "completion claim blocked",
+            "OBJ-008 installed skill patch gate",
+        ],
+        "canonical_query": "yu-seedance-director goal objective audit completion claim blocked OBJ-008 installed skill patch gate REG-010 REG-011 REG-012 skill-goal-objective-audit.json independent evidence gate closure board",
+        "invocation_packet_id": "goal-objective-audit-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "50_Operations/skill-goal-objective-audit.json",
+            "70_Guides/skill-goal-objective-audit.zh.md",
+            "50_Operations/skill-gate-closure-board.json",
+            "50_Operations/independent-evidence-gate.json",
+        ],
+        "search_top_n": 12,
+    },
 ]
 
 

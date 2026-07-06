@@ -28,6 +28,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-RIGHTS-PROVENANCE` | 这个参考图有没有版权、肖像或 logo 风险？ | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `True` |
 | `RT-ZH-SOURCE-CLAIM-SUPPORT` | 这个资料能不能支撑当前提示词里的平台事实？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-RETAKE-ONE-VARIABLE` | 这个 retake 只修一个失败变量，保持正史和 observed end state。 | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
+| `RT-ZH-GOAL-OBJECTIVE-AUDIT` | 为什么不能宣布总目标完成？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `False` |
 
 ## 使用规则
 
