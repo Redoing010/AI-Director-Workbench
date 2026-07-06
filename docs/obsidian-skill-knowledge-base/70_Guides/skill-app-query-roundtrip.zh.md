@@ -23,6 +23,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-BLENDER-IDENTITY-BOUNDARY` | Blender 预演能不能控制角色身份？ | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-BLENDER-OFFICIAL-TOOLING` | Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？ | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-ACTING-MICROBEAT` | 表演微节拍 | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
+| `RT-ZH-FILM-TERM-PROMPT-SAFE` | 电影术语能不能直接当风格规则？ | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-PERFORMANCE-TRANSLATION-GATE` | 表演资料能不能直接写情绪？ | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-PROVIDER-SOURCE-GATE` | 模型ID | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-REFERENCE-ROLE-BOUNDARY` | 参考图边界：角色身份和道具分别能控制什么，不能继承什么？ | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |

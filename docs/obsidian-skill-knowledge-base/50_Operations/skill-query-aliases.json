@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 18,
+  "alias_count": 19,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -274,6 +274,35 @@
       "expected_search_paths": [
         "30_Production_Frameworks/acting-performance-to-prompt-map.md",
         "20_Source_Registry/performance-acting-core.md"
+      ],
+      "search_top_n": 12
+    },
+    {
+      "id": "ZH-FILM-TERM-PROMPT-SAFE",
+      "language": "zh",
+      "aliases_zh": [
+        "电影术语能不能直接当风格规则",
+        "电影术语转提示词",
+        "不要只写电影感",
+        "把电影学术语落到镜头合同",
+        "电影术语能不能直接当风格规则？"
+      ],
+      "aliases_en": [
+        "film term prompt-safe translation",
+        "film language is not style rule",
+        "shot contract field translation"
+      ],
+      "canonical_query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
+      "invocation_packet_id": "shot-contract-router",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
       ],
       "search_top_n": 12
     },

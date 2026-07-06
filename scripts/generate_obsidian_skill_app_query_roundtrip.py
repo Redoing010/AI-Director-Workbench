@@ -85,6 +85,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese acting-microbeat request resolves to cinematic-director with professional acting source support.",
         "requires_source_refresh": False,
     },
+    "ZH-FILM-TERM-PROMPT-SAFE": {
+        "id": "RT-ZH-FILM-TERM-PROMPT-SAFE",
+        "sample_query_zh": "电影术语能不能直接当风格规则？",
+        "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+        "expected_example_ids": ["EX-CIN-001"],
+        "roundtrip_intent": "Chinese film-term question resolves to cinematic-director and craft-term evidence, translating film studies vocabulary into shot-contract fields instead of generic style adjectives.",
+        "requires_source_refresh": False,
+    },
     "ZH-PERFORMANCE-TRANSLATION-GATE": {
         "id": "RT-ZH-PERFORMANCE-TRANSLATION-GATE",
         "sample_query_zh": "表演资料能不能直接写情绪？",

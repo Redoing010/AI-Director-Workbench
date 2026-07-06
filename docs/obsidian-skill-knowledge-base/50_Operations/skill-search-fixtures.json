@@ -84,6 +84,17 @@
       "top_n": 12
     },
     {
+      "id": "zh-film-term-prompt-safe",
+      "query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
+      "expected_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 12
+    },
+    {
       "id": "craft-term-rights-reference-boundary",
       "query": "reference role boundary rights provenance Do Not Infer prompt safe translation",
       "expected_paths": [

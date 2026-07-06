@@ -30,14 +30,14 @@
 Current target after this plan executes:
 
 ```text
-chinese_alias_count >= 14
-chinese_roundtrip_fixture_count >= 14
+chinese_alias_count >= 19
+chinese_roundtrip_fixture_count >= 19
 chinese_source_claim_routing_fixture_count >= 18
-chinese_search_fixture_count >= 15
+chinese_search_fixture_count >= 19
 zh_guide_count >= 23
-skill search fixtures ok: 25 fixtures
+skill search fixtures ok: 30 fixtures
 source-to-skill traceability ok: 52 sources
-skill search index ok: 97 entries
+skill search index ok: 98 entries
 skill knowledge manifest ok: 124 entries
 skill knowledge base ok: 124 files
 runtime_router_enabled = false
@@ -75,7 +75,9 @@ ZH-DEOIL-QC
 ZH-SEE-CURRENT-CLIP
 ZH-BLENDER-PREVIS
 ZH-BLENDER-OFFICIAL-TOOLING
+ZH-BLENDER-IDENTITY-BOUNDARY
 ZH-ACTING-MICROBEAT
+ZH-FILM-TERM-PROMPT-SAFE
 ZH-PROVIDER-SOURCE-GATE
 ZH-REFERENCE-ROLE-BOUNDARY
 ZH-SOURCE-CURRENTNESS
@@ -83,6 +85,9 @@ ZH-PENDING-LIVE-REFRESH
 ZH-RIGHTS-PROVENANCE
 ZH-SOURCE-CLAIM-SUPPORT
 ZH-RETAKE-ONE-VARIABLE
+ZH-GOAL-OBJECTIVE-AUDIT
+ZH-PERFORMANCE-TRANSLATION-GATE
+ZH-DEOIL-MOTIVATED-WETNESS
 ```
 
 Roundtrip IDs must include:
@@ -94,7 +99,9 @@ RT-ZH-DEOIL-QC
 RT-ZH-SEE-CURRENT-CLIP
 RT-ZH-BLENDER-PREVIS
 RT-ZH-BLENDER-OFFICIAL-TOOLING
+RT-ZH-BLENDER-IDENTITY-BOUNDARY
 RT-ZH-ACTING-MICROBEAT
+RT-ZH-FILM-TERM-PROMPT-SAFE
 RT-ZH-PROVIDER-SOURCE-GATE
 RT-ZH-REFERENCE-ROLE-BOUNDARY
 RT-ZH-SOURCE-CURRENTNESS
@@ -102,6 +109,9 @@ RT-ZH-PENDING-LIVE-REFRESH
 RT-ZH-RIGHTS-PROVENANCE
 RT-ZH-SOURCE-CLAIM-SUPPORT
 RT-ZH-RETAKE-ONE-VARIABLE
+RT-ZH-GOAL-OBJECTIVE-AUDIT
+RT-ZH-PERFORMANCE-TRANSLATION-GATE
+RT-ZH-DEOIL-MOTIVATED-WETNESS
 ```
 
 Search fixture IDs must include:
@@ -110,9 +120,23 @@ Search fixture IDs must include:
 zh-deoil-real-light
 zh-seedance-current-clip
 zh-reference-role-boundary
-zh-acting-microbeat
-zh-source-currentness
+zh-acting-visible-endpoint
+zh-performance-consent-boundary
+zh-blender-official-tool-boundary
+zh-source-currentness-do-not-infer
+zh-independent-evidence-gate-reg011
+zh-independent-missing-output-action-pack
+zh-human-decision-action-pack-reg001-reg009
+zh-skill-gate-closure-board-reg010-reg009
+zh-gate-execution-handoff-reg010-reg009
+zh-post-gate-patch-plan-pq001-pq005
+zh-source-coverage-professional-acting
 zh-source-to-skill-traceability
+zh-goal-objective-audit-completion-blocked
+zh-performance-translation-gate
+zh-deoil-motivated-wetness
+zh-blender-identity-boundary
+zh-film-term-prompt-safe
 ```
 
 ## Task 1: Lock Scope And Baseline
@@ -167,10 +191,10 @@ python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 Expected:
 
 ```text
-obsidian skill query aliases ok: 14 aliases
-obsidian skill app query roundtrip ok: 14 fixtures
+obsidian skill query aliases ok: 19 aliases
+obsidian skill app query roundtrip ok: 19 fixtures
 obsidian source claim routing fixtures ok: 18 fixtures
-skill search fixtures ok: 25 fixtures
+skill search fixtures ok: 30 fixtures
 obsidian skill app load smoke report ok: 7 stages
 ```
 
@@ -209,7 +233,9 @@ REQUIRED_ALIAS_IDS = {
     "ZH-SEE-CURRENT-CLIP",
     "ZH-BLENDER-PREVIS",
     "ZH-BLENDER-OFFICIAL-TOOLING",
+    "ZH-BLENDER-IDENTITY-BOUNDARY",
     "ZH-ACTING-MICROBEAT",
+    "ZH-FILM-TERM-PROMPT-SAFE",
     "ZH-PROVIDER-SOURCE-GATE",
     "ZH-REFERENCE-ROLE-BOUNDARY",
     "ZH-SOURCE-CURRENTNESS",
@@ -217,14 +243,17 @@ REQUIRED_ALIAS_IDS = {
     "ZH-RIGHTS-PROVENANCE",
     "ZH-SOURCE-CLAIM-SUPPORT",
     "ZH-RETAKE-ONE-VARIABLE",
+    "ZH-GOAL-OBJECTIVE-AUDIT",
+    "ZH-PERFORMANCE-TRANSLATION-GATE",
+    "ZH-DEOIL-MOTIVATED-WETNESS",
 }
 ```
 
 The minimum check must be:
 
 ```python
-    if len(entries) < 14:
-        failures.append(f"expected at least 14 Chinese aliases; got {len(entries)}")
+    if len(entries) < 19:
+        failures.append(f"expected at least 19 Chinese aliases; got {len(entries)}")
 ```
 
 - [ ] **Step 2: Verify roundtrip validator required IDs**
@@ -239,7 +268,9 @@ REQUIRED_ROUNDTRIP_IDS = {
     "RT-ZH-SEE-CURRENT-CLIP",
     "RT-ZH-BLENDER-PREVIS",
     "RT-ZH-BLENDER-OFFICIAL-TOOLING",
+    "RT-ZH-BLENDER-IDENTITY-BOUNDARY",
     "RT-ZH-ACTING-MICROBEAT",
+    "RT-ZH-FILM-TERM-PROMPT-SAFE",
     "RT-ZH-PROVIDER-SOURCE-GATE",
     "RT-ZH-REFERENCE-ROLE-BOUNDARY",
     "RT-ZH-SOURCE-CURRENTNESS",
@@ -247,14 +278,17 @@ REQUIRED_ROUNDTRIP_IDS = {
     "RT-ZH-RIGHTS-PROVENANCE",
     "RT-ZH-SOURCE-CLAIM-SUPPORT",
     "RT-ZH-RETAKE-ONE-VARIABLE",
+    "RT-ZH-GOAL-OBJECTIVE-AUDIT",
+    "RT-ZH-PERFORMANCE-TRANSLATION-GATE",
+    "RT-ZH-DEOIL-MOTIVATED-WETNESS",
 }
 ```
 
 The minimum check must be:
 
 ```python
-    if len(entries) < 14:
-        failures.append(f"expected at least 14 Chinese roundtrip fixtures; got {len(entries)}")
+    if len(entries) < 19:
+        failures.append(f"expected at least 19 Chinese roundtrip fixtures; got {len(entries)}")
 ```
 
 - [ ] **Step 3: Run alias and roundtrip checks**
@@ -271,10 +305,10 @@ python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
 Expected:
 
 ```text
-skill query aliases ok: 14 aliases
-obsidian skill query aliases ok: 14 aliases
-skill app query roundtrip fixtures ok: 14 fixtures
-obsidian skill app query roundtrip ok: 14 fixtures
+skill query aliases ok: 19 aliases
+obsidian skill query aliases ok: 19 aliases
+skill app query roundtrip fixtures ok: 19 fixtures
+obsidian skill app query roundtrip ok: 19 fixtures
 ```
 
 - [ ] **Step 4: Regenerate if stale**
@@ -439,7 +473,7 @@ python3 scripts/validate_obsidian_source_to_skill_traceability.py
 Expected:
 
 ```text
-skill search fixtures ok: 25 fixtures
+skill search fixtures ok: 30 fixtures
 obsidian source claim routing fixtures ok: 18 fixtures
 obsidian source-to-skill traceability ok: 52 sources
 ```
@@ -459,7 +493,243 @@ Expected:
 Add source-to-skill search fixture coverage
 ```
 
-## Task 4: Expose Chinese Readiness In Smoke Output
+## Task 4: Add Film-Term Prompt-Safe Chinese Route
+
+**Files:**
+- Modify: `scripts/validate_obsidian_skill_query_aliases.py`
+- Modify: `scripts/generate_obsidian_skill_query_aliases.py`
+- Modify: `scripts/validate_obsidian_skill_app_query_roundtrip.py`
+- Modify: `scripts/generate_obsidian_skill_app_query_roundtrip.py`
+- Modify: `scripts/validate_obsidian_skill_search_fixtures.py`
+- Modify: `scripts/validate_obsidian_skill_app_load_smoke_report.py`
+- Modify: `scripts/obsidian_skill_knowledge_base_config.py`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-knowledge-manifest.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-import-manifest.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json`
+- Generated: `docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json`
+- Generated: `docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md`
+- Generated: `docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md`
+
+- [ ] **Step 1: Write the failing route expectations**
+
+In `scripts/validate_obsidian_skill_query_aliases.py`, add:
+
+```python
+    "ZH-FILM-TERM-PROMPT-SAFE",
+```
+
+In `scripts/validate_obsidian_skill_app_query_roundtrip.py`, add:
+
+```python
+    "RT-ZH-FILM-TERM-PROMPT-SAFE",
+```
+
+In `scripts/validate_obsidian_skill_search_fixtures.py`, add:
+
+```python
+REQUIRED_FILM_TERM_FIXTURE_IDS = {
+    "zh-film-term-prompt-safe",
+}
+```
+
+and add this loop after the Blender identity fixture check:
+
+```python
+    for fixture_id in sorted(REQUIRED_FILM_TERM_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing film-term prompt-safe search fixture: {fixture_id}")
+```
+
+In `scripts/validate_obsidian_skill_app_load_smoke_report.py`, update the minimum counts:
+
+```python
+    minimum_counts = {
+        "chinese_alias_count": 19,
+        "chinese_roundtrip_fixture_count": 19,
+        "chinese_source_claim_routing_fixture_count": 18,
+        "chinese_search_fixture_count": 19,
+        "zh_guide_count": 22,
+    }
+```
+
+- [ ] **Step 2: Run RED for the new Chinese route**
+
+Run:
+
+```bash
+python3 scripts/validate_obsidian_skill_query_aliases.py
+python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
+python3 scripts/validate_obsidian_skill_search_fixtures.py
+python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
+```
+
+Expected before implementation:
+
+```text
+missing required alias ids: ZH-FILM-TERM-PROMPT-SAFE
+missing Chinese roundtrip fixture: RT-ZH-FILM-TERM-PROMPT-SAFE
+missing film-term prompt-safe search fixture: zh-film-term-prompt-safe
+chinese_alias_count must be at least 19; got 18
+chinese_roundtrip_fixture_count must be at least 19; got 18
+chinese_search_fixture_count must be at least 19; got 18
+```
+
+- [ ] **Step 3: Add the alias entry**
+
+In `scripts/generate_obsidian_skill_query_aliases.py`, add this alias entry:
+
+```python
+{
+    "id": "ZH-FILM-TERM-PROMPT-SAFE",
+    "language": "zh",
+    "aliases_zh": [
+        "电影术语能不能直接当风格规则",
+        "电影术语转提示词",
+        "不要只写电影感",
+        "把电影学术语落到镜头合同",
+        "电影术语能不能直接当风格规则？",
+    ],
+    "aliases_en": [
+        "film term prompt-safe translation",
+        "film language is not style rule",
+        "shot contract field translation",
+    ],
+    "canonical_query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
+    "invocation_packet_id": "shot-contract-router",
+    "expected_skill_object_ids": ["cinematic-director-skill-object"],
+    "skill_object_top_n": 1,
+    "expected_search_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md",
+    ],
+    "search_top_n": 12,
+},
+```
+
+- [ ] **Step 4: Add the app roundtrip fixture**
+
+In `scripts/generate_obsidian_skill_app_query_roundtrip.py`, add:
+
+```python
+"ZH-FILM-TERM-PROMPT-SAFE": {
+    "id": "RT-ZH-FILM-TERM-PROMPT-SAFE",
+    "sample_query_zh": "电影术语能不能直接当风格规则？",
+    "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+    "expected_example_ids": ["EX-CIN-001"],
+    "roundtrip_intent": "Chinese film-term question resolves to cinematic-director and craft-term evidence, translating film studies vocabulary into shot-contract fields instead of generic style adjectives.",
+    "requires_source_refresh": False,
+},
+```
+
+- [ ] **Step 5: Add the mixed Chinese/English search fixture**
+
+In `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`, add:
+
+```json
+{
+  "id": "zh-film-term-prompt-safe",
+  "query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
+  "expected_paths": [
+    "70_Guides/craft-term-registry.zh.md",
+    "20_Source_Registry/film-studies-core.md",
+    "30_Production_Frameworks/cinematography-to-prompt-map.md",
+    "70_Guides/source-claim-routing.zh.md"
+  ],
+  "top_n": 12
+}
+```
+
+- [ ] **Step 6: Add required-string guards**
+
+In `scripts/obsidian_skill_knowledge_base_config.py`, add required strings for:
+
+```python
+"zh-film-term-prompt-safe"
+"ZH-FILM-TERM-PROMPT-SAFE"
+"RT-ZH-FILM-TERM-PROMPT-SAFE"
+```
+
+- [ ] **Step 7: Regenerate derived artifacts**
+
+Run:
+
+```bash
+python3 scripts/generate_obsidian_skill_query_aliases.py --write
+python3 scripts/generate_obsidian_skill_app_query_roundtrip.py --write
+python3 scripts/generate_obsidian_skill_search_index.py --write
+python3 scripts/generate_obsidian_skill_manifest.py --write
+python3 scripts/generate_obsidian_skill_link_report.py --write
+python3 scripts/generate_obsidian_skill_release_bundle.py --write
+python3 scripts/generate_obsidian_skill_app_import_manifest.py --write
+python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --write
+python3 scripts/generate_obsidian_skill_sync_snapshot.py --write
+```
+
+Expected:
+
+```text
+wrote 50_Operations/skill-query-aliases.json
+wrote 70_Guides/skill-query-aliases.zh.md
+wrote 50_Operations/skill-app-query-roundtrip-fixtures.json
+wrote 70_Guides/skill-app-query-roundtrip.zh.md
+wrote 50_Operations/skill-search-index.json
+wrote 50_Operations/skill-knowledge-manifest.json
+wrote 50_Operations/skill-link-report.json
+wrote 50_Operations/skill-release-bundle.json
+wrote 50_Operations/skill-app-import-manifest.json
+wrote 50_Operations/skill-app-load-smoke-report.json
+wrote 50_Operations/skill-sync-snapshot.json
+```
+
+- [ ] **Step 8: Verify GREEN for film-term routing**
+
+Run:
+
+```bash
+python3 scripts/validate_obsidian_skill_query_aliases.py
+python3 scripts/validate_obsidian_skill_app_query_roundtrip.py
+python3 scripts/validate_obsidian_skill_search_fixtures.py
+python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
+python3 scripts/generate_obsidian_skill_search_index.py --check
+python3 scripts/generate_obsidian_skill_link_report.py --check
+python3 scripts/generate_obsidian_skill_manifest.py --check
+```
+
+Expected:
+
+```text
+obsidian skill query aliases ok: 19 aliases
+obsidian skill app query roundtrip ok: 19 fixtures
+skill search fixtures ok: 30 fixtures
+obsidian skill app load smoke report ok: 7 stages
+skill search index ok: 98 entries
+skill link report ok: 872/872 links
+skill knowledge manifest ok: 124 entries
+```
+
+- [ ] **Step 9: Commit film-term routing**
+
+Run:
+
+```bash
+git add docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
+git commit -m "Add film term prompt-safe Chinese routing"
+```
+
+Expected:
+
+```text
+Add film term prompt-safe Chinese routing
+```
+
+## Task 5: Expose Chinese Readiness In Smoke Output
 
 **Files:**
 - Verify: `scripts/generate_obsidian_skill_app_load_smoke_report.py`
@@ -482,10 +752,10 @@ In `scripts/validate_obsidian_skill_app_load_smoke_report.py`, `minimum_counts` 
 
 ```python
     minimum_counts = {
-        "chinese_alias_count": 14,
-        "chinese_roundtrip_fixture_count": 14,
+        "chinese_alias_count": 19,
+        "chinese_roundtrip_fixture_count": 19,
         "chinese_source_claim_routing_fixture_count": 18,
-        "chinese_search_fixture_count": 14,
+        "chinese_search_fixture_count": 19,
         "zh_guide_count": 22,
     }
 ```
@@ -529,14 +799,14 @@ rg -n "\"chinese_alias_count\"|\"chinese_roundtrip_fixture_count\"|\"chinese_sou
 Expected:
 
 ```text
-"chinese_alias_count": 14
-"chinese_roundtrip_fixture_count": 14
+"chinese_alias_count": 19
+"chinese_roundtrip_fixture_count": 19
 "chinese_source_claim_routing_fixture_count": 18
-"chinese_search_fixture_count": 15
+"chinese_search_fixture_count": 19
 "zh_guide_count": 23
 ```
 
-## Task 5: Run The Chinese Environment Regression Suite
+## Task 6: Run The Chinese Environment Regression Suite
 
 **Files:**
 - Verify: `scripts/validate_obsidian_skill_query_aliases.py`
@@ -565,10 +835,10 @@ python3 scripts/validate_obsidian_skill_app_load_smoke_report.py
 Expected:
 
 ```text
-obsidian skill query aliases ok: 14 aliases
-obsidian skill app query roundtrip ok: 14 fixtures
+obsidian skill query aliases ok: 19 aliases
+obsidian skill app query roundtrip ok: 19 fixtures
 obsidian source claim routing fixtures ok: 18 fixtures
-skill search fixtures ok: 25 fixtures
+skill search fixtures ok: 30 fixtures
 obsidian source-to-skill traceability ok: 52 sources
 obsidian skill app load smoke report ok: 7 stages
 ```
@@ -588,10 +858,10 @@ python3 scripts/generate_obsidian_skill_manifest.py --check
 Expected:
 
 ```text
-skill query aliases ok: 14 aliases
-skill app query roundtrip fixtures ok: 14 fixtures
+skill query aliases ok: 19 aliases
+skill app query roundtrip fixtures ok: 19 fixtures
 skill app load smoke report ok: 7 stages
-skill search index ok: 97 entries
+skill search index ok: 98 entries
 skill knowledge manifest ok: 124 entries
 ```
 
@@ -609,7 +879,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill links ok: 852 links
+obsidian skill links ok: 872 links
 obsidian skill sync snapshot ok: 123 files
 obsidian skill app import manifest ok: 7 stages
 obsidian skill knowledge base ok: 124 files
@@ -635,7 +905,7 @@ git diff --check -- docs/superpowers/plans/2026-07-06-chinese-environment-streng
 
 Expected: no output.
 
-## Task 6: Confirm Closed Gate And Commit Scope
+## Task 7: Confirm Closed Gate And Commit Scope
 
 **Files:**
 - Verify: `docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json`
@@ -666,54 +936,37 @@ find skill-upgrades -path '*/SKILL.md' -mtime -1 -print
 
 Expected: both commands print nothing.
 
-- [ ] **Step 3: Stage only scoped files**
+- [ ] **Step 3: Confirm scoped implementation commits landed**
 
 Run:
 
 ```bash
-git add docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/50_Operations/source-claim-routing-fixtures.json scripts/generate_obsidian_source_claim_routing_fixtures.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_search_fixtures.py
+git log --oneline -4 -- docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json scripts/validate_obsidian_skill_search_fixtures.py docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md
 ```
 
-Expected: only the plan plus source-to-skill search coverage files are staged.
+Expected: recent commits include `Add source-to-skill search fixture coverage` and `Add film term prompt-safe Chinese routing`, or an uncommitted plan-only change that will be committed in Step 5.
 
-- [ ] **Step 4: Verify staged diff**
+- [ ] **Step 4: Verify scoped diff does not include unrelated files**
 
 Run:
 
 ```bash
-git diff --cached --name-only
-git diff --cached --check
+git status --short -- docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
+git diff --check -- docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-app-query-roundtrip-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-link-report.json docs/obsidian-skill-knowledge-base/50_Operations/skill-query-aliases.json docs/obsidian-skill-knowledge-base/50_Operations/skill-release-bundle.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json docs/obsidian-skill-knowledge-base/70_Guides/skill-app-query-roundtrip.zh.md docs/obsidian-skill-knowledge-base/70_Guides/skill-query-aliases.zh.md scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_skill_query_aliases.py scripts/obsidian_skill_knowledge_base_config.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_search_fixtures.py
 ```
 
-Expected:
+Expected: `git status --short -- ...` lists only the scoped files above, and `git diff --check -- ...` prints nothing.
 
-```text
-docs/obsidian-skill-knowledge-base/50_Operations/skill-app-load-smoke-report.json
-docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json
-docs/obsidian-skill-knowledge-base/50_Operations/skill-search-index.json
-docs/obsidian-skill-knowledge-base/50_Operations/skill-sync-snapshot.json
-docs/obsidian-skill-knowledge-base/50_Operations/source-claim-routing-fixtures.json
-docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md
-scripts/generate_obsidian_source_claim_routing_fixtures.py
-scripts/obsidian_skill_knowledge_base_config.py
-scripts/validate_obsidian_skill_search_fixtures.py
-```
-
-`git diff --cached --check` prints nothing.
-
-- [ ] **Step 5: Commit scoped work**
+- [ ] **Step 5: Commit any remaining plan-only update**
 
 Run:
 
 ```bash
-git commit -m "Add source-to-skill search fixture coverage"
+git add docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md
+git commit -m "Document Chinese environment strengthening plan"
 ```
 
-Expected:
-
-```text
-Add source-to-skill search fixture coverage
-```
+Expected: a commit is created only if the implementation plan file still has an uncommitted diff after Tasks 3 and 4.
 
 ## Final Review Checklist
 
@@ -722,10 +975,10 @@ Add source-to-skill search fixture coverage
 - [ ] `RT-ZH-BLENDER-OFFICIAL-TOOLING` exists in the roundtrip validator and generated roundtrip registry.
 - [ ] `zh-source-to-skill-traceability` exists in the search fixture validator and generated search fixture registry.
 - [ ] `50_Operations/source-to-skill-traceability.json` is included in `SEARCHABLE_JSON_FILES`.
-- [ ] Alias validator passes with `14 aliases`.
-- [ ] Roundtrip validator passes with `14 fixtures`.
+- [ ] Alias validator passes with `19 aliases`.
+- [ ] Roundtrip validator passes with `19 fixtures`.
 - [ ] Source-claim routing validator passes with `18 fixtures`.
-- [ ] Mixed search fixture validator passes with `25 fixtures`.
+- [ ] Mixed search fixture validator passes with `30 fixtures`.
 - [ ] Source-to-skill traceability validator passes with `52 sources`.
 - [ ] Smoke validator passes with `7 stages`.
 - [ ] Full KB validation passes with `124 files`.
@@ -736,13 +989,13 @@ Add source-to-skill search fixture coverage
 
 ## Self-Review Against Spec
 
-- Chinese alias expansion: covered by Task 2 and verified with 14 required alias IDs.
-- Chinese roundtrip fixtures: covered by Task 2 and verified with 14 required roundtrip IDs.
-- Chinese search fixtures: covered by Task 3, including source-to-skill traceability and 25 total fixtures.
-- Source claim routing in Chinese: preserved by Task 3 ranking repair and verified by Task 5.
+- Chinese alias expansion: covered by Tasks 2 and 4 and verified with 19 required alias IDs.
+- Chinese roundtrip fixtures: covered by Tasks 2 and 4 and verified with 19 required roundtrip IDs.
+- Chinese search fixtures: covered by Tasks 3 and 4, including source-to-skill traceability, film-term prompt-safe routing, and 30 total fixtures.
+- Source claim routing in Chinese: preserved by Task 3 ranking repair and verified by Task 6.
 - Chinese operator guide output: preserved by alias/roundtrip/source-to-skill guides and verified by link/full-KB checks.
-- Smoke and audit counts: covered by Task 4 and verified by Task 5.
-- Error handling and validator failures: covered by RED steps in Tasks 2 and 3.
+- Smoke and audit counts: covered by Task 5 and verified by Task 6.
+- Error handling and validator failures: covered by RED steps in Tasks 2, 3, and 4.
 - Out-of-scope boundaries: preserved by `runtime_router_enabled = false`, `skill_patch_allowed = False`, no installed skill edits, and explicit REG blocker reporting.
 
 ## Execution Handoff

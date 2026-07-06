@@ -63,6 +63,10 @@ REQUIRED_BLENDER_IDENTITY_FIXTURE_IDS = {
     "zh-blender-identity-boundary",
 }
 
+REQUIRED_FILM_TERM_FIXTURE_IDS = {
+    "zh-film-term-prompt-safe",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -92,6 +96,8 @@ def main() -> int:
         failures.append(f"missing motivated wetness search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_BLENDER_IDENTITY_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing Blender identity-boundary search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_FILM_TERM_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing film-term prompt-safe search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]
