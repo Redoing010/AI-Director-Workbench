@@ -18,6 +18,13 @@ status: gate_execution_handoff_v1
 - 待补独立输出：`REG-010, REG-011, REG-012`
 - 待人工决策：`REG-001, REG-009`
 
+## 外部独立 agent 授权
+
+- 未获明确授权不得启动子 agent。
+- `authorized_in_current_thread = false`
+- 授权短语：`AUTHORIZE_INDEPENDENT_AGENT_DISPATCH::REG-010::REG-011::REG-012`
+- 这只授权把 dispatch packet 发给独立 agent；仍然不能手写 independent-results、decision ledger、canon 或 installed skill patch。
+
 ## 入口文件
 
 - [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] / [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]

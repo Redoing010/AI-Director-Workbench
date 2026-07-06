@@ -3763,7 +3763,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 23,
+      "line": 30,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -3771,7 +3771,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 23,
+      "line": 30,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",
@@ -3779,7 +3779,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 24,
+      "line": 31,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -3787,7 +3787,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 24,
+      "line": 31,
       "raw_target": "70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包",
       "target": "70_Guides/independent-missing-output-action-pack.zh",
       "status": "resolved",
@@ -3795,7 +3795,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 25,
+      "line": 32,
       "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -3803,7 +3803,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 25,
+      "line": 32,
       "raw_target": "70_Guides/human-decision-action-pack.zh|人工决策动作包",
       "target": "70_Guides/human-decision-action-pack.zh",
       "status": "resolved",
@@ -3811,7 +3811,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 26,
+      "line": 33,
       "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
       "target": "50_Operations/skill-post-gate-patch-plan.json",
       "status": "resolved",
@@ -3819,7 +3819,7 @@
     },
     {
       "source_path": "70_Guides/skill-gate-execution-handoff.zh.md",
-      "line": 26,
+      "line": 33,
       "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划",
       "target": "70_Guides/skill-post-gate-patch-plan.zh",
       "status": "resolved",

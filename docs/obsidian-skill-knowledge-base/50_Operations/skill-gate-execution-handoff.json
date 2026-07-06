@@ -10,6 +10,13 @@
   "skill_patch_allowed": false,
   "runtime_router_enabled": false,
   "installed_skill_patch_authorized": false,
+  "external_agent_authorization": {
+    "subagent_dispatch_allowed_without_user_request": false,
+    "requires_explicit_user_authorization": true,
+    "authorized_in_current_thread": false,
+    "authorization_phrase": "AUTHORIZE_INDEPENDENT_AGENT_DISPATCH::REG-010::REG-011::REG-012",
+    "operator_rule": "Do not spawn subagents or parallel agents for REG-010 REG-011 REG-012 until the user explicitly authorizes independent agent dispatch."
+  },
   "overall_goal_status": "in_progress_kb_ready_patch_blocked",
   "readiness_overall_status": "kb_layer_ready_installed_patch_blocked",
   "gate_state": {

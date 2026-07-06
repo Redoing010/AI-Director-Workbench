@@ -48,6 +48,9 @@ REQUIRED_FORBIDDEN_SHORTCUTS = {
 REQUIRED_GUIDE_MARKERS = {
     "Gate Execution Handoff",
     "门禁执行交接包",
+    "未获明确授权不得启动子 agent",
+    "AUTHORIZE_INDEPENDENT_AGENT_DISPATCH::REG-010::REG-011::REG-012",
+    "authorized_in_current_thread = false",
     "闭环输入完整性",
     "REG-010",
     "REG-011",
@@ -120,6 +123,24 @@ def main() -> int:
         failures.append("installed_skill_patch_authorized must remain false")
     if pack.get("read_only") is not True:
         failures.append("read_only must be true")
+
+    external_agent_authorization = pack.get("external_agent_authorization")
+    if not isinstance(external_agent_authorization, dict):
+        failures.append("external_agent_authorization must be an object")
+        external_agent_authorization = {}
+    if external_agent_authorization.get("subagent_dispatch_allowed_without_user_request") is not False:
+        failures.append("external_agent_authorization.subagent_dispatch_allowed_without_user_request must be false")
+    if external_agent_authorization.get("requires_explicit_user_authorization") is not True:
+        failures.append("external_agent_authorization.requires_explicit_user_authorization must be true")
+    if external_agent_authorization.get("authorized_in_current_thread") is not False:
+        failures.append("external_agent_authorization.authorized_in_current_thread must remain false")
+    if (
+        external_agent_authorization.get("authorization_phrase")
+        != "AUTHORIZE_INDEPENDENT_AGENT_DISPATCH::REG-010::REG-011::REG-012"
+    ):
+        failures.append("external_agent_authorization.authorization_phrase mismatch")
+    if "Do not spawn subagents" not in str(external_agent_authorization.get("operator_rule", "")):
+        failures.append("external_agent_authorization.operator_rule must forbid unapproved subagent dispatch")
 
     write_policy = pack.get("write_policy")
     if not isinstance(write_policy, dict):
