@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 34,
+  "fixture_count": 35,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -1149,6 +1149,43 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese missing-independent-output question resolves to the capture-first action pack, dispatch/capture/import sequence, and gate-closure evidence without writing independent-results or installed skills.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-INDEPENDENT-CAPTURE-IMPORT-READINESS",
+      "alias_id": "ZH-INDEPENDENT-CAPTURE-IMPORT-READINESS",
+      "language": "zh",
+      "sample_query_zh": "REG-010/011/012 capture 和 import 是否都准备好了？",
+      "canonical_query": "independent capture import readiness REG-010 REG-011 REG-012 dispatch_packet_ready capture_template_ready source_prompt_sha256_matches capture_first import_independent_capture_outputs no direct independent-results write skill_patch_allowed False runtime_router_enabled false independent evidence gate missing output action pack gate closure board",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object",
+        "dc-master-skill-object",
+        "cinematic-deoil-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "50_Operations/independent-evidence-gate.json",
+        "70_Guides/independent-evidence-gate.zh.md"
+      ],
+      "search_top_n": 16,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese independent capture/import readiness question resolves to dispatch packet, source prompt checksum, capture template, capture-first import, independent evidence gate, and gate closure evidence without direct independent-results writes or installed skill patching.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

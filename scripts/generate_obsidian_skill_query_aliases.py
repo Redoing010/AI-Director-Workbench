@@ -890,6 +890,39 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 12,
     },
     {
+        "id": "ZH-INDEPENDENT-CAPTURE-IMPORT-READINESS",
+        "language": "zh",
+        "aliases_zh": [
+            "REG-010/011/012 capture 和 import 是否都准备好了",
+            "独立输出 capture 模板是否准备好",
+            "source prompt sha256 是否匹配",
+            "能不能手写 independent-results",
+            "REG-010/011/012 capture 和 import 是否都准备好了？",
+        ],
+        "aliases_en": [
+            "independent capture import readiness",
+            "capture template ready",
+            "source prompt sha256 matches",
+        ],
+        "canonical_query": "independent capture import readiness REG-010 REG-011 REG-012 dispatch_packet_ready capture_template_ready source_prompt_sha256_matches capture_first import_independent_capture_outputs no direct independent-results write skill_patch_allowed False runtime_router_enabled false independent evidence gate missing output action pack gate closure board",
+        "invocation_packet_id": "goal-objective-audit-gate",
+        "expected_skill_object_ids": [
+            "cinematic-director-skill-object",
+            "dc-master-skill-object",
+            "cinematic-deoil-skill-object",
+            "yu-seedance-director-skill-object",
+        ],
+        "skill_object_top_n": 4,
+        "expected_search_paths": [
+            "50_Operations/independent-missing-output-action-pack.json",
+            "70_Guides/independent-missing-output-action-pack.zh.md",
+            "50_Operations/skill-gate-closure-board.json",
+            "50_Operations/independent-evidence-gate.json",
+            "70_Guides/independent-evidence-gate.zh.md",
+        ],
+        "search_top_n": 16,
+    },
+    {
         "id": "ZH-HUMAN-DECISION-ACTION",
         "language": "zh",
         "aliases_zh": [

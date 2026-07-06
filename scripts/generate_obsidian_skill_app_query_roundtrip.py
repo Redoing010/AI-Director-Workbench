@@ -277,6 +277,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese missing-independent-output question resolves to the capture-first action pack, dispatch/capture/import sequence, and gate-closure evidence without writing independent-results or installed skills.",
         "requires_source_refresh": False,
     },
+    "ZH-INDEPENDENT-CAPTURE-IMPORT-READINESS": {
+        "id": "RT-ZH-INDEPENDENT-CAPTURE-IMPORT-READINESS",
+        "sample_query_zh": "REG-010/011/012 capture 和 import 是否都准备好了？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese independent capture/import readiness question resolves to dispatch packet, source prompt checksum, capture template, capture-first import, independent evidence gate, and gate closure evidence without direct independent-results writes or installed skill patching.",
+        "requires_source_refresh": False,
+    },
     "ZH-HUMAN-DECISION-ACTION": {
         "id": "RT-ZH-HUMAN-DECISION-ACTION",
         "sample_query_zh": "REG-001/009 人工决策怎么处理？",
