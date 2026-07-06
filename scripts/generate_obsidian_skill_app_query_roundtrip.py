@@ -133,6 +133,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese source-currentness request resolves to source-gated provider fact handling.",
         "requires_source_refresh": True,
     },
+    "ZH-SEED2-SEEDANCE-NAMESPACE": {
+        "id": "RT-ZH-SEED2-SEEDANCE-NAMESPACE",
+        "sample_query_zh": "Seed2.0 和 Seedance 2.0 是不是同一个？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese Seed2/Seedance naming question resolves to source-currentness and model-name hygiene evidence, blocking use of Seed2.0 general model-card claims as Seedance 2.0 video execution facts.",
+        "requires_source_refresh": True,
+    },
     "ZH-PENDING-LIVE-REFRESH": {
         "id": "RT-ZH-PENDING-LIVE-REFRESH",
         "sample_query_zh": "官方链接已经登记但没有抓到正文，还能不能当作当前资料引用？",

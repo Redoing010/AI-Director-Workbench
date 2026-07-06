@@ -127,6 +127,17 @@
       "top_n": 12
     },
     {
+      "id": "zh-seed2-seedance-namespace",
+      "query": "Seed2.0 和 Seedance 2.0 是不是同一个 命名混淆 namespace collision not same model source currentness Do Not Infer ai video research core source refresh log model naming hygiene seedance provider facts",
+      "expected_paths": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "top_n": 18
+    },
+    {
       "id": "zh-deoil-real-light",
       "query": "去油光 真实光源 skin texture one variable retake",
       "expected_paths": [

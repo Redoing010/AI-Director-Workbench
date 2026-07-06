@@ -332,6 +332,33 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 20,
     },
     {
+        "id": "ZH-SEED2-SEEDANCE-NAMESPACE",
+        "language": "zh",
+        "aliases_zh": [
+            "Seed2.0和Seedance 2.0是不是同一个",
+            "Seed2.0能不能当Seedance资料用",
+            "Seed2.0命名混淆",
+            "不要把Seed2.0当视频模型事实",
+            "Seed2.0 和 Seedance 2.0 是不是同一个？",
+        ],
+        "aliases_en": [
+            "Seed2 Seedance namespace collision",
+            "Seed2 not Seedance video execution",
+            "model naming hygiene",
+        ],
+        "canonical_query": "Seed2.0 Seedance 2.0 namespace collision not same model source currentness Do Not Infer ai video research core source refresh log model naming hygiene seedance provider facts",
+        "invocation_packet_id": "provider-source-fact-gate",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "20_Source_Registry/ai-video-research-core.md",
+            "50_Operations/source-refresh-log.md",
+            "50_Operations/source-to-skill-traceability.json",
+            "70_Guides/source-currentness-gate.zh.md",
+        ],
+        "search_top_n": 18,
+    },
+    {
         "id": "ZH-PENDING-LIVE-REFRESH",
         "language": "zh",
         "aliases_zh": [

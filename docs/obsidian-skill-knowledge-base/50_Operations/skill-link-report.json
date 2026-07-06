@@ -3,8 +3,8 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 876,
-  "resolved_count": 876,
+  "link_count": 880,
+  "resolved_count": 880,
   "unresolved_count": 0,
   "source_count": 59,
   "target_count": 123,
@@ -3788,6 +3788,30 @@
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 36,
+      "raw_target": "20_Source_Registry/ai-video-research-core|ai-video-research-core",
+      "target": "20_Source_Registry/ai-video-research-core",
+      "status": "resolved",
+      "resolved_path": "20_Source_Registry/ai-video-research-core.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 36,
+      "raw_target": "50_Operations/source-refresh-log|source-refresh-log",
+      "target": "50_Operations/source-refresh-log",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-refresh-log.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 36,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|source-to-skill-traceability.json",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 36,
       "raw_target": "70_Guides/source-currentness-gate.zh|source-currentness-gate.zh",
       "target": "70_Guides/source-currentness-gate.zh",
       "status": "resolved",
@@ -3795,7 +3819,15 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 36,
+      "line": 37,
+      "raw_target": "70_Guides/source-currentness-gate.zh|source-currentness-gate.zh",
+      "target": "70_Guides/source-currentness-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 37,
       "raw_target": "50_Operations/source-refresh-log|source-refresh-log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -3803,7 +3835,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 36,
+      "line": 37,
       "raw_target": "50_Operations/source-refresh-execution-ledger.json|source-refresh-execution-ledger.json",
       "target": "50_Operations/source-refresh-execution-ledger.json",
       "status": "resolved",
@@ -3811,7 +3843,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 36,
+      "line": 37,
       "raw_target": "70_Guides/source-claim-routing.zh|source-claim-routing.zh",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -3819,7 +3851,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 37,
+      "line": 38,
       "raw_target": "50_Operations/source-refresh-execution-ledger.json|source-refresh-execution-ledger.json",
       "target": "50_Operations/source-refresh-execution-ledger.json",
       "status": "resolved",
@@ -3827,7 +3859,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 37,
+      "line": 38,
       "raw_target": "20_Source_Registry/rights-provenance-authorization-core|rights-provenance-authorization-core",
       "target": "20_Source_Registry/rights-provenance-authorization-core",
       "status": "resolved",
@@ -3835,7 +3867,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 37,
+      "line": 38,
       "raw_target": "30_Production_Frameworks/rights-clearance-reference-map|rights-clearance-reference-map",
       "target": "30_Production_Frameworks/rights-clearance-reference-map",
       "status": "resolved",
@@ -3843,7 +3875,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 37,
+      "line": 38,
       "raw_target": "50_Operations/source-refresh-log|source-refresh-log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -3851,7 +3883,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 38,
+      "line": 39,
       "raw_target": "50_Operations/source-refresh-execution-ledger.json|source-refresh-execution-ledger.json",
       "target": "50_Operations/source-refresh-execution-ledger.json",
       "status": "resolved",
@@ -3859,7 +3891,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 38,
+      "line": 39,
       "raw_target": "70_Guides/source-claim-registry.zh|source-claim-registry.zh",
       "target": "70_Guides/source-claim-registry.zh",
       "status": "resolved",
@@ -3867,7 +3899,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 38,
+      "line": 39,
       "raw_target": "70_Guides/source-claim-routing.zh|source-claim-routing.zh",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -3875,7 +3907,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 38,
+      "line": 39,
       "raw_target": "50_Operations/source-refresh-log|source-refresh-log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -3883,7 +3915,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 39,
+      "line": 40,
       "raw_target": "30_Production_Frameworks/retake-qc-taxonomy|retake-qc-taxonomy",
       "target": "30_Production_Frameworks/retake-qc-taxonomy",
       "status": "resolved",
@@ -3891,7 +3923,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 39,
+      "line": 40,
       "raw_target": "30_Production_Frameworks/continuity-tracking-map|continuity-tracking-map",
       "target": "30_Production_Frameworks/continuity-tracking-map",
       "status": "resolved",
@@ -3899,7 +3931,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -3907,7 +3939,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "70_Guides/skill-goal-objective-audit.zh|skill-goal-objective-audit.zh",
       "target": "70_Guides/skill-goal-objective-audit.zh",
       "status": "resolved",
@@ -3915,7 +3947,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -3923,7 +3955,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "50_Operations/independent-evidence-gate.json|independent-evidence-gate.json",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -3931,7 +3963,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 44,
+      "line": 45,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master Skill Object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -3939,7 +3971,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 44,
+      "line": 45,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director Skill Object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -4195,7 +4227,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 40,
+      "line": 41,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -4203,7 +4235,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 41,
+      "line": 42,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -4211,7 +4243,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 41,
+      "line": 42,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -4219,7 +4251,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 42,
+      "line": 43,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -4227,7 +4259,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 42,
+      "line": 43,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -4235,7 +4267,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 42,
+      "line": 43,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -4243,7 +4275,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 43,
+      "line": 44,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
