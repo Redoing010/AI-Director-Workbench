@@ -168,6 +168,15 @@
       "top_n": 20
     },
     {
+      "id": "zh-source-to-skill-traceability",
+      "query": "资料到 Skill 证据链 source-to-skill-traceability.json source_gate_route blocks_execution_without_refresh blocks_installed_skill_patch_without_refresh pending_live_refresh",
+      "expected_paths": [
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "top_n": 6
+    },
+    {
       "id": "zh-independent-evidence-gate-reg011",
       "query": "REG-011 独立输出 续写 编译 S005 不要提前打开 S006 independent evidence gate",
       "expected_paths": [

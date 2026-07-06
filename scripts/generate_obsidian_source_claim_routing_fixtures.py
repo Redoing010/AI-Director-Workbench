@@ -67,7 +67,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/ai-video-research-core.md",
                 "50_Operations/source-refresh-log.md",
             ],
-            search_top_n=13,
+            search_top_n=14,
             acceptance_criteria=[
                 "routes volatile provider facts to seedance-2-operator",
                 "keeps provider claims source-dated until refreshed",
@@ -232,7 +232,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "30_Production_Frameworks/continuity-tracking-map.md",
                 "20_Source_Registry/seedance-reference-index.md",
             ],
-            search_top_n=21,
+            search_top_n=22,
             acceptance_criteria=[
                 "names one failed variable",
                 "preserves canon, identity, space, action, style, and endpoint unless the failed variable names them",
@@ -434,7 +434,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/blender-case-index.md",
                 "70_Guides/source-claim-routing.zh.md",
             ],
-            search_top_n=24,
+            search_top_n=25,
             acceptance_criteria=[
                 "routes split, merge, reform, or multi-character spacing problems to Motion Previs Gate when text-only prompting is fragile",
                 "keeps previs controls limited to camera path, timing, blocking, and spatial layout",
@@ -574,7 +574,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/rights-provenance-authorization-core.md",
                 "70_Guides/source-claim-registry.zh.md",
             ],
-            search_top_n=12,
+            search_top_n=13,
             acceptance_criteria=[
                 "requires provenance and authorization state before risky reference roles",
                 "blocks identity, voice, logo, artwork, song, or protected design use when source is unclear",

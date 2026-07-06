@@ -43,6 +43,10 @@ REQUIRED_SOURCE_COVERAGE_FIXTURE_IDS = {
     "zh-source-coverage-professional-acting",
 }
 
+REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS = {
+    "zh-source-to-skill-traceability",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -62,6 +66,8 @@ def main() -> int:
         failures.append(f"missing REG evidence gate search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SOURCE_COVERAGE_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing source coverage search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing source traceability search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

@@ -61,8 +61,8 @@
   "artifact_counts": {
     "manifest_entry_count": 124,
     "generated_manifest_entry_count": 124,
-    "search_entry_count": 96,
-    "generated_search_entry_count": 96,
+    "search_entry_count": 97,
+    "generated_search_entry_count": 97,
     "skill_object_count": 4,
     "generated_skill_object_count": 4,
     "invocation_packet_count": 7,
@@ -120,7 +120,7 @@
     "chinese_alias_count": 14,
     "chinese_roundtrip_fixture_count": 14,
     "chinese_source_claim_routing_fixture_count": 18,
-    "chinese_search_fixture_count": 14,
+    "chinese_search_fixture_count": 15,
     "zh_guide_count": 23
   },
   "drift_checks": {
