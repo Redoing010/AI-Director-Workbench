@@ -6,6 +6,7 @@ from pathlib import Path
 
 from obsidian_skill_knowledge_base_config import KB
 from generate_obsidian_source_bibliography import build_bibliography
+from generate_obsidian_source_currentness_registry import build_currentness_registry
 
 
 TRACEABILITY_PATH = KB / "50_Operations" / "source-to-skill-traceability.json"
@@ -546,16 +547,30 @@ TRACE_MAP: dict[str, dict[str, object]] = {
 }
 
 
-def build_entry(source: dict[str, object]) -> dict[str, object]:
+def build_entry(source: dict[str, object], currentness_policy: dict[str, object]) -> dict[str, object]:
     source_id = str(source["id"])
     trace = TRACE_MAP[source_id]
-    return {
+    usage_gate = currentness_policy.get("usage_gate", {})
+    if not isinstance(usage_gate, dict):
+        usage_gate = {}
+    refresh_policy = currentness_policy.get("refresh_policy", {})
+    if not isinstance(refresh_policy, dict):
+        refresh_policy = {}
+    entry = {
         "source_id": source_id,
         "source_title": source["title"],
         "source_category": source["category"],
         "quality_tier": source["quality_tier"],
         "checked_on": source["checked_on"],
         "source_volatility": source["volatility"],
+        "refresh_lane": currentness_policy.get("refresh_lane"),
+        "source_gate_route": usage_gate.get("source_gate_route"),
+        "blocks_execution_without_refresh": usage_gate.get("blocks_execution_without_refresh"),
+        "blocks_installed_skill_patch_without_refresh": usage_gate.get(
+            "blocks_installed_skill_patch_without_refresh"
+        ),
+        "allowed_without_refresh": usage_gate.get("allowed_without_refresh"),
+        "max_age_days_for_patch": refresh_policy.get("max_age_days_for_patch"),
         "supports_notes": source["supports_notes"],
         "skill_targets": trace["skill_targets"],
         "knowledge_targets": trace["knowledge_targets"],
@@ -563,11 +578,21 @@ def build_entry(source: dict[str, object]) -> dict[str, object]:
         "do_not_infer": source["do_not_infer"],
         "local_use": source["local_use"],
     }
+    for field in ["web_fetch_status", "web_fetch_attempted_on", "web_fetch_failure_reason"]:
+        if field in currentness_policy:
+            entry[field] = currentness_policy[field]
+    return entry
 
 
 def build_traceability() -> dict[str, object]:
     bibliography = build_bibliography()
+    currentness = build_currentness_registry()
     sources = bibliography["sources"]
+    currentness_by_source_id = {
+        str(policy["source_id"]): policy
+        for policy in currentness.get("source_policies", [])
+        if isinstance(policy, dict)
+    }
     missing = sorted(
         str(source["id"])
         for source in sources
@@ -575,8 +600,20 @@ def build_traceability() -> dict[str, object]:
     )
     if missing:
         raise ValueError(f"missing trace map entries: {', '.join(missing)}")
+    missing_currentness = sorted(
+        str(source["id"])
+        for source in sources
+        if str(source["id"]) not in currentness_by_source_id
+    )
+    if missing_currentness:
+        raise ValueError(
+            f"missing source currentness entries: {', '.join(missing_currentness)}"
+        )
 
-    entries = [build_entry(source) for source in sources]
+    entries = [
+        build_entry(source, currentness_by_source_id[str(source["id"])])
+        for source in sources
+    ]
     return {
         "id": "ai-director-source-to-skill-traceability",
         "version": "v1",

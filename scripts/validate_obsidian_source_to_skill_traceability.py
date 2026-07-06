@@ -7,6 +7,7 @@ from obsidian_skill_knowledge_base_config import KB
 
 TRACEABILITY_PATH = KB / "50_Operations" / "source-to-skill-traceability.json"
 BIBLIOGRAPHY_PATH = KB / "50_Operations" / "source-bibliography.json"
+CURRENTNESS_PATH = KB / "50_Operations" / "source-currentness-registry.json"
 
 EXPECTED_TARGET_SKILLS = {
     "dc-master",
@@ -42,6 +43,20 @@ EXPECTED_BOUNDARY_TERMS = {
     "skill_patch_allowed = False",
 }
 
+PENDING_LIVE_REFRESH_SOURCE_IDS = {
+    "blender-manual-cameras",
+    "blender-manual-keyframes",
+    "blender-python-api-camera",
+}
+
+PENDING_LIVE_REFRESH_MARKERS = {
+    "pending_live_refresh",
+    "2026-07-06",
+    "402 Payment Required",
+    "current Codex environment",
+    "no page content",
+}
+
 
 def main() -> int:
     if not TRACEABILITY_PATH.is_file():
@@ -53,6 +68,7 @@ def main() -> int:
     traceability = json.loads(TRACEABILITY_PATH.read_text(encoding="utf-8"))
     generated = build_traceability()
     bibliography = json.loads(BIBLIOGRAPHY_PATH.read_text(encoding="utf-8"))
+    currentness = json.loads(CURRENTNESS_PATH.read_text(encoding="utf-8"))
 
     failures: list[str] = []
     if traceability != generated:
@@ -68,6 +84,11 @@ def main() -> int:
         str(source.get("id"))
         for source in bibliography.get("sources", [])
         if isinstance(source, dict)
+    }
+    currentness_by_source_id = {
+        str(policy.get("source_id")): policy
+        for policy in currentness.get("source_policies", [])
+        if isinstance(policy, dict)
     }
 
     entries = traceability.get("entries", [])
@@ -94,6 +115,11 @@ def main() -> int:
             continue
 
         source_id = str(entry.get("source_id", "<unknown>"))
+        currentness_policy = currentness_by_source_id.get(source_id)
+        if not isinstance(currentness_policy, dict):
+            failures.append(f"{source_id}: missing currentness policy")
+            currentness_policy = {}
+
         if not entry.get("source_category"):
             failures.append(f"{source_id}: missing source_category")
         if not entry.get("supports_notes"):
@@ -104,6 +130,39 @@ def main() -> int:
             failures.append(f"{source_id}: missing knowledge_targets")
         if not entry.get("do_not_infer"):
             failures.append(f"{source_id}: missing do_not_infer")
+        if entry.get("refresh_lane") != currentness_policy.get("refresh_lane"):
+            failures.append(f"{source_id}: refresh_lane mismatch against currentness registry")
+        if entry.get("source_gate_route") != currentness_policy.get("usage_gate", {}).get("source_gate_route"):
+            failures.append(f"{source_id}: source_gate_route mismatch against currentness registry")
+        if (
+            entry.get("blocks_execution_without_refresh")
+            != currentness_policy.get("usage_gate", {}).get("blocks_execution_without_refresh")
+        ):
+            failures.append(
+                f"{source_id}: blocks_execution_without_refresh mismatch against currentness registry"
+            )
+        if (
+            entry.get("blocks_installed_skill_patch_without_refresh")
+            != currentness_policy.get("usage_gate", {}).get("blocks_installed_skill_patch_without_refresh")
+        ):
+            failures.append(
+                f"{source_id}: blocks_installed_skill_patch_without_refresh mismatch against currentness registry"
+            )
+        if entry.get("allowed_without_refresh") != currentness_policy.get("usage_gate", {}).get("allowed_without_refresh"):
+            failures.append(f"{source_id}: allowed_without_refresh mismatch against currentness registry")
+        if (
+            entry.get("max_age_days_for_patch")
+            != currentness_policy.get("refresh_policy", {}).get("max_age_days_for_patch")
+        ):
+            failures.append(f"{source_id}: max_age_days_for_patch mismatch against currentness registry")
+
+        if source_id in PENDING_LIVE_REFRESH_SOURCE_IDS:
+            if entry.get("web_fetch_status") != "pending_live_refresh":
+                failures.append(f"{source_id}: web_fetch_status must be pending_live_refresh")
+            marker_text = json.dumps(entry, ensure_ascii=False)
+            for marker in sorted(PENDING_LIVE_REFRESH_MARKERS):
+                if marker not in marker_text:
+                    failures.append(f"{source_id}: missing pending live refresh marker: {marker}")
 
         skill_targets.update(str(item) for item in entry.get("skill_targets", []))
         framework_targets.update(str(item) for item in entry.get("knowledge_targets", []))

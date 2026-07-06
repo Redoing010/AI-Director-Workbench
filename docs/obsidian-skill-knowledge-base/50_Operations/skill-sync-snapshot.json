@@ -484,8 +484,8 @@
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
-      "size_bytes": 69879,
-      "sha256": "a45984150921718de9d2653ed22c0e251ff8b71e970d75cea265bc2ffb5468d0"
+      "size_bytes": 89861,
+      "sha256": "c7c895b33d326b6baf91a5284a9cd18d80727d717ac1e9666265763dd3bd0053"
     },
     {
       "path": "50_Operations/source-cache-rebuild.md",
