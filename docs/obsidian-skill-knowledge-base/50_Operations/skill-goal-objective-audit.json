@@ -121,6 +121,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide",
+          "result": "present"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "human-readable blocked patch queue",
           "result": "present"
@@ -253,6 +263,16 @@
         {
           "path": "70_Guides/skill-gate-closure-board.zh.md",
           "role": "Chinese remaining gate closure guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "machine-readable gate execution handoff",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide",
           "result": "present"
         },
         {
@@ -582,6 +602,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "gate execution handoff",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/skill-search-fixtures.json",
           "role": "search fixtures",
           "result": "present"
@@ -653,6 +683,16 @@
         {
           "path": "70_Guides/skill-gate-closure-board.zh.md",
           "role": "Chinese remaining gate closure guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide",
           "result": "present"
         },
         {

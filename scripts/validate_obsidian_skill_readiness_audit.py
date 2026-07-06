@@ -30,6 +30,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "70_Guides/human-decision-action-pack.zh.md",
     "50_Operations/skill-gate-closure-board.json",
     "70_Guides/skill-gate-closure-board.zh.md",
+    "50_Operations/skill-gate-execution-handoff.json",
+    "70_Guides/skill-gate-execution-handoff.zh.md",
     "50_Operations/skill-post-gate-patch-plan.json",
     "70_Guides/skill-post-gate-patch-plan.zh.md",
     "50_Operations/skill-object-registry.json",

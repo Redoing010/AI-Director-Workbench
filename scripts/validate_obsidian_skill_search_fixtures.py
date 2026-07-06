@@ -33,6 +33,7 @@ REQUIRED_REG_FIXTURE_IDS = {
     "zh-independent-missing-output-action-pack",
     "zh-human-decision-action-pack-reg001-reg009",
     "zh-skill-gate-closure-board-reg010-reg009",
+    "zh-gate-execution-handoff-reg010-reg009",
     "zh-post-gate-patch-plan-pq001-pq005",
 }
 

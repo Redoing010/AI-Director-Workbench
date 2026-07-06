@@ -108,6 +108,14 @@
           "role": "Chinese remaining gate closure guide"
         },
         {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "blocked patch queue"
         },
@@ -254,6 +262,14 @@
         {
           "path": "70_Guides/skill-gate-closure-board.zh.md",
           "role": "Chinese remaining gate closure guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
         },
         {
           "path": "50_Operations/skill-post-gate-patch-plan.json",
@@ -469,6 +485,14 @@
           "role": "Chinese remaining gate closure guide"
         },
         {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "registry gate notes"
         }
@@ -508,6 +532,8 @@
     "scripts/validate_obsidian_human_decision_action_pack.py",
     "scripts/generate_obsidian_skill_gate_closure_board.py --check",
     "scripts/validate_obsidian_skill_gate_closure_board.py",
+    "scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+    "scripts/validate_obsidian_skill_gate_execution_handoff.py",
     "scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
     "scripts/validate_obsidian_skill_post_gate_patch_plan.py",
     "scripts/generate_obsidian_skill_frontmatter_schema.py --check",

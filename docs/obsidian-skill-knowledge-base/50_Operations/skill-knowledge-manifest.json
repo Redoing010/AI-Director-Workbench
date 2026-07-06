@@ -291,6 +291,11 @@
       "role": "Chinese remaining gate closure board guide"
     },
     {
+      "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese remaining gate execution handoff guide"
+    },
+    {
       "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
       "type": "operator_guide",
       "role": "Chinese post-gate patch plan guide"
@@ -409,6 +414,11 @@
       "path": "50_Operations/skill-gate-closure-board.json",
       "type": "operations",
       "role": "machine-readable remaining gate closure board"
+    },
+    {
+      "path": "50_Operations/skill-gate-execution-handoff.json",
+      "type": "operations",
+      "role": "machine-readable remaining gate execution handoff"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",

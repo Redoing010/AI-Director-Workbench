@@ -78,6 +78,9 @@ def main() -> int:
         "python3 scripts/generate_obsidian_skill_gate_closure_board.py --write",
         "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
         "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --write",
+        "python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+        "python3 scripts/validate_obsidian_skill_gate_execution_handoff.py",
         "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --write",
         "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
         "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py",
@@ -316,6 +319,18 @@ def main() -> int:
         print(gate_closure_board_result.stdout, end="")
         print(gate_closure_board_result.stderr, end="")
         return gate_closure_board_result.returncode
+
+    gate_execution_handoff_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_skill_gate_execution_handoff.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if gate_execution_handoff_result.returncode != 0:
+        print(gate_execution_handoff_result.stdout, end="")
+        print(gate_execution_handoff_result.stderr, end="")
+        return gate_execution_handoff_result.returncode
 
     post_gate_patch_plan_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_skill_post_gate_patch_plan.py"],

@@ -10,6 +10,7 @@ from generate_obsidian_skill_example_registry import build_example_registry
 from generate_obsidian_skill_evaluation_scenarios import build_evaluation_scenarios
 from generate_obsidian_skill_invocation_packets import build_packets
 from generate_obsidian_skill_patch_preview import build_patch_preview_registry
+from generate_obsidian_skill_gate_execution_handoff import build_gate_execution_handoff
 from generate_obsidian_skill_post_gate_patch_plan import build_post_gate_patch_plan
 from generate_obsidian_skill_query_aliases import build_query_aliases
 from generate_obsidian_skill_template_registry import build_template_registry
@@ -184,6 +185,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "70_Guides/skill-patch-preview.zh.md",
                 "50_Operations/skill-post-gate-patch-plan.json",
                 "70_Guides/skill-post-gate-patch-plan.zh.md",
+                "50_Operations/skill-gate-execution-handoff.json",
+                "70_Guides/skill-gate-execution-handoff.zh.md",
                 "50_Operations/independent-evidence-gate.json",
                 "70_Guides/independent-evidence-gate.zh.md",
                 "50_Operations/independent-missing-output-action-pack.json",
@@ -202,6 +205,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "post-gate patch plan current_write_allowed == false",
                 "Post-Gate Patch Plan remains read-only",
                 "门禁后最小 patch 计划不能写 installed skills",
+                "Gate Execution Handoff remains read-only",
+                "门禁执行交接包不能写 independent-results decision ledger canon router or installed skills",
                 "independent evidence gate can_apply_installed_skill_patch_now == false",
                 "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
                 "human decision action pack keeps dry-run preview actions for REG-001 REG-009",
@@ -281,6 +286,7 @@ def build_release_bundle() -> dict[str, object]:
             "patch_preview_count": build_patch_preview_registry().get("preview_count"),
             "post_gate_patch_target_skill_count": build_post_gate_patch_plan().get("target_skill_count"),
             "post_gate_patch_candidate_block_count": build_post_gate_patch_plan().get("candidate_block_count"),
+            "gate_execution_handoff_phase_count": len(build_gate_execution_handoff().get("handoff_sequence", [])),
             "independent_evidence_gate_required_output_count": build_independent_evidence_gate().get("required_missing_output_count"),
             "independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
             "independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
@@ -302,6 +308,8 @@ def build_release_bundle() -> dict[str, object]:
             "python3 scripts/validate_obsidian_human_decision_action_pack.py",
             "python3 scripts/generate_obsidian_skill_gate_closure_board.py --check",
             "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+            "python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+            "python3 scripts/validate_obsidian_skill_gate_execution_handoff.py",
             "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
             "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py",
             "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
@@ -395,6 +403,7 @@ def build_release_guide(bundle: dict[str, object] | None = None) -> str:
             "- 先读 [[50_Operations/skill-release-bundle.json|Skill Release Bundle]]，再按分段读取 artifact paths。",
             "- app 可以读取 [[50_Operations/skill-app-import-manifest.json|Skill App Import Manifest]] 和 [[50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report]]，但仍保持只读。",
             "- 剩余门禁的单一入口是 [[50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board]] 和 [[70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板]]。",
+            "- 门禁执行交接包入口是 [[50_Operations/skill-gate-execution-handoff.json|Gate Execution Handoff]] 和 [[70_Guides/skill-gate-execution-handoff.zh|门禁执行交接包]]；当前只能指导外部 capture / preview / recheck 顺序，不能写 ledger、results、canon、router 或 installed skills。",
             "- 门禁后最小 patch 计划入口是 [[50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan]] 和 [[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]；当前只能作为顺序参考，不能写 installed skills。",
             "- 所有来源事实继续回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。",
             "- 只有当 `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。",

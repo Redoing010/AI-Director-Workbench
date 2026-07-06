@@ -183,6 +183,15 @@
       "top_n": 20
     },
     {
+      "id": "zh-gate-execution-handoff-reg010-reg009",
+      "query": "REG-010 REG-011 REG-012 REG-001 REG-009 门禁执行交接包 Gate Execution Handoff 不要写 independent-results decision ledger 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/skill-gate-execution-handoff.zh.md",
+        "50_Operations/skill-gate-execution-handoff.json"
+      ],
+      "top_n": 24
+    },
+    {
       "id": "zh-post-gate-patch-plan-pq001-pq005",
       "query": "PQ-001 PQ-002 PQ-003 PQ-004 PQ-005 门禁后最小 patch 计划 current_write_allowed false 不要 patch installed skills",
       "expected_paths": [
