@@ -43,6 +43,7 @@ REQUIRED_ALIAS_IDS = {
     "ZH-DEOIL-MOTIVATED-WETNESS",
     "ZH-SOURCE-COVERAGE-AUDIT",
     "ZH-POST-GATE-PATCH-PLAN",
+    "ZH-SOURCE-REFRESH-HANDOFF",
 }
 
 
@@ -100,8 +101,8 @@ def main() -> int:
     if aliases.get("alias_count") != len(entries):
         failures.append("alias_count does not match aliases length")
 
-    if len(entries) < 26:
-        failures.append(f"expected at least 26 Chinese aliases; got {len(entries)}")
+    if len(entries) < 27:
+        failures.append(f"expected at least 27 Chinese aliases; got {len(entries)}")
 
     for entry in entries:
         if not isinstance(entry, dict):

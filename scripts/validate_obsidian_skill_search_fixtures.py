@@ -47,6 +47,10 @@ REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS = {
     "zh-source-to-skill-traceability",
 }
 
+REQUIRED_SOURCE_REFRESH_HANDOFF_FIXTURE_IDS = {
+    "zh-source-refresh-handoff",
+}
+
 REQUIRED_GOAL_AUDIT_FIXTURE_IDS = {
     "zh-goal-objective-audit-completion-blocked",
 }
@@ -100,6 +104,8 @@ def main() -> int:
         failures.append(f"missing source coverage search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_SOURCE_TRACEABILITY_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing source traceability search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_SOURCE_REFRESH_HANDOFF_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing source refresh handoff search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_GOAL_AUDIT_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing goal objective audit search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_PERFORMANCE_TRANSLATION_FIXTURE_IDS - fixture_ids):

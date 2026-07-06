@@ -256,6 +256,16 @@
       "top_n": 6
     },
     {
+      "id": "zh-source-refresh-handoff",
+      "query": "资料刷新交接包 source refresh handoff provider execution repo workflow cache rights stable craft reference source-refresh-handoff source-refresh-log Do Not Infer 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/source-refresh-handoff.zh.md",
+        "50_Operations/source-refresh-handoff.json",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "top_n": 12
+    },
+    {
       "id": "zh-goal-objective-audit-completion-blocked",
       "query": "为什么不能宣布总目标完成 目标审计 OBJ-008 completion_claim_allowed skill-goal-objective-audit.json REG-010 REG-011 REG-012",
       "expected_paths": [

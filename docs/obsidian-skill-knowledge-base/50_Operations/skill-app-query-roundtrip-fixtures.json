@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 26,
+  "fixture_count": 27,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -439,6 +439,44 @@
       ],
       "requires_source_refresh": true,
       "roundtrip_intent": "Chinese source-coverage question resolves to the read-only coverage audit, traceability, and source-refresh handoff for the four target skills, without treating coverage as installed skill patch permission.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-SOURCE-REFRESH-HANDOFF",
+      "alias_id": "ZH-SOURCE-REFRESH-HANDOFF",
+      "language": "zh",
+      "sample_query_zh": "Seedance、Blender、版权和电影学资料刷新顺序怎么走？",
+      "canonical_query": "source refresh handoff source currentness external repo cache policy rights stable craft reference provider execution Do Not Infer source-refresh-handoff source-refresh-log source-to-skill-traceability source-bibliography external-source-inventory skill_patch_allowed False runtime_router_enabled false completion_claim_allowed false",
+      "invocation_packet_id": "provider-source-fact-gate",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object",
+        "cinematic-director-skill-object",
+        "cinematic-deoil-skill-object",
+        "dc-master-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/source-refresh-handoff.json",
+        "70_Guides/source-refresh-handoff.zh.md",
+        "50_Operations/source-refresh-execution-ledger.json",
+        "50_Operations/source-refresh-log.md",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "search_top_n": 30,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": true,
+      "roundtrip_intent": "Chinese source-refresh handoff question resolves to the read-only refresh queue for provider facts, GitHub repo caches, rights/policy sources, and stable craft references, without writing source logs, external caches, installed skills, runtime router state, or completion claims.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

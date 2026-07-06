@@ -117,6 +117,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese source-coverage question resolves to the read-only coverage audit, traceability, and source-refresh handoff for the four target skills, without treating coverage as installed skill patch permission.",
         "requires_source_refresh": True,
     },
+    "ZH-SOURCE-REFRESH-HANDOFF": {
+        "id": "RT-ZH-SOURCE-REFRESH-HANDOFF",
+        "sample_query_zh": "Seedance、Blender、版权和电影学资料刷新顺序怎么走？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-refresh handoff question resolves to the read-only refresh queue for provider facts, GitHub repo caches, rights/policy sources, and stable craft references, without writing source logs, external caches, installed skills, runtime router state, or completion claims.",
+        "requires_source_refresh": True,
+    },
     "ZH-PROVIDER-SOURCE-GATE": {
         "id": "RT-ZH-PROVIDER-SOURCE-GATE",
         "sample_query_zh": "模型ID",
