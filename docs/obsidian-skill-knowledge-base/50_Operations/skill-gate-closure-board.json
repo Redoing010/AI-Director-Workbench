@@ -44,7 +44,11 @@
         "electronic signing insert in S005",
         "planned tail frame used as authoritative start",
         "S006 opened before accepted S005 observed_end_state"
-      ]
+      ],
+      "dispatch_task_count": 3,
+      "all_dispatch_packets_ready": true,
+      "all_source_prompt_sha256_match": true,
+      "all_capture_templates_ready": true
     },
     "human_decision_action_pack": {
       "decision_review_packet_count": 2,
@@ -53,7 +57,13 @@
         "answer_respects_current_project_state",
         "future_beat_reserved",
         "project_and_layer_checkpoint_stated"
-      ]
+      ],
+      "source_artifact_integrity_count": 8,
+      "declared_source_sha256_count": 4,
+      "all_declared_source_sha256_match": true,
+      "authorization_gate_present": true,
+      "authorization_status": "pending_human_apply_authorization",
+      "authorization_ready_for_live_preview": false
     }
   },
   "gate_state": {
@@ -82,6 +92,11 @@
         "skill_name": "shengtu-director",
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
+        "source_prompt_path": "regression/agent-prompts/REG-010-prompt.md",
+        "source_prompt_sha256": "238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa",
+        "source_prompt_sha256_matches": true,
+        "dispatch_packet_ready": true,
+        "capture_template_ready": true,
         "capture_path": "regression/independent-captures/REG-010-capture.md",
         "output_path": "regression/independent-results/REG-010-output.md",
         "clip_boundary_ref": "clip_boundary"
@@ -91,6 +106,11 @@
         "skill_name": "yu-seedance-director",
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
+        "source_prompt_path": "regression/agent-prompts/REG-011-prompt.md",
+        "source_prompt_sha256": "7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d",
+        "source_prompt_sha256_matches": true,
+        "dispatch_packet_ready": true,
+        "capture_template_ready": true,
         "capture_path": "regression/independent-captures/REG-011-capture.md",
         "output_path": "regression/independent-results/REG-011-output.md",
         "clip_boundary_ref": "clip_boundary"
@@ -100,6 +120,11 @@
         "skill_name": "cinematic-deoil",
         "next_operator_action": "send_dispatch_to_independent_agent",
         "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
+        "source_prompt_path": "regression/agent-prompts/REG-012-prompt.md",
+        "source_prompt_sha256": "7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5",
+        "source_prompt_sha256_matches": true,
+        "dispatch_packet_ready": true,
+        "capture_template_ready": true,
         "capture_path": "regression/independent-captures/REG-012-capture.md",
         "output_path": "regression/independent-results/REG-012-output.md",
         "clip_boundary_ref": "clip_boundary"

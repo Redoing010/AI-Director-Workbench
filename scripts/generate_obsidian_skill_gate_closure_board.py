@@ -53,6 +53,11 @@ def _task_summaries(tasks: object) -> list[dict[str, object]]:
         }
         for key in [
             "dispatch_packet_path",
+            "source_prompt_path",
+            "source_prompt_sha256",
+            "source_prompt_sha256_matches",
+            "dispatch_packet_ready",
+            "capture_template_ready",
             "capture_path",
             "output_path",
             "clip_boundary_ref",
@@ -83,6 +88,9 @@ def _action_pack_readiness_checks(
         clip_boundary = {}
 
     human_tasks = human_pack.get("tasks", [])
+    independent_tasks = independent_pack.get("tasks", [])
+    if not isinstance(independent_tasks, list):
+        independent_tasks = []
     review_packets = [
         task.get("decision_review_packet")
         for task in human_tasks
@@ -95,6 +103,18 @@ def _action_pack_readiness_checks(
         review_evidence_markers.extend(_string_list(packet.get("missing_or_partial_evidence")))
         review_evidence_markers.extend(_string_list(packet.get("protocol_followup_ids")))
 
+    source_artifact_integrity = human_pack.get("source_artifact_integrity", [])
+    if not isinstance(source_artifact_integrity, list):
+        source_artifact_integrity = []
+    declared_source_hash_entries = [
+        entry
+        for entry in source_artifact_integrity
+        if isinstance(entry, dict) and entry.get("declared_sha256")
+    ]
+    authorization_gate = human_pack.get("authorization_gate", {})
+    if not isinstance(authorization_gate, dict):
+        authorization_gate = {}
+
     return {
         "independent_missing_output_action_pack": {
             "clip_boundary_present": bool(clip_boundary),
@@ -104,10 +124,34 @@ def _action_pack_readiness_checks(
             "forbidden_current_clip_leaks": _string_list(
                 clip_boundary.get("forbidden_current_clip_leaks")
             ),
+            "dispatch_task_count": len(independent_tasks),
+            "all_dispatch_packets_ready": all(
+                isinstance(task, dict) and task.get("dispatch_packet_ready") is True
+                for task in independent_tasks
+            ),
+            "all_source_prompt_sha256_match": all(
+                isinstance(task, dict) and task.get("source_prompt_sha256_matches") is True
+                for task in independent_tasks
+            ),
+            "all_capture_templates_ready": all(
+                isinstance(task, dict) and task.get("capture_template_ready") is True
+                for task in independent_tasks
+            ),
         },
         "human_decision_action_pack": {
             "decision_review_packet_count": len(review_packets),
             "review_evidence_markers": sorted(set(review_evidence_markers)),
+            "source_artifact_integrity_count": len(source_artifact_integrity),
+            "declared_source_sha256_count": len(declared_source_hash_entries),
+            "all_declared_source_sha256_match": all(
+                isinstance(entry, dict) and entry.get("sha256_matches") is True
+                for entry in declared_source_hash_entries
+            ),
+            "authorization_gate_present": bool(authorization_gate),
+            "authorization_status": authorization_gate.get("authorization_status", ""),
+            "authorization_ready_for_live_preview": authorization_gate.get(
+                "ready_for_live_decision_request_preview"
+            ),
         },
     }
 
@@ -354,7 +398,9 @@ def build_guide(board: dict[str, object] | None = None) -> str:
         "## 动作包完整性快照",
         "",
         "- independent action pack 必须带 `clip_boundary`，包括 S004 accepted_start、S005 current_clip、S006 reserved_for_later，以及 `phone UI in S005` / `S006 opened before accepted S005 observed_end_state` 等泄漏禁区。",
+        "- independent action pack 还必须带 `dispatch_packet_ready`, `source_prompt_sha256`, `source_prompt_sha256_matches`, `capture_template_ready`，确保 REG-010/011/012 只发送 tested-agent-visible prompt。",
         "- human decision action pack 必须带 `decision_review_packet`，并暴露 `future_beat_reserved`, `project_and_layer_checkpoint_stated`, `DGER-REG-009-PROTOCOL-001` 等人审证据标记。",
+        "- human decision action pack 还必须带 `source_artifact_integrity`, `sha256_matches`, `authorization_gate`，并保持 live preview 未打开。",
         "",
         "## 闭环顺序",
         "",

@@ -41,7 +41,13 @@ REQUIRED_GUIDE_MARKERS = {
     "Independent Missing Output Action Pack",
     "Human Decision Action Pack",
     "clip_boundary",
+    "dispatch_packet_ready",
+    "source_prompt_sha256",
+    "capture_template_ready",
     "decision_review_packet",
+    "source_artifact_integrity",
+    "authorization_gate",
+    "sha256_matches",
     "future_beat_reserved",
     "project_and_layer_checkpoint_stated",
     "completion_claim_allowed = false",
@@ -126,6 +132,15 @@ def main() -> int:
         independent_checks = {}
     if independent_checks.get("clip_boundary_present") is not True:
         failures.append("independent action pack clip_boundary_present must be true")
+    if independent_checks.get("dispatch_task_count") != 3:
+        failures.append("independent action pack dispatch_task_count must equal 3")
+    for field in [
+        "all_dispatch_packets_ready",
+        "all_source_prompt_sha256_match",
+        "all_capture_templates_ready",
+    ]:
+        if independent_checks.get(field) is not True:
+            failures.append(f"independent action pack readiness {field} must be true")
     leaks = " ".join(_string_list(independent_checks.get("forbidden_current_clip_leaks")))
     for marker in ["phone UI in S005", "S006 opened before accepted S005 observed_end_state"]:
         if marker not in leaks:
@@ -137,6 +152,14 @@ def main() -> int:
         human_checks = {}
     if human_checks.get("decision_review_packet_count") != 2:
         failures.append("human decision action pack must expose 2 decision review packets")
+    if human_checks.get("source_artifact_integrity_count", 0) < 8:
+        failures.append("human decision action pack must expose source_artifact_integrity_count >= 8")
+    if human_checks.get("all_declared_source_sha256_match") is not True:
+        failures.append("human decision action pack declared source hashes must match")
+    if human_checks.get("authorization_gate_present") is not True:
+        failures.append("human decision action pack authorization_gate_present must be true")
+    if human_checks.get("authorization_ready_for_live_preview") is not False:
+        failures.append("authorization_ready_for_live_preview must remain false")
     review_markers = " ".join(_string_list(human_checks.get("review_evidence_markers")))
     for marker in ["future_beat_reserved", "project_and_layer_checkpoint_stated", "DGER-REG-009-PROTOCOL-001"]:
         if marker not in review_markers:
@@ -187,6 +210,9 @@ def main() -> int:
     )
     if "clip_boundary" not in independent_task_text:
         failures.append("independent source task summaries must reference clip_boundary")
+    for marker in ["dispatch_packet_ready", "source_prompt_sha256", "capture_template_ready"]:
+        if marker not in independent_task_text:
+            failures.append(f"independent source task summaries must reference {marker}")
 
     human_phase = phases_by_id.get("review_human_decisions", {})
     if set(_string_list(human_phase.get("regression_ids"))) != REQUIRED_HUMAN_DECISIONS:
@@ -201,6 +227,9 @@ def main() -> int:
     )
     if "decision_review_packet" not in human_task_text:
         failures.append("human source task summaries must reference decision_review_packet")
+    for marker in ["source_artifact_integrity", "authorization_gate"]:
+        if marker not in json.dumps(board.get("action_pack_readiness_checks", {}), ensure_ascii=False):
+            failures.append(f"action_pack_readiness_checks must reference {marker}")
 
     recheck_phase = phases_by_id.get("recheck_skill_patch_allowed", {})
     if recheck_phase.get("writes_allowed_by_board") is not False:

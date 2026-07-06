@@ -30,7 +30,9 @@ status: skill_gate_closure_board_v1
 ## 动作包完整性快照
 
 - independent action pack 必须带 `clip_boundary`，包括 S004 accepted_start、S005 current_clip、S006 reserved_for_later，以及 `phone UI in S005` / `S006 opened before accepted S005 observed_end_state` 等泄漏禁区。
+- independent action pack 还必须带 `dispatch_packet_ready`, `source_prompt_sha256`, `source_prompt_sha256_matches`, `capture_template_ready`，确保 REG-010/011/012 只发送 tested-agent-visible prompt。
 - human decision action pack 必须带 `decision_review_packet`，并暴露 `future_beat_reserved`, `project_and_layer_checkpoint_stated`, `DGER-REG-009-PROTOCOL-001` 等人审证据标记。
+- human decision action pack 还必须带 `source_artifact_integrity`, `sha256_matches`, `authorization_gate`，并保持 live preview 未打开。
 
 ## 闭环顺序
 
