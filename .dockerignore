@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+.turbo
+.vite
+test-results
+playwright-report
+.pnpm-store
+.git
+.env
+*.tsbuildinfo

@@ -12,3 +12,4 @@ coverage/
 apps/api/prisma/dev.db
 playwright-report/
 test-results/
+external-sources/
