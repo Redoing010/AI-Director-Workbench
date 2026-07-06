@@ -24,6 +24,17 @@
       "top_n": 12
     },
     {
+      "id": "zh-blender-identity-boundary",
+      "query": "Blender 预演能不能控制角色身份 identity boundary motion only camera path timing blocking spatial layout must_not_control source claim routing reference role boundary",
+      "expected_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/blender-seedance-import.md"
+      ],
+      "top_n": 14
+    },
+    {
       "id": "sync-only-sound",
       "query": "sync only sound no music no ambience synchronous sound contract",
       "expected_paths": [

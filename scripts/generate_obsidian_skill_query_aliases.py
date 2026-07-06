@@ -117,6 +117,33 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 12,
     },
     {
+        "id": "ZH-BLENDER-IDENTITY-BOUNDARY",
+        "language": "zh",
+        "aliases_zh": [
+            "Blender预演能不能控制角色身份",
+            "Blender预演不能控制身份",
+            "灰盒预演只控制运动",
+            "预演参考不能改脸",
+            "Blender 预演能不能控制角色身份？",
+        ],
+        "aliases_en": [
+            "Blender identity boundary",
+            "previs motion only",
+            "blockout must not control identity",
+        ],
+        "canonical_query": "Blender previs identity boundary motion only camera path timing blocking spatial layout must_not_control identity final style final light source claim routing reference role boundary",
+        "invocation_packet_id": "blender-motion-previs",
+        "expected_skill_object_ids": ["yu-seedance-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "30_Production_Frameworks/reference-role-boundary-matrix.md",
+            "70_Guides/source-claim-routing.zh.md",
+            "20_Source_Registry/blender-seedance-import.md",
+        ],
+        "search_top_n": 14,
+    },
+    {
         "id": "ZH-BLENDER-OFFICIAL-TOOLING",
         "language": "zh",
         "aliases_zh": [

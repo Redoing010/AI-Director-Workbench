@@ -61,6 +61,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese Blender-previs request resolves to Seedance execution routing while preserving motion-previs boundaries.",
         "requires_source_refresh": False,
     },
+    "ZH-BLENDER-IDENTITY-BOUNDARY": {
+        "id": "RT-ZH-BLENDER-IDENTITY-BOUNDARY",
+        "sample_query_zh": "Blender 预演能不能控制角色身份？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-001"],
+        "roundtrip_intent": "Chinese Blender identity-boundary question resolves to motion-previs and reference-role evidence: Blender blockouts may control camera path, timing, blocking, and spatial layout, but not identity, final style, final light, or canon state.",
+        "requires_source_refresh": False,
+    },
     "ZH-BLENDER-OFFICIAL-TOOLING": {
         "id": "RT-ZH-BLENDER-OFFICIAL-TOOLING",
         "sample_query_zh": "Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？",

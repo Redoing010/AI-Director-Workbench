@@ -59,6 +59,10 @@ REQUIRED_MOTIVATED_WETNESS_FIXTURE_IDS = {
     "zh-deoil-motivated-wetness",
 }
 
+REQUIRED_BLENDER_IDENTITY_FIXTURE_IDS = {
+    "zh-blender-identity-boundary",
+}
+
 
 def main() -> int:
     fixtures = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
@@ -86,6 +90,8 @@ def main() -> int:
         failures.append(f"missing performance translation search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_MOTIVATED_WETNESS_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing motivated wetness search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_BLENDER_IDENTITY_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing Blender identity-boundary search fixture: {fixture_id}")
 
     for fixture in fixtures.get("fixtures", []):
         query = fixture["query"]

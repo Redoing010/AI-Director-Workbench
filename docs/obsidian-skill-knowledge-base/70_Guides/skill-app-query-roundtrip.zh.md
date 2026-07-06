@@ -20,6 +20,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-DEOIL-MOTIVATED-WETNESS` | 去油光是否可以保留雨水反光？ | `photographic-realism-qc` | `TPL-DEOIL-RETAKE-QC` | `EX-DEOIL-001` | `False` |
 | `RT-ZH-SEE-CURRENT-CLIP` | 当前片段 | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-BLENDER-PREVIS` | Blender预演 | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
+| `RT-ZH-BLENDER-IDENTITY-BOUNDARY` | Blender 预演能不能控制角色身份？ | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-BLENDER-OFFICIAL-TOOLING` | Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？ | `blender-motion-previs` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-ACTING-MICROBEAT` | 表演微节拍 | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-PERFORMANCE-TRANSLATION-GATE` | 表演资料能不能直接写情绪？ | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |

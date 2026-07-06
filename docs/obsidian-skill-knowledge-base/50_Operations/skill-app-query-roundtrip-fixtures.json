@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 17,
+  "fixture_count": 18,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -203,6 +203,39 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese Blender-previs request resolves to Seedance execution routing while preserving motion-previs boundaries.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-BLENDER-IDENTITY-BOUNDARY",
+      "alias_id": "ZH-BLENDER-IDENTITY-BOUNDARY",
+      "language": "zh",
+      "sample_query_zh": "Blender 预演能不能控制角色身份？",
+      "canonical_query": "Blender previs identity boundary motion only camera path timing blocking spatial layout must_not_control identity final style final light source claim routing reference role boundary",
+      "invocation_packet_id": "blender-motion-previs",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/blender-seedance-import.md"
+      ],
+      "search_top_n": 14,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese Blender identity-boundary question resolves to motion-previs and reference-role evidence: Blender blockouts may control camera path, timing, blocking, and spatial layout, but not identity, final style, final light, or canon state.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
