@@ -3,8 +3,8 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 949,
-  "resolved_count": 949,
+  "link_count": 959,
+  "resolved_count": 959,
   "unresolved_count": 0,
   "source_count": 59,
   "target_count": 124,
@@ -4220,18 +4220,18 @@
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 47,
-      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|skill-post-gate-patch-plan.json",
-      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "raw_target": "50_Operations/skill-gate-execution-handoff.json|skill-gate-execution-handoff.json",
+      "target": "50_Operations/skill-gate-execution-handoff.json",
       "status": "resolved",
-      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+      "resolved_path": "50_Operations/skill-gate-execution-handoff.json"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 47,
-      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|skill-post-gate-patch-plan.zh",
-      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "raw_target": "70_Guides/skill-gate-execution-handoff.zh|skill-gate-execution-handoff.zh",
+      "target": "70_Guides/skill-gate-execution-handoff.zh",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+      "resolved_path": "70_Guides/skill-gate-execution-handoff.zh.md"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
@@ -4244,38 +4244,6 @@
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 47,
-      "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
-      "target": "50_Operations/skill-goal-objective-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
-    },
-    {
-      "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 47,
-      "raw_target": "40_Patch_Queue/skill-patch-queue|skill-patch-queue",
-      "target": "40_Patch_Queue/skill-patch-queue",
-      "status": "resolved",
-      "resolved_path": "40_Patch_Queue/skill-patch-queue.md"
-    },
-    {
-      "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 48,
-      "raw_target": "50_Operations/skill-readiness-audit.json|skill-readiness-audit.json",
-      "target": "50_Operations/skill-readiness-audit.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-readiness-audit.json"
-    },
-    {
-      "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 48,
-      "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
-      "target": "50_Operations/skill-gate-closure-board.json",
-      "status": "resolved",
-      "resolved_path": "50_Operations/skill-gate-closure-board.json"
-    },
-    {
-      "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 48,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|skill-gate-closure-board.zh",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",
@@ -4283,7 +4251,39 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 48,
+      "line": 47,
+      "raw_target": "50_Operations/independent-missing-output-action-pack.json|independent-missing-output-action-pack.json",
+      "target": "50_Operations/independent-missing-output-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/independent-missing-output-action-pack.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 47,
+      "raw_target": "70_Guides/independent-missing-output-action-pack.zh|independent-missing-output-action-pack.zh",
+      "target": "70_Guides/independent-missing-output-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/independent-missing-output-action-pack.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 47,
+      "raw_target": "50_Operations/human-decision-action-pack.json|human-decision-action-pack.json",
+      "target": "50_Operations/human-decision-action-pack.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/human-decision-action-pack.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 47,
+      "raw_target": "70_Guides/human-decision-action-pack.zh|human-decision-action-pack.zh",
+      "target": "70_Guides/human-decision-action-pack.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/human-decision-action-pack.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 47,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -4291,11 +4291,11 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 48,
-      "raw_target": "70_Guides/skill-goal-objective-audit.zh|skill-goal-objective-audit.zh",
-      "target": "70_Guides/skill-goal-objective-audit.zh",
+      "line": 47,
+      "raw_target": "50_Operations/skill-readiness-audit.json|skill-readiness-audit.json",
+      "target": "50_Operations/skill-readiness-audit.json",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
+      "resolved_path": "50_Operations/skill-readiness-audit.json"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
@@ -4315,27 +4315,27 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 49,
-      "raw_target": "70_Guides/chinese-environment-strengthening.zh|chinese-environment-strengthening.zh",
-      "target": "70_Guides/chinese-environment-strengthening.zh",
+      "line": 48,
+      "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
+      "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
-      "resolved_path": "70_Guides/chinese-environment-strengthening.zh.md"
+      "resolved_path": "50_Operations/skill-gate-closure-board.json"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 49,
-      "raw_target": "70_Guides/skill-query-aliases.zh|skill-query-aliases.zh",
-      "target": "70_Guides/skill-query-aliases.zh",
+      "line": 48,
+      "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
+      "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
+      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 49,
-      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|skill-app-query-roundtrip.zh",
-      "target": "70_Guides/skill-app-query-roundtrip.zh",
+      "line": 48,
+      "raw_target": "40_Patch_Queue/skill-patch-queue|skill-patch-queue",
+      "target": "40_Patch_Queue/skill-patch-queue",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
+      "resolved_path": "40_Patch_Queue/skill-patch-queue.md"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
@@ -4355,11 +4355,51 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
-      "raw_target": "70_Guides/skill-operator-guide.zh|skill-operator-guide.zh",
-      "target": "70_Guides/skill-operator-guide.zh",
+      "line": 49,
+      "raw_target": "70_Guides/skill-gate-closure-board.zh|skill-gate-closure-board.zh",
+      "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",
-      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
+      "resolved_path": "70_Guides/skill-gate-closure-board.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 49,
+      "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
+      "target": "50_Operations/skill-goal-objective-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-goal-objective-audit.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 49,
+      "raw_target": "70_Guides/skill-goal-objective-audit.zh|skill-goal-objective-audit.zh",
+      "target": "70_Guides/skill-goal-objective-audit.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-goal-objective-audit.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 49,
+      "raw_target": "50_Operations/skill-post-gate-patch-plan.json|skill-post-gate-patch-plan.json",
+      "target": "50_Operations/skill-post-gate-patch-plan.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-post-gate-patch-plan.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 49,
+      "raw_target": "70_Guides/skill-post-gate-patch-plan.zh|skill-post-gate-patch-plan.zh",
+      "target": "70_Guides/skill-post-gate-patch-plan.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-post-gate-patch-plan.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "70_Guides/chinese-environment-strengthening.zh|chinese-environment-strengthening.zh",
+      "target": "70_Guides/chinese-environment-strengthening.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/chinese-environment-strengthening.zh.md"
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
@@ -4372,6 +4412,46 @@
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
       "line": 50,
+      "raw_target": "70_Guides/skill-app-query-roundtrip.zh|skill-app-query-roundtrip.zh",
+      "target": "70_Guides/skill-app-query-roundtrip.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-app-query-roundtrip.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "50_Operations/skill-readiness-audit.json|skill-readiness-audit.json",
+      "target": "50_Operations/skill-readiness-audit.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-readiness-audit.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 50,
+      "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
+      "target": "50_Operations/skill-gate-closure-board.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/skill-gate-closure-board.json"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 51,
+      "raw_target": "70_Guides/skill-operator-guide.zh|skill-operator-guide.zh",
+      "target": "70_Guides/skill-operator-guide.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-operator-guide.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 51,
+      "raw_target": "70_Guides/skill-query-aliases.zh|skill-query-aliases.zh",
+      "target": "70_Guides/skill-query-aliases.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/skill-query-aliases.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-query-aliases.zh.md",
+      "line": 51,
       "raw_target": "50_Operations/skill-invocation-packets.json|skill-invocation-packets.json",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -4379,7 +4459,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "30_Production_Frameworks/skill-routing-playbook|skill-routing-playbook",
       "target": "30_Production_Frameworks/skill-routing-playbook",
       "status": "resolved",
@@ -4387,7 +4467,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master-skill-object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -4395,7 +4475,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director-skill-object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -4403,7 +4483,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "10_Skills/cinematic-deoil-skill-object|cinematic-deoil-skill-object",
       "target": "10_Skills/cinematic-deoil-skill-object",
       "status": "resolved",
@@ -4411,7 +4491,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 50,
+      "line": 51,
       "raw_target": "10_Skills/yu-seedance-director-skill-object|yu-seedance-director-skill-object",
       "target": "10_Skills/yu-seedance-director-skill-object",
       "status": "resolved",
@@ -4419,7 +4499,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "50_Operations/skill-app-import-manifest.json|skill-app-import-manifest.json",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -4427,7 +4507,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "70_Guides/skill-release-bundle.zh|skill-release-bundle.zh",
       "target": "70_Guides/skill-release-bundle.zh",
       "status": "resolved",
@@ -4435,7 +4515,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "README|README",
       "target": "README",
       "status": "resolved",
@@ -4443,7 +4523,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 51,
+      "line": 52,
       "raw_target": "00_Index|00_Index",
       "target": "00_Index",
       "status": "resolved",
@@ -4451,7 +4531,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|independent-missing-output-action-pack.json",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -4459,7 +4539,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "70_Guides/independent-missing-output-action-pack.zh|independent-missing-output-action-pack.zh",
       "target": "70_Guides/independent-missing-output-action-pack.zh",
       "status": "resolved",
@@ -4467,7 +4547,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -4475,7 +4555,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 52,
+      "line": 53,
       "raw_target": "50_Operations/independent-evidence-gate.json|independent-evidence-gate.json",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -4483,7 +4563,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/human-decision-action-pack.json|human-decision-action-pack.json",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -4491,7 +4571,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "70_Guides/human-decision-action-pack.zh|human-decision-action-pack.zh",
       "target": "70_Guides/human-decision-action-pack.zh",
       "status": "resolved",
@@ -4499,7 +4579,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-gate-closure-board.json|skill-gate-closure-board.json",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -4507,7 +4587,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|skill-goal-objective-audit.json",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -4515,7 +4595,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 57,
+      "line": 58,
       "raw_target": "10_Skills/dc-master-skill-object|dc-master Skill Object",
       "target": "10_Skills/dc-master-skill-object",
       "status": "resolved",
@@ -4523,7 +4603,7 @@
     },
     {
       "source_path": "70_Guides/skill-query-aliases.zh.md",
-      "line": 57,
+      "line": 58,
       "raw_target": "10_Skills/cinematic-director-skill-object|cinematic-director Skill Object",
       "target": "10_Skills/cinematic-director-skill-object",
       "status": "resolved",
@@ -4779,7 +4859,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 53,
+      "line": 54,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -4787,7 +4867,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 54,
+      "line": 55,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -4795,7 +4875,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 54,
+      "line": 55,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -4803,7 +4883,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -4811,7 +4891,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -4819,7 +4899,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 55,
+      "line": 56,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -4827,7 +4907,7 @@
     },
     {
       "source_path": "70_Guides/skill-app-query-roundtrip.zh.md",
-      "line": 56,
+      "line": 57,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 33,
+  "fixture_count": 34,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -882,6 +882,48 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese completion-status question resolves to the goal objective audit, completion blocker, remaining REG gates, and read-only gate closure evidence.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-GATE-EXECUTION-HANDOFF",
+      "alias_id": "ZH-GATE-EXECUTION-HANDOFF",
+      "language": "zh",
+      "sample_query_zh": "怎么按 Gate Execution Handoff 补齐剩余门禁？",
+      "canonical_query": "gate execution handoff REG-010 REG-011 REG-012 REG-001 REG-009 remaining external inputs independent missing output action pack human decision action pack 人工决策 dry-run preview record_skill_gap promote_as_skill_evidence gate closure board completion_claim_allowed false skill_patch_allowed False runtime_router_enabled false no installed skill patch dc-master cinematic-director cinematic-deoil yu-seedance-director",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "yu-seedance-director-skill-object",
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-gate-execution-handoff.json",
+        "70_Guides/skill-gate-execution-handoff.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/human-decision-action-pack.json",
+        "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "50_Operations/skill-readiness-audit.json"
+      ],
+      "search_top_n": 28,
+      "expected_template_ids": [
+        "TPL-SEE-CURRENT-CLIP"
+      ],
+      "expected_example_ids": [
+        "EX-SEE-BAD-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese remaining-gate execution question resolves to the read-only gate execution handoff, gate closure board, missing independent output action pack, human decision action pack, goal audit, and readiness evidence without writing independent-results, decision ledgers, installed skills, or completion claims.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

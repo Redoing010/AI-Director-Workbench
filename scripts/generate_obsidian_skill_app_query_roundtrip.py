@@ -221,6 +221,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese completion-status question resolves to the goal objective audit, completion blocker, remaining REG gates, and read-only gate closure evidence.",
         "requires_source_refresh": False,
     },
+    "ZH-GATE-EXECUTION-HANDOFF": {
+        "id": "RT-ZH-GATE-EXECUTION-HANDOFF",
+        "sample_query_zh": "怎么按 Gate Execution Handoff 补齐剩余门禁？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese remaining-gate execution question resolves to the read-only gate execution handoff, gate closure board, missing independent output action pack, human decision action pack, goal audit, and readiness evidence without writing independent-results, decision ledgers, installed skills, or completion claims.",
+        "requires_source_refresh": False,
+    },
     "ZH-POST-GATE-PATCH-PLAN": {
         "id": "RT-ZH-POST-GATE-PATCH-PLAN",
         "sample_query_zh": "dc-master cinematic-director cinematic-deoil yu-seedance-director 门禁后怎么 patch？",

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "alias_guide_path": "70_Guides/skill-query-aliases.zh.md",
-  "alias_count": 33,
+  "alias_count": 34,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -801,6 +801,44 @@
         "50_Operations/independent-evidence-gate.json"
       ],
       "search_top_n": 12
+    },
+    {
+      "id": "ZH-GATE-EXECUTION-HANDOFF",
+      "language": "zh",
+      "aliases_zh": [
+        "门禁执行交接包怎么用",
+        "REG门禁下一步怎么执行",
+        "如何补齐 REG-010 REG-011 REG-012 REG-001 REG-009",
+        "剩余外部输入怎么按顺序闭环",
+        "怎么按 Gate Execution Handoff 补齐剩余门禁？"
+      ],
+      "aliases_en": [
+        "gate execution handoff",
+        "remaining REG gate execution sequence",
+        "external input closure handoff"
+      ],
+      "canonical_query": "gate execution handoff REG-010 REG-011 REG-012 REG-001 REG-009 remaining external inputs independent missing output action pack human decision action pack 人工决策 dry-run preview record_skill_gap promote_as_skill_evidence gate closure board completion_claim_allowed false skill_patch_allowed False runtime_router_enabled false no installed skill patch dc-master cinematic-director cinematic-deoil yu-seedance-director",
+      "invocation_packet_id": "goal-objective-audit-gate",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object",
+        "cinematic-director-skill-object",
+        "yu-seedance-director-skill-object",
+        "cinematic-deoil-skill-object"
+      ],
+      "skill_object_top_n": 4,
+      "expected_search_paths": [
+        "50_Operations/skill-gate-execution-handoff.json",
+        "70_Guides/skill-gate-execution-handoff.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/human-decision-action-pack.json",
+        "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "50_Operations/skill-readiness-audit.json"
+      ],
+      "search_top_n": 28
     },
     {
       "id": "ZH-POST-GATE-PATCH-PLAN",

@@ -64,8 +64,8 @@ def main() -> int:
         artifact_counts = {}
 
     minimum_counts = {
-        "chinese_alias_count": 33,
-        "chinese_roundtrip_fixture_count": 33,
+        "chinese_alias_count": 34,
+        "chinese_roundtrip_fixture_count": 34,
         "chinese_source_claim_routing_fixture_count": 20,
         "chinese_search_fixture_count": 29,
         "zh_guide_count": 22,
