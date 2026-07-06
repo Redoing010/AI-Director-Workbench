@@ -43,6 +43,7 @@ tags: #blender #seedance #previs #motion-reference
 - Blender reference must not control character identity unless explicitly assigned.
 - Blender reference must not overwrite final style, final lighting, or story outcome.
 - Community X/Twitter examples are workflow evidence, not official API documentation.
+- Official Blender camera/keyframe/API documentation only supports constructible previs evidence; see [[20_Source_Registry/blender-official-tooling-core|Blender Official Tooling Core]].
 - Media examples are not canon for local projects.
 
 ## Local Owner

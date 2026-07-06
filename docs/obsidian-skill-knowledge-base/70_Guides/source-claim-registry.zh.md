@@ -36,6 +36,7 @@ status: source_claim_registry_v1
 | `CLAIM-SEEDANCE-PAPER-NOT-API-CONTRACT` | provider_surface | cinematic-director, yu-seedance-director | source-refresh-log |
 | `CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT` | repo_workflow | cinematic-director, yu-seedance-director | external-source-inventory |
 | `CLAIM-BLENDER-PREVIS-MOTION-ONLY` | repo_workflow | cinematic-director, yu-seedance-director | external-source-inventory |
+| `CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY` | blender_official_tooling | cinematic-director, dc-master, yu-seedance-director | source-refresh-log |
 | `CLAIM-FILM-TERMS-NOT-STYLE-RULES` | film_craft | dc-master, cinematic-director | source-refresh-log |
 | `CLAIM-ACTING-TO-VISIBLE-BEHAVIOR` | acting_performance | dc-master, cinematic-director, yu-seedance-director | source-refresh-log |
 | `CLAIM-NO-PRIVATE-TRAUMA-PROMPTING` | acting_performance | cinematic-director, cinematic-deoil | source-refresh-log |

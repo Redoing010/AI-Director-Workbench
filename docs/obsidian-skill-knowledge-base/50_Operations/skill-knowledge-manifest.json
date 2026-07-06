@@ -86,6 +86,11 @@
       "role": "Blender case index"
     },
     {
+      "path": "20_Source_Registry/blender-official-tooling-core.md",
+      "type": "source_card",
+      "role": "Blender official tooling boundary source"
+    },
+    {
       "path": "20_Source_Registry/film-studies-core.md",
       "type": "source_card",
       "role": "film vocabulary source"
@@ -179,6 +184,11 @@
       "path": "30_Production_Frameworks/motion-previs-gate.md",
       "type": "production_framework",
       "role": "motion previs gate"
+    },
+    {
+      "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+      "type": "production_framework",
+      "role": "Blender previs tooling map"
     },
     {
       "path": "30_Production_Frameworks/acting-performance-to-prompt-map.md",

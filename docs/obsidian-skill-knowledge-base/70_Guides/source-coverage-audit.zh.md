@@ -7,8 +7,8 @@ status: source_coverage_audit_v1
 ## 当前状态
 
 - 覆盖状态：`covered_with_source_dated_gates`
-- 资料源数量：`49`
-- 必需资料域：`15`
+- 资料源数量：`52`
+- 必需资料域：`16`
 - 缺失资料域：`0`
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
@@ -20,6 +20,7 @@ status: source_coverage_audit_v1
 | --- | --- | ---: | --- |
 | `seedance_provider_and_research` | Seedance 供应商与模型研究 | 3 | `covered` |
 | `blender_motion_previs_workflow` | Blender motion-previs 工作流 | 1 | `covered` |
+| `blender_official_tooling` | Blender 官方工具边界 | 3 | `covered` |
 | `film_studies_language` | 电影学与场面调度语言 | 2 | `covered` |
 | `directing_and_screenwriting` | 导演与编剧 | 2 | `covered` |
 | `cinematography` | 摄影与镜头语言 | 2 | `covered` |

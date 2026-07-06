@@ -11,6 +11,7 @@ GUIDE_PATH = KB / "70_Guides" / "source-coverage-audit.zh.md"
 REQUIRED_DOMAIN_IDS = {
     "seedance_provider_and_research",
     "blender_motion_previs_workflow",
+    "blender_official_tooling",
     "film_studies_language",
     "directing_and_screenwriting",
     "cinematography",
@@ -30,6 +31,7 @@ REQUIRED_MARKERS = [
     "资料覆盖审计",
     "Seedance",
     "Blender",
+    "Blender 官方工具边界",
     "电影学",
     "专业表演",
     "亲密戏同意边界",

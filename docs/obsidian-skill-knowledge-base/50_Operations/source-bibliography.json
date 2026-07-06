@@ -2,7 +2,7 @@
   "id": "ai-director-source-bibliography",
   "version": "v1",
   "generated_on": "2026-07-06",
-  "source_count": 49,
+  "source_count": 52,
   "sources": [
     {
       "id": "bytedance-seedance-20-page",
@@ -85,6 +85,57 @@
         "50_Operations/external-source-inventory.json"
       ],
       "local_cache_path": "external-sources/awesome-blender-seedance-workflow-usecases"
+    },
+    {
+      "id": "blender-manual-cameras",
+      "title": "Blender Manual Cameras",
+      "category": "blender_official_tooling",
+      "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+      "quality_tier": "official_tool_manual",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "local_use": "Official Blender support for camera lens, field of view, safe areas, background image, and composition-guide terminology used by motion-previs shot contracts.",
+      "do_not_infer": "Do not infer Seedance provider behavior, final render fidelity, or generated-video adherence from Blender camera controls.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "id": "blender-manual-keyframes",
+      "title": "Blender Manual Keyframes",
+      "category": "blender_official_tooling",
+      "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html",
+      "quality_tier": "official_tool_manual",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "local_use": "Official Blender support for keyframe, interpolation, editing, and keying-set vocabulary used to describe camera/blocking timing evidence.",
+      "do_not_infer": "Do not infer character performance quality, Seedance motion compliance, or provider reference-video support from Blender keyframe vocabulary.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "id": "blender-python-api-camera",
+      "title": "Blender Python API Camera",
+      "category": "blender_official_tooling",
+      "url": "https://docs.blender.org/api/current/bpy.types.Camera.html",
+      "quality_tier": "official_api_reference",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "local_use": "Official API support for Camera data fields such as lens, angle, sensor, depth of field, background images, composition guides, safe areas, and view-frame references.",
+      "do_not_infer": "Do not infer that an automated Blender scene or Camera API field guarantees downstream AI-video output behavior.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ]
     },
     {
       "id": "yale-film-analysis-guide",

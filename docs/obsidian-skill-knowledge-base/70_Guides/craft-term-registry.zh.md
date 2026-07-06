@@ -56,6 +56,7 @@ status: craft_term_registry_v1
 | `provenance_record` | 来源记录 | rights_provenance | cinematic-director, yu-seedance-director | provenance_record, rights_clearance_contract |
 | `reference_role_boundary` | 参考图/视频角色边界 | rights_provenance | cinematic-director, yu-seedance-director | reference_roles, rights_clearance_contract |
 | `motion_previs_boundary` | 运动预演边界 | ai_video_source_gate | cinematic-director, yu-seedance-director | previs_reference_contract, camera_actor_coordination, reference_roles |
+| `blender_previs_tool_boundary` | Blender 预演工具边界 | blender_official_tooling | cinematic-director, dc-master, yu-seedance-director | blender_previs_tool_boundary, previs_reference_contract, camera_contract, blocking_contract |
 | `source_fact_gate` | 资料事实门禁 | ai_video_source_gate | yu-seedance-director | source_fact_gate, continuation_gate, provider_execution_gate |
 | `retake_one_variable` | 单变量返修 | ai_video_source_gate | cinematic-deoil, yu-seedance-director | retake_verdict, retake_one_variable, continuity_locks |
 

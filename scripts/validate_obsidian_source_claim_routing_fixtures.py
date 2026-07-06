@@ -17,6 +17,7 @@ REQUIRED_FIXTURE_IDS = {
     "SCR-RETAKE-ONE-VARIABLE",
     "SCR-ZH-SEEDANCE-PARAM-CURRENTNESS",
     "SCR-ZH-BLENDER-IDENTITY-BLOCK",
+    "SCR-ZH-BLENDER-OFFICIAL-TOOLING-BOUNDARY",
     "SCR-ZH-ACTING-NO-EMOTION-ONLY",
     "SCR-ZH-BLOCKING-PERFORMANCE-CAMERA",
     "SCR-ZH-GROUP-MOTION-PREVIS",
@@ -115,8 +116,8 @@ def main() -> int:
     if fixtures.get("fixture_count") != len(entries):
         failures.append("fixture_count must equal fixtures length")
 
-    if len(entries) < 16:
-        failures.append(f"expected at least 16 source claim routing fixtures; got {len(entries)}")
+    if len(entries) < 17:
+        failures.append(f"expected at least 17 source claim routing fixtures; got {len(entries)}")
 
     observed_ids = {str(entry.get("id")) for entry in entries if isinstance(entry, dict)}
     for fixture_id in sorted(REQUIRED_FIXTURE_IDS - observed_ids):

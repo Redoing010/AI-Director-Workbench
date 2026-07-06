@@ -19,6 +19,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[20_Source_Registry/source-registry|Source Registry]]
 - [[20_Source_Registry/seedance-reference-index|Seedance Reference Index]]
 - [[20_Source_Registry/blender-case-index|Blender Case Index]]
+- [[20_Source_Registry/blender-official-tooling-core|Blender Official Tooling Core]]
 - [[20_Source_Registry/cinematography-core|Cinematography Core]]
 - [[20_Source_Registry/editing-continuity-core|Editing Continuity Core]]
 - [[20_Source_Registry/color-management-delivery-core|Color Management Delivery Core]]
@@ -30,6 +31,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[20_Source_Registry/ai-video-research-core|AI Video Research Core]]
 - [[30_Production_Frameworks/ai-video-os-protocol-map|AI Video OS Protocol Map]]
 - [[30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary]]
+- [[30_Production_Frameworks/blender-previs-tooling-map|Blender Previs Tooling Map]]
 - [[30_Production_Frameworks/cinematography-to-prompt-map|Cinematography To Prompt Map]]
 - [[30_Production_Frameworks/action-safety-to-prompt-map|Action Safety To Prompt Map]]
 - [[30_Production_Frameworks/performance-consent-to-prompt-map|Performance Consent To Prompt Map]]
@@ -141,7 +143,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 121 files
+obsidian skill knowledge base ok: 123 files
 ```
 
 Refresh/check the machine-readable manifest:

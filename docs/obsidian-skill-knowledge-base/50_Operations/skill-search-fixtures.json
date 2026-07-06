@@ -140,6 +140,16 @@
       "top_n": 25
     },
     {
+      "id": "zh-blender-official-tool-boundary",
+      "query": "Blender 官方相机 关键帧 API 能不能证明 Seedance 会照做 official tooling previs provider capability",
+      "expected_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md"
+      ],
+      "top_n": 32
+    },
+    {
       "id": "zh-source-currentness-do-not-infer",
       "query": "资料时效 官方来源 Do Not Infer source-dated provider facts source claim registry",
       "expected_paths": [

@@ -29,6 +29,9 @@ Every volatile claim must carry:
 | Seedance 2.0 arXiv model card | https://arxiv.org/abs/2604.14148 | model-family context, modalities, duration, resolution baseline | low-medium |
 | Seed2.0 Model Card | https://arxiv.org/abs/2607.00248 | namespace collision watch; not Seedance 2.0 video execution truth | low-medium |
 | Runway model list | https://docs.dev.runwayml.com/guides/models/ | Runway API surface model names | high |
+| Blender Manual Cameras | https://docs.blender.org/manual/en/latest/render/cameras.html | official Blender camera lens, FOV, sensor fit, safe-area, background image/movie, viewport display, and composition-guide vocabulary for previs contracts | medium |
+| Blender Manual Keyframes | https://docs.blender.org/manual/en/latest/animation/keyframes/index.html | official Blender keyframe, interpolation, insertion, editing, keyframe-type, and keying-set vocabulary for timing/blocking evidence | medium |
+| Blender Python API Camera | https://docs.blender.org/api/current/bpy.types.Camera.html | official Camera API fields for lens, angle, sensor, depth of field, background images, composition guides, safe areas, and `view_frame` | medium |
 | Yale Film Analysis Guide | https://filmanalysis.yale.edu/ | film studies vocabulary: mise-en-scene, cinematography, editing, sound | low |
 | Yale Mise-en-scene Space | https://filmanalysis.yale.edu/mise-en-scene/ | film-studies staging vocabulary for deep/shallow space, frontality, offscreen space, decor, costume, and acting | low |
 | DGA Craft | https://www.dga.org/Craft | professional directing-craft source for creative process, director Q&A, visual history, and director-team awareness | low-medium |
@@ -84,6 +87,7 @@ Every volatile claim must carry:
 | --- | --- |
 | [[20_Source_Registry/seedance-reference-index|Seedance Reference Index]] | maps external Seedance reference docs and skills to local owners |
 | [[20_Source_Registry/blender-case-index|Blender Case Index]] | maps 25 Blender+Seedance cases to local use categories |
+| [[20_Source_Registry/blender-official-tooling-core|Blender Official Tooling Core]] | maps official Blender camera, keyframe, and Camera API tooling facts into the `blender_previs_tool_boundary` |
 | [[20_Source_Registry/directing-screenwriting-core|Directing Screenwriting Core]] | maps directing craft and screenplay evaluation into script-analysis and shot-breakdown contracts |
 | [[20_Source_Registry/cinematography-core|Cinematography Core]] | maps camera craft sources into `camera_contract` fields |
 | [[20_Source_Registry/editing-continuity-core|Editing Continuity Core]] | maps editing vocabulary and continuity concepts into clip handoff rules |

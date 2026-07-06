@@ -302,6 +302,39 @@ def build_fixture_entries() -> list[dict[str, object]]:
             ],
         ),
         fixture(
+            fixture_id="SCR-ZH-BLENDER-OFFICIAL-TOOLING-BOUNDARY",
+            sample_query_zh="Blender 官方相机和关键帧资料能不能证明 Seedance 会按参考视频照做？",
+            canonical_query="source claim Blender official tooling camera keyframes API previs tool boundary not provider capability Seedance generated adherence",
+            expected_claim_ids=[
+                "CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY",
+                "CLAIM-BLENDER-PREVIS-MOTION-ONLY",
+                "CLAIM-GITHUB-WORKFLOW-NOT-OFFICIAL-CONTRACT",
+            ],
+            expected_craft_term_ids=[
+                "blender_previs_tool_boundary",
+                "motion_previs_boundary",
+                "camera_actor_coordination",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=["cinematic-director", "dc-master", "yu-seedance-director"],
+            expected_evidence_paths=[
+                "20_Source_Registry/blender-official-tooling-core.md",
+                "30_Production_Frameworks/blender-previs-tooling-map.md",
+                "30_Production_Frameworks/motion-previs-gate.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=32,
+            acceptance_criteria=[
+                "separates official Blender tool facts from Seedance provider claims",
+                "requires previs_reference_contract controls and must_not_control fields",
+                "routes generated-output adherence claims away from Blender official docs",
+            ],
+            rejection_criteria=[
+                "claims Blender official docs prove Seedance output adherence",
+                "treats Blender MCP or local runtime availability as assumed",
+            ],
+        ),
+        fixture(
             fixture_id="SCR-ZH-ACTING-NO-EMOTION-ONLY",
             sample_query_zh="表演资料能不能直接写情绪？",
             canonical_query="source claim acting emotion not enough objective obstacle playable action body channel prompt safe translation visible behavior",

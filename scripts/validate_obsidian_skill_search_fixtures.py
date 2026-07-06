@@ -26,6 +26,7 @@ REQUIRED_CHINESE_FIXTURE_IDS = {
     "zh-reference-role-boundary",
     "zh-acting-visible-endpoint",
     "zh-performance-consent-boundary",
+    "zh-blender-official-tool-boundary",
     "zh-source-currentness-do-not-infer",
 }
 

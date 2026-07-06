@@ -5,17 +5,17 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "hash_algorithm": "sha256",
   "snapshot_scope": "All required vault files except this snapshot file, to avoid self-referential hash drift.",
-  "entry_count": 120,
+  "entry_count": 122,
   "entries": [
     {
       "path": "README.md",
-      "size_bytes": 15548,
-      "sha256": "d36aa07cdafac2797b651ab143c0a8c6a59e781a0cf848b3aa28857b4e1d65f6"
+      "size_bytes": 15718,
+      "sha256": "fc300fe521f5c0ee39ddd01e35c06475269499598ef804b9360296647a566560"
     },
     {
       "path": "00_Index.md",
-      "size_bytes": 10091,
-      "sha256": "edcc8701fd5e6c1563bdc35afa5a4b9c9a8de012009adf0ba0abeb11d4360d2a"
+      "size_bytes": 10261,
+      "sha256": "58de313c876e47e97ac4619a5ac337975c28db3635f9f04961693176834d2a2f"
     },
     {
       "path": "10_Skills/dc-master.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "20_Source_Registry/source-registry.md",
-      "size_bytes": 15821,
-      "sha256": "a15dd8709a2a8c83f1e8ef4608118b58d2c703446541602d617248190ddc4cbc"
+      "size_bytes": 16760,
+      "sha256": "84dc8b9d8afecff14785bc71f8192603b58a8af8005b365d06cf85f104753f1d"
     },
     {
       "path": "20_Source_Registry/seedance-2.0-import.md",
@@ -79,13 +79,18 @@
     },
     {
       "path": "20_Source_Registry/blender-seedance-import.md",
-      "size_bytes": 2496,
-      "sha256": "0fc027a316884c3f52e935631fc5cc015dedb9986513d670fd1c275c3657fbec"
+      "size_bytes": 2682,
+      "sha256": "6596b7f857d0da12ca236128616f6ebca09e38be9ed348e61e2cd3e20e278489"
     },
     {
       "path": "20_Source_Registry/blender-case-index.md",
       "size_bytes": 5642,
       "sha256": "f16157acb49de3e423bf998066ec3ebbdf21d2ed5aa119b732e2e8d352b3e529"
+    },
+    {
+      "path": "20_Source_Registry/blender-official-tooling-core.md",
+      "size_bytes": 3002,
+      "sha256": "7de6ddd421a951da0b2f189865de6870d84920a2e14abe916d9eb060e82a0601"
     },
     {
       "path": "20_Source_Registry/film-studies-core.md",
@@ -179,8 +184,13 @@
     },
     {
       "path": "30_Production_Frameworks/motion-previs-gate.md",
-      "size_bytes": 2957,
-      "sha256": "936e4cc0019567cda5503e1a79c6172575ef71fc30091eb467fd01ae5017dc0b"
+      "size_bytes": 3701,
+      "sha256": "e65fd23a9ceb9d973b643aeae584af4e5f20afb3af80a91f6da4fdb12079b029"
+    },
+    {
+      "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+      "size_bytes": 3233,
+      "sha256": "b38b1322b683433db210c034dbf087d94e9a527e8e2136ea40beb0805afa75c2"
     },
     {
       "path": "30_Production_Frameworks/acting-performance-to-prompt-map.md",
@@ -229,8 +239,8 @@
     },
     {
       "path": "30_Production_Frameworks/film-craft-qc-checklist.md",
-      "size_bytes": 4207,
-      "sha256": "f882f022670db22e596c2a334d2363fcc8400b326eee098495c29d234deda40d"
+      "size_bytes": 4533,
+      "sha256": "90fc98d65d16fa119dfa2f569af95ea6a981ae9c60a8cafe3030b445961cfb69"
     },
     {
       "path": "30_Production_Frameworks/reference-role-boundary-matrix.md",
@@ -244,8 +254,8 @@
     },
     {
       "path": "30_Production_Frameworks/shot-contract-field-dictionary.md",
-      "size_bytes": 5253,
-      "sha256": "5132876884feabdb2a6847c074140eda5c79e9c626b72badd974c48a919cebd4"
+      "size_bytes": 5684,
+      "sha256": "d7b6b2fb4d736bfe78a7c7df248190ad7d5d88570f6bb211816db2620ea2a9d7"
     },
     {
       "path": "30_Production_Frameworks/retake-qc-taxonomy.md",
@@ -350,7 +360,7 @@
     {
       "path": "70_Guides/source-currentness-gate.zh.md",
       "size_bytes": 1981,
-      "sha256": "5b0602bbe4ad2f2cc7837ac60a940db759cf547a466c3b4c7d029a43c90465fb"
+      "sha256": "2b09b9a0e84a5e5f8bba78bbae5cf1b092783ac4633ac648a4bc50b9e52660d0"
     },
     {
       "path": "70_Guides/source-refresh-handoff.zh.md",
@@ -364,13 +374,13 @@
     },
     {
       "path": "70_Guides/source-coverage-audit.zh.md",
-      "size_bytes": 2335,
-      "sha256": "2d3f100478569ce8ddb7f9adcbd7b9d213290844f79214ed7e989093cd865c2b"
+      "size_bytes": 2411,
+      "sha256": "1bb6f93df8eb6768341c23bad421706b21e6b5464f0df2cd90a7e028630eba95"
     },
     {
       "path": "70_Guides/craft-term-registry.zh.md",
-      "size_bytes": 7295,
-      "sha256": "ea8f0c173643b96269d6396e96aaf4991f2917227d6f80dd2c040ade8dc6363e"
+      "size_bytes": 7534,
+      "sha256": "301d2e65be339a26065d1a159bf802c6cb484accbab7924f4ca49f7e22a9f9fa"
     },
     {
       "path": "70_Guides/performance-translation-gate.zh.md",
@@ -379,13 +389,13 @@
     },
     {
       "path": "70_Guides/source-claim-registry.zh.md",
-      "size_bytes": 5639,
-      "sha256": "7ddc27996ebedabd22343ccf360c44d219ab7d610b50a2e31b4487551513a91c"
+      "size_bytes": 5802,
+      "sha256": "32844e1fc84e6b23d0f0e8a0f88e4b9298f91b6f05ef96c2d993b2982122b529"
     },
     {
       "path": "70_Guides/source-claim-routing.zh.md",
-      "size_bytes": 5626,
-      "sha256": "c7f88f52e62564e41aabd37887470cb6eb953eeedff9e0deea38e7eb61d93e70"
+      "size_bytes": 5983,
+      "sha256": "836f22b5040eefbcc7ed47848edcab5e793260134eb186ae2389be19ab9d9594"
     },
     {
       "path": "50_Operations/source-cache-policy.md",
@@ -404,18 +414,18 @@
     },
     {
       "path": "50_Operations/source-bibliography.json",
-      "size_bytes": 44230,
-      "sha256": "716a5c1c178f8e1e6a9cf066d72ec8ad7c4bdffc559b0650c9f981592f8517a3"
+      "size_bytes": 47013,
+      "sha256": "f65702c16b5597e2d34afd4b7df5a31e9372e4f93726747d5c2afa0cba566e71"
     },
     {
       "path": "50_Operations/source-coverage-audit.json",
-      "size_bytes": 26989,
-      "sha256": "96ce04cded75aab60e9e33393281c076b851ed09d9ee7f57a4afd30f7191a491"
+      "size_bytes": 28949,
+      "sha256": "72a5dcb8f2234ed3208d12d4b4eb4714d4a1ccf388b267b68356bbc4d7445cb2"
     },
     {
       "path": "50_Operations/source-currentness-registry.json",
-      "size_bytes": 90234,
-      "sha256": "0da6bc70582433a8dc35c9f1f1a630b2471bd7994b06154744cb1fd84a2d8e31"
+      "size_bytes": 95569,
+      "sha256": "f6836de2b4b41a6b893bcdab47eaa50d732d46882c17a09c6e323ceeeae12629"
     },
     {
       "path": "50_Operations/source-refresh-handoff.json",
@@ -429,8 +439,8 @@
     },
     {
       "path": "50_Operations/craft-term-registry.json",
-      "size_bytes": 48617,
-      "sha256": "ed3af1fa1a757b0432f6ca7a17ac20d0451a24a5ea68701f4656f076d54524e8"
+      "size_bytes": 50972,
+      "sha256": "33504a289e3c30a91bfe11de68b6459476e46ccf9b3a9dbf9457c6c96ce91730"
     },
     {
       "path": "50_Operations/performance-translation-gate.json",
@@ -439,13 +449,13 @@
     },
     {
       "path": "50_Operations/source-claim-registry.json",
-      "size_bytes": 46928,
-      "sha256": "f91367b201b49f2cee4d4851fbbbed7c7c03f1a8a6e9dba62d02068c4ae176b7"
+      "size_bytes": 49575,
+      "sha256": "f9570b71a017269c9a099b7288d2abe3bc403a819627d250a106911904cc06ae"
     },
     {
       "path": "50_Operations/source-claim-routing-fixtures.json",
-      "size_bytes": 29687,
-      "sha256": "8188ed9c259fc94febe86850f495523fd129ec9a5a3c828090e6314851c818a4"
+      "size_bytes": 31627,
+      "sha256": "ac4494b1f32c4debae7b1ee3834a2df14c6fbcbece4c63e5b9522186ca319eca"
     },
     {
       "path": "50_Operations/independent-evidence-gate.json",
@@ -474,8 +484,8 @@
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",
-      "size_bytes": 65635,
-      "sha256": "f11ab9eda5cb2c770c97f8e21281db15f9985784da825e44d47c7831dbe0dc91"
+      "size_bytes": 69879,
+      "sha256": "a45984150921718de9d2653ed22c0e251ff8b71e970d75cea265bc2ffb5468d0"
     },
     {
       "path": "50_Operations/source-cache-rebuild.md",
@@ -484,8 +494,8 @@
     },
     {
       "path": "50_Operations/source-refresh-log.md",
-      "size_bytes": 20574,
-      "sha256": "ccf5dc6c5595e0a9329987c9fe6438baaca797c4d6e3d46fda741ba48a546e01"
+      "size_bytes": 21623,
+      "sha256": "3318190b701fa8c308263545a1cdf7f029b6139543eba65ec5a223097449e764"
     },
     {
       "path": "50_Operations/obsidian-frontmatter-schema.md",
@@ -535,7 +545,7 @@
     {
       "path": "50_Operations/skill-release-bundle.json",
       "size_bytes": 13763,
-      "sha256": "c82566fc9e0f1107a8ef4f49ede6c9eb353dbd32c5353d47f7603adc1a5427ca"
+      "sha256": "30e34079c8c61b0ca11a7b6c45425d6aba2a95ecc0e5d2bd3923b2f533873f2b"
     },
     {
       "path": "50_Operations/skill-evaluation-scenarios.json",
@@ -579,23 +589,23 @@
     },
     {
       "path": "50_Operations/skill-knowledge-manifest.json",
-      "size_bytes": 19016,
-      "sha256": "79b2afa0658f41cbcbd713e670c17dc8f8f1107160c1c47dc0421e9d79c032c6"
+      "size_bytes": 19350,
+      "sha256": "5d68f9fd211f5c6d86df135f88f69c73a30b788953ebbc2c147d67e526db715e"
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 508001,
-      "sha256": "1aa141cc92bb3aa8713207a9a20f696dcd714c99e7a163392f1c22545e8bc360"
+      "size_bytes": 519325,
+      "sha256": "985bb47ba1a3a6e2b072b134d0546e3555308b1b941ab3be034a4eb80f8efd44"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
-      "size_bytes": 8454,
-      "sha256": "a62be2d815f8342e7b58fb7bee684e84ae25c8d4df1209020674cba7cfb28f2d"
+      "size_bytes": 8887,
+      "sha256": "894f3313d32e78b02712dec33f22ccf3fa0ddd735deac1fbaa9a449520e4d27d"
     },
     {
       "path": "50_Operations/skill-link-report.json",
-      "size_bytes": 284702,
-      "sha256": "ab7019986bed792c20479b9c35e5db592667d9bafa44ade02d761222e6dbd24d"
+      "size_bytes": 287989,
+      "sha256": "823491b4edd1949f75b1a2e39c27154bfb572d29c5341d3cbae542ff017eaf0c"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",
@@ -605,7 +615,7 @@
     {
       "path": "50_Operations/skill-app-load-smoke-report.json",
       "size_bytes": 6577,
-      "sha256": "115960c019c8c9afbda24bc1906d7d77e1dc07c897c25230e028c510dedeebec"
+      "sha256": "75aabaa490dd7be8f6575df54eae58deac424802e070fe8562699d0b87eff270"
     }
   ]
 }

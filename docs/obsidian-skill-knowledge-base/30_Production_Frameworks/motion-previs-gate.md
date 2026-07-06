@@ -24,12 +24,24 @@ Use this gate when any condition is true:
     "asset_id": "",
     "asset_type": "video_reference | viewport_preview | clay_pass | fbx_motion | blockout",
     "controls": ["camera_path", "timing", "blocking", "spatial_layout"],
-    "must_not_control": ["identity", "final_style", "final_light", "story_outcome", "canon_state"],
+    "must_not_control": ["identity", "final_style", "final_light", "story_outcome", "canon_state", "provider_capability"],
+    "blender_previs_tool_boundary": {
+      "source_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera"
+      ],
+      "provider_capability_not_inferred": true
+    },
     "handoff_to": "yu-seedance-director",
     "canon_status": "evidence_only"
   }
 }
 ```
+
+## Official Tooling Boundary
+
+Use [[20_Source_Registry/blender-official-tooling-core|Blender Official Tooling Core]] and [[30_Production_Frameworks/blender-previs-tooling-map|Blender Previs Tooling Map]] only to justify constructible previs evidence: camera path, keyframed timing, blocking, and spatial layout. Do not use Blender official docs to claim Seedance API support, reference-video behavior, generated-output adherence, final identity, final style, final lighting, or canon state.
 
 ## Workflow
 

@@ -66,7 +66,7 @@ def main() -> int:
     minimum_counts = {
         "chinese_alias_count": 12,
         "chinese_roundtrip_fixture_count": 12,
-        "chinese_source_claim_routing_fixture_count": 12,
+        "chinese_source_claim_routing_fixture_count": 17,
         "chinese_search_fixture_count": 5,
         "zh_guide_count": 12,
     }
@@ -84,7 +84,7 @@ def main() -> int:
         "gate_execution_handoff_phase_count": 5,
         "post_gate_patch_target_skill_count": 4,
         "post_gate_patch_candidate_block_count": 5,
-        "source_coverage_domain_count": 15,
+        "source_coverage_domain_count": 16,
         "source_coverage_missing_domain_count": 0,
     }
     for key, expected in gate_counts.items():

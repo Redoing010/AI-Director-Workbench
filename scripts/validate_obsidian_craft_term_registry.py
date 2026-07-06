@@ -31,6 +31,7 @@ REQUIRED_TERM_IDS = {
     "provenance_record",
     "reference_role_boundary",
     "motion_previs_boundary",
+    "blender_previs_tool_boundary",
     "source_fact_gate",
     "retake_one_variable",
     "action_safety_boundary",
@@ -47,6 +48,7 @@ REQUIRED_CATEGORIES = {
     "color_delivery",
     "rights_provenance",
     "ai_video_source_gate",
+    "blender_official_tooling",
     "stunt_action_safety",
     "performance_consent_safety",
 }

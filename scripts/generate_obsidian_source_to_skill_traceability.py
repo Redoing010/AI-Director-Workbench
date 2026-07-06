@@ -58,6 +58,39 @@ TRACE_MAP: dict[str, dict[str, object]] = {
         ],
         "patch_queue_items": ["PQ-001", "PQ-003"],
     },
+    "blender-manual-cameras": {
+        "skill_targets": ["cinematic-director", "dc-master", "yu-seedance-director"],
+        "knowledge_targets": [
+            "20_Source_Registry/blender-official-tooling-core.md",
+            "30_Production_Frameworks/blender-previs-tooling-map.md",
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "30_Production_Frameworks/cinematography-to-prompt-map.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "patch_queue_items": ["PQ-001", "PQ-003"],
+    },
+    "blender-manual-keyframes": {
+        "skill_targets": ["cinematic-director", "dc-master", "yu-seedance-director"],
+        "knowledge_targets": [
+            "20_Source_Registry/blender-official-tooling-core.md",
+            "30_Production_Frameworks/blender-previs-tooling-map.md",
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "30_Production_Frameworks/blocking-performance-camera-map.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "patch_queue_items": ["PQ-001", "PQ-003"],
+    },
+    "blender-python-api-camera": {
+        "skill_targets": ["cinematic-director", "yu-seedance-director"],
+        "knowledge_targets": [
+            "20_Source_Registry/blender-official-tooling-core.md",
+            "30_Production_Frameworks/blender-previs-tooling-map.md",
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "30_Production_Frameworks/reference-role-boundary-matrix.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "patch_queue_items": ["PQ-003"],
+    },
     "yale-film-analysis-guide": {
         "skill_targets": ["cinematic-director", "cinematic-deoil", "dc-master"],
         "knowledge_targets": [

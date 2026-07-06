@@ -36,6 +36,7 @@ Keep the four-skill system aligned around one production object instead of separ
 | `eyeline_lock` | `cinematic-director`, `dc-master` | target and screen geography of a character's look |
 | `performance_contract` | `cinematic-director` | objective, obstacle, playable action, body channel |
 | `camera_actor_coordination` | `cinematic-director`, `yu-seedance-director` | whether camera reveals, follows, holds against, or reframes after body/object movement |
+| `blender_previs_tool_boundary` | `cinematic-director`, `dc-master`, `yu-seedance-director` | official Blender camera/keyframe/API facts can support constructible previs evidence, but cannot prove Seedance provider capability, final output adherence, identity, style, light, or canon |
 | `rights_clearance_contract` | `cinematic-director`, `shengtu-director`, `yu-seedance-director` | provenance record, authorization state, license terms, human-authorship claim, AI-generated-material disclosure, digital-replica risk, derivative-work risk, and blocked uses |
 | `reference_roles` | `shengtu-director`, `yu-seedance-director` | controls and must_not_control per asset |
 | `continuity_locks` | all | no-break constraints |
@@ -70,3 +71,4 @@ Keep the four-skill system aligned around one production object instead of separ
 - Do not let planned continuity overwrite accepted generated state; continuity for the next clip must come from `observed_end_state` or a documented human override.
 - Do not treat `color_pipeline_contract` as proof of ACES, OCIO, LUT, HDR, SDR, archive, or delivery compliance without external transform/metadata/QC evidence.
 - Do not assign `reference_roles` before rights/provenance is known for real-person likeness, voice, brand, copyrighted designs, songs, logos, public-domain/open-license claims, or AI-generated material.
+- Do not treat `blender_previs_tool_boundary` as proof that Seedance will follow a reference video or that local Blender/MCP automation exists.

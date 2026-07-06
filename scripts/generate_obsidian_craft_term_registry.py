@@ -864,6 +864,52 @@ def build_terms() -> list[dict[str, object]]:
             ],
         ),
         term(
+            term_id="blender_previs_tool_boundary",
+            term_name="Blender previs tool boundary",
+            zh_label="Blender 预演工具边界",
+            category="blender_official_tooling",
+            source_ids=[
+                "blender-manual-cameras",
+                "blender-manual-keyframes",
+                "blender-python-api-camera",
+                "evolink-blender-seedance-workflow",
+            ],
+            source_paths=[
+                "20_Source_Registry/blender-official-tooling-core.md",
+                "20_Source_Registry/blender-seedance-import.md",
+            ],
+            framework_paths=[
+                "30_Production_Frameworks/blender-previs-tooling-map.md",
+                "30_Production_Frameworks/motion-previs-gate.md",
+                "30_Production_Frameworks/reference-role-boundary-matrix.md",
+            ],
+            skill_targets=["cinematic-director", "dc-master", "yu-seedance-director"],
+            field_targets=[
+                "blender_previs_tool_boundary",
+                "previs_reference_contract",
+                "camera_contract",
+                "blocking_contract",
+            ],
+            prompt_instruction="Describe Blender evidence as official-tooling-supported camera, keyframe, and API construction evidence; assign controls and must_not_control before prompt compression.",
+            observable_output="The shot package separates Blender-created previs evidence from Seedance/provider capability and generated-output adherence claims.",
+            avoid="Do not claim Blender official documentation proves Seedance will follow motion, reference video, identity, style, light, or canon.",
+            bad_translation=[
+                "Blender 官方证明 Seedance 会照做",
+                "MCP reference guarantees final shot",
+                "copy the Blender render",
+            ],
+            do_not_infer=[
+                "Do Not Infer Seedance provider behavior from Blender official tooling facts.",
+                "Do Not Infer final identity, style, lighting, or canon from Blender camera/keyframe/API support.",
+                "Do Not Infer local Blender MCP or automation availability without runtime verification.",
+            ],
+            quality_checks=[
+                "official Blender source path is named",
+                "controls and must_not_control are both filled",
+                "provider capability claim routes away from Blender official docs",
+            ],
+        ),
+        term(
             term_id="source_fact_gate",
             term_name="source fact gate",
             zh_label="资料事实门禁",

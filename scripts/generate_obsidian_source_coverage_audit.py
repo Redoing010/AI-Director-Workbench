@@ -42,6 +42,22 @@ DOMAIN_DEFINITIONS: list[dict[str, object]] = [
         "domain_boundary": "Do Not Infer identity, final style, final light, canon state, or story outcome from Blender motion-previs evidence.",
     },
     {
+        "id": "blender_official_tooling",
+        "zh_name": "Blender 官方工具边界",
+        "required_source_ids": [
+            "blender-manual-cameras",
+            "blender-manual-keyframes",
+            "blender-python-api-camera",
+        ],
+        "evidence_paths": [
+            "20_Source_Registry/blender-official-tooling-core.md",
+            "30_Production_Frameworks/blender-previs-tooling-map.md",
+            "30_Production_Frameworks/motion-previs-gate.md",
+            "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        ],
+        "domain_boundary": "Do Not Infer Seedance provider behavior, generated-video adherence, final identity, final style, final lighting, or canon outcome from Blender official camera/keyframe/API tooling facts.",
+    },
+    {
         "id": "film_studies_language",
         "zh_name": "电影学与场面调度语言",
         "required_source_ids": ["yale-film-analysis-guide", "yale-mise-en-scene-space"],

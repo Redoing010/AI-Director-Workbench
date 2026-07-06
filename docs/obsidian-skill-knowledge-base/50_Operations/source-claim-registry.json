@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "claim_contract": "source_dated_claim_boundary_v1",
-  "claim_count": 22,
+  "claim_count": 23,
   "runtime_router_enabled": false,
   "claims": [
     {
@@ -217,6 +217,66 @@
         "previs role is narrow",
         "reference-role boundary is present",
         "shot contract canon remains authoritative"
+      ]
+    },
+    {
+      "id": "CLAIM-BLENDER-OFFICIAL-TOOLING-NOT-PROVIDER-CAPABILITY",
+      "title": "Blender official tooling proves constructible previs evidence, not Seedance provider capability.",
+      "zh_title": "Blender 官方工具资料证明可构造预演证据，不证明 Seedance 平台能力。",
+      "claim_type": "blender_official_tooling",
+      "source_fact_state": "source-dated",
+      "source_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera",
+        "evolink-blender-seedance-workflow"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "20_Source_Registry/blender-case-index.md"
+      ],
+      "craft_term_ids": [
+        "blender_previs_tool_boundary",
+        "motion_previs_boundary",
+        "camera_actor_coordination"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "usable_for": [
+        "official camera/keyframe/API vocabulary",
+        "previs contract fields",
+        "separating constructible reference evidence from generated-video guarantees"
+      ],
+      "not_usable_for": [
+        "Seedance API/reference-video support",
+        "final image/video fidelity",
+        "local Blender MCP runtime availability",
+        "installed skill behavior"
+      ],
+      "do_not_infer": [
+        "Do Not Infer Seedance provider behavior from Blender official tooling facts.",
+        "Do Not Infer generated-video adherence from Camera or Keyframe documentation.",
+        "Do Not Infer local automation/runtime availability without checking the local Blender/MCP surface."
+      ],
+      "currentness_requirement": {
+        "source_fact_state": "source-dated",
+        "refresh_lane": "stable_craft_reference",
+        "source_gate_route": "source-refresh-log"
+      },
+      "output_guardrail": {
+        "require": "Blender official tooling facts must map to previs_reference_contract controls/must_not_control and stay separate from provider claims",
+        "forbid": "using Blender docs to claim Seedance will follow camera, motion, identity, style, light, or canon",
+        "route": "blender-previs-tooling-map"
+      },
+      "verification_checks": [
+        "official Blender source IDs are attached",
+        "previs controls and must_not_control are explicit",
+        "provider capability routes to source_fact_gate or seedance-2-operator instead of Blender docs"
       ]
     },
     {

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "source_currentness_contract": "source_dated_refresh_gate_v1",
-  "source_count": 49,
+  "source_count": 52,
   "refresh_lanes": [
     {
       "id": "volatile_provider_execution",
@@ -89,9 +89,12 @@
     {
       "id": "stable_craft_reference",
       "purpose": "Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches.",
-      "source_count": 37,
+      "source_count": 40,
       "source_ids": [
         "seedance-20-arxiv-model-card",
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera",
         "yale-film-analysis-guide",
         "yale-mise-en-scene-space",
         "asc-about",
@@ -335,6 +338,120 @@
         "20_Source_Registry/blender-case-index.md",
         "30_Production_Frameworks/motion-previs-gate.md",
         "50_Operations/external-source-inventory.json"
+      ]
+    },
+    {
+      "source_id": "blender-manual-cameras",
+      "title": "Blender Manual Cameras",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_tool_manual",
+      "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official Blender support for camera lens, field of view, safe areas, background image, and composition-guide terminology used by motion-previs shot contracts.",
+      "do_not_infer": "Do not infer Seedance provider behavior, final render fidelity, or generated-video adherence from Blender camera controls.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "blender-manual-keyframes",
+      "title": "Blender Manual Keyframes",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_tool_manual",
+      "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official Blender support for keyframe, interpolation, editing, and keying-set vocabulary used to describe camera/blocking timing evidence.",
+      "do_not_infer": "Do not infer character performance quality, Seedance motion compliance, or provider reference-video support from Blender keyframe vocabulary.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "blender-python-api-camera",
+      "title": "Blender Python API Camera",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_api_reference",
+      "url": "https://docs.blender.org/api/current/bpy.types.Camera.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official API support for Camera data fields such as lens, angle, sensor, depth of field, background images, composition guides, safe areas, and view-frame references.",
+      "do_not_infer": "Do not infer that an automated Blender scene or Camera API field guarantees downstream AI-video output behavior.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
       ]
     },
     {
