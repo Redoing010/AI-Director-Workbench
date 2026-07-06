@@ -13,6 +13,9 @@ REQUIRED_SOURCE_IDS = {
     "bytedance-seedance-20-page",
     "emily2040-seedance-20",
     "evolink-blender-seedance-workflow",
+    "blender-manual-cameras",
+    "blender-manual-keyframes",
+    "blender-python-api-camera",
     "no-fakes-act-2025",
     "usco-ai-initiative-page",
     "yale-film-analysis-guide",
@@ -57,6 +60,16 @@ REQUIRED_GUIDE_MARKERS = {
     "25 selected Blender + Seedance cases",
     "Blender MCP",
     "curated JSON use-case file",
+    "Blender Manual Cameras",
+    "Blender Manual Keyframes",
+    "Blender Python API Camera",
+    "pending live refresh",
+}
+
+REQUIRED_BLENDER_OFFICIAL_DOC_IDS = {
+    "blender-manual-cameras",
+    "blender-manual-keyframes",
+    "blender-python-api-camera",
 }
 
 REQUIRED_REPO_PAGE_SIGNALS = {
@@ -161,6 +174,13 @@ def main() -> int:
             observed_signals = set(_string_list(entry.get("repo_page_observed_signals")))
             for marker in sorted(required_signals - observed_signals):
                 failures.append(f"{source_id}: missing repo page observed signal: {marker}")
+        if source_id in REQUIRED_BLENDER_OFFICIAL_DOC_IDS:
+            if entry.get("refresh_lane") != "stable_craft_reference":
+                failures.append(f"{source_id}: Blender official docs must be stable_craft_reference")
+            if entry.get("web_fetch_status") != "pending_live_refresh":
+                failures.append(f"{source_id}: web_fetch_status must be pending_live_refresh")
+            if "web tool did not return page content" not in str(entry.get("current_observation", "")):
+                failures.append(f"{source_id}: current_observation must record blocked web fetch")
 
     forbidden_shortcuts = set(_string_list(pack.get("forbidden_shortcuts")))
     for marker in sorted(REQUIRED_FORBIDDEN_SHORTCUTS - forbidden_shortcuts):

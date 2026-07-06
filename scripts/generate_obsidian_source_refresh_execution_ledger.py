@@ -73,6 +73,45 @@ SOURCE_CHECKS = [
         ],
     },
     {
+        "source_id": "blender-manual-cameras",
+        "title": "Blender Manual Cameras",
+        "refresh_lane": "stable_craft_reference",
+        "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+        "web_fetch_status": "pending_live_refresh",
+        "current_observation": "Official Blender camera documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
+        "local_use": "Use cached official-doc source metadata for camera lens, field of view, safe areas, background image, and composition-guide terminology used by motion-previs shot contracts.",
+        "do_not_infer": [
+            "Do not infer Seedance provider behavior, final render fidelity, or generated-video adherence from Blender camera controls.",
+            "Do not cite current Blender camera UI behavior until live documentation content is refreshed successfully.",
+        ],
+    },
+    {
+        "source_id": "blender-manual-keyframes",
+        "title": "Blender Manual Keyframes",
+        "refresh_lane": "stable_craft_reference",
+        "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html",
+        "web_fetch_status": "pending_live_refresh",
+        "current_observation": "Official Blender keyframe documentation URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
+        "local_use": "Use cached official-doc source metadata for keyframe, interpolation, editing, and keying-set vocabulary used to describe camera/blocking timing evidence.",
+        "do_not_infer": [
+            "Do not infer character performance quality, Seedance motion compliance, or provider reference-video support from Blender keyframe vocabulary.",
+            "Do not cite current Blender keyframe UI behavior until live documentation content is refreshed successfully.",
+        ],
+    },
+    {
+        "source_id": "blender-python-api-camera",
+        "title": "Blender Python API Camera",
+        "refresh_lane": "stable_craft_reference",
+        "url": "https://docs.blender.org/api/current/bpy.types.Camera.html",
+        "web_fetch_status": "pending_live_refresh",
+        "current_observation": "Official Blender Python API Camera URL is registered in the bibliography, but the current web tool did not return page content for this URL. Treat this as a pending live refresh, not as a current content verification.",
+        "local_use": "Use cached official-doc source metadata for Camera data fields such as lens, angle, sensor, depth of field, background images, composition guides, safe areas, and view-frame references.",
+        "do_not_infer": [
+            "Do not infer that an automated Blender scene or Camera API field guarantees downstream AI-video output behavior.",
+            "Do not cite current Blender API fields until live documentation content is refreshed successfully.",
+        ],
+    },
+    {
         "source_id": "no-fakes-act-2025",
         "title": "NO FAKES Act of 2025",
         "refresh_lane": "policy_and_rights_watch",
@@ -141,6 +180,11 @@ def build_source_refresh_execution_ledger() -> dict[str, object]:
             **(
                 {"repo_page_observed_signals": item["repo_page_observed_signals"]}
                 if "repo_page_observed_signals" in item
+                else {}
+            ),
+            **(
+                {"web_fetch_status": item["web_fetch_status"]}
+                if "web_fetch_status" in item
                 else {}
             ),
         }
@@ -252,6 +296,28 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"[{item.get('title')}]({item.get('url')}) | "
             f"`{item.get('refresh_lane')}` | "
             f"{item.get('local_use')} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 网页刷新状态",
+            "",
+            "| source | web fetch status | observation |",
+            "| --- | --- | --- |",
+        ]
+    )
+    for item in pack.get("source_checks", []):
+        if not isinstance(item, dict):
+            continue
+        status = item.get("web_fetch_status")
+        if not status:
+            continue
+        lines.append(
+            "| "
+            f"[{item.get('title')}]({item.get('url')}) | "
+            f"`{status}` / pending live refresh | "
+            f"{item.get('current_observation')} |"
         )
 
     lines.extend(

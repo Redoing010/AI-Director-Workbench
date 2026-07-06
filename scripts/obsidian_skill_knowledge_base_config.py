@@ -1830,7 +1830,7 @@ def _json_title(path: str, text: str) -> str:
 
 
 def _tokenize_text(text: str) -> set[str]:
-    separators = "/,.;:()[]{}|+\"'`#*<>=\\"
+    separators = "/,.;:()[]{}|+\"'`#*<>=\\，。；：！？（）【】《》、"
     normalized = text.lower()
     for separator in separators:
         normalized = normalized.replace(separator, " ")

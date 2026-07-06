@@ -243,6 +243,8 @@ def main() -> int:
         "电影/表演术语注册表",
         "Craft Term Registry",
         "prompt-safe translation",
+        "表演微动作 目标 障碍 visible endpoint objective obstacle playable action body_channel",
+        "参考图 角色身份 道具 reference role boundary rights provenance Do Not Infer prompt safe translation",
         "Do Not Infer",
         "source-dated",
         "skill_patch_allowed = False",

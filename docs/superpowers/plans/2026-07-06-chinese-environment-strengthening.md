@@ -32,8 +32,10 @@
 - `scripts/validate_obsidian_source_claim_routing_fixtures.py`: validates fixture IDs, claim IDs, craft-term IDs, source gate routes, target skills, evidence paths, and blocked gate markers.
 - `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`: contains mixed Chinese/English search fixtures for keyword-index retrieval.
 - `scripts/validate_obsidian_skill_search_fixtures.py`: requires Chinese search fixture IDs and verifies expected paths rank in the configured top N.
+- `scripts/obsidian_skill_knowledge_base_config.py`: keeps Chinese punctuation normalized for mixed Chinese/English search and registers the Chinese guide, required file count, required strings, metadata, and searchable/manifest behavior.
+- `scripts/generate_obsidian_craft_term_registry.py`: emits prompt-safe craft-term guide text, including mixed Chinese/English retrieval phrases for acting and reference-role boundaries.
+- `scripts/validate_obsidian_craft_term_registry.py`: enforces the craft-term guide markers and mixed retrieval phrases.
 - `docs/obsidian-skill-knowledge-base/70_Guides/chinese-environment-strengthening.zh.md`: explains the Chinese alias/read-only retrieval contract for human operators.
-- `scripts/obsidian_skill_knowledge_base_config.py`: registers the Chinese guide, required file count, required strings, metadata, and searchable/manifest behavior.
 - `scripts/generate_obsidian_skill_app_load_smoke_report.py`: exposes Chinese readiness counts in app-load smoke output.
 - `scripts/validate_obsidian_skill_app_load_smoke_report.py`: enforces Chinese readiness minimums and drift checks.
 - Derived artifacts under `docs/obsidian-skill-knowledge-base/50_Operations/`: manifest, search index, link report, sync snapshot, app import manifest, release bundle, and smoke report.
@@ -284,8 +286,12 @@ obsidian skill app query roundtrip ok: 12 fixtures
 - Modify only if validation fails: `scripts/validate_obsidian_source_claim_routing_fixtures.py`
 - Modify only if validation fails: `docs/obsidian-skill-knowledge-base/50_Operations/skill-search-fixtures.json`
 - Modify only if validation fails: `scripts/validate_obsidian_skill_search_fixtures.py`
+- Modify only if validation fails: `scripts/obsidian_skill_knowledge_base_config.py`
+- Modify only if validation fails: `scripts/generate_obsidian_craft_term_registry.py`
+- Modify only if validation fails: `scripts/validate_obsidian_craft_term_registry.py`
 - Generated: `docs/obsidian-skill-knowledge-base/50_Operations/source-claim-routing-fixtures.json`
 - Generated: `docs/obsidian-skill-knowledge-base/70_Guides/source-claim-routing.zh.md`
+- Generated: `docs/obsidian-skill-knowledge-base/70_Guides/craft-term-registry.zh.md`
 
 - [ ] **Step 1: Verify source-claim routing generator output is current**
 
@@ -328,7 +334,63 @@ It must also enforce:
         failures.append(f"expected at least 17 source claim routing fixtures; got {len(entries)}")
 ```
 
-- [ ] **Step 3: Verify mixed Chinese search fixtures**
+- [ ] **Step 3: Verify Chinese punctuation is normalized for mixed search**
+
+In `scripts/obsidian_skill_knowledge_base_config.py`, `_tokenize_text()` must include Chinese punctuation in `separators`:
+
+```python
+def _tokenize_text(text: str) -> set[str]:
+    separators = "/,.;:()[]{}|+\"'`#*<>=\\，。；：！？（）【】《》、"
+```
+
+Run:
+
+```bash
+python3 - <<'PY'
+from obsidian_skill_knowledge_base_config import tokenize_query
+tokens = tokenize_query("Do Not Infer。参考图：visible endpoint")
+assert "infer" in tokens
+assert "参考图" in tokens
+assert "visible" in tokens
+assert "endpoint" in tokens
+print("mixed Chinese punctuation tokenization ok")
+PY
+```
+
+Expected:
+
+```text
+mixed Chinese punctuation tokenization ok
+```
+
+- [ ] **Step 4: Verify craft-term mixed retrieval phrases**
+
+In `scripts/generate_obsidian_craft_term_registry.py`, `build_craft_term_guide()` must include:
+
+```python
+        "## 检索短语",
+        "",
+        "- 表演微动作 目标 障碍 visible endpoint objective obstacle playable action body_channel",
+        "- 参考图 角色身份 道具 reference role boundary rights provenance Do Not Infer prompt safe translation",
+```
+
+In `scripts/validate_obsidian_craft_term_registry.py`, guide marker checks must include the same two phrase strings.
+
+Run:
+
+```bash
+python3 scripts/generate_obsidian_craft_term_registry.py --check
+python3 scripts/validate_obsidian_craft_term_registry.py
+```
+
+Expected:
+
+```text
+craft term registry ok: 27 terms
+obsidian craft term registry ok: 27 terms
+```
+
+- [ ] **Step 5: Verify mixed Chinese search fixtures**
 
 Run:
 
@@ -342,7 +404,7 @@ Expected:
 skill search fixtures ok: 24 fixtures
 ```
 
-- [ ] **Step 4: Verify the required Chinese search fixture IDs**
+- [ ] **Step 6: Verify the required Chinese search fixture IDs**
 
 In `scripts/validate_obsidian_skill_search_fixtures.py`, the required mixed Chinese search IDs must be:
 
@@ -573,7 +635,7 @@ Expected: both commands print nothing.
 Run:
 
 ```bash
-git diff --check docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base scripts/generate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_query_aliases.py scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_skill_search_fixtures.py scripts/generate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/obsidian_skill_knowledge_base_config.py
+git diff --check docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base scripts/generate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_query_aliases.py scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_skill_search_fixtures.py scripts/generate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/generate_obsidian_craft_term_registry.py scripts/validate_obsidian_craft_term_registry.py scripts/obsidian_skill_knowledge_base_config.py
 ```
 
 Expected: no output.
@@ -583,7 +645,7 @@ Expected: no output.
 Run:
 
 ```bash
-git add docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base scripts/generate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_query_aliases.py scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_skill_search_fixtures.py scripts/generate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/obsidian_skill_knowledge_base_config.py
+git add docs/superpowers/specs/2026-07-06-chinese-environment-strengthening-design.md docs/superpowers/plans/2026-07-06-chinese-environment-strengthening.md docs/obsidian-skill-knowledge-base scripts/generate_obsidian_skill_query_aliases.py scripts/validate_obsidian_skill_query_aliases.py scripts/generate_obsidian_skill_app_query_roundtrip.py scripts/validate_obsidian_skill_app_query_roundtrip.py scripts/generate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_source_claim_routing_fixtures.py scripts/validate_obsidian_skill_search_fixtures.py scripts/generate_obsidian_skill_app_load_smoke_report.py scripts/validate_obsidian_skill_app_load_smoke_report.py scripts/generate_obsidian_craft_term_registry.py scripts/validate_obsidian_craft_term_registry.py scripts/obsidian_skill_knowledge_base_config.py
 ```
 
 Expected: only Chinese environment, Obsidian KB, and plan/spec files are staged.

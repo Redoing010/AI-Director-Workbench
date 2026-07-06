@@ -4163,7 +4163,7 @@
     },
     {
       "source_path": "70_Guides/craft-term-registry.zh.md",
-      "line": 74,
+      "line": 79,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -4171,7 +4171,7 @@
     },
     {
       "source_path": "70_Guides/craft-term-registry.zh.md",
-      "line": 75,
+      "line": 80,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -4179,7 +4179,7 @@
     },
     {
       "source_path": "70_Guides/craft-term-registry.zh.md",
-      "line": 76,
+      "line": 81,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -4187,7 +4187,7 @@
     },
     {
       "source_path": "70_Guides/craft-term-registry.zh.md",
-      "line": 77,
+      "line": 82,
       "raw_target": "30_Production_Frameworks/shot-contract-field-dictionary|Shot Contract Field Dictionary",
       "target": "30_Production_Frameworks/shot-contract-field-dictionary",
       "status": "resolved",
@@ -4195,7 +4195,7 @@
     },
     {
       "source_path": "70_Guides/craft-term-registry.zh.md",
-      "line": 78,
+      "line": 83,
       "raw_target": "30_Production_Frameworks/film-craft-qc-checklist|Film Craft QC Checklist",
       "target": "30_Production_Frameworks/film-craft-qc-checklist",
       "status": "resolved",

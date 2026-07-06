@@ -369,8 +369,8 @@
     },
     {
       "path": "70_Guides/source-refresh-execution-ledger.zh.md",
-      "size_bytes": 4129,
-      "sha256": "07ae88020b2084ebe429c59928265d63b66c6f7f89d3ea719aad9e6e82f09a99"
+      "size_bytes": 6208,
+      "sha256": "56d18b54ac171a1f94a3c0c30352bf460d554756dca5acf3939bac2a8d032e19"
     },
     {
       "path": "70_Guides/source-coverage-audit.zh.md",
@@ -379,8 +379,8 @@
     },
     {
       "path": "70_Guides/craft-term-registry.zh.md",
-      "size_bytes": 7534,
-      "sha256": "301d2e65be339a26065d1a159bf802c6cb484accbab7924f4ca49f7e22a9f9fa"
+      "size_bytes": 7760,
+      "sha256": "a6f880325e373bbb45bc8c746d1e2cc8bfafd14c0cc9b95d7cdd5bc94e5f6c8c"
     },
     {
       "path": "70_Guides/performance-translation-gate.zh.md",
@@ -434,8 +434,8 @@
     },
     {
       "path": "50_Operations/source-refresh-execution-ledger.json",
-      "size_bytes": 8956,
-      "sha256": "eba851c786f93e0f08fa7569c057b5cb52ca4e237cb909e81415e86d71626c71"
+      "size_bytes": 12092,
+      "sha256": "26b3b1a0e80baeed4a7b084ec3e954609f54a7ff5b5f50eb050af24c2cfef802"
     },
     {
       "path": "50_Operations/craft-term-registry.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 524309,
-      "sha256": "eb5820a361369dc35f86987545b44a172a16bd5d93b4b4839006e3344557c4a0"
+      "size_bytes": 525347,
+      "sha256": "cc911022556a55f20fc55938a982a927f38c66796b67f7ff89c015363459126d"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
@@ -605,7 +605,7 @@
     {
       "path": "50_Operations/skill-link-report.json",
       "size_bytes": 287989,
-      "sha256": "5db2f94691cbc40b46714d49d1e362fb4c12cb6b03cf2f23f6565e90e4297a75"
+      "sha256": "3a9f9696b6429b2797a792320b70a69f99444407d67560297e6b506affa92b13"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",
