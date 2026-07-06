@@ -26,6 +26,7 @@ status: app_query_roundtrip_v1
 | `RT-ZH-ACTING-SCHOOL-SAFE-TRANSLATION` | 表演学派能不能直接写进提示词？ | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-FILM-TERM-PROMPT-SAFE` | 电影术语能不能直接当风格规则？ | `shot-contract-router` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
 | `RT-ZH-PERFORMANCE-TRANSLATION-GATE` | 表演资料能不能直接写情绪？ | `acting-performance-microbeat` | `TPL-CIN-SHOT-CONTRACT` | `EX-CIN-001` | `False` |
+| `RT-ZH-SOURCE-COVERAGE-AUDIT` | 电影学、专业表演、Seedance 和 Blender 资料覆盖够不够？ | `goal-objective-audit-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-PROVIDER-SOURCE-GATE` | 模型ID | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |
 | `RT-ZH-REFERENCE-ROLE-BOUNDARY` | 参考图边界：角色身份和道具分别能控制什么，不能继承什么？ | `seedance-current-clip` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-001` | `False` |
 | `RT-ZH-SOURCE-CURRENTNESS` | Seedance 供应商参数现在还能不能直接用，要不要刷新官方来源？ | `provider-source-fact-gate` | `TPL-SEE-CURRENT-CLIP` | `EX-SEE-BAD-001` | `True` |

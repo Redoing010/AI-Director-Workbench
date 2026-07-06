@@ -109,6 +109,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese emotion-only performance question resolves to the performance translation gate, converting acting theory into visible objective, obstacle, playable action, body channel, and endpoint.",
         "requires_source_refresh": False,
     },
+    "ZH-SOURCE-COVERAGE-AUDIT": {
+        "id": "RT-ZH-SOURCE-COVERAGE-AUDIT",
+        "sample_query_zh": "电影学、专业表演、Seedance 和 Blender 资料覆盖够不够？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese source-coverage question resolves to the read-only coverage audit, traceability, and source-refresh handoff for the four target skills, without treating coverage as installed skill patch permission.",
+        "requires_source_refresh": True,
+    },
     "ZH-PROVIDER-SOURCE-GATE": {
         "id": "RT-ZH-PROVIDER-SOURCE-GATE",
         "sample_query_zh": "模型ID",
