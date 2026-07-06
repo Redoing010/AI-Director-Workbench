@@ -309,8 +309,8 @@
     },
     {
       "path": "70_Guides/independent-missing-output-action-pack.zh.md",
-      "size_bytes": 3542,
-      "sha256": "11b1cd292f9874db23c055a5de7a3c42d5eac843d757e39374037340db84dab9"
+      "size_bytes": 4288,
+      "sha256": "04448f111b22c935caa412ac191add38c7ca56d46f10402e0882b8796c6a78b1"
     },
     {
       "path": "70_Guides/human-decision-action-pack.zh.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "50_Operations/independent-missing-output-action-pack.json",
-      "size_bytes": 9307,
-      "sha256": "2b52672e70aeed849964e7a8e76232b7bd53878de33d69a750d94ccf56e213df"
+      "size_bytes": 10807,
+      "sha256": "7fbd0e363b349c2cb12153e2e6b0228909a15f2e36673500e56df2fd8b231740"
     },
     {
       "path": "50_Operations/human-decision-action-pack.json",
@@ -594,8 +594,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 519325,
-      "sha256": "985bb47ba1a3a6e2b072b134d0546e3555308b1b941ab3be034a4eb80f8efd44"
+      "size_bytes": 520113,
+      "sha256": "f65ceb827f4e2f7fbc185efc820a888313add17018a87941cf67c75882dcb57d"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",

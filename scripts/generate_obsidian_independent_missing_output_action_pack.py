@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,6 +12,10 @@ from generate_independent_evidence_completion_pack import build_pack as build_co
 GATE_PATH = KB / "50_Operations" / "independent-evidence-gate.json"
 PACK_PATH = KB / "50_Operations" / "independent-missing-output-action-pack.json"
 GUIDE_PATH = KB / "70_Guides" / "independent-missing-output-action-pack.zh.md"
+ROOT = KB.parents[1]
+DISPATCH_VISIBLE_PROMPT_MARKER = "## Send This To The Tested Agent"
+DISPATCH_OUTPUT_CONTRACT_MARKER = "## Output Contract"
+CAPTURE_RAW_OUTPUT_MARKER = "## Raw Independent Agent Output"
 
 POST_CAPTURE_COMMAND_SEQUENCE = [
     "python3 scripts/validate_independent_captures.py",
@@ -53,10 +58,60 @@ def _string_list(value: object) -> list[str]:
     return [item for item in value if isinstance(item, str) and item.strip()]
 
 
+def _read_repo_text(path: str) -> str:
+    full_path = ROOT / path
+    if not full_path.is_file():
+        return ""
+    return full_path.read_text(encoding="utf-8")
+
+
+def _sha256(path: str) -> str:
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+def _extract_dispatch_metadata(dispatch_packet_path: str) -> dict[str, object]:
+    dispatch_text = _read_repo_text(dispatch_packet_path)
+    metadata: dict[str, str] = {}
+    for line in dispatch_text.splitlines():
+        if line.startswith("## "):
+            break
+        if ": " not in line:
+            continue
+        key, value = line.split(": ", 1)
+        metadata[key.strip()] = value.strip()
+
+    source_prompt_path = metadata.get("source_prompt_path", "")
+    declared_source_sha256 = metadata.get("source_prompt_sha256", "")
+    source_exists = bool(source_prompt_path) and (ROOT / source_prompt_path).is_file()
+    actual_source_sha256 = _sha256(source_prompt_path) if source_exists else ""
+    source_prompt_sha256_matches = (
+        bool(declared_source_sha256)
+        and source_exists
+        and declared_source_sha256 == actual_source_sha256
+    )
+    dispatch_packet_ready = (
+        bool(dispatch_text)
+        and metadata.get("hidden_material_attached") == "false"
+        and DISPATCH_VISIBLE_PROMPT_MARKER in dispatch_text
+        and DISPATCH_OUTPUT_CONTRACT_MARKER in dispatch_text
+        and source_prompt_sha256_matches
+    )
+
+    return {
+        "source_prompt_path": source_prompt_path,
+        "source_prompt_sha256": declared_source_sha256,
+        "source_prompt_sha256_matches": source_prompt_sha256_matches,
+        "dispatch_packet_ready": dispatch_packet_ready,
+    }
+
+
 def _build_action_task(task: dict[str, object]) -> dict[str, object]:
     regression_id = str(task.get("regression_id", ""))
     capture_path = str(task.get("capture_path", ""))
     output_path = str(task.get("output_path", ""))
+    dispatch_packet_path = str(task.get("dispatch_packet_path", ""))
+    dispatch_metadata = _extract_dispatch_metadata(dispatch_packet_path)
+    capture_template_ready = CAPTURE_RAW_OUTPUT_MARKER in _read_repo_text(capture_path)
     return {
         "regression_id": regression_id,
         "skill_name": task.get("skill_name"),
@@ -69,8 +124,16 @@ def _build_action_task(task: dict[str, object]) -> dict[str, object]:
         "capture_raw_output_bytes": task.get("capture_raw_output_bytes"),
         "expected_focus": task.get("expected_focus"),
         "clip_boundary_ref": "clip_boundary",
-        "dispatch_packet_path": task.get("dispatch_packet_path"),
+        "dispatch_packet_path": dispatch_packet_path,
         "dispatch_packet_sha256": task.get("dispatch_packet_sha256"),
+        "source_prompt_path": dispatch_metadata["source_prompt_path"],
+        "source_prompt_sha256": dispatch_metadata["source_prompt_sha256"],
+        "source_prompt_sha256_matches": dispatch_metadata["source_prompt_sha256_matches"],
+        "dispatch_visible_prompt_marker": DISPATCH_VISIBLE_PROMPT_MARKER,
+        "dispatch_output_contract_marker": DISPATCH_OUTPUT_CONTRACT_MARKER,
+        "capture_raw_output_marker": CAPTURE_RAW_OUTPUT_MARKER,
+        "dispatch_packet_ready": dispatch_metadata["dispatch_packet_ready"],
+        "capture_template_ready": capture_template_ready,
         "capture_path": capture_path,
         "output_path": output_path,
         "capture_first": True,
@@ -180,6 +243,27 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"`{task['dispatch_packet_path']}` | "
             f"`{task['capture_path']}` | "
             f"`{task['output_path']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Dispatch 完整性",
+            "",
+            "| REG | source prompt | source_prompt_sha256 | visible marker | capture marker |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+    )
+    for task in pack.get("tasks", []):
+        if not isinstance(task, dict):
+            continue
+        lines.append(
+            "| "
+            f"`{task['regression_id']}` | "
+            f"`{task['source_prompt_path']}` | "
+            f"`{task['source_prompt_sha256']}` | "
+            f"`{task['dispatch_visible_prompt_marker']}` | "
+            f"`{task['capture_raw_output_marker']}` |"
         )
 
     lines.extend(

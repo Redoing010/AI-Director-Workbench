@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
 
 from obsidian_skill_knowledge_base_config import KB
 
 
+ROOT = KB.parents[1]
 PACK_PATH = KB / "50_Operations" / "independent-missing-output-action-pack.json"
 GUIDE_PATH = KB / "70_Guides" / "independent-missing-output-action-pack.zh.md"
 
@@ -26,6 +28,9 @@ REQUIRED_GUIDE_MARKERS = {
     "python3 scripts/validate_ifthen_s005_independent_results.py --require-all",
     "skill_patch_allowed = False",
     "runtime_router_enabled = false",
+    "source_prompt_sha256",
+    "## Send This To The Tested Agent",
+    "Raw Independent Agent Output",
 }
 
 
@@ -33,6 +38,10 @@ def _string_list(value: object) -> list[str]:
     if not isinstance(value, list):
         return []
     return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def _sha256(path: str) -> str:
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
 def main() -> int:
@@ -131,9 +140,54 @@ def main() -> int:
             "import_rule",
             "validation_commands",
             "forbidden_shortcuts",
+            "source_prompt_path",
+            "source_prompt_sha256",
+            "dispatch_visible_prompt_marker",
+            "dispatch_output_contract_marker",
+            "capture_raw_output_marker",
         ]:
             if not task.get(field):
                 failures.append(f"{regression_id}: missing field {field}")
+
+        for field in [
+            "source_prompt_sha256_matches",
+            "dispatch_packet_ready",
+            "capture_template_ready",
+        ]:
+            if task.get(field) is not True:
+                failures.append(f"{regression_id}: {field} must be true")
+
+        dispatch_packet_path = str(task.get("dispatch_packet_path", ""))
+        source_prompt_path = str(task.get("source_prompt_path", ""))
+        capture_path = str(task.get("capture_path", ""))
+        for label, path in [
+            ("dispatch_packet_path", dispatch_packet_path),
+            ("source_prompt_path", source_prompt_path),
+            ("capture_path", capture_path),
+        ]:
+            if not path or not (ROOT / path).is_file():
+                failures.append(f"{regression_id}: {label} must point to an existing file")
+
+        if dispatch_packet_path and (ROOT / dispatch_packet_path).is_file():
+            dispatch_text = (ROOT / dispatch_packet_path).read_text(encoding="utf-8")
+            for marker in [
+                "hidden_material_attached: false",
+                "## Send This To The Tested Agent",
+                "## Output Contract",
+            ]:
+                if marker not in dispatch_text:
+                    failures.append(f"{regression_id}: dispatch packet missing marker {marker}")
+
+        if capture_path and (ROOT / capture_path).is_file():
+            capture_text = (ROOT / capture_path).read_text(encoding="utf-8")
+            if "## Raw Independent Agent Output" not in capture_text:
+                failures.append(f"{regression_id}: capture template missing Raw Independent Agent Output marker")
+
+        declared_prompt_hash = task.get("source_prompt_sha256")
+        if source_prompt_path and (ROOT / source_prompt_path).is_file():
+            actual_prompt_hash = _sha256(source_prompt_path)
+            if declared_prompt_hash != actual_prompt_hash:
+                failures.append(f"{regression_id}: source_prompt_sha256 mismatch")
 
         commands = set(_string_list(task.get("validation_commands")))
         for command in [
