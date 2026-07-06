@@ -36,6 +36,7 @@ status: goal_objective_audit_v1
 - `verified_kb_covered_patch_blocked` 表示优化建议已经进入队列，但不能当作 installed skill 已修改。
 - `blocked` 表示必须先补齐门禁证据，不能用已有文件替代。
 - 任何 provider、模型、法律、授权、价格、API 限制的事实，都必须回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。
+- 专业表演资料进入提示词前，必须经过 [[50_Operations/performance-translation-gate.json|Performance Translation Gate]] 和 [[70_Guides/performance-translation-gate.zh|表演翻译门禁]]，只保留可见行为、目标、障碍和节拍终点，不能把学派术语直接写成空泛情绪词。
 
 ## 不能宣布总目标完成
 

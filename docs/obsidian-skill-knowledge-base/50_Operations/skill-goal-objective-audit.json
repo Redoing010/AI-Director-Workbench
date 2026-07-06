@@ -458,6 +458,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/performance-translation-gate.json",
+          "role": "performance translation gate registry",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/performance-translation-gate.zh.md",
+          "role": "Chinese performance translation gate guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/source-to-skill-traceability.json",
           "role": "source-to-skill traceability graph",
           "result": "present"

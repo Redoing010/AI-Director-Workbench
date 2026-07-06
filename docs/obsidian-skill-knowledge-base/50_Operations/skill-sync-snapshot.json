@@ -304,8 +304,8 @@
     },
     {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "size_bytes": 2817,
-      "sha256": "05587eea3e3505f389cf5bac776eb8d735172c257a3e3bbaf163951527a20d05"
+      "size_bytes": 3132,
+      "sha256": "8a98f225a10e7ef1aca0d2d4967d72a2e3eda8b1e51d660d2503089edbfa4f86"
     },
     {
       "path": "70_Guides/skill-app-query-roundtrip.zh.md",
@@ -489,8 +489,8 @@
     },
     {
       "path": "50_Operations/skill-goal-objective-audit.json",
-      "size_bytes": 26690,
-      "sha256": "9dd6bd6ba31ff4fc6c140f75d3c2c1d8412dc24a8fbaeb4e6585705876466361"
+      "size_bytes": 27050,
+      "sha256": "d414d22cce4c42fdf60ed6983f36bcfcf2d0cc060bda7202c8023bce1cd9ebaf"
     },
     {
       "path": "50_Operations/skill-readiness-audit.json",
@@ -564,8 +564,8 @@
     },
     {
       "path": "50_Operations/skill-search-index.json",
-      "size_bytes": 468645,
-      "sha256": "b60a252d85e279a2e35673cc5bd36a1118d1d44006c3ed021459259b7bac5c9a"
+      "size_bytes": 468907,
+      "sha256": "9b14e11dbb9b3d4ebb17fd07eaa732ca628951ed462d6fe54d1a574da39739f0"
     },
     {
       "path": "50_Operations/skill-search-fixtures.json",
@@ -574,8 +574,8 @@
     },
     {
       "path": "50_Operations/skill-link-report.json",
-      "size_bytes": 275375,
-      "sha256": "4fc8cdd2eedc21d850a9593e49cb8f5bd2ba821eb481bea549eb1f35b90f84ee"
+      "size_bytes": 276082,
+      "sha256": "72233bbc589c7f963c97179c441cd9d87322e96c21f67e97bbf85041333dd404"
     },
     {
       "path": "50_Operations/skill-app-import-manifest.json",

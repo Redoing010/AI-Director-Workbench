@@ -3,8 +3,8 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 803,
-  "resolved_count": 803,
+  "link_count": 805,
+  "resolved_count": 805,
   "unresolved_count": 0,
   "source_count": 55,
   "target_count": 116,
@@ -3643,7 +3643,23 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 46,
+      "line": 39,
+      "raw_target": "50_Operations/performance-translation-gate.json|Performance Translation Gate",
+      "target": "50_Operations/performance-translation-gate.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/performance-translation-gate.json"
+    },
+    {
+      "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
+      "line": 39,
+      "raw_target": "70_Guides/performance-translation-gate.zh|表演翻译门禁",
+      "target": "70_Guides/performance-translation-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/performance-translation-gate.zh.md"
+    },
+    {
+      "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
+      "line": 47,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -3651,7 +3667,7 @@
     },
     {
       "source_path": "70_Guides/skill-goal-objective-audit.zh.md",
-      "line": 46,
+      "line": 47,
       "raw_target": "70_Guides/skill-gate-closure-board.zh|剩余门禁闭环板",
       "target": "70_Guides/skill-gate-closure-board.zh",
       "status": "resolved",

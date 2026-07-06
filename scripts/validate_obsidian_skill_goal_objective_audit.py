@@ -61,6 +61,8 @@ EXPECTED_EVIDENCE_PATHS = {
     "70_Guides/source-claim-routing.zh.md",
     "50_Operations/source-to-skill-traceability.json",
     "50_Operations/external-source-inventory.json",
+    "50_Operations/performance-translation-gate.json",
+    "70_Guides/performance-translation-gate.zh.md",
     "20_Source_Registry/seedance-2.0-import.md",
     "20_Source_Registry/blender-seedance-import.md",
     "20_Source_Registry/film-studies-core.md",
@@ -192,6 +194,8 @@ def main() -> int:
         "REG-012",
         "REG-001",
         "REG-009",
+        "表演翻译门禁",
+        "Performance Translation Gate",
     ]:
         if marker not in guide_text:
             failures.append(f"goal objective audit guide missing marker: {marker}")
