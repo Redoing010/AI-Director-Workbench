@@ -44,6 +44,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[70_Guides/chinese-environment-strengthening.zh|中文环境强化]]
 - [[70_Guides/independent-evidence-gate.zh|独立证据门禁]]
 - [[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]]
+- [[70_Guides/human-decision-action-pack.zh|人工决策动作包]]
 - [[70_Guides/skill-goal-objective-audit.zh|目标审计]]
 - [[70_Guides/skill-app-query-roundtrip.zh|中文 App Roundtrip]]
 - [[70_Guides/skill-patch-preview.zh|只读 Patch Preview]]
@@ -65,6 +66,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures]]
 - [[50_Operations/independent-evidence-gate.json|Independent Evidence Gate]]
 - [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]]
+- [[50_Operations/human-decision-action-pack.json|Human Decision Action Pack]]
 - [[50_Operations/source-to-skill-traceability.json|Source To Skill Traceability]]
 - [[50_Operations/source-cache-rebuild|Source Cache Rebuild]]
 - [[50_Operations/source-refresh-log|Source Refresh Log]]
@@ -123,7 +125,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 103 files
+obsidian skill knowledge base ok: 105 files
 ```
 
 Refresh/check the machine-readable manifest:
@@ -170,6 +172,9 @@ python3 scripts/validate_obsidian_skill_goal_objective_audit.py
 python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write
 python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check
 python3 scripts/validate_obsidian_independent_missing_output_action_pack.py
+python3 scripts/generate_obsidian_human_decision_action_pack.py --write
+python3 scripts/generate_obsidian_human_decision_action_pack.py --check
+python3 scripts/validate_obsidian_human_decision_action_pack.py
 python3 scripts/validate_obsidian_skill_source_refresh.py
 python3 scripts/generate_obsidian_source_bibliography.py --write
 python3 scripts/validate_obsidian_source_bibliography.py

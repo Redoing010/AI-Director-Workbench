@@ -1,0 +1,157 @@
+{
+  "id": "ai-director-human-decision-action-pack",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "awaiting_human_director_decisions",
+  "console_status": "awaiting_human_director_decisions",
+  "pending_human_decision_ids": [
+    "REG-001",
+    "REG-009"
+  ],
+  "pending_human_decision_count": 2,
+  "recorded_decision_count": 0,
+  "recommended_outcomes": {
+    "REG-001": "record_skill_gap",
+    "REG-009": "promote_as_skill_evidence"
+  },
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "decision_ledger_apply_allowed": false,
+  "direct_result_write_allowed": false,
+  "direct_skill_write_allowed": false,
+  "canon_write_allowed": false,
+  "prompt_generation_allowed": false,
+  "gate_policy": {
+    "decision_request_mode": "dry_run_preview_only",
+    "ledger_write_requires_separate_explicit_apply": true,
+    "installed_skill_patch_allowed_after_pack": false,
+    "completion_claim_allowed": false,
+    "boundary": "This pack makes pending human decisions actionable; it does not record a human decision."
+  },
+  "source_paths": {
+    "human_decision_console_json": "app-interface/exports/director-goal-human-decision-console.current.json",
+    "human_decision_console_markdown": "docs/director-goal-human-decision-console.current.md",
+    "decision_ledger": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+    "authorization_request": "docs/director-goal-human-verdict-authorization-request.current.md",
+    "ledger_apply_gate": "docs/director-goal-human-verdict-ledger-apply-gate.current.md"
+  },
+  "post_decision_preview_command_sequence": [
+    "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+    "python3 scripts/validate_director_goal_human_decision_request.py",
+    "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+    "python3 scripts/validate_director_goal_human_decision_request.py",
+    "python3 scripts/validate_director_goal_human_decision_console.py",
+    "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
+    "python3 scripts/validate_obsidian_human_decision_action_pack.py"
+  ],
+  "tasks": [
+    {
+      "regression_id": "REG-001",
+      "project_id": "alive",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "decision_role": "gap_evidence_gate",
+      "next_operator_action": "prepare_human_decision_preview",
+      "recommended_outcome": "record_skill_gap",
+      "recommendation_confidence": "medium_gap_confirmed",
+      "summary": "核心导演证据仍缺失：answer_respects_current_project_state, future_beat_reserved。应先记录 skill/protocol gap，而不是提升为信心证据。",
+      "missing_or_partial_evidence": [
+        "answer_respects_current_project_state",
+        "future_beat_reserved"
+      ],
+      "protocol_followup_ids": [],
+      "allowed_outcomes": [
+        "promote_as_skill_evidence",
+        "record_skill_gap",
+        "revise_skill_protocol",
+        "reject_as_unusable",
+        "keep_pending"
+      ],
+      "recorded_decision_exists": false,
+      "recorded_decision_id": "",
+      "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+      "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
+      "ledger_apply_gate": [
+        "human_director_explicitly_confirms_this_card",
+        "reviewer_id_is_not_pending",
+        "review_time_is_not_pending",
+        "dry_run_is_false",
+        "sample_fixture_is_false",
+        "apply_confirm_is_true",
+        "request_passes_validate_director_goal_review_decision_request",
+        "separate_explicit_apply_action_required"
+      ],
+      "live_apply_allowed_by_pack": false,
+      "skill_patch_allowed": false,
+      "canon_write_allowed": false,
+      "prompt_generation_allowed": false,
+      "direct_result_write_allowed": false,
+      "forbidden_shortcuts": [
+        "no decision ledger write",
+        "no direct skill patch",
+        "no canon write",
+        "no independent-results write",
+        "no sample fixture promotion",
+        "no live apply from Obsidian action pack"
+      ]
+    },
+    {
+      "regression_id": "REG-009",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "decision_role": "confidence_evidence_gate",
+      "next_operator_action": "prepare_human_decision_preview",
+      "recommended_outcome": "promote_as_skill_evidence",
+      "recommendation_confidence": "high_with_protocol_followup",
+      "summary": "REG 输出满足 S005 存在理由、visible change、未来 beat 隔离、表演细节和下游交接；但必须补强 project/layer/gate 抬头规则。",
+      "missing_or_partial_evidence": [
+        "project_and_layer_checkpoint_stated"
+      ],
+      "protocol_followup_ids": [
+        "DGER-REG-009-PROTOCOL-001"
+      ],
+      "allowed_outcomes": [
+        "promote_as_skill_evidence",
+        "record_skill_gap",
+        "revise_skill_protocol",
+        "reject_as_unusable",
+        "keep_pending"
+      ],
+      "recorded_decision_exists": false,
+      "recorded_decision_id": "",
+      "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+      "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
+      "ledger_apply_gate": [
+        "human_director_explicitly_confirms_this_card",
+        "reviewer_id_is_not_pending",
+        "review_time_is_not_pending",
+        "dry_run_is_false",
+        "sample_fixture_is_false",
+        "apply_confirm_is_true",
+        "request_passes_validate_director_goal_review_decision_request",
+        "separate_explicit_apply_action_required"
+      ],
+      "live_apply_allowed_by_pack": false,
+      "skill_patch_allowed": false,
+      "canon_write_allowed": false,
+      "prompt_generation_allowed": false,
+      "direct_result_write_allowed": false,
+      "forbidden_shortcuts": [
+        "no decision ledger write",
+        "no direct skill patch",
+        "no canon write",
+        "no independent-results write",
+        "no sample fixture promotion",
+        "no live apply from Obsidian action pack"
+      ]
+    }
+  ]
+}

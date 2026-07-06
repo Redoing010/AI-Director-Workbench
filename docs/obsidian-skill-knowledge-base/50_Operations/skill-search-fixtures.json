@@ -165,6 +165,15 @@
       "top_n": 20
     },
     {
+      "id": "zh-human-decision-action-pack-reg001-reg009",
+      "query": "REG-001 REG-009 人工决策 record_skill_gap promote_as_skill_evidence dry-run preview 不要写 decision ledger",
+      "expected_paths": [
+        "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/human-decision-action-pack.json"
+      ],
+      "top_n": 20
+    },
+    {
       "id": "patch-gate-blocked",
       "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
       "expected_paths": [

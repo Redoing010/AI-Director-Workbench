@@ -21,6 +21,7 @@ from generate_obsidian_independent_evidence_gate import build_independent_eviden
 from generate_obsidian_independent_missing_output_action_pack import (
     build_independent_missing_output_action_pack,
 )
+from generate_obsidian_human_decision_action_pack import build_human_decision_action_pack
 from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
@@ -138,6 +139,7 @@ def build_smoke_report() -> dict[str, object]:
     checked_in_search_fixtures = read_json("50_Operations/skill-search-fixtures.json")
     checked_in_independent_gate = read_json("50_Operations/independent-evidence-gate.json")
     checked_in_independent_action_pack = read_json("50_Operations/independent-missing-output-action-pack.json")
+    checked_in_human_decision_action_pack = read_json("50_Operations/human-decision-action-pack.json")
 
     imported_paths = sorted(
         {
@@ -204,6 +206,8 @@ def build_smoke_report() -> dict[str, object]:
             "generated_independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
             "independent_missing_output_action_count": checked_in_independent_action_pack.get("pending_required_output_count"),
             "generated_independent_missing_output_action_count": build_independent_missing_output_action_pack().get("pending_required_output_count"),
+            "human_decision_action_count": checked_in_human_decision_action_pack.get("pending_human_decision_count"),
+            "generated_human_decision_action_count": build_human_decision_action_pack().get("pending_human_decision_count"),
             "source_coverage_domain_count": checked_in_source_coverage.get("covered_domain_count"),
             "generated_source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
             "source_coverage_missing_domain_count": checked_in_source_coverage.get("missing_domain_count"),
@@ -235,6 +239,7 @@ def build_smoke_report() -> dict[str, object]:
             "source_claim_routing_fixtures_match_generator": checked_in_source_claim_routing == build_source_claim_routing_fixtures(),
             "independent_evidence_gate_matches_generator": checked_in_independent_gate == build_independent_evidence_gate(),
             "independent_missing_output_action_pack_matches_generator": checked_in_independent_action_pack == build_independent_missing_output_action_pack(),
+            "human_decision_action_pack_matches_generator": checked_in_human_decision_action_pack == build_human_decision_action_pack(),
         },
         "gate_state": {
             "app_import_skill_patch_allowed": checked_in_import_manifest.get("gate_state", {}).get("skill_patch_allowed"),

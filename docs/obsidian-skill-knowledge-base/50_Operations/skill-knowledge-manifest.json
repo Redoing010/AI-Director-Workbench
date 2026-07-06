@@ -281,6 +281,11 @@
       "role": "Chinese independent missing-output action guide"
     },
     {
+      "path": "70_Guides/human-decision-action-pack.zh.md",
+      "type": "operator_guide",
+      "role": "Chinese human decision action guide"
+    },
+    {
       "path": "70_Guides/skill-goal-objective-audit.zh.md",
       "type": "operator_guide",
       "role": "Chinese goal objective audit guide"
@@ -384,6 +389,11 @@
       "path": "50_Operations/independent-missing-output-action-pack.json",
       "type": "operations",
       "role": "machine-readable missing independent output action pack"
+    },
+    {
+      "path": "50_Operations/human-decision-action-pack.json",
+      "type": "operations",
+      "role": "machine-readable human decision action pack"
     },
     {
       "path": "50_Operations/source-to-skill-traceability.json",

@@ -1,0 +1,173 @@
+from __future__ import annotations
+
+import json
+
+from obsidian_skill_knowledge_base_config import KB
+
+
+PACK_PATH = KB / "50_Operations" / "human-decision-action-pack.json"
+GUIDE_PATH = KB / "70_Guides" / "human-decision-action-pack.zh.md"
+
+REQUIRED_PENDING_DECISIONS = {
+    "REG-001": "record_skill_gap",
+    "REG-009": "promote_as_skill_evidence",
+}
+REQUIRED_GUIDE_MARKERS = {
+    "人工决策动作包",
+    "REG-001",
+    "REG-009",
+    "record_skill_gap",
+    "promote_as_skill_evidence",
+    "只生成 dry-run preview",
+    "不要写 decision ledger",
+    "不要 patch installed skills",
+    "python3 scripts/generate_director_goal_human_decision_request.py",
+    "python3 scripts/validate_director_goal_human_decision_request.py",
+    "skill_patch_allowed = False",
+    "runtime_router_enabled = false",
+}
+
+
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def main() -> int:
+    failures: list[str] = []
+
+    if not PACK_PATH.is_file():
+        failures.append("missing human decision action pack: 50_Operations/human-decision-action-pack.json")
+    if not GUIDE_PATH.is_file():
+        failures.append("missing human decision action guide: 70_Guides/human-decision-action-pack.zh.md")
+
+    if failures:
+        for failure in failures:
+            print(failure)
+        return 1
+
+    from generate_obsidian_human_decision_action_pack import (
+        build_human_decision_action_pack,
+    )
+
+    pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+    generated = build_human_decision_action_pack()
+    guide_text = GUIDE_PATH.read_text(encoding="utf-8")
+
+    if pack != generated:
+        failures.append("human decision action pack is out of date")
+
+    if pack.get("id") != "ai-director-human-decision-action-pack":
+        failures.append("human decision action pack id mismatch")
+    if pack.get("status") != "awaiting_human_director_decisions":
+        failures.append("human decision action pack status mismatch")
+    if pack.get("skill_patch_allowed") is not False:
+        failures.append("skill_patch_allowed must remain false")
+    if pack.get("runtime_router_enabled") is not False:
+        failures.append("runtime_router_enabled must remain false")
+    if pack.get("decision_ledger_apply_allowed") is not False:
+        failures.append("decision_ledger_apply_allowed must remain false")
+    if pack.get("direct_result_write_allowed") is not False:
+        failures.append("direct_result_write_allowed must remain false")
+    if pack.get("direct_skill_write_allowed") is not False:
+        failures.append("direct_skill_write_allowed must remain false")
+
+    pending_ids = set(_string_list(pack.get("pending_human_decision_ids")))
+    for regression_id in sorted(set(REQUIRED_PENDING_DECISIONS) - pending_ids):
+        failures.append(f"missing pending human decision id: {regression_id}")
+    if pack.get("pending_human_decision_count") != len(REQUIRED_PENDING_DECISIONS):
+        failures.append("pending_human_decision_count must equal 2")
+    if pack.get("recorded_decision_count") != 0:
+        failures.append("recorded_decision_count must remain 0")
+
+    tasks = pack.get("tasks")
+    if not isinstance(tasks, list):
+        failures.append("tasks must be a list")
+        tasks = []
+
+    tasks_by_id = {
+        str(task.get("regression_id")): task
+        for task in tasks
+        if isinstance(task, dict)
+    }
+    for regression_id, expected_outcome in sorted(REQUIRED_PENDING_DECISIONS.items()):
+        task = tasks_by_id.get(regression_id)
+        if not task:
+            failures.append(f"missing human decision task: {regression_id}")
+            continue
+
+        if task.get("recommended_outcome") != expected_outcome:
+            failures.append(f"{regression_id}: recommended_outcome mismatch")
+        if task.get("next_operator_action") != "prepare_human_decision_preview":
+            failures.append(f"{regression_id}: next_operator_action mismatch")
+        if task.get("recorded_decision_exists") is not False:
+            failures.append(f"{regression_id}: recorded_decision_exists must be false")
+        if task.get("live_apply_allowed_by_pack") is not False:
+            failures.append(f"{regression_id}: live_apply_allowed_by_pack must be false")
+        if task.get("skill_patch_allowed") is not False:
+            failures.append(f"{regression_id}: skill_patch_allowed must be false")
+        if task.get("canon_write_allowed") is not False:
+            failures.append(f"{regression_id}: canon_write_allowed must be false")
+        if task.get("direct_result_write_allowed") is not False:
+            failures.append(f"{regression_id}: direct_result_write_allowed must be false")
+
+        for field in [
+            "project_id",
+            "skill_name",
+            "decision_role",
+            "recommendation_confidence",
+            "summary",
+            "allowed_outcomes",
+            "request_preview_command",
+            "request_validation_command",
+            "ledger_apply_gate",
+            "forbidden_shortcuts",
+        ]:
+            if not task.get(field):
+                failures.append(f"{regression_id}: missing field {field}")
+
+        request_command = str(task.get("request_preview_command", ""))
+        if "generate_director_goal_human_decision_request.py" not in request_command:
+            failures.append(f"{regression_id}: request command missing generator")
+        if "--live" in request_command:
+            failures.append(f"{regression_id}: request command must not be live")
+        if f"--regression-id {regression_id}" not in request_command:
+            failures.append(f"{regression_id}: request command missing regression id")
+        if f"--review-outcome {expected_outcome}" not in request_command:
+            failures.append(f"{regression_id}: request command missing recommended outcome")
+
+        if task.get("request_validation_command") != "python3 scripts/validate_director_goal_human_decision_request.py":
+            failures.append(f"{regression_id}: request validation command mismatch")
+
+        forbidden_shortcuts = " ".join(_string_list(task.get("forbidden_shortcuts")))
+        for marker in [
+            "no decision ledger write",
+            "no direct skill patch",
+            "no canon write",
+            "no independent-results write",
+            "no sample fixture promotion",
+        ]:
+            if marker not in forbidden_shortcuts:
+                failures.append(f"{regression_id}: missing forbidden shortcut marker {marker}")
+
+    for marker in REQUIRED_GUIDE_MARKERS:
+        if marker not in guide_text:
+            failures.append(f"human decision guide missing marker: {marker}")
+
+    if failures:
+        for failure in failures:
+            print(failure)
+        if "human decision action pack is out of date" in failures:
+            print("run: python3 scripts/generate_obsidian_human_decision_action_pack.py --write")
+        return 1
+
+    print(
+        "obsidian human decision action pack ok: "
+        f"{pack.get('pending_human_decision_count')} pending decisions"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

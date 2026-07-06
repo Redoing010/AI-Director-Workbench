@@ -16,6 +16,7 @@ from generate_obsidian_independent_evidence_gate import build_independent_eviden
 from generate_obsidian_independent_missing_output_action_pack import (
     build_independent_missing_output_action_pack,
 )
+from generate_obsidian_human_decision_action_pack import build_human_decision_action_pack
 from generate_obsidian_source_coverage_audit import build_source_coverage_audit
 from generate_obsidian_source_currentness_registry import build_currentness_registry
 from obsidian_skill_knowledge_base_config import (
@@ -183,6 +184,8 @@ def build_release_sections() -> list[dict[str, object]]:
                 "70_Guides/independent-evidence-gate.zh.md",
                 "50_Operations/independent-missing-output-action-pack.json",
                 "70_Guides/independent-missing-output-action-pack.zh.md",
+                "50_Operations/human-decision-action-pack.json",
+                "70_Guides/human-decision-action-pack.zh.md",
                 "40_Patch_Queue/skill-patch-queue.md",
                 "40_Patch_Queue/minimal-patch-scope-proposal.md",
             ],
@@ -192,6 +195,7 @@ def build_release_sections() -> list[dict[str, object]]:
                 "patch preview registry can_apply_now == false",
                 "independent evidence gate can_apply_installed_skill_patch_now == false",
                 "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
+                "human decision action pack keeps dry-run preview actions for REG-001 REG-009",
                 "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers",
             ],
         ),
@@ -269,6 +273,7 @@ def build_release_bundle() -> dict[str, object]:
             "independent_evidence_gate_pending_output_count": build_independent_evidence_gate().get("pending_required_output_count"),
             "independent_evidence_gate_can_apply_now": build_independent_evidence_gate().get("can_apply_installed_skill_patch_now"),
             "independent_missing_output_action_count": build_independent_missing_output_action_pack().get("pending_required_output_count"),
+            "human_decision_action_count": build_human_decision_action_pack().get("pending_human_decision_count"),
             "source_coverage_domain_count": build_source_coverage_audit().get("covered_domain_count"),
             "source_coverage_missing_domain_count": build_source_coverage_audit().get("missing_domain_count"),
             "source_currentness_source_count": build_currentness_registry().get("source_count"),
@@ -280,6 +285,8 @@ def build_release_bundle() -> dict[str, object]:
             "python3 scripts/validate_obsidian_skill_release_bundle.py",
             "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check",
             "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+            "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
+            "python3 scripts/validate_obsidian_human_decision_action_pack.py",
             "python3 scripts/generate_obsidian_skill_app_import_manifest.py --check",
             "python3 scripts/validate_obsidian_skill_app_import_manifest.py",
             "python3 scripts/generate_obsidian_skill_app_load_smoke_report.py --check",

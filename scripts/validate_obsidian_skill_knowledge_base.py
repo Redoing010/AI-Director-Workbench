@@ -72,6 +72,9 @@ def main() -> int:
         "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write",
         "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --check",
         "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+        "python3 scripts/generate_obsidian_human_decision_action_pack.py --write",
+        "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
+        "python3 scripts/validate_obsidian_human_decision_action_pack.py",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
         "python3 scripts/generate_obsidian_independent_evidence_gate.py --check",
         "python3 scripts/validate_obsidian_independent_evidence_gate.py",
@@ -283,6 +286,18 @@ def main() -> int:
         print(independent_action_pack_result.stdout, end="")
         print(independent_action_pack_result.stderr, end="")
         return independent_action_pack_result.returncode
+
+    human_decision_action_pack_result = subprocess.run(
+        [sys.executable, "scripts/validate_obsidian_human_decision_action_pack.py"],
+        cwd=KB.parents[1],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if human_decision_action_pack_result.returncode != 0:
+        print(human_decision_action_pack_result.stdout, end="")
+        print(human_decision_action_pack_result.stderr, end="")
+        return human_decision_action_pack_result.returncode
 
     external_source_inventory_result = subprocess.run(
         [sys.executable, "scripts/validate_obsidian_external_source_inventory.py"],

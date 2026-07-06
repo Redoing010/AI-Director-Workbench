@@ -91,6 +91,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "dry-run human decision action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide",
+          "result": "present"
+        },
+        {
           "path": "40_Patch_Queue/skill-patch-queue.md",
           "role": "human-readable blocked patch queue",
           "result": "present"
@@ -203,6 +213,16 @@
         {
           "path": "70_Guides/independent-missing-output-action-pack.zh.md",
           "role": "Chinese missing independent output action guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "machine-readable human decision action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide",
           "result": "present"
         }
       ],
@@ -502,6 +522,16 @@
           "result": "present"
         },
         {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "human decision action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide",
+          "result": "present"
+        },
+        {
           "path": "50_Operations/skill-search-fixtures.json",
           "role": "search fixtures",
           "result": "present"
@@ -548,6 +578,16 @@
         {
           "path": "70_Guides/independent-missing-output-action-pack.zh.md",
           "role": "Chinese missing output action guide",
+          "result": "present"
+        },
+        {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "human decision action pack",
+          "result": "present"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide",
           "result": "present"
         },
         {

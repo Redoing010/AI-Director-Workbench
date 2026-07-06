@@ -817,10 +817,10 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected:
 
 ```text
-obsidian skill knowledge base ok:
+obsidian skill knowledge base ok: 105 files
 ```
 
-The final file count may increase from `96` because the new Chinese guide is registered.
+If the required-file count has changed because another gated KB artifact was added after this plan, accept the validator's current `len(REQUIRED_FILES)` count only when every targeted Chinese validator above has already passed and `README.md` has the matching expected count string.
 
 - [ ] **Step 4: Run installed-skill no-edit checks**
 

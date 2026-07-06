@@ -79,6 +79,7 @@ def main() -> int:
         "independent_evidence_gate_required_output_count": 3,
         "independent_evidence_gate_pending_output_count": 3,
         "independent_missing_output_action_count": 3,
+        "human_decision_action_count": 2,
         "source_coverage_domain_count": 13,
         "source_coverage_missing_domain_count": 0,
     }
@@ -113,6 +114,7 @@ def main() -> int:
         ("independent_evidence_gate_pending_output_count", "generated_independent_evidence_gate_pending_output_count"),
         ("independent_evidence_gate_can_apply_now", "generated_independent_evidence_gate_can_apply_now"),
         ("independent_missing_output_action_count", "generated_independent_missing_output_action_count"),
+        ("human_decision_action_count", "generated_human_decision_action_count"),
         ("source_coverage_domain_count", "generated_source_coverage_domain_count"),
         ("source_coverage_missing_domain_count", "generated_source_coverage_missing_domain_count"),
     ]:
