@@ -88,6 +88,7 @@ def build_app_import_manifest() -> dict[str, object]:
                 "70_Guides/source-coverage-audit.zh.md",
                 "50_Operations/source-currentness-registry.json",
                 "70_Guides/source-currentness-gate.zh.md",
+                "70_Guides/source-to-skill-traceability.zh.md",
                 "50_Operations/craft-term-registry.json",
                 "70_Guides/craft-term-registry.zh.md",
                 "50_Operations/source-claim-registry.json",

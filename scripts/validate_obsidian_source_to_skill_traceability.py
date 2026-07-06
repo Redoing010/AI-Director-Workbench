@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import json
 
-from obsidian_skill_knowledge_base_config import KB
+from obsidian_skill_knowledge_base_config import KB, REQUIRED_FILES
 
 
 TRACEABILITY_PATH = KB / "50_Operations" / "source-to-skill-traceability.json"
 BIBLIOGRAPHY_PATH = KB / "50_Operations" / "source-bibliography.json"
 CURRENTNESS_PATH = KB / "50_Operations" / "source-currentness-registry.json"
+GUIDE_PATH = KB / "70_Guides" / "source-to-skill-traceability.zh.md"
 
 EXPECTED_TARGET_SKILLS = {
     "dc-master",
@@ -57,6 +58,31 @@ PENDING_LIVE_REFRESH_MARKERS = {
     "no page content",
 }
 
+REQUIRED_GUIDE_MARKERS = {
+    "Source To Skill Traceability",
+    "资料到 Skill 证据链",
+    "source-to-skill-traceability.json",
+    "source-currentness-registry.json",
+    "source_gate_route",
+    "blocks_execution_without_refresh",
+    "blocks_installed_skill_patch_without_refresh",
+    "pending_live_refresh",
+    "skill_patch_allowed = False",
+    "runtime_router_enabled = false",
+    "dc-master",
+    "cinematic-director",
+    "cinematic-deoil",
+    "yu-seedance-director",
+    "Emily2040/seedance-2.0",
+    "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+    "Blender Manual Cameras",
+    "Lee Strasberg Method Acting",
+    "Yale Film Analysis Guide",
+    "REG-010",
+    "REG-011",
+    "REG-012",
+}
+
 
 def main() -> int:
     if not TRACEABILITY_PATH.is_file():
@@ -71,6 +97,18 @@ def main() -> int:
     currentness = json.loads(CURRENTNESS_PATH.read_text(encoding="utf-8"))
 
     failures: list[str] = []
+    guide_relative_path = "70_Guides/source-to-skill-traceability.zh.md"
+    if guide_relative_path not in REQUIRED_FILES:
+        failures.append(f"{guide_relative_path}: not registered in REQUIRED_FILES")
+    if not GUIDE_PATH.is_file():
+        failures.append(f"missing source-to-skill traceability guide: {guide_relative_path}")
+        guide_text = ""
+    else:
+        guide_text = GUIDE_PATH.read_text(encoding="utf-8")
+        for marker in sorted(REQUIRED_GUIDE_MARKERS):
+            if marker not in guide_text:
+                failures.append(f"source-to-skill traceability guide missing marker: {marker}")
+
     if traceability != generated:
         failures.append("source-to-skill traceability is out of date")
 

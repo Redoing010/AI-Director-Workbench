@@ -3,11 +3,11 @@
   "version": "v1",
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
-  "link_count": 846,
-  "resolved_count": 846,
+  "link_count": 852,
+  "resolved_count": 852,
   "unresolved_count": 0,
-  "source_count": 58,
-  "target_count": 122,
+  "source_count": 59,
+  "target_count": 123,
   "links": [
     {
       "source_path": "README.md",
@@ -412,6 +412,14 @@
     {
       "source_path": "README.md",
       "line": 63,
+      "raw_target": "70_Guides/source-to-skill-traceability.zh|资料到 Skill 证据链",
+      "target": "70_Guides/source-to-skill-traceability.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-to-skill-traceability.zh.md"
+    },
+    {
+      "source_path": "README.md",
+      "line": 64,
       "raw_target": "70_Guides/source-refresh-handoff.zh|资料刷新交接包",
       "target": "70_Guides/source-refresh-handoff.zh",
       "status": "resolved",
@@ -419,7 +427,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 64,
+      "line": 65,
       "raw_target": "70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账",
       "target": "70_Guides/source-refresh-execution-ledger.zh",
       "status": "resolved",
@@ -427,7 +435,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 65,
+      "line": 66,
       "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
       "target": "70_Guides/source-coverage-audit.zh",
       "status": "resolved",
@@ -435,7 +443,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 66,
+      "line": 67,
       "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
       "target": "70_Guides/craft-term-registry.zh",
       "status": "resolved",
@@ -443,7 +451,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 67,
+      "line": 68,
       "raw_target": "70_Guides/performance-translation-gate.zh|表演翻译门禁",
       "target": "70_Guides/performance-translation-gate.zh",
       "status": "resolved",
@@ -451,7 +459,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 68,
+      "line": 69,
       "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
       "target": "70_Guides/source-claim-registry.zh",
       "status": "resolved",
@@ -459,7 +467,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 69,
+      "line": 70,
       "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -467,7 +475,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 70,
+      "line": 71,
       "raw_target": "50_Operations/source-cache-policy|Source Cache Policy",
       "target": "50_Operations/source-cache-policy",
       "status": "resolved",
@@ -475,7 +483,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 71,
+      "line": 72,
       "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
       "target": "50_Operations/external-source-manifest",
       "status": "resolved",
@@ -483,7 +491,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 72,
+      "line": 73,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",
@@ -491,7 +499,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 73,
+      "line": 74,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -499,7 +507,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 74,
+      "line": 75,
       "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
       "target": "50_Operations/source-coverage-audit.json",
       "status": "resolved",
@@ -507,7 +515,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 75,
+      "line": 76,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -515,7 +523,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 76,
+      "line": 77,
       "raw_target": "50_Operations/source-refresh-handoff.json|Source Refresh Handoff",
       "target": "50_Operations/source-refresh-handoff.json",
       "status": "resolved",
@@ -523,7 +531,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 77,
+      "line": 78,
       "raw_target": "50_Operations/source-refresh-execution-ledger.json|Source Refresh Execution Ledger",
       "target": "50_Operations/source-refresh-execution-ledger.json",
       "status": "resolved",
@@ -531,7 +539,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 78,
+      "line": 79,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",
@@ -539,7 +547,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 79,
+      "line": 80,
       "raw_target": "50_Operations/performance-translation-gate.json|Performance Translation Gate",
       "target": "50_Operations/performance-translation-gate.json",
       "status": "resolved",
@@ -547,7 +555,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 80,
+      "line": 81,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -555,7 +563,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 81,
+      "line": 82,
       "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
       "target": "50_Operations/source-claim-routing-fixtures.json",
       "status": "resolved",
@@ -563,7 +571,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 82,
+      "line": 83,
       "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -571,7 +579,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 83,
+      "line": 84,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -579,7 +587,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 84,
+      "line": 85,
       "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -587,7 +595,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 85,
+      "line": 86,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -595,7 +603,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 86,
+      "line": 87,
       "raw_target": "50_Operations/skill-gate-execution-handoff.json|Gate Execution Handoff",
       "target": "50_Operations/skill-gate-execution-handoff.json",
       "status": "resolved",
@@ -603,7 +611,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 87,
+      "line": 88,
       "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
       "target": "50_Operations/skill-post-gate-patch-plan.json",
       "status": "resolved",
@@ -611,7 +619,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 88,
+      "line": 89,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -619,7 +627,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 89,
+      "line": 90,
       "raw_target": "50_Operations/source-cache-rebuild|Source Cache Rebuild",
       "target": "50_Operations/source-cache-rebuild",
       "status": "resolved",
@@ -627,7 +635,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 90,
+      "line": 91,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -635,7 +643,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 91,
+      "line": 92,
       "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
       "target": "50_Operations/obsidian-frontmatter-schema",
       "status": "resolved",
@@ -643,7 +651,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 92,
+      "line": 93,
       "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
       "target": "50_Operations/skill-frontmatter-schema.json",
       "status": "resolved",
@@ -651,7 +659,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 93,
+      "line": 94,
       "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
       "target": "50_Operations/skill-object-note-template",
       "status": "resolved",
@@ -659,7 +667,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 94,
+      "line": 95,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -667,7 +675,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 95,
+      "line": 96,
       "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
       "target": "50_Operations/skill-object-routing-fixtures.json",
       "status": "resolved",
@@ -675,7 +683,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 96,
+      "line": 97,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -683,7 +691,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 97,
+      "line": 98,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -691,7 +699,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 98,
+      "line": 99,
       "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
       "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
       "status": "resolved",
@@ -699,7 +707,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 99,
+      "line": 100,
       "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
       "target": "50_Operations/skill-evaluation-scenarios.json",
       "status": "resolved",
@@ -707,7 +715,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 100,
+      "line": 101,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -715,7 +723,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 101,
+      "line": 102,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -723,7 +731,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 102,
+      "line": 103,
       "raw_target": "50_Operations/skill-knowledge-coverage-matrix|Skill Knowledge Coverage Matrix",
       "target": "50_Operations/skill-knowledge-coverage-matrix",
       "status": "resolved",
@@ -731,7 +739,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 103,
+      "line": 104,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -739,7 +747,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 104,
+      "line": 105,
       "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
       "target": "50_Operations/skill-readiness-audit.json",
       "status": "resolved",
@@ -747,7 +755,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 105,
+      "line": 106,
       "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
       "target": "50_Operations/skill-optimization-registry.json",
       "status": "resolved",
@@ -755,7 +763,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 106,
+      "line": 107,
       "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
       "target": "50_Operations/skill-patch-preview-registry.json",
       "status": "resolved",
@@ -763,7 +771,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 107,
+      "line": 108,
       "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
       "target": "50_Operations/skill-release-bundle.json",
       "status": "resolved",
@@ -771,7 +779,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 108,
+      "line": 109,
       "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
       "target": "50_Operations/skill-knowledge-manifest.json",
       "status": "resolved",
@@ -779,7 +787,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 109,
+      "line": 110,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -787,7 +795,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 110,
+      "line": 111,
       "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
       "target": "50_Operations/skill-search-fixtures.json",
       "status": "resolved",
@@ -795,7 +803,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 111,
+      "line": 112,
       "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
       "target": "50_Operations/skill-link-report.json",
       "status": "resolved",
@@ -803,7 +811,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 112,
+      "line": 113,
       "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
       "target": "50_Operations/skill-sync-snapshot.json",
       "status": "resolved",
@@ -811,7 +819,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 113,
+      "line": 114,
       "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -819,7 +827,7 @@
     },
     {
       "source_path": "README.md",
-      "line": 114,
+      "line": 115,
       "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
       "target": "50_Operations/skill-app-load-smoke-report.json",
       "status": "resolved",
@@ -1380,6 +1388,14 @@
     {
       "source_path": "00_Index.md",
       "line": 108,
+      "raw_target": "70_Guides/source-to-skill-traceability.zh|资料到 Skill 证据链",
+      "target": "70_Guides/source-to-skill-traceability.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-to-skill-traceability.zh.md"
+    },
+    {
+      "source_path": "00_Index.md",
+      "line": 109,
       "raw_target": "70_Guides/source-refresh-handoff.zh|资料刷新交接包",
       "target": "70_Guides/source-refresh-handoff.zh",
       "status": "resolved",
@@ -1387,7 +1403,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 109,
+      "line": 110,
       "raw_target": "70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账",
       "target": "70_Guides/source-refresh-execution-ledger.zh",
       "status": "resolved",
@@ -1395,7 +1411,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 110,
+      "line": 111,
       "raw_target": "70_Guides/source-coverage-audit.zh|资料覆盖审计",
       "target": "70_Guides/source-coverage-audit.zh",
       "status": "resolved",
@@ -1403,7 +1419,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 111,
+      "line": 112,
       "raw_target": "70_Guides/craft-term-registry.zh|电影/表演术语注册表",
       "target": "70_Guides/craft-term-registry.zh",
       "status": "resolved",
@@ -1411,7 +1427,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 112,
+      "line": 113,
       "raw_target": "70_Guides/performance-translation-gate.zh|表演翻译门禁",
       "target": "70_Guides/performance-translation-gate.zh",
       "status": "resolved",
@@ -1419,7 +1435,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 113,
+      "line": 114,
       "raw_target": "70_Guides/source-claim-registry.zh|资料声明注册表",
       "target": "70_Guides/source-claim-registry.zh",
       "status": "resolved",
@@ -1427,7 +1443,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 114,
+      "line": 115,
       "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
       "target": "70_Guides/source-claim-routing.zh",
       "status": "resolved",
@@ -1435,7 +1451,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 118,
+      "line": 119,
       "raw_target": "50_Operations/source-cache-policy|Source Cache Policy",
       "target": "50_Operations/source-cache-policy",
       "status": "resolved",
@@ -1443,7 +1459,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 119,
+      "line": 120,
       "raw_target": "50_Operations/external-source-manifest|External Source Manifest",
       "target": "50_Operations/external-source-manifest",
       "status": "resolved",
@@ -1451,7 +1467,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 120,
+      "line": 121,
       "raw_target": "50_Operations/external-source-inventory.json|External Source Inventory",
       "target": "50_Operations/external-source-inventory.json",
       "status": "resolved",
@@ -1459,7 +1475,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 121,
+      "line": 122,
       "raw_target": "50_Operations/source-bibliography.json|Source Bibliography",
       "target": "50_Operations/source-bibliography.json",
       "status": "resolved",
@@ -1467,7 +1483,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 122,
+      "line": 123,
       "raw_target": "50_Operations/source-coverage-audit.json|Source Coverage Audit",
       "target": "50_Operations/source-coverage-audit.json",
       "status": "resolved",
@@ -1475,7 +1491,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 123,
+      "line": 124,
       "raw_target": "50_Operations/source-currentness-registry.json|Source Currentness Registry",
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
@@ -1483,7 +1499,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 124,
+      "line": 125,
       "raw_target": "50_Operations/source-refresh-handoff.json|Source Refresh Handoff",
       "target": "50_Operations/source-refresh-handoff.json",
       "status": "resolved",
@@ -1491,7 +1507,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 125,
+      "line": 126,
       "raw_target": "50_Operations/source-refresh-execution-ledger.json|Source Refresh Execution Ledger",
       "target": "50_Operations/source-refresh-execution-ledger.json",
       "status": "resolved",
@@ -1499,7 +1515,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 126,
+      "line": 127,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",
@@ -1507,7 +1523,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 127,
+      "line": 128,
       "raw_target": "50_Operations/performance-translation-gate.json|Performance Translation Gate",
       "target": "50_Operations/performance-translation-gate.json",
       "status": "resolved",
@@ -1515,7 +1531,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 128,
+      "line": 129,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -1523,7 +1539,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 129,
+      "line": 130,
       "raw_target": "50_Operations/source-claim-routing-fixtures.json|Source Claim Routing Fixtures",
       "target": "50_Operations/source-claim-routing-fixtures.json",
       "status": "resolved",
@@ -1531,7 +1547,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 130,
+      "line": 131,
       "raw_target": "50_Operations/independent-evidence-gate.json|Independent Evidence Gate",
       "target": "50_Operations/independent-evidence-gate.json",
       "status": "resolved",
@@ -1539,7 +1555,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 131,
+      "line": 132,
       "raw_target": "50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack",
       "target": "50_Operations/independent-missing-output-action-pack.json",
       "status": "resolved",
@@ -1547,7 +1563,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 132,
+      "line": 133,
       "raw_target": "50_Operations/human-decision-action-pack.json|Human Decision Action Pack",
       "target": "50_Operations/human-decision-action-pack.json",
       "status": "resolved",
@@ -1555,7 +1571,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 133,
+      "line": 134,
       "raw_target": "50_Operations/skill-gate-closure-board.json|Skill Gate Closure Board",
       "target": "50_Operations/skill-gate-closure-board.json",
       "status": "resolved",
@@ -1563,7 +1579,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 134,
+      "line": 135,
       "raw_target": "50_Operations/skill-gate-execution-handoff.json|Gate Execution Handoff",
       "target": "50_Operations/skill-gate-execution-handoff.json",
       "status": "resolved",
@@ -1571,7 +1587,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 135,
+      "line": 136,
       "raw_target": "50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan",
       "target": "50_Operations/skill-post-gate-patch-plan.json",
       "status": "resolved",
@@ -1579,7 +1595,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 136,
+      "line": 137,
       "raw_target": "50_Operations/source-to-skill-traceability.json|Source To Skill Traceability",
       "target": "50_Operations/source-to-skill-traceability.json",
       "status": "resolved",
@@ -1587,7 +1603,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 137,
+      "line": 138,
       "raw_target": "50_Operations/source-cache-rebuild|Source Cache Rebuild",
       "target": "50_Operations/source-cache-rebuild",
       "status": "resolved",
@@ -1595,7 +1611,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 138,
+      "line": 139,
       "raw_target": "50_Operations/source-refresh-log|Source Refresh Log",
       "target": "50_Operations/source-refresh-log",
       "status": "resolved",
@@ -1603,7 +1619,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 139,
+      "line": 140,
       "raw_target": "50_Operations/obsidian-frontmatter-schema|Obsidian Frontmatter Schema",
       "target": "50_Operations/obsidian-frontmatter-schema",
       "status": "resolved",
@@ -1611,7 +1627,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 140,
+      "line": 141,
       "raw_target": "50_Operations/skill-frontmatter-schema.json|Skill Frontmatter Schema",
       "target": "50_Operations/skill-frontmatter-schema.json",
       "status": "resolved",
@@ -1619,7 +1635,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 141,
+      "line": 142,
       "raw_target": "50_Operations/skill-object-note-template|Skill Object Note Template",
       "target": "50_Operations/skill-object-note-template",
       "status": "resolved",
@@ -1627,7 +1643,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 142,
+      "line": 143,
       "raw_target": "50_Operations/skill-object-registry.json|Skill Object Registry",
       "target": "50_Operations/skill-object-registry.json",
       "status": "resolved",
@@ -1635,7 +1651,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 143,
+      "line": 144,
       "raw_target": "50_Operations/skill-object-routing-fixtures.json|Skill Object Routing Fixtures",
       "target": "50_Operations/skill-object-routing-fixtures.json",
       "status": "resolved",
@@ -1643,7 +1659,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 144,
+      "line": 145,
       "raw_target": "50_Operations/skill-invocation-packets.json|Skill Invocation Packets",
       "target": "50_Operations/skill-invocation-packets.json",
       "status": "resolved",
@@ -1651,7 +1667,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 145,
+      "line": 146,
       "raw_target": "50_Operations/skill-query-aliases.json|Skill Query Aliases",
       "target": "50_Operations/skill-query-aliases.json",
       "status": "resolved",
@@ -1659,7 +1675,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 146,
+      "line": 147,
       "raw_target": "50_Operations/skill-app-query-roundtrip-fixtures.json|Skill App Query Roundtrip Fixtures",
       "target": "50_Operations/skill-app-query-roundtrip-fixtures.json",
       "status": "resolved",
@@ -1667,7 +1683,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 147,
+      "line": 148,
       "raw_target": "50_Operations/skill-evaluation-scenarios.json|Skill Evaluation Scenarios",
       "target": "50_Operations/skill-evaluation-scenarios.json",
       "status": "resolved",
@@ -1675,7 +1691,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 148,
+      "line": 149,
       "raw_target": "50_Operations/skill-example-registry.json|Skill Example Registry",
       "target": "50_Operations/skill-example-registry.json",
       "status": "resolved",
@@ -1683,7 +1699,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 149,
+      "line": 150,
       "raw_target": "50_Operations/skill-template-registry.json|Skill Template Registry",
       "target": "50_Operations/skill-template-registry.json",
       "status": "resolved",
@@ -1691,7 +1707,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 150,
+      "line": 151,
       "raw_target": "50_Operations/skill-knowledge-coverage-matrix|Skill Knowledge Coverage Matrix",
       "target": "50_Operations/skill-knowledge-coverage-matrix",
       "status": "resolved",
@@ -1699,7 +1715,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 151,
+      "line": 152,
       "raw_target": "50_Operations/skill-goal-objective-audit.json|Skill Goal Objective Audit",
       "target": "50_Operations/skill-goal-objective-audit.json",
       "status": "resolved",
@@ -1707,7 +1723,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 152,
+      "line": 153,
       "raw_target": "50_Operations/skill-readiness-audit.json|Skill Readiness Audit",
       "target": "50_Operations/skill-readiness-audit.json",
       "status": "resolved",
@@ -1715,7 +1731,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 153,
+      "line": 154,
       "raw_target": "50_Operations/skill-optimization-registry.json|Skill Optimization Registry",
       "target": "50_Operations/skill-optimization-registry.json",
       "status": "resolved",
@@ -1723,7 +1739,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 154,
+      "line": 155,
       "raw_target": "50_Operations/skill-patch-preview-registry.json|Skill Patch Preview Registry",
       "target": "50_Operations/skill-patch-preview-registry.json",
       "status": "resolved",
@@ -1731,7 +1747,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 155,
+      "line": 156,
       "raw_target": "50_Operations/skill-release-bundle.json|Skill Release Bundle",
       "target": "50_Operations/skill-release-bundle.json",
       "status": "resolved",
@@ -1739,7 +1755,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 156,
+      "line": 157,
       "raw_target": "50_Operations/skill-knowledge-manifest.json|Skill Knowledge Manifest",
       "target": "50_Operations/skill-knowledge-manifest.json",
       "status": "resolved",
@@ -1747,7 +1763,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 157,
+      "line": 158,
       "raw_target": "50_Operations/skill-search-index.json|Skill Search Index",
       "target": "50_Operations/skill-search-index.json",
       "status": "resolved",
@@ -1755,7 +1771,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 158,
+      "line": 159,
       "raw_target": "50_Operations/skill-search-fixtures.json|Skill Search Fixtures",
       "target": "50_Operations/skill-search-fixtures.json",
       "status": "resolved",
@@ -1763,7 +1779,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 159,
+      "line": 160,
       "raw_target": "50_Operations/skill-link-report.json|Skill Link Report",
       "target": "50_Operations/skill-link-report.json",
       "status": "resolved",
@@ -1771,7 +1787,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 160,
+      "line": 161,
       "raw_target": "50_Operations/skill-sync-snapshot.json|Skill Sync Snapshot",
       "target": "50_Operations/skill-sync-snapshot.json",
       "status": "resolved",
@@ -1779,7 +1795,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 161,
+      "line": 162,
       "raw_target": "50_Operations/skill-app-import-manifest.json|Skill App Import Manifest",
       "target": "50_Operations/skill-app-import-manifest.json",
       "status": "resolved",
@@ -1787,7 +1803,7 @@
     },
     {
       "source_path": "00_Index.md",
-      "line": 162,
+      "line": 163,
       "raw_target": "50_Operations/skill-app-load-smoke-report.json|Skill App Load Smoke Report",
       "target": "50_Operations/skill-app-load-smoke-report.json",
       "status": "resolved",
@@ -4200,6 +4216,38 @@
       "target": "50_Operations/source-currentness-registry.json",
       "status": "resolved",
       "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "70_Guides/source-to-skill-traceability.zh.md",
+      "line": 9,
+      "raw_target": "50_Operations/source-to-skill-traceability.json|source-to-skill-traceability.json",
+      "target": "50_Operations/source-to-skill-traceability.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-to-skill-traceability.json"
+    },
+    {
+      "source_path": "70_Guides/source-to-skill-traceability.zh.md",
+      "line": 11,
+      "raw_target": "50_Operations/source-currentness-registry.json|source-currentness-registry.json",
+      "target": "50_Operations/source-currentness-registry.json",
+      "status": "resolved",
+      "resolved_path": "50_Operations/source-currentness-registry.json"
+    },
+    {
+      "source_path": "70_Guides/source-to-skill-traceability.zh.md",
+      "line": 120,
+      "raw_target": "70_Guides/source-claim-routing.zh|资料声明路由",
+      "target": "70_Guides/source-claim-routing.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-claim-routing.zh.md"
+    },
+    {
+      "source_path": "70_Guides/source-to-skill-traceability.zh.md",
+      "line": 120,
+      "raw_target": "70_Guides/source-currentness-gate.zh|资料时效性门禁",
+      "target": "70_Guides/source-currentness-gate.zh",
+      "status": "resolved",
+      "resolved_path": "70_Guides/source-currentness-gate.zh.md"
     },
     {
       "source_path": "70_Guides/source-refresh-handoff.zh.md",

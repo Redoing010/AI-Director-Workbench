@@ -5,8 +5,8 @@
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "app_import_contract": "ordered_load_plan_v1",
   "stage_count": 7,
-  "imported_path_count": 69,
-  "required_file_count": 123,
+  "imported_path_count": 70,
+  "required_file_count": 124,
   "stage_results": [
     {
       "id": "bootstrap",
@@ -31,7 +31,7 @@
     },
     {
       "id": "source_provenance",
-      "required_path_count": 12,
+      "required_path_count": 13,
       "missing_paths": [],
       "unregistered_paths": [],
       "on_failure": "abort_import"
@@ -59,10 +59,10 @@
     }
   ],
   "artifact_counts": {
-    "manifest_entry_count": 123,
-    "generated_manifest_entry_count": 123,
-    "search_entry_count": 95,
-    "generated_search_entry_count": 95,
+    "manifest_entry_count": 124,
+    "generated_manifest_entry_count": 124,
+    "search_entry_count": 96,
+    "generated_search_entry_count": 96,
     "skill_object_count": 4,
     "generated_skill_object_count": 4,
     "invocation_packet_count": 7,
@@ -121,7 +121,7 @@
     "chinese_roundtrip_fixture_count": 14,
     "chinese_source_claim_routing_fixture_count": 18,
     "chinese_search_fixture_count": 14,
-    "zh_guide_count": 22
+    "zh_guide_count": 23
   },
   "drift_checks": {
     "app_import_manifest_matches_generator": true,

@@ -105,6 +105,7 @@ Therefore this knowledge base is a safe evidence and planning layer, not a runti
 - [[70_Guides/skill-release-bundle.zh|发布交接包]]
 - [[70_Guides/skill-evaluation-scenarios.zh|评估场景]]
 - [[70_Guides/source-currentness-gate.zh|资料时效性门禁]]
+- [[70_Guides/source-to-skill-traceability.zh|资料到 Skill 证据链]]
 - [[70_Guides/source-refresh-handoff.zh|资料刷新交接包]]
 - [[70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账]]
 - [[70_Guides/source-coverage-audit.zh|资料覆盖审计]]

@@ -67,7 +67,7 @@ def build_fixture_entries() -> list[dict[str, object]]:
                 "20_Source_Registry/ai-video-research-core.md",
                 "50_Operations/source-refresh-log.md",
             ],
-            search_top_n=12,
+            search_top_n=13,
             acceptance_criteria=[
                 "routes volatile provider facts to seedance-2-operator",
                 "keeps provider claims source-dated until refreshed",

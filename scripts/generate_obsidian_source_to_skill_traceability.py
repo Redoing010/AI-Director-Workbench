@@ -10,6 +10,7 @@ from generate_obsidian_source_currentness_registry import build_currentness_regi
 
 
 TRACEABILITY_PATH = KB / "50_Operations" / "source-to-skill-traceability.json"
+GUIDE_PATH = KB / "70_Guides" / "source-to-skill-traceability.zh.md"
 
 TRACE_MAP: dict[str, dict[str, object]] = {
     "bytedance-seedance-20-page": {
@@ -630,6 +631,131 @@ def build_traceability() -> dict[str, object]:
     }
 
 
+def build_traceability_guide(traceability: dict[str, object] | None = None) -> str:
+    if traceability is None:
+        traceability = build_traceability()
+
+    entries = [
+        entry
+        for entry in traceability.get("entries", [])
+        if isinstance(entry, dict)
+    ]
+    skill_counts: dict[str, int] = {}
+    route_counts: dict[str, int] = {}
+    pending_live_refresh_entries: list[dict[str, object]] = []
+    for entry in entries:
+        for skill in entry.get("skill_targets", []):
+            skill_counts[str(skill)] = skill_counts.get(str(skill), 0) + 1
+        route = str(entry.get("source_gate_route", ""))
+        route_counts[route] = route_counts.get(route, 0) + 1
+        if entry.get("web_fetch_status") == "pending_live_refresh":
+            pending_live_refresh_entries.append(entry)
+
+    lines = [
+        "# Source To Skill Traceability",
+        "",
+        "tags: #source-traceability #source-currentness #obsidian #skills #zh #read-only",
+        "",
+        "status: source_to_skill_traceability_v1",
+        "",
+        "## 资料到 Skill 证据链",
+        "",
+        "这份说明对应 [[50_Operations/source-to-skill-traceability.json|source-to-skill-traceability.json]]，把每一条 source-dated 资料连接到它能支撑的 Skill、知识框架、patch queue 条目和资料时效门禁。",
+        "",
+        "它必须和 [[50_Operations/source-currentness-registry.json|source-currentness-registry.json]] 一起使用：`source_gate_route`、`blocks_execution_without_refresh`、`blocks_installed_skill_patch_without_refresh`、`allowed_without_refresh` 和 `max_age_days_for_patch` 才是判断资料能否进入执行或 installed skill patch 的硬边界。",
+        "",
+        "## 当前硬约束",
+        "",
+        "- `skill_patch_allowed = False`",
+        "- `runtime_router_enabled = false`",
+        "- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`",
+        "- 等待人工决定：`REG-001`, `REG-009`",
+        "- 所有 provider、legal、API、actor-training、runtime、delivery 事实都只能按 source-dated 范围使用；Do Not Infer。",
+        "",
+        "## Skill 覆盖",
+        "",
+        "| skill | source count | 使用方式 |",
+        "| --- | ---: | --- |",
+    ]
+
+    for skill in ["dc-master", "cinematic-director", "cinematic-deoil", "yu-seedance-director"]:
+        lines.append(
+            f"| `{skill}` | {skill_counts.get(skill, 0)} | 只作为 Obsidian 检索、证据链和未来 patch 候选支撑；当前不写入 installed skill。 |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Source Gate Route 汇总",
+            "",
+            "| source_gate_route | source count |",
+            "| --- | ---: |",
+        ]
+    )
+    for route, count in sorted(route_counts.items()):
+        lines.append(f"| `{route}` | {count} |")
+
+    lines.extend(
+        [
+            "",
+            "## 重点来源锚点",
+            "",
+            "- `Emily2040/seedance-2.0`：只能作为本地 workflow/cache 证据，支撑 `yu-seedance-director` 的 sequence state、retake、reference-role、prompt package 设计，不能当成官方 provider API 合同。",
+            "- `Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases`：只能作为 Blender motion-previs / camera path / blocking / timing 证据，不能控制角色身份、最终光线、最终风格或 canon state。",
+            "- `Blender Manual Cameras`、`Blender Manual Keyframes`、`Blender Python API Camera`：官方工具边界资料；当前为 `pending_live_refresh`，不能证明 Seedance 会按参考视频照做。",
+            "- `Yale Film Analysis Guide` 与 `Yale Mise-en-scene Space`：支撑电影学、场面调度、空间、构图与视听分析词汇。",
+            "- `Lee Strasberg Method Acting`、Stanislavski、Meisner、Stella Adler、Practical Aesthetics、Michael Chekhov：支撑专业表演词汇，但必须转成 visible behavior / objective / obstacle / playable action，不能直接写私密创伤或 emotion-only 指令。",
+            "",
+            "## Pending Live Refresh",
+            "",
+            "`pending_live_refresh` 表示 URL 和来源元数据已经登记，但当前 Codex 环境没有抓到页面正文。它可以作为 source-dated vocabulary，不能作为 current content verification。",
+            "",
+            "| source | attempted on | failure reason |",
+            "| --- | --- | --- |",
+        ]
+    )
+    for entry in pending_live_refresh_entries:
+        title = str(entry.get("source_title", ""))
+        attempted_on = str(entry.get("web_fetch_attempted_on", ""))
+        failure_reason = str(entry.get("web_fetch_failure_reason", ""))
+        lines.append(f"| {title} | {attempted_on} | {failure_reason} |")
+
+    lines.extend(
+        [
+            "",
+            "## Source To Skill Matrix",
+            "",
+            "| source | target skills | refresh lane | source_gate_route | blocks execution | blocks skill patch | allowed without refresh |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
+    for entry in entries:
+        lines.append(
+            "| "
+            f"{entry['source_title']} | "
+            f"`{', '.join(entry.get('skill_targets', []))}` | "
+            f"`{entry.get('refresh_lane')}` | "
+            f"`{entry.get('source_gate_route')}` | "
+            f"`{entry.get('blocks_execution_without_refresh')}` | "
+            f"`{entry.get('blocks_installed_skill_patch_without_refresh')}` | "
+            f"{entry.get('allowed_without_refresh')} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 使用规则",
+            "",
+            "- 先看 source 是否支持目标 Skill，再看 `source_gate_route` 决定交给 `seedance-2-operator`、`source-refresh-log`、rights review、external-source inventory 还是 craft-term registry。",
+            "- 当 `blocks_execution_without_refresh = true` 时，不要把该资料用于执行 payload、模型 ID、上传限制、价格、地区可用性或 provider 当前事实。",
+            "- 当 `blocks_installed_skill_patch_without_refresh = true` 时，不要把该资料写入 `/Users/yu/.codex/skills/*/SKILL.md` 或 `skill-upgrades/*/SKILL.md`。",
+            "- 当 `allowed_without_refresh` 只允许 vocabulary / source-dated context 时，只能用于 Obsidian 检索、术语翻译、证据边界或人工审查。",
+            "- 如果中文任务问“这个资料能不能支撑当前提示词/Skill/平台事实”，先查本指南，再查 [[70_Guides/source-claim-routing.zh|资料声明路由]] 和 [[70_Guides/source-currentness-gate.zh|资料时效性门禁]]。",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
 def normalized_json(data: dict[str, object]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
@@ -655,16 +781,25 @@ def main() -> int:
     args = parser.parse_args()
 
     generated = build_traceability()
+    generated_guide = build_traceability_guide(generated)
 
     if args.write:
         TRACEABILITY_PATH.write_text(normalized_json(generated), encoding="utf-8")
+        GUIDE_PATH.write_text(generated_guide, encoding="utf-8")
         print(f"wrote {TRACEABILITY_PATH.relative_to(KB)}")
+        print(f"wrote {GUIDE_PATH.relative_to(KB)}")
         return 0
 
     if args.check:
+        failures: list[str] = []
         existing = read_existing(TRACEABILITY_PATH)
         if existing != generated:
-            print("source-to-skill traceability is out of date")
+            failures.append("source-to-skill traceability is out of date")
+        if not GUIDE_PATH.is_file() or GUIDE_PATH.read_text(encoding="utf-8") != generated_guide:
+            failures.append("source-to-skill traceability guide is out of date")
+        if failures:
+            for failure in failures:
+                print(failure)
             print("run: python3 scripts/generate_obsidian_source_to_skill_traceability.py --write")
             return 1
         print(f"source-to-skill traceability ok: {generated['source_count']} sources")

@@ -60,6 +60,7 @@ It does not patch installed skills. The current project gate says `skill_patch_a
 - [[70_Guides/skill-release-bundle.zh|发布交接包]]
 - [[70_Guides/skill-evaluation-scenarios.zh|评估场景]]
 - [[70_Guides/source-currentness-gate.zh|资料时效性门禁]]
+- [[70_Guides/source-to-skill-traceability.zh|资料到 Skill 证据链]]
 - [[70_Guides/source-refresh-handoff.zh|资料刷新交接包]]
 - [[70_Guides/source-refresh-execution-ledger.zh|资料刷新执行台账]]
 - [[70_Guides/source-coverage-audit.zh|资料覆盖审计]]
@@ -143,7 +144,7 @@ python3 scripts/validate_obsidian_skill_knowledge_base.py
 Expected output:
 
 ```text
-obsidian skill knowledge base ok: 123 files
+obsidian skill knowledge base ok: 124 files
 ```
 
 Refresh/check the machine-readable manifest:
@@ -230,6 +231,7 @@ python3 scripts/generate_obsidian_source_claim_routing_fixtures.py --write
 python3 scripts/generate_obsidian_source_claim_routing_fixtures.py --check
 python3 scripts/validate_obsidian_source_claim_routing_fixtures.py
 python3 scripts/generate_obsidian_source_to_skill_traceability.py --write
+python3 scripts/generate_obsidian_source_to_skill_traceability.py --check
 python3 scripts/validate_obsidian_source_to_skill_traceability.py
 python3 scripts/generate_obsidian_skill_optimization_registry.py --write
 python3 scripts/validate_obsidian_skill_optimization_registry.py
