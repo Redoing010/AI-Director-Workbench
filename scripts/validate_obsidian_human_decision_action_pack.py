@@ -18,6 +18,12 @@ REQUIRED_GUIDE_MARKERS = {
     "REG-009",
     "record_skill_gap",
     "promote_as_skill_evidence",
+    "choose_when",
+    "downstream_effect",
+    "risk_if_wrong",
+    "future_beat_reserved",
+    "project_and_layer_checkpoint_stated",
+    "DGER-REG-009-PROTOCOL-001",
     "只生成 dry-run preview",
     "不要写 decision ledger",
     "不要 patch installed skills",
@@ -111,6 +117,30 @@ def main() -> int:
             failures.append(f"{regression_id}: canon_write_allowed must be false")
         if task.get("direct_result_write_allowed") is not False:
             failures.append(f"{regression_id}: direct_result_write_allowed must be false")
+
+        review_packet = task.get("decision_review_packet")
+        if not isinstance(review_packet, dict):
+            failures.append(f"{regression_id}: decision_review_packet must be an object")
+            review_packet = {}
+        if review_packet.get("recommended_outcome") != expected_outcome:
+            failures.append(f"{regression_id}: decision_review_packet recommended_outcome mismatch")
+        if review_packet.get("decision_option_count") != 5:
+            failures.append(f"{regression_id}: decision_review_packet decision_option_count must equal 5")
+        recommended_option = review_packet.get("recommended_option")
+        if not isinstance(recommended_option, dict):
+            failures.append(f"{regression_id}: decision_review_packet recommended_option must be an object")
+            recommended_option = {}
+        if recommended_option.get("outcome") != expected_outcome:
+            failures.append(f"{regression_id}: recommended_option outcome mismatch")
+        for field in [
+            "choose_when",
+            "downstream_effect",
+            "risk_if_wrong",
+            "requires_before_apply",
+        ]:
+            if not recommended_option.get(field):
+                failures.append(f"{regression_id}: recommended_option missing {field}")
+
         preview = task.get("dry_run_preview")
         if not isinstance(preview, dict):
             failures.append(f"{regression_id}: dry_run_preview must be an object")

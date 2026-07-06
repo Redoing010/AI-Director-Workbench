@@ -106,6 +106,25 @@ def _dry_run_preview_summary(regression_id: str, recommended_outcome: str) -> di
     }
 
 
+def _decision_review_packet(card: dict[str, object]) -> dict[str, object]:
+    recommended_option = card.get("recommended_option")
+    if not isinstance(recommended_option, dict):
+        recommended_option = {}
+    return {
+        "recommended_outcome": card.get("recommended_outcome"),
+        "decision_option_count": card.get("decision_option_count"),
+        "missing_or_partial_evidence": card.get("missing_or_partial_evidence", []),
+        "protocol_followup_ids": card.get("protocol_followup_ids", []),
+        "recommended_option": {
+            "outcome": recommended_option.get("outcome"),
+            "choose_when": recommended_option.get("choose_when", []),
+            "downstream_effect": recommended_option.get("downstream_effect", []),
+            "risk_if_wrong": recommended_option.get("risk_if_wrong", ""),
+            "requires_before_apply": recommended_option.get("requires_before_apply", []),
+        },
+    }
+
+
 def _build_task(card: dict[str, object], recorded_decision: dict[str, object] | None) -> dict[str, object]:
     regression_id = str(card.get("regression_id", ""))
     recommended_outcome = str(card.get("recommended_outcome", ""))
@@ -124,6 +143,7 @@ def _build_task(card: dict[str, object], recorded_decision: dict[str, object] | 
         "allowed_outcomes": card.get("allowed_outcomes", []),
         "recorded_decision_exists": recorded_decision is not None,
         "recorded_decision_id": recorded_decision.get("decision_id", "") if recorded_decision else "",
+        "decision_review_packet": _decision_review_packet(card),
         "dry_run_preview": _dry_run_preview_summary(regression_id, recommended_outcome),
         "request_preview_command": (
             "python3 scripts/generate_director_goal_human_decision_request.py "
@@ -269,6 +289,43 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"`{preview.get('target_ledger_path')}` | "
             f"{preview.get('next_operator_action', '')} |"
         )
+
+    lines.extend(
+        [
+            "",
+            "## 人审判断依据",
+            "",
+        ]
+    )
+    for task in pack.get("tasks", []):
+        if not isinstance(task, dict):
+            continue
+        packet = task.get("decision_review_packet", {})
+        if not isinstance(packet, dict):
+            packet = {}
+        option = packet.get("recommended_option", {})
+        if not isinstance(option, dict):
+            option = {}
+        lines.extend(
+            [
+                f"### {task['regression_id']} / {task['recommended_outcome']}",
+                "",
+                f"- missing_or_partial_evidence: `{', '.join(packet.get('missing_or_partial_evidence', [])) or 'none'}`",
+                f"- protocol_followup_ids: `{', '.join(packet.get('protocol_followup_ids', [])) or 'none'}`",
+                "- choose_when:",
+            ]
+        )
+        lines.extend(f"  - {item}" for item in option.get("choose_when", []))
+        lines.append("- downstream_effect:")
+        lines.extend(f"  - {item}" for item in option.get("downstream_effect", []))
+        lines.extend(
+            [
+                f"- risk_if_wrong: {option.get('risk_if_wrong', '')}",
+                "- requires_before_apply:",
+            ]
+        )
+        lines.extend(f"  - {item}" for item in option.get("requires_before_apply", []))
+        lines.append("")
 
     lines.extend(
         [
