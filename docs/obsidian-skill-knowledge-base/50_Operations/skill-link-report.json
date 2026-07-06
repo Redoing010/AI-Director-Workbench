@@ -4099,7 +4099,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-routing.zh.md",
-      "line": 35,
+      "line": 36,
       "raw_target": "50_Operations/source-claim-registry.json|Source Claim Registry",
       "target": "50_Operations/source-claim-registry.json",
       "status": "resolved",
@@ -4107,7 +4107,7 @@
     },
     {
       "source_path": "70_Guides/source-claim-routing.zh.md",
-      "line": 36,
+      "line": 37,
       "raw_target": "50_Operations/craft-term-registry.json|Craft Term Registry",
       "target": "50_Operations/craft-term-registry.json",
       "status": "resolved",

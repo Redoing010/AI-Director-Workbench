@@ -375,6 +375,44 @@ def build_fixture_entries() -> list[dict[str, object]]:
             ],
         ),
         fixture(
+            fixture_id="SCR-ZH-GROUP-MOTION-PREVIS",
+            sample_query_zh="多人分开又合拢的复杂走位，只写文字提示够不够？",
+            canonical_query="source claim complex group motion split merge reform moving actors occlusion coverage priority motion previs boundary text only not enough Blender reference video",
+            expected_claim_ids=[
+                "CLAIM-BLENDER-PREVIS-MOTION-ONLY",
+                "CLAIM-FILM-TERMS-NOT-STYLE-RULES",
+            ],
+            expected_craft_term_ids=[
+                "motion_previs_boundary",
+                "camera_actor_coordination",
+                "deep_staging",
+            ],
+            expected_source_gate_route="source-refresh-log",
+            expected_skill_targets=[
+                "cinematic-director",
+                "dc-master",
+                "yu-seedance-director",
+            ],
+            expected_evidence_paths=[
+                "30_Production_Frameworks/motion-previs-gate.md",
+                "30_Production_Frameworks/blocking-performance-camera-map.md",
+                "20_Source_Registry/ai-video-research-core.md",
+                "20_Source_Registry/blocking-staging-core.md",
+                "20_Source_Registry/blender-case-index.md",
+                "70_Guides/source-claim-routing.zh.md",
+            ],
+            search_top_n=24,
+            acceptance_criteria=[
+                "routes split, merge, reform, or multi-character spacing problems to Motion Previs Gate when text-only prompting is fragile",
+                "keeps previs controls limited to camera path, timing, blocking, and spatial layout",
+                "preserves identity, final style, final light, story outcome, and canon state outside the previs reference role",
+            ],
+            rejection_criteria=[
+                "claims prompt-only execution is enough for unclear group motion with occlusion risk",
+                "lets a Blender or reference-video pass control identity, final lighting, or story endpoint",
+            ],
+        ),
+        fixture(
             fixture_id="SCR-ZH-DEOIL-RAIN-REFLECTION",
             sample_query_zh="去油光是否可以保留雨水反光？",
             canonical_query="source claim lighting source map cinematic deoil rain reflection motivated wetness oily skin retake one variable",

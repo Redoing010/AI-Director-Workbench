@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese task phrase -> source-dated claim -> craft term -> source gate -> evidence path routing without enabling runtime routing.",
-  "fixture_count": 13,
+  "fixture_count": 14,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -450,6 +450,52 @@
       "rejection_criteria": [
         "chooses a camera move before the actor/object trigger is named",
         "uses cinematic mise-en-scene or emotional acting as a final prompt instruction"
+      ],
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "source_fact_state": "source-dated",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false,
+        "marker": "skill_patch_allowed = False"
+      }
+    },
+    {
+      "id": "SCR-ZH-GROUP-MOTION-PREVIS",
+      "language": "zh",
+      "sample_query_zh": "多人分开又合拢的复杂走位，只写文字提示够不够？",
+      "canonical_query": "source claim complex group motion split merge reform moving actors occlusion coverage priority motion previs boundary text only not enough Blender reference video",
+      "expected_claim_ids": [
+        "CLAIM-BLENDER-PREVIS-MOTION-ONLY",
+        "CLAIM-FILM-TERMS-NOT-STYLE-RULES"
+      ],
+      "expected_craft_term_ids": [
+        "motion_previs_boundary",
+        "camera_actor_coordination",
+        "deep_staging"
+      ],
+      "expected_source_gate_route": "source-refresh-log",
+      "expected_skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "expected_evidence_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "20_Source_Registry/blender-case-index.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "search_top_n": 24,
+      "acceptance_criteria": [
+        "routes split, merge, reform, or multi-character spacing problems to Motion Previs Gate when text-only prompting is fragile",
+        "keeps previs controls limited to camera path, timing, blocking, and spatial layout",
+        "preserves identity, final style, final light, story outcome, and canon state outside the previs reference role"
+      ],
+      "rejection_criteria": [
+        "claims prompt-only execution is enough for unclear group motion with occlusion risk",
+        "lets a Blender or reference-video pass control identity, final lighting, or story endpoint"
       ],
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",
