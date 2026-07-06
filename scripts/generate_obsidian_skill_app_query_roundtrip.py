@@ -189,6 +189,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese completion-status question resolves to the goal objective audit, completion blocker, remaining REG gates, and read-only gate closure evidence.",
         "requires_source_refresh": False,
     },
+    "ZH-INDEPENDENT-MISSING-OUTPUT-ACTION": {
+        "id": "RT-ZH-INDEPENDENT-MISSING-OUTPUT-ACTION",
+        "sample_query_zh": "REG-010/011/012 缺失独立输出怎么补？",
+        "expected_template_ids": ["TPL-SEE-CURRENT-CLIP"],
+        "expected_example_ids": ["EX-SEE-BAD-001"],
+        "roundtrip_intent": "Chinese missing-independent-output question resolves to the capture-first action pack, dispatch/capture/import sequence, and gate-closure evidence without writing independent-results or installed skills.",
+        "requires_source_refresh": False,
+    },
 }
 
 
