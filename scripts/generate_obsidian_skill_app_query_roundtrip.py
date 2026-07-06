@@ -85,6 +85,14 @@ ROUNDTRIP_BINDINGS: dict[str, dict[str, object]] = {
         "roundtrip_intent": "Chinese acting-microbeat request resolves to cinematic-director with professional acting source support.",
         "requires_source_refresh": False,
     },
+    "ZH-ACTING-SCHOOL-SAFE-TRANSLATION": {
+        "id": "RT-ZH-ACTING-SCHOOL-SAFE-TRANSLATION",
+        "sample_query_zh": "表演学派能不能直接写进提示词？",
+        "expected_template_ids": ["TPL-CIN-SHOT-CONTRACT"],
+        "expected_example_ids": ["EX-CIN-001"],
+        "roundtrip_intent": "Chinese acting-school question resolves to the performance translation gate, preserving Method, Meisner, Practical Aesthetics, and Michael Chekhov as source-dated craft vocabulary that must become visible action instead of private-trauma or actor-coaching prompts.",
+        "requires_source_refresh": False,
+    },
     "ZH-FILM-TERM-PROMPT-SAFE": {
         "id": "RT-ZH-FILM-TERM-PROMPT-SAFE",
         "sample_query_zh": "电影术语能不能直接当风格规则？",

@@ -4,7 +4,7 @@
   "generated_on": "2026-07-06",
   "vault_root": "docs/obsidian-skill-knowledge-base",
   "purpose": "Validate Chinese user task phrase -> canonical query -> Skill object -> invocation packet -> output template -> example -> evidence path.",
-  "fixture_count": 19,
+  "fixture_count": 20,
   "runtime_router_enabled": false,
   "gate_state": {
     "skill_patch_allowed": false,
@@ -301,6 +301,39 @@
       ],
       "requires_source_refresh": false,
       "roundtrip_intent": "Chinese acting-microbeat request resolves to cinematic-director with professional acting source support.",
+      "app_stage": "retrieval_and_invocation",
+      "result_policy": {
+        "load_mode": "read_only_until_gate_unlock",
+        "runtime_router_enabled": false,
+        "skill_patch_allowed": false
+      }
+    },
+    {
+      "id": "RT-ZH-ACTING-SCHOOL-SAFE-TRANSLATION",
+      "alias_id": "ZH-ACTING-SCHOOL-SAFE-TRANSLATION",
+      "language": "zh",
+      "sample_query_zh": "表演学派能不能直接写进提示词？",
+      "canonical_query": "cinematic-director acting performance schools Method Meisner Practical Aesthetics Michael Chekhov prompt safe translation no private trauma visible action objective obstacle body_channel performance translation gate source claim routing professional acting source",
+      "invocation_packet_id": "acting-performance-microbeat",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "skill_object_top_n": 1,
+      "expected_search_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "search_top_n": 12,
+      "expected_template_ids": [
+        "TPL-CIN-SHOT-CONTRACT"
+      ],
+      "expected_example_ids": [
+        "EX-CIN-001"
+      ],
+      "requires_source_refresh": false,
+      "roundtrip_intent": "Chinese acting-school question resolves to the performance translation gate, preserving Method, Meisner, Practical Aesthetics, and Michael Chekhov as source-dated craft vocabulary that must become visible action instead of private-trauma or actor-coaching prompts.",
       "app_stage": "retrieval_and_invocation",
       "result_policy": {
         "load_mode": "read_only_until_gate_unlock",

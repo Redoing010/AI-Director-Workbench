@@ -84,6 +84,17 @@
       "top_n": 12
     },
     {
+      "id": "zh-acting-school-safe-translation",
+      "query": "表演学派 Method Meisner Practical Aesthetics Michael Chekhov prompt safe translation no private trauma visible action objective obstacle body_channel performance translation gate source claim routing professional acting source",
+      "expected_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 12
+    },
+    {
       "id": "zh-film-term-prompt-safe",
       "query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
       "expected_paths": [

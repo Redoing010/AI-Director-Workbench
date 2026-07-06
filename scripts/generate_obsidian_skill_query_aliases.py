@@ -187,6 +187,33 @@ ALIASES: list[dict[str, object]] = [
         "search_top_n": 12,
     },
     {
+        "id": "ZH-ACTING-SCHOOL-SAFE-TRANSLATION",
+        "language": "zh",
+        "aliases_zh": [
+            "表演学派能不能直接写进提示词",
+            "Method和Meisner怎么转提示词",
+            "斯坦尼和契诃夫表演法怎么安全使用",
+            "不要要求演员私人创伤",
+            "表演学派能不能直接写进提示词？",
+        ],
+        "aliases_en": [
+            "acting school prompt-safe translation",
+            "Method Meisner Practical Aesthetics Michael Chekhov",
+            "no private trauma visible action",
+        ],
+        "canonical_query": "cinematic-director acting performance schools Method Meisner Practical Aesthetics Michael Chekhov prompt safe translation no private trauma visible action objective obstacle body_channel performance translation gate source claim routing professional acting source",
+        "invocation_packet_id": "acting-performance-microbeat",
+        "expected_skill_object_ids": ["cinematic-director-skill-object"],
+        "skill_object_top_n": 1,
+        "expected_search_paths": [
+            "70_Guides/performance-translation-gate.zh.md",
+            "20_Source_Registry/performance-acting-core.md",
+            "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+            "70_Guides/source-claim-routing.zh.md",
+        ],
+        "search_top_n": 12,
+    },
+    {
         "id": "ZH-FILM-TERM-PROMPT-SAFE",
         "language": "zh",
         "aliases_zh": [

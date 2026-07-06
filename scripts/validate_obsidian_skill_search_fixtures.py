@@ -55,6 +55,10 @@ REQUIRED_PERFORMANCE_TRANSLATION_FIXTURE_IDS = {
     "zh-performance-translation-gate",
 }
 
+REQUIRED_ACTING_SCHOOL_FIXTURE_IDS = {
+    "zh-acting-school-safe-translation",
+}
+
 REQUIRED_MOTIVATED_WETNESS_FIXTURE_IDS = {
     "zh-deoil-motivated-wetness",
 }
@@ -92,6 +96,8 @@ def main() -> int:
         failures.append(f"missing goal objective audit search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_PERFORMANCE_TRANSLATION_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing performance translation search fixture: {fixture_id}")
+    for fixture_id in sorted(REQUIRED_ACTING_SCHOOL_FIXTURE_IDS - fixture_ids):
+        failures.append(f"missing acting-school safe-translation search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_MOTIVATED_WETNESS_FIXTURE_IDS - fixture_ids):
         failures.append(f"missing motivated wetness search fixture: {fixture_id}")
     for fixture_id in sorted(REQUIRED_BLENDER_IDENTITY_FIXTURE_IDS - fixture_ids):
