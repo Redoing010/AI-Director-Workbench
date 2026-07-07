@@ -1,4 +1,10 @@
-import { modelPromptFormats, type DirectorModelProfile, type ModelPromptFormat, type ModelPromptPackage } from '../model-adapters/types';
+import {
+  modelPromptFormats,
+  type DirectorModelProfile,
+  type ModelPromptFormat,
+  type ModelPromptPackage,
+  type PromptLanguage
+} from '../model-adapters/types';
 import type { ShotExecutionPackage } from './types';
 
 export type CompileModelPromptPackagesInput = {
@@ -6,22 +12,24 @@ export type CompileModelPromptPackagesInput = {
   modelProfiles: DirectorModelProfile[];
   requestedFormats?: ModelPromptFormat[];
   createdFromRunId?: string | null;
+  language?: PromptLanguage;
 };
 
 export function compileModelPromptPackages(input: CompileModelPromptPackagesInput): ModelPromptPackage[] {
   const requestedFormats = input.requestedFormats ?? input.executionPackage.modelAdaptation.targetFormats;
+  const language = input.language ?? 'zh-CN';
 
   return requestedFormats.map((format) => {
     const resolvedProfile = findProfileForFormat(input.modelProfiles, format);
     const profile = resolvedProfile.profile;
     const warnings = profile
       ? [
-          ...capabilityWarnings(input.executionPackage, profile),
+          ...capabilityWarnings(input.executionPackage, profile, language),
           ...(resolvedProfile.usedGeneralFallback && format !== 'general'
-            ? [`${profile.modelProfileId} does not directly support ${format}; using general fallback profile`]
+            ? [fallbackWarning(profile.modelProfileId, format, language)]
             : [])
         ]
-      : [`no model profile supports ${format}`];
+      : [missingProfileWarning(format, language)];
 
     return {
       modelPromptPackageId: `model_prompt_${input.executionPackage.packageId}_${format}`,
@@ -70,19 +78,41 @@ function findProfileForFormat(
   return { profile: generalFallback, usedGeneralFallback: generalFallback !== null };
 }
 
-function capabilityWarnings(pkg: ShotExecutionPackage, profile: DirectorModelProfile): string[] {
+function missingProfileWarning(format: ModelPromptFormat, language: PromptLanguage): string {
+  return language === 'zh-CN' ? `没有 model profile 支持 ${format}。` : `no model profile supports ${format}`;
+}
+
+function fallbackWarning(profileId: string, format: ModelPromptFormat, language: PromptLanguage): string {
+  return language === 'zh-CN'
+    ? `${profileId} 不直接支持 ${format}，已使用 general 通用 profile 作为回退。`
+    : `${profileId} does not directly support ${format}; using general fallback profile`;
+}
+
+function capabilityWarnings(pkg: ShotExecutionPackage, profile: DirectorModelProfile, language: PromptLanguage): string[] {
   const warnings: string[] = [];
 
   if (pkg.directorIntelligence.aiVideoFeasibility.referenceImageNeed.required && !profile.referenceSupport.supported) {
-    warnings.push(`${profile.modelProfileId} does not support reference images required by the execution package`);
+    warnings.push(
+      language === 'zh-CN'
+        ? `${profile.modelProfileId} 不支持镜头执行包要求的参考图。`
+        : `${profile.modelProfileId} does not support reference images required by the execution package`
+    );
   }
 
   if (pkg.directorIntelligence.aiVideoFeasibility.firstLastFrameNeed.required && !profile.firstLastFrameSupport.supported) {
-    warnings.push(`${profile.modelProfileId} does not support first/last frame control required by the execution package`);
+    warnings.push(
+      language === 'zh-CN'
+        ? `${profile.modelProfileId} 不支持镜头执行包要求的首尾帧控制。`
+        : `${profile.modelProfileId} does not support first/last frame control required by the execution package`
+    );
   }
 
   if (pkg.directorIntelligence.cameraStrategy.movementDecision !== 'static' && !profile.motionControlSupport.supported) {
-    warnings.push(`${profile.modelProfileId} does not support motion control requested by camera strategy`);
+    warnings.push(
+      language === 'zh-CN'
+        ? `${profile.modelProfileId} 不支持摄影策略要求的运动控制。`
+        : `${profile.modelProfileId} does not support motion control requested by camera strategy`
+    );
   }
 
   return warnings;

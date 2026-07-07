@@ -51,8 +51,8 @@ describe('ModelPromptPackage compiler', () => {
       requestedFormats: ['seedance']
     });
 
-    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_no_reference does not support reference images required by the execution package');
-    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_no_reference does not support motion control requested by camera strategy');
+    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_no_reference 不支持镜头执行包要求的参考图。');
+    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_no_reference 不支持摄影策略要求的运动控制。');
     expect(compiled?.negativePrompt).toBeNull();
   });
 
@@ -70,6 +70,8 @@ describe('ModelPromptPackage compiler', () => {
     });
 
     expect(compiled?.targetModelId).toBe('profile_general_only');
-    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_general_only does not directly support veo; using general fallback profile');
+    expect(compiled?.unsupportedFeatureWarnings).toContain(
+      'profile_general_only 不直接支持 veo，已使用 general 通用 profile 作为回退。'
+    );
   });
 });

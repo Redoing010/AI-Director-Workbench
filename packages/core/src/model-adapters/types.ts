@@ -2,6 +2,8 @@ export const modelPromptFormats = ['general', 'seedance', 'runway', 'veo', 'klin
 
 export type ModelPromptFormat = (typeof modelPromptFormats)[number];
 
+export type PromptLanguage = 'zh-CN' | 'en-US';
+
 export type ModelCapability =
   | 'text_to_video'
   | 'image_reference'
