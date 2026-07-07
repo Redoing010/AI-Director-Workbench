@@ -53,6 +53,11 @@ const CreateReviewResultSchema = z.object({
   recommendations: z.array(z.string()).default([])
 });
 
+const CreateReviewResultAliasSchema = CreateReviewResultSchema.extend({
+  projectId: z.string().min(1),
+  shotId: z.string().min(1)
+});
+
 const CreateSkillInvocationTraceSchema = z.object({
   workspaceId: z.string().min(1),
   executionPackageId: z.string().min(1).nullable().default(null),
@@ -64,6 +69,11 @@ const CreateSkillInvocationTraceSchema = z.object({
   invocationMode: z.string().min(1),
   matchedReasons: z.array(z.string()).default([]),
   score: z.number()
+});
+
+const CreateSkillInvocationTraceAliasSchema = CreateSkillInvocationTraceSchema.extend({
+  projectId: z.string().min(1),
+  shotId: z.string().min(1)
 });
 
 export async function phase2PersistenceRoutes(app: FastifyInstance, repositories: Phase2PersistenceRepositories) {
@@ -124,6 +134,13 @@ export async function phase2PersistenceRoutes(app: FastifyInstance, repositories
     return reply.code(201).send(record);
   });
 
+  app.post('/api/review-results', async (request, reply) => {
+    const input = CreateReviewResultAliasSchema.parse(request.body);
+    const record = await repositories.reviewResults.create(input);
+
+    return reply.code(201).send(record);
+  });
+
   app.get('/api/projects/:projectId/shots/:shotId/review-results', async (request) => {
     const params = ShotParamsSchema.parse(request.params);
     return await repositories.reviewResults.listByShot({
@@ -145,6 +162,13 @@ export async function phase2PersistenceRoutes(app: FastifyInstance, repositories
       projectId: params.projectId,
       shotId: params.shotId
     });
+
+    return reply.code(201).send(record);
+  });
+
+  app.post('/api/skill-invocation-traces', async (request, reply) => {
+    const input = CreateSkillInvocationTraceAliasSchema.parse(request.body);
+    const record = await repositories.skillInvocationTraces.create(input);
 
     return reply.code(201).send(record);
   });

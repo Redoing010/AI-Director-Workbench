@@ -173,6 +173,36 @@ describe('phase 2 persistence routes', () => {
     });
   });
 
+  it('creates review results through the phase 2 top-level alias', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/review-results',
+      payload: {
+        workspaceId: 'workspace_001',
+        projectId: 'project_001',
+        shotId: 'shot_001',
+        executionPackageId: 'execution_package_1',
+        modelPromptPackageId: 'model_prompt_package_1',
+        resultType: 'director_qa',
+        severity: 'medium',
+        passed: false,
+        findings: [{ code: 'wrong_camera', message: '镜头运动过度复杂。' }],
+        recommendations: ['保留中景推进，去掉环绕。']
+      }
+    });
+
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({
+      reviewResultId: 'review_result_1',
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      modelPromptPackageId: 'model_prompt_package_1',
+      passed: false
+    });
+  });
+
   it('creates and lists skill invocation traces as dry-run evidence only', async () => {
     const app = createServer({ useMemoryStore: true });
 
@@ -226,6 +256,38 @@ describe('phase 2 persistence routes', () => {
     expect(dryRuns.json()[0]).toMatchObject({
       skillInvocationTraceId: 'skill_invocation_trace_2',
       invocationMode: 'dry_run'
+    });
+  });
+
+  it('creates skill invocation traces through the phase 2 top-level alias', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/skill-invocation-traces',
+      payload: {
+        workspaceId: 'workspace_001',
+        projectId: 'project_001',
+        shotId: 'shot_001',
+        executionPackageId: 'execution_package_1',
+        skillId: 'cinematic-director',
+        skillName: 'cinematic-director',
+        skillVersion: '6.1.1',
+        sourceType: 'obsidian_kb',
+        sourcePath: null,
+        invocationMode: 'imported',
+        matchedReasons: ['从 KB manifest 只读导入'],
+        score: 0.79
+      }
+    });
+
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({
+      skillInvocationTraceId: 'skill_invocation_trace_1',
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      invocationMode: 'imported',
+      matchedReasons: ['从 KB manifest 只读导入']
     });
   });
 
