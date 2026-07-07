@@ -6,12 +6,16 @@ import { FileGeneratedPromptRepository, MemoryGeneratedPromptRepository } from '
 import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './repositories/generation-runs';
 import { FileInputContentRepository, MemoryInputContentRepository } from './repositories/input-contents';
 import { MemoryJobRepository } from './repositories/jobs';
+import { MemoryModelPromptPackageRepository } from './repositories/model-prompt-packages';
 import { MemoryModelProfileRepository } from './repositories/model-profiles';
 import { FileProjectRepository, MemoryProjectRepository } from './repositories/projects';
 import { MemoryPromptTemplateRepository } from './repositories/prompt-templates';
+import { MemoryReviewResultRepository } from './repositories/review-results';
 import { FileScriptRepository, MemoryScriptRepository } from './repositories/scripts';
+import { MemoryShotExecutionPackageRepository } from './repositories/shot-execution-packages';
 import { FileShotPackageRepository, MemoryShotPackageRepository } from './repositories/shot-packages';
 import { FileSkillRepository, MemorySkillRepository } from './repositories/skills';
+import { MemorySkillInvocationTraceRepository } from './repositories/skill-invocation-traces';
 import { FileUserPreferenceRepository, MemoryUserPreferenceRepository } from './repositories/user-preferences';
 import { FileVersionRepository, MemoryVersionRepository } from './repositories/versions';
 import { exportRoutes } from './routes/export';
@@ -24,6 +28,7 @@ import { jobRoutes } from './routes/jobs';
 import { modelProfileRoutes } from './routes/model-profiles';
 import { packageGovernanceRoutes } from './routes/package-governance';
 import { packageRoutes } from './routes/packages';
+import { phase2PersistenceRoutes } from './routes/phase2-persistence';
 import { promptPackageRoutes } from './routes/prompt-package';
 import { promptTemplateRoutes } from './routes/prompt-templates';
 import { projectRoutes } from './routes/projects';
@@ -58,11 +63,15 @@ export function createServer(options: ServerOptions = {}) {
     : new MemoryInputContentRepository();
   const jobRepo = new MemoryJobRepository();
   const modelProfileRepo = new MemoryModelProfileRepository();
+  const modelPromptPackageRepo = new MemoryModelPromptPackageRepository();
   const promptTemplateRepo = new MemoryPromptTemplateRepository();
+  const reviewResultRepo = new MemoryReviewResultRepository();
+  const shotExecutionPackageRepo = new MemoryShotExecutionPackageRepository();
   const shotPackageRepo = useFileStore
     ? new FileShotPackageRepository(options.dataDir!)
     : new MemoryShotPackageRepository();
   const skillRepo = useFileStore ? new FileSkillRepository(options.dataDir!) : new MemorySkillRepository();
+  const skillInvocationTraceRepo = new MemorySkillInvocationTraceRepository();
   const userPreferenceRepo = useFileStore
     ? new FileUserPreferenceRepository(options.dataDir!)
     : new MemoryUserPreferenceRepository();
@@ -85,6 +94,12 @@ export function createServer(options: ServerOptions = {}) {
     await analysisResultRoutes(scoped, analysisResultRepo);
     await inputContentRoutes(scoped, inputContentRepo);
     await generatedPromptRoutes(scoped, generatedPromptRepo);
+    await phase2PersistenceRoutes(scoped, {
+      shotExecutionPackages: shotExecutionPackageRepo,
+      modelPromptPackages: modelPromptPackageRepo,
+      reviewResults: reviewResultRepo,
+      skillInvocationTraces: skillInvocationTraceRepo
+    });
     await intakeRoutes(scoped, generationRunRepo, analysisResultRepo, skillRepo, modelProfileRepo);
     await modelProfileRoutes(scoped, modelProfileRepo);
     await promptTemplateRoutes(scoped, promptTemplateRepo);

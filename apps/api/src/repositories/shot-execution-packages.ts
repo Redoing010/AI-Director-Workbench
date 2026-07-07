@@ -124,6 +124,58 @@ function toPrismaUpdateData(input: UpdateShotExecutionPackageInput): Record<stri
   return Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined));
 }
 
+function sortShotExecutionPackagesByNewest(records: ShotExecutionPackageRecord[]): ShotExecutionPackageRecord[] {
+  return [...records].sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
+}
+
+export class MemoryShotExecutionPackageRepository implements ShotExecutionPackageRepository {
+  private readonly records: ShotExecutionPackageRecord[] = [];
+
+  async create(input: CreateShotExecutionPackageInput): Promise<ShotExecutionPackageRecord> {
+    const timestamp = new Date().toISOString();
+    const record: ShotExecutionPackageRecord = {
+      executionPackageId: `execution_package_${nextShotExecutionPackageNumberFromIds(
+        this.records.map((item) => item.executionPackageId)
+      )}`,
+      ...input,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+    this.records.push(record);
+    return record;
+  }
+
+  async getById(id: string): Promise<ShotExecutionPackageRecord | null> {
+    return this.records.find((record) => record.executionPackageId === id) ?? null;
+  }
+
+  async listByProject(projectId: string): Promise<ShotExecutionPackageRecord[]> {
+    return sortShotExecutionPackagesByNewest(this.records.filter((record) => record.projectId === projectId));
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<ShotExecutionPackageRecord[]> {
+    return sortShotExecutionPackagesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async update(id: string, input: UpdateShotExecutionPackageInput): Promise<ShotExecutionPackageRecord> {
+    const index = this.records.findIndex((record) => record.executionPackageId === id);
+
+    if (index === -1) {
+      throw new Error('shot_execution_package_not_found');
+    }
+
+    const updated: ShotExecutionPackageRecord = {
+      ...this.records[index]!,
+      ...input,
+      updatedAt: new Date().toISOString()
+    };
+    this.records[index] = updated;
+    return updated;
+  }
+}
+
 export class PrismaShotExecutionPackageRepository implements ShotExecutionPackageRepository {
   constructor(private readonly db: PrismaShotExecutionPackageClient) {}
 

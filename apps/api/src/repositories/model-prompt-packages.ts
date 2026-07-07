@@ -120,6 +120,53 @@ function toPrismaCreateData(input: CreateModelPromptPackageInput, id: string): R
   };
 }
 
+function sortModelPromptPackagesByNewest(records: ModelPromptPackageRecord[]): ModelPromptPackageRecord[] {
+  return [...records].sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
+}
+
+export class MemoryModelPromptPackageRepository implements ModelPromptPackageRepository {
+  private readonly records: ModelPromptPackageRecord[] = [];
+
+  async create(input: CreateModelPromptPackageInput): Promise<ModelPromptPackageRecord> {
+    const timestamp = new Date().toISOString();
+    const record: ModelPromptPackageRecord = {
+      modelPromptPackageId: `model_prompt_package_${nextModelPromptPackageNumberFromIds(
+        this.records.map((item) => item.modelPromptPackageId)
+      )}`,
+      ...input,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+    this.records.push(record);
+    return record;
+  }
+
+  async getById(id: string): Promise<ModelPromptPackageRecord | null> {
+    return this.records.find((record) => record.modelPromptPackageId === id) ?? null;
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<ModelPromptPackageRecord[]> {
+    return sortModelPromptPackagesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async getLatestByShotAndModel(input: {
+    projectId: string;
+    shotId: string;
+    modelName: string;
+  }): Promise<ModelPromptPackageRecord | null> {
+    const [latest] = sortModelPromptPackagesByNewest(
+      this.records.filter(
+        (record) =>
+          record.projectId === input.projectId && record.shotId === input.shotId && record.modelName === input.modelName
+      )
+    );
+
+    return latest ?? null;
+  }
+}
+
 export class PrismaModelPromptPackageRepository implements ModelPromptPackageRepository {
   constructor(private readonly db: PrismaModelPromptPackageClient) {}
 

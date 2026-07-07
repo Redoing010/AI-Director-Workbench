@@ -106,6 +106,48 @@ function toPrismaCreateData(input: CreateReviewResultInput, id: string): Record<
   };
 }
 
+function sortReviewResultsByNewest(records: ReviewResultRecord[]): ReviewResultRecord[] {
+  return [...records].sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
+}
+
+export class MemoryReviewResultRepository implements ReviewResultRepository {
+  private readonly records: ReviewResultRecord[] = [];
+
+  async create(input: CreateReviewResultInput): Promise<ReviewResultRecord> {
+    const record: ReviewResultRecord = {
+      reviewResultId: `review_result_${nextReviewResultNumberFromIds(
+        this.records.map((item) => item.reviewResultId)
+      )}`,
+      ...input,
+      createdAt: new Date().toISOString()
+    };
+    this.records.push(record);
+    return record;
+  }
+
+  async getById(id: string): Promise<ReviewResultRecord | null> {
+    return this.records.find((record) => record.reviewResultId === id) ?? null;
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async listByExecutionPackage(executionPackageId: string): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records.filter((record) => record.executionPackageId === executionPackageId)
+    );
+  }
+
+  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId && !record.passed)
+    );
+  }
+}
+
 export class PrismaReviewResultRepository implements ReviewResultRepository {
   constructor(private readonly db: PrismaReviewResultClient) {}
 

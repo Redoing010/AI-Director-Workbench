@@ -109,6 +109,50 @@ function toPrismaCreateData(input: CreateSkillInvocationTraceInput, id: string):
   };
 }
 
+function sortSkillInvocationTracesByNewest(records: SkillInvocationTraceRecord[]): SkillInvocationTraceRecord[] {
+  return [...records].sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
+}
+
+export class MemorySkillInvocationTraceRepository implements SkillInvocationTraceRepository {
+  private readonly records: SkillInvocationTraceRecord[] = [];
+
+  async create(input: CreateSkillInvocationTraceInput): Promise<SkillInvocationTraceRecord> {
+    const record: SkillInvocationTraceRecord = {
+      skillInvocationTraceId: `skill_invocation_trace_${nextSkillInvocationTraceNumberFromIds(
+        this.records.map((item) => item.skillInvocationTraceId)
+      )}`,
+      ...input,
+      createdAt: new Date().toISOString()
+    };
+    this.records.push(record);
+    return record;
+  }
+
+  async getById(id: string): Promise<SkillInvocationTraceRecord | null> {
+    return this.records.find((record) => record.skillInvocationTraceId === id) ?? null;
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async listByExecutionPackage(executionPackageId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter((record) => record.executionPackageId === executionPackageId)
+    );
+  }
+
+  async listDryRunsByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter(
+        (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'dry_run'
+      )
+    );
+  }
+}
+
 export class PrismaSkillInvocationTraceRepository implements SkillInvocationTraceRepository {
   constructor(private readonly db: PrismaSkillInvocationTraceClient) {}
 
