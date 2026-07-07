@@ -17,11 +17,19 @@ export type ReviewResultRecord = {
 
 export type CreateReviewResultInput = Omit<ReviewResultRecord, 'reviewResultId' | 'createdAt'>;
 
+export type ListReviewResultsByShotInput = {
+  projectId: string;
+  shotId: string;
+  severity?: string | undefined;
+  passed?: boolean | undefined;
+};
+
 export type ReviewResultRepository = {
   create(input: CreateReviewResultInput): Promise<ReviewResultRecord>;
   getById(id: string): Promise<ReviewResultRecord | null>;
-  listByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]>;
+  listByShot(input: ListReviewResultsByShotInput): Promise<ReviewResultRecord[]>;
   listByExecutionPackage(executionPackageId: string): Promise<ReviewResultRecord[]>;
+  listByModelPromptPackage(modelPromptPackageId: string): Promise<ReviewResultRecord[]>;
   listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]>;
 };
 
@@ -129,9 +137,12 @@ export class MemoryReviewResultRepository implements ReviewResultRepository {
     return this.records.find((record) => record.reviewResultId === id) ?? null;
   }
 
-  async listByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+  async listByShot(input: ListReviewResultsByShotInput): Promise<ReviewResultRecord[]> {
     return sortReviewResultsByNewest(
-      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+      this.records
+        .filter((record) => record.projectId === input.projectId && record.shotId === input.shotId)
+        .filter((record) => !input.severity || record.severity === input.severity)
+        .filter((record) => typeof input.passed !== 'boolean' || record.passed === input.passed)
     );
   }
 
@@ -141,10 +152,14 @@ export class MemoryReviewResultRepository implements ReviewResultRepository {
     );
   }
 
-  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+  async listByModelPromptPackage(modelPromptPackageId: string): Promise<ReviewResultRecord[]> {
     return sortReviewResultsByNewest(
-      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId && !record.passed)
+      this.records.filter((record) => record.modelPromptPackageId === modelPromptPackageId)
     );
+  }
+
+  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+    return await this.listByShot({ projectId, shotId, passed: false });
   }
 }
 
@@ -165,9 +180,14 @@ export class PrismaReviewResultRepository implements ReviewResultRepository {
     return record ? toReviewResultRecord(record) : null;
   }
 
-  async listByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+  async listByShot(input: ListReviewResultsByShotInput): Promise<ReviewResultRecord[]> {
     const records = (await this.db.reviewResult.findMany({
-      where: { projectId, shotId },
+      where: {
+        projectId: input.projectId,
+        shotId: input.shotId,
+        severity: input.severity,
+        passed: input.passed
+      },
       orderBy: { createdAt: 'desc' }
     })) as PrismaReviewResultRecord[];
 
@@ -183,13 +203,17 @@ export class PrismaReviewResultRepository implements ReviewResultRepository {
     return records.map(toReviewResultRecord);
   }
 
-  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+  async listByModelPromptPackage(modelPromptPackageId: string): Promise<ReviewResultRecord[]> {
     const records = (await this.db.reviewResult.findMany({
-      where: { projectId, shotId, passed: false },
+      where: { modelPromptPackageId },
       orderBy: { createdAt: 'desc' }
     })) as PrismaReviewResultRecord[];
 
     return records.map(toReviewResultRecord);
+  }
+
+  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+    return await this.listByShot({ projectId, shotId, passed: false });
   }
 
   private async nextReviewResultId(): Promise<string> {

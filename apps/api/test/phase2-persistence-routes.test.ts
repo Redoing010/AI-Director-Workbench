@@ -45,6 +45,33 @@ describe('phase 2 persistence routes', () => {
       executionPackageId: 'execution_package_1',
       executionNotes: ['先停顿半秒，再让右手靠近门把手']
     });
+
+    const fetched = await app.inject({
+      method: 'GET',
+      url: '/api/execution-packages/execution_package_1'
+    });
+
+    expect(fetched.statusCode).toBe(200);
+    expect(fetched.json()).toMatchObject({
+      executionPackageId: 'execution_package_1',
+      projectId: 'project_001',
+      shotId: 'shot_001'
+    });
+  });
+
+  it('rejects invalid execution package input', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/projects/project_001/shots/shot_001/execution-packages',
+      payload: {
+        workspaceId: '',
+        executionNotes: ['missing required workspace']
+      }
+    });
+
+    expect(response.statusCode).toBe(400);
   });
 
   it('creates and lists model prompt packages for a shot', async () => {
@@ -199,6 +226,122 @@ describe('phase 2 persistence routes', () => {
     expect(dryRuns.json()[0]).toMatchObject({
       skillInvocationTraceId: 'skill_invocation_trace_2',
       invocationMode: 'dry_run'
+    });
+  });
+
+  it('creates and lists generation runs by project and shot', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/generation-runs',
+      payload: {
+        workspaceId: 'workspace_001',
+        projectId: 'project_001',
+        executionPackageId: 'execution_package_1',
+        modelPromptPackageId: 'model_prompt_package_1',
+        targetType: 'shot',
+        targetId: 'shot_001',
+        taskType: 'final_prompt',
+        providerId: 'mock',
+        modelName: 'mock-director',
+        mode: 'mock',
+        promptTemplateId: 'template_final_prompt_v1',
+        inputSnapshotId: 'snapshot_001',
+        skillIds: ['cinematic-director'],
+        parameters: { temperature: 0.2 },
+        requestPayload: { source: 'shot_lab_final_prompt' },
+        responsePayload: null,
+        inputHash: 'input_hash_001',
+        outputHash: null,
+        status: 'pending',
+        tokenInput: 0,
+        tokenOutput: 0,
+        estimatedCost: 0,
+        latencyMs: 0,
+        createdBy: 'user_001'
+      }
+    });
+
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({
+      generationRunId: 'run_1',
+      projectId: 'project_001',
+      targetType: 'shot',
+      targetId: 'shot_001',
+      modelPromptPackageId: 'model_prompt_package_1',
+      status: 'pending'
+    });
+
+    const byProject = await app.inject({
+      method: 'GET',
+      url: '/api/projects/project_001/generation-runs'
+    });
+    const byShot = await app.inject({
+      method: 'GET',
+      url: '/api/projects/project_001/shots/shot_001/generation-runs'
+    });
+
+    expect(byProject.statusCode).toBe(200);
+    expect(byProject.json()).toHaveLength(1);
+    expect(byShot.statusCode).toBe(200);
+    expect(byShot.json()).toHaveLength(1);
+    expect(byShot.json()[0]).toMatchObject({
+      generationRunId: 'run_1',
+      targetId: 'shot_001'
+    });
+  });
+
+  it('creates generated prompts through the phase 2 alias and lists them by shot', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/generated-prompts',
+      payload: {
+        workspaceId: 'workspace_001',
+        projectId: 'project_001',
+        createdBy: 'user_001',
+        shotId: 'shot_001',
+        promptPackageId: 'prompt_package_001',
+        modelPromptPackageId: 'model_prompt_package_1',
+        generationRunId: 'run_1',
+        providerId: 'mock',
+        modelName: 'mock-director',
+        targetModelFamily: 'text_to_video_prompt_package',
+        chinesePrompt: '【完整提示词｜shot_001】中景，角色停在门前。',
+        finalPrompt: '中景，角色停在门前，先浅吸气再靠近门把手。',
+        negativePrompt: '不要快速环绕，不要反转轴线',
+        promptStructure: {
+          subject: '门前角色',
+          camera: '中景缓慢推进'
+        },
+        qualityWarnings: ['保持门把手位置连续'],
+        modelFormats: [],
+        qaStatus: 'pending'
+      }
+    });
+
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({
+      generatedPromptId: 'generated_prompt_1',
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      modelPromptPackageId: 'model_prompt_package_1',
+      finalPrompt: '中景，角色停在门前，先浅吸气再靠近门把手。',
+      qualityWarnings: ['保持门把手位置连续']
+    });
+
+    const byShot = await app.inject({
+      method: 'GET',
+      url: '/api/projects/project_001/shots/shot_001/generated-prompts'
+    });
+
+    expect(byShot.statusCode).toBe(200);
+    expect(byShot.json()).toHaveLength(1);
+    expect(byShot.json()[0]).toMatchObject({
+      generatedPromptId: 'generated_prompt_1',
+      generationRunId: 'run_1'
     });
   });
 });

@@ -146,7 +146,10 @@ describe('PrismaReviewResultRepository', () => {
     const repo = new PrismaReviewResultRepository(db.client);
 
     const created = await repo.create(reviewResultInput({ severity: 'high' }));
-    const listed = await repo.listByShot('project_001', 'shot_001');
+    const listed = await repo.listByShot({
+      projectId: 'project_001',
+      shotId: 'shot_001'
+    });
 
     expect(created.reviewResultId).toBe('review_result_11');
     expect(listed.map((result) => result.reviewResultId)).toEqual([
@@ -167,10 +170,49 @@ describe('PrismaReviewResultRepository', () => {
     ]);
     const repo = new PrismaReviewResultRepository(db.client);
 
-    const failing = await repo.listFailingByShot('project_001', 'shot_001');
+    const failing = await repo.listByShot({
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      passed: false
+    });
 
     expect(failing.map((result) => result.reviewResultId)).toEqual(['review_result_11', 'review_result_2']);
     expect(failing.every((result) => result.passed === false)).toBe(true);
+  });
+
+  it('lists review results by model prompt package and shot filters', async () => {
+    const db = createReviewResultDb([
+      storedReviewResult('review_result_2', '2026-07-05T00:00:00.000Z', {
+        modelPromptPackageId: 'model_prompt_package_1',
+        severity: 'low',
+        passed: true
+      }),
+      storedReviewResult('review_result_10', '2026-07-06T00:00:00.000Z', {
+        modelPromptPackageId: 'model_prompt_package_2',
+        severity: 'high',
+        passed: false
+      }),
+      storedReviewResult('review_result_11', '2026-07-07T00:00:00.000Z', {
+        modelPromptPackageId: 'model_prompt_package_2',
+        severity: 'medium',
+        passed: false
+      })
+    ]);
+    const repo = new PrismaReviewResultRepository(db.client);
+
+    const byModelPromptPackage = await repo.listByModelPromptPackage('model_prompt_package_2');
+    const highFailures = await repo.listByShot({
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      severity: 'high',
+      passed: false
+    });
+
+    expect(byModelPromptPackage.map((result) => result.reviewResultId)).toEqual([
+      'review_result_11',
+      'review_result_10'
+    ]);
+    expect(highFailures.map((result) => result.reviewResultId)).toEqual(['review_result_10']);
   });
 
   it('returns null for missing review results', async () => {

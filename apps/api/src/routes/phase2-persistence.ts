@@ -84,6 +84,17 @@ export async function phase2PersistenceRoutes(app: FastifyInstance, repositories
     return await repositories.shotExecutionPackages.listByShot(params.projectId, params.shotId);
   });
 
+  app.get('/api/execution-packages/:executionPackageId', async (request, reply) => {
+    const params = z.object({ executionPackageId: z.string().min(1) }).parse(request.params);
+    const executionPackage = await repositories.shotExecutionPackages.getById(params.executionPackageId);
+
+    if (!executionPackage) {
+      return reply.code(404).send({ error: 'execution_package_not_found' });
+    }
+
+    return executionPackage;
+  });
+
   app.post('/api/projects/:projectId/shots/:shotId/model-prompt-packages', async (request, reply) => {
     const params = ShotParamsSchema.parse(request.params);
     const input = CreateModelPromptPackageSchema.parse(request.body);
@@ -115,7 +126,10 @@ export async function phase2PersistenceRoutes(app: FastifyInstance, repositories
 
   app.get('/api/projects/:projectId/shots/:shotId/review-results', async (request) => {
     const params = ShotParamsSchema.parse(request.params);
-    return await repositories.reviewResults.listByShot(params.projectId, params.shotId);
+    return await repositories.reviewResults.listByShot({
+      projectId: params.projectId,
+      shotId: params.shotId
+    });
   });
 
   app.get('/api/projects/:projectId/shots/:shotId/review-results/failing', async (request) => {

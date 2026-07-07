@@ -169,6 +169,35 @@ describe('PrismaSkillInvocationTraceRepository', () => {
     expect(dryRuns.every((trace) => trace.invocationMode === 'dry_run')).toBe(true);
   });
 
+  it('lists traces by skill id and imported mode', async () => {
+    const db = createSkillInvocationTraceDb([
+      storedTrace('skill_invocation_trace_2', '2026-07-05T00:00:00.000Z', {
+        skillId: 'cinematic-director',
+        invocationMode: 'manual'
+      }),
+      storedTrace('skill_invocation_trace_10', '2026-07-06T00:00:00.000Z', {
+        skillId: 'cinematic-director',
+        invocationMode: 'imported',
+        matchedReasons: ['从 KB manifest 导入']
+      }),
+      storedTrace('skill_invocation_trace_11', '2026-07-07T00:00:00.000Z', {
+        skillId: 'cinematic-deoil',
+        invocationMode: 'dry_run'
+      })
+    ]);
+    const repo = new PrismaSkillInvocationTraceRepository(db.client);
+
+    const directorTraces = await repo.listBySkillId('cinematic-director');
+    const imported = await repo.listImportedByShot('project_001', 'shot_001');
+
+    expect(directorTraces.map((trace) => trace.skillInvocationTraceId)).toEqual([
+      'skill_invocation_trace_10',
+      'skill_invocation_trace_2'
+    ]);
+    expect(imported.map((trace) => trace.skillInvocationTraceId)).toEqual(['skill_invocation_trace_10']);
+    expect(imported[0]?.matchedReasons).toEqual(['从 KB manifest 导入']);
+  });
+
   it('returns null for missing traces', async () => {
     const db = createSkillInvocationTraceDb();
     const repo = new PrismaSkillInvocationTraceRepository(db.client);

@@ -1,6 +1,7 @@
 import cors from '@fastify/cors';
 import { sampleShotPackage } from '@aidir/core';
 import Fastify from 'fastify';
+import { ZodError } from 'zod';
 import { FileAnalysisResultRepository, MemoryAnalysisResultRepository } from './repositories/analysis-results';
 import { FileGeneratedPromptRepository, MemoryGeneratedPromptRepository } from './repositories/generated-prompts';
 import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './repositories/generation-runs';
@@ -88,6 +89,16 @@ export function createServer(options: ServerOptions = {}) {
   }
 
   app.register(cors, { origin: true });
+  app.setErrorHandler((error, _request, reply) => {
+    if (error instanceof ZodError) {
+      return reply.code(400).send({
+        error: 'invalid_request',
+        issues: error.issues
+      });
+    }
+
+    return reply.send(error);
+  });
   app.register(healthRoutes);
   app.register(async (scoped) => {
     await projectRoutes(scoped, projectRepo, scriptRepo, shotPackageRepo);

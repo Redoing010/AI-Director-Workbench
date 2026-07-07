@@ -26,8 +26,10 @@ export type SkillInvocationTraceRepository = {
   create(input: CreateSkillInvocationTraceInput): Promise<SkillInvocationTraceRecord>;
   getById(id: string): Promise<SkillInvocationTraceRecord | null>;
   listByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]>;
+  listBySkillId(skillId: string): Promise<SkillInvocationTraceRecord[]>;
   listByExecutionPackage(executionPackageId: string): Promise<SkillInvocationTraceRecord[]>;
   listDryRunsByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]>;
+  listImportedByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]>;
 };
 
 type PrismaSkillInvocationTraceRecord = Omit<
@@ -138,6 +140,10 @@ export class MemorySkillInvocationTraceRepository implements SkillInvocationTrac
     );
   }
 
+  async listBySkillId(skillId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(this.records.filter((record) => record.skillId === skillId));
+  }
+
   async listByExecutionPackage(executionPackageId: string): Promise<SkillInvocationTraceRecord[]> {
     return sortSkillInvocationTracesByNewest(
       this.records.filter((record) => record.executionPackageId === executionPackageId)
@@ -148,6 +154,14 @@ export class MemorySkillInvocationTraceRepository implements SkillInvocationTrac
     return sortSkillInvocationTracesByNewest(
       this.records.filter(
         (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'dry_run'
+      )
+    );
+  }
+
+  async listImportedByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter(
+        (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'imported'
       )
     );
   }
@@ -179,6 +193,15 @@ export class PrismaSkillInvocationTraceRepository implements SkillInvocationTrac
     return records.map(toSkillInvocationTraceRecord);
   }
 
+  async listBySkillId(skillId: string): Promise<SkillInvocationTraceRecord[]> {
+    const records = (await this.db.skillInvocationTrace.findMany({
+      where: { skillId },
+      orderBy: { createdAt: 'desc' }
+    })) as PrismaSkillInvocationTraceRecord[];
+
+    return records.map(toSkillInvocationTraceRecord);
+  }
+
   async listByExecutionPackage(executionPackageId: string): Promise<SkillInvocationTraceRecord[]> {
     const records = (await this.db.skillInvocationTrace.findMany({
       where: { executionPackageId },
@@ -191,6 +214,15 @@ export class PrismaSkillInvocationTraceRepository implements SkillInvocationTrac
   async listDryRunsByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
     const records = (await this.db.skillInvocationTrace.findMany({
       where: { projectId, shotId, invocationMode: 'dry_run' },
+      orderBy: { createdAt: 'desc' }
+    })) as PrismaSkillInvocationTraceRecord[];
+
+    return records.map(toSkillInvocationTraceRecord);
+  }
+
+  async listImportedByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    const records = (await this.db.skillInvocationTrace.findMany({
+      where: { projectId, shotId, invocationMode: 'imported' },
       orderBy: { createdAt: 'desc' }
     })) as PrismaSkillInvocationTraceRecord[];
 
