@@ -118,6 +118,48 @@ type SaveGeneratedPromptRevision = {
   editSummary?: string[];
   syncHistory?: boolean;
 };
+type ReviewFailureCode = 'wrong_performance' | 'wrong_camera' | 'model_not_following';
+type ReviewFailureOption = {
+  code: ReviewFailureCode;
+  label: string;
+  actionLabel: string;
+  message: string;
+  recommendation: string;
+  description: string;
+  severity: 'high';
+};
+
+const defaultReviewFailureOption: ReviewFailureOption = {
+  code: 'wrong_performance',
+  label: '表演不对',
+  actionLabel: '表演',
+  message: '缺少压抑后的呼吸停顿。',
+  recommendation: '只重写表演字段，不改变镜头运动和轴线。',
+  description: '只重写呼吸、停顿、眼神、肢体紧张度。',
+  severity: 'high'
+};
+
+const reviewFailureOptions: ReviewFailureOption[] = [
+  defaultReviewFailureOption,
+  {
+    code: 'wrong_camera',
+    label: '镜头不对',
+    actionLabel: '镜头',
+    message: '镜头运动或景别没有服务戏剧目标。',
+    recommendation: '只重写景别、机位、运动和轴线。',
+    description: '只重写景别、机位、运动和轴线。',
+    severity: 'high'
+  },
+  {
+    code: 'model_not_following',
+    label: '模型不遵循',
+    actionLabel: '模型',
+    message: '模型没有稳定遵循主体、动作或连续性约束。',
+    recommendation: '降低动作复杂度，保留镜头目标。',
+    description: '降低动作复杂度，保留镜头目标。',
+    severity: 'high'
+  }
+];
 
 function normalizeModelProviderId(value: string | undefined, fallback: ModelProviderId): ModelProviderId {
   return value === 'openai' || value === 'deepseek' || value === 'mock' ? value : fallback;
@@ -590,6 +632,7 @@ export function ShotLab(props: {
   const [latestModelPromptPackageId, setLatestModelPromptPackageId] = useState<string | null>(null);
   const [reviewResultStatus, setReviewResultStatus] = useState<string | null>(null);
   const [isRecordingReviewResult, setIsRecordingReviewResult] = useState(false);
+  const [selectedReviewFailureCode, setSelectedReviewFailureCode] = useState<ReviewFailureCode>('wrong_performance');
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
@@ -636,6 +679,8 @@ export function ShotLab(props: {
   const promptHistory = props.promptHistory ?? [];
   const selectedStudioComparePrompt =
     promptHistory.find((prompt) => prompt.generatedPromptId === selectedStudioComparePromptId) ?? null;
+  const selectedReviewFailure =
+    reviewFailureOptions.find((option) => option.code === selectedReviewFailureCode) ?? defaultReviewFailureOption;
 
   function setLockedPromptFieldKeys(nextFieldKeys: PromptFieldKey[]) {
     if (props.onLockedPromptFieldKeysChange) {
@@ -1061,16 +1106,16 @@ export function ShotLab(props: {
         executionPackageId: latestExecutionPackageId,
         modelPromptPackageId: latestModelPromptPackageId,
         resultType: 'retake_review',
-        severity: 'high',
+        severity: selectedReviewFailure.severity,
         passed: false,
         findings: [
           {
-            code: 'wrong_performance',
-            label: '表演不对',
-            message: '缺少压抑后的呼吸停顿。'
+            code: selectedReviewFailure.code,
+            label: selectedReviewFailure.label,
+            message: selectedReviewFailure.message
           }
         ],
-        recommendations: ['只重写表演字段，不改变镜头运动和轴线。']
+        recommendations: [selectedReviewFailure.recommendation]
       });
 
       setReviewResultStatus(`复盘已记录：${reviewResult.reviewResultId}`);
@@ -1888,24 +1933,32 @@ export function ShotLab(props: {
           <p>生成结果失败时先标记失败原因，再只改动对应字段，避免把镜头重新写散。</p>
         </div>
         <ul className="shot-review-loop-list">
-          <li>
-            <strong>表演不对</strong>
-            <span>只重写呼吸、停顿、眼神、肢体紧张度。</span>
-          </li>
-          <li>
-            <strong>镜头不对</strong>
-            <span>只重写景别、机位、运动和轴线。</span>
-          </li>
-          <li>
-            <strong>模型不遵循</strong>
-            <span>降低动作复杂度，保留镜头目标。</span>
-          </li>
+          {reviewFailureOptions.map((option) => (
+            <li key={option.code}>
+              <strong>{option.label}</strong>
+              <span>{option.description}</span>
+            </li>
+          ))}
         </ul>
+        <label>
+          复盘失败类型
+          <select
+            aria-label="复盘失败类型"
+            value={selectedReviewFailureCode}
+            onChange={(event) => setSelectedReviewFailureCode(event.target.value as ReviewFailureCode)}
+          >
+            {reviewFailureOptions.map((option) => (
+              <option key={option.code} value={option.code}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
         <button type="button" onClick={handleRecordPerformanceReview} disabled={isRecordingReviewResult}>
-          {isRecordingReviewResult ? '正在记录复盘' : '记录表演复盘'}
+          {isRecordingReviewResult ? '正在记录复盘' : `记录${selectedReviewFailure.actionLabel}复盘`}
         </button>
         {reviewResultStatus ? <p>{reviewResultStatus}</p> : null}
-        <p>只重写表演字段，不改变镜头运动和轴线。</p>
+        <p>{selectedReviewFailure.recommendation}</p>
       </section>
       <section className="shot-final-prompt-outlet" aria-label="当前镜头完整提示词出口">
         <div>

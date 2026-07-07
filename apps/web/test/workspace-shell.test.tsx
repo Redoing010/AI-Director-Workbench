@@ -55,7 +55,7 @@ describe('WorkspaceShell', () => {
     expect(screen.getAllByText('模型提示词包').length).toBeGreaterThan(0);
     expect(screen.getAllByText('执行包溯源').length).toBeGreaterThan(0);
     expect(screen.getAllByText('复盘结果').length).toBeGreaterThan(0);
-    expect(screen.getByText('表演不对')).toBeTruthy();
+    expect(screen.getByText('表演不对', { selector: 'strong' })).toBeTruthy();
     expect(screen.getByText('只重写表演字段，不改变镜头运动和轴线。')).toBeTruthy();
     expect(screen.getByText('最终提示词出口')).toBeTruthy();
     const executionPackageHeading = screen.getAllByText('镜头执行包')[0]!;
@@ -1287,12 +1287,12 @@ describe('WorkspaceShell', () => {
         expect(body.modelPromptPackageId).toBe('model_prompt_package_direct_final');
         expect(body.findings).toEqual([
           {
-            code: 'wrong_performance',
-            label: '表演不对',
-            message: '缺少压抑后的呼吸停顿。'
+            code: 'wrong_camera',
+            label: '镜头不对',
+            message: '镜头运动或景别没有服务戏剧目标。'
           }
         ]);
-        expect(body.recommendations).toEqual(['只重写表演字段，不改变镜头运动和轴线。']);
+        expect(body.recommendations).toEqual(['只重写景别、机位、运动和轴线。']);
 
         return new Response(
           JSON.stringify({
@@ -1399,7 +1399,8 @@ describe('WorkspaceShell', () => {
     expect(phase2ModelPromptPackageSpy).not.toHaveBeenCalled();
     expect(phase2GenerationRunSpy).not.toHaveBeenCalled();
     expect(phase2GeneratedPromptSpy).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: '记录表演复盘' }));
+    fireEvent.change(screen.getByLabelText('复盘失败类型'), { target: { value: 'wrong_camera' } });
+    fireEvent.click(screen.getByRole('button', { name: '记录镜头复盘' }));
     expect(await screen.findByText('复盘已记录：review_result_direct_final')).toBeTruthy();
     expect(reviewResultSpy).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
