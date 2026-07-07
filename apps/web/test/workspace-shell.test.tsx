@@ -1313,7 +1313,7 @@ describe('WorkspaceShell', () => {
         expect(body.generationRunId).toBe('run_direct_final_only');
         expect(body.versionSource).toBe('manual_edit');
         expect(body.editedFromPromptPackageId).toBe(apiPromptPackage.promptPackageId);
-        expect(body.editedPromptFields).toEqual([]);
+        expect(body.editedPromptFields).toEqual(['camera', 'shotType', 'lens', 'continuity']);
         expect(body.editSummary).toEqual(['复盘失败类型：镜头不对；下一版建议：只重写景别、机位、运动和轴线。']);
         expect(body.chinesePrompt).toContain('独立最终出口必须只根据当前镜头包输出完整提示词。');
 
@@ -1428,6 +1428,7 @@ describe('WorkspaceShell', () => {
     fireEvent.click(screen.getByRole('button', { name: '记录镜头复盘' }));
     expect(await screen.findByText('复盘已记录：review_result_direct_final')).toBeTruthy();
     expect(screen.getByText('下一版迭代建议：镜头不对 -> 只重写景别、机位、运动和轴线。')).toBeTruthy();
+    expect(screen.getByText('建议重写字段：Camera / 摄影机运动、Shot Type / 景别、Lens / 镜头语言、Continuity / 连贯性')).toBeTruthy();
     expect(reviewResultSpy).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: '保存复盘版本' }));
     expect(await screen.findByText('复盘版本已保存')).toBeTruthy();

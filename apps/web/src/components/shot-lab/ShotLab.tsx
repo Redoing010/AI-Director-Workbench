@@ -126,11 +126,13 @@ type ReviewFailureOption = {
   message: string;
   recommendation: string;
   description: string;
+  targetFields: PromptFieldKey[];
   severity: 'high';
 };
 type ReviewIterationPlan = {
   label: string;
   recommendation: string;
+  targetFields: PromptFieldKey[];
   summary: string;
 };
 
@@ -141,6 +143,7 @@ const defaultReviewFailureOption: ReviewFailureOption = {
   message: '缺少压抑后的呼吸停顿。',
   recommendation: '只重写表演字段，不改变镜头运动和轴线。',
   description: '只重写呼吸、停顿、眼神、肢体紧张度。',
+  targetFields: ['performance', 'blocking'],
   severity: 'high'
 };
 
@@ -153,6 +156,7 @@ const reviewFailureOptions: ReviewFailureOption[] = [
     message: '镜头运动或景别没有服务戏剧目标。',
     recommendation: '只重写景别、机位、运动和轴线。',
     description: '只重写景别、机位、运动和轴线。',
+    targetFields: ['camera', 'shotType', 'lens', 'continuity'],
     severity: 'high'
   },
   {
@@ -162,6 +166,7 @@ const reviewFailureOptions: ReviewFailureOption[] = [
     message: '模型没有稳定遵循主体、动作或连续性约束。',
     recommendation: '降低动作复杂度，保留镜头目标。',
     description: '降低动作复杂度，保留镜头目标。',
+    targetFields: ['action', 'camera', 'continuity', 'negativePrompt', 'modelSpecificNotes'],
     severity: 'high'
   }
 ];
@@ -1128,6 +1133,7 @@ export function ShotLab(props: {
       setReviewIterationPlan({
         label: selectedReviewFailure.label,
         recommendation: selectedReviewFailure.recommendation,
+        targetFields: orderPromptFieldKeys(selectedReviewFailure.targetFields),
         summary: `复盘失败类型：${selectedReviewFailure.label}；下一版建议：${selectedReviewFailure.recommendation}`
       });
     } catch (error) {
@@ -1148,7 +1154,7 @@ export function ShotLab(props: {
     const saved = await saveGeneratedPrompt(deliveryPromptPackage, latestRunId ?? `review_iteration_${shotId}`, {
       versionSource: 'manual_edit',
       editedFromPromptPackageId: deliveryPromptPackage.promptPackageId,
-      editedPromptFields: [],
+      editedPromptFields: reviewIterationPlan.targetFields,
       editSummary: [reviewIterationPlan.summary],
       syncHistory: true
     });
@@ -1990,6 +1996,7 @@ export function ShotLab(props: {
         {reviewIterationPlan ? (
           <div>
             <p>{`下一版迭代建议：${reviewIterationPlan.label} -> ${reviewIterationPlan.recommendation}`}</p>
+            <p>{`建议重写字段：${reviewIterationPlan.targetFields.map(promptFieldLabel).join('、')}`}</p>
             <button type="button" onClick={handleSaveReviewIterationVersion}>
               保存复盘版本
             </button>
