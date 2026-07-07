@@ -12,6 +12,7 @@ export * from './director-services';
 export * from './execution-package/fixtures';
 export * from './director-intelligence/types';
 export * from './execution-package/guards';
+export * from './execution-package/compiler';
 
 export type {
   Project,
