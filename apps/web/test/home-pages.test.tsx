@@ -2372,6 +2372,9 @@ describe('Chinese entry pages', () => {
     expect(screen.getByText('RDS PostgreSQL')).toBeTruthy();
     expect(screen.getByText('模型接入策略')).toBeTruthy();
     expect(screen.getByText('无 API Key 时')).toBeTruthy();
+    expect(
+      screen.getByText('未配置 API Key 时，系统会使用 MockProvider，但仍记录 provider、model、参数和 generation_run。')
+    ).toBeTruthy();
     expect(screen.getByText(/missing_key_fallback/)).toBeTruthy();
     expect(screen.getAllByText('真实调用开关').length).toBeGreaterThan(0);
     expect(screen.getByText(/AIDIR_LLM_LIVE_MODE=true/)).toBeTruthy();

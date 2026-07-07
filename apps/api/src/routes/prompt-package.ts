@@ -353,6 +353,13 @@ type ProviderExecutionEvidence = {
   adapterName: string;
   adapterProtocol: ProviderOutput['adapterProtocol'];
   executionMode: ProviderOutput['executionMode'];
+  mode: ProviderOutput['mode'];
+  status: ProviderOutput['status'];
+  errorClass: ProviderOutput['errorClass'];
+  safeMessage: string;
+  retryable: boolean;
+  usage: ProviderOutput['usage'];
+  cost: ProviderOutput['cost'];
   apiKeyEnvVar: string | null;
   endpointUrl: string | null;
   responseId: string | null;
@@ -366,6 +373,13 @@ function providerExecutionFromOutput(output: ProviderOutput): ProviderExecutionE
     adapterName: output.adapterName,
     adapterProtocol: output.adapterProtocol,
     executionMode: output.executionMode,
+    mode: output.mode,
+    status: output.status,
+    errorClass: output.errorClass,
+    safeMessage: output.safeMessage,
+    retryable: output.retryable,
+    usage: output.usage,
+    cost: output.cost,
     apiKeyEnvVar: output.apiKeyEnvVar,
     endpointUrl: output.endpointUrl,
     responseId: output.responseId,
@@ -376,6 +390,13 @@ function providerExecutionFromOutput(output: ProviderOutput): ProviderExecutionE
 function providerExecutionParameters(output: ProviderOutput): Record<string, unknown> {
   return {
     providerExecutionMode: output.executionMode,
+    providerMode: output.mode,
+    providerStatus: output.status,
+    providerErrorClass: output.errorClass,
+    providerSafeMessage: output.safeMessage,
+    providerRetryable: output.retryable,
+    providerUsage: output.usage,
+    providerCost: output.cost,
     providerAdapterName: output.adapterName,
     providerAdapterProtocol: output.adapterProtocol,
     providerEndpointUrl: output.endpointUrl,

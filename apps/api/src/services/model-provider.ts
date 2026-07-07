@@ -1,9 +1,30 @@
 import type { ModelProviderId, PromptSkillContext } from '@aidir/core';
 
+export type ModelProviderMode = 'mock' | 'live' | 'live_optional';
+export type ModelProviderStatus = 'succeeded' | 'fallback' | 'failed';
+export type ModelProviderErrorClass =
+  | 'none'
+  | 'missing_api_key'
+  | 'invalid_api_key'
+  | 'timeout'
+  | 'rate_limited'
+  | 'provider_error'
+  | 'unsupported_provider';
+
+export type ModelProviderUsage = {
+  inputTokens: number;
+  outputTokens: number;
+};
+
+export type ModelProviderCost = {
+  estimatedUsd: number;
+};
+
 export type ProviderInput = {
   taskType: string;
   providerId: ModelProviderId;
   modelName: string;
+  mode?: ModelProviderMode | undefined;
   parameters: Record<string, unknown>;
   skillContexts?: PromptSkillContext[] | undefined;
   scriptExcerpt: string;
@@ -20,6 +41,13 @@ export type ProviderOutput = {
   adapterName: string;
   adapterProtocol: 'mock' | 'openai_responses' | 'openai_chat_completions';
   executionMode: 'mock' | 'missing_key_fallback' | 'configured_adapter_stub' | 'live_api' | 'live_api_failed_fallback';
+  mode: ModelProviderMode;
+  status: ModelProviderStatus;
+  errorClass: ModelProviderErrorClass;
+  safeMessage: string;
+  retryable: boolean;
+  usage: ModelProviderUsage;
+  cost: ModelProviderCost;
   apiKeyEnvVar: string | null;
   endpointUrl: string | null;
   responseId: string | null;
@@ -46,6 +74,13 @@ export class MockProvider implements ModelProvider {
       adapterName: 'mock-provider',
       adapterProtocol: 'mock',
       executionMode: 'mock',
+      mode: 'mock',
+      status: 'succeeded',
+      errorClass: 'none',
+      safeMessage: 'MockProvider 已生成确定性导演分析。',
+      retryable: false,
+      usage: { inputTokens: 0, outputTokens: 0 },
+      cost: { estimatedUsd: 0 },
       apiKeyEnvVar: null,
       endpointUrl: null,
       responseId: null,
@@ -118,6 +153,8 @@ class CompatibleLlmProvider implements ModelProvider {
     });
 
     if (!apiKey) {
+      const safeMessage = `${providerDisplayName(this.config.providerId)} API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。`;
+
       return {
         ...mockOutput,
         providerId: this.config.providerId,
@@ -125,10 +162,18 @@ class CompatibleLlmProvider implements ModelProvider {
         adapterName: this.config.adapterName,
         adapterProtocol: this.config.adapterProtocol,
         executionMode: 'missing_key_fallback',
+        mode: 'mock',
+        status: 'fallback',
+        errorClass: 'missing_api_key',
+        safeMessage,
+        retryable: false,
+        usage: { inputTokens: 0, outputTokens: 0 },
+        cost: { estimatedUsd: 0 },
         apiKeyEnvVar: this.config.apiKeyEnvVar,
         endpointUrl: this.endpointUrl(),
         responseId: null,
         warnings: [
+          safeMessage,
           `${this.config.apiKeyEnvVar} is not configured; used deterministic mock output while preserving provider provenance.`
         ]
       };
@@ -139,6 +184,8 @@ class CompatibleLlmProvider implements ModelProvider {
         return await this.generateLive(input, apiKey);
       } catch (error) {
         const message = error instanceof Error ? error.message : 'unknown live provider error';
+        const errorClass = classifyProviderError(message);
+        const safeMessage = `${providerDisplayName(this.config.providerId)} 模型调用失败，已切换到 MockProvider 以保留 generation_run 记录。`;
 
         return {
           ...mockOutput,
@@ -147,15 +194,24 @@ class CompatibleLlmProvider implements ModelProvider {
           adapterName: this.config.adapterName,
           adapterProtocol: this.config.adapterProtocol,
           executionMode: 'live_api_failed_fallback',
+          mode: 'mock',
+          status: 'fallback',
+          errorClass,
+          safeMessage,
+          retryable: isRetryableProviderError(errorClass),
+          usage: { inputTokens: 0, outputTokens: 0 },
+          cost: { estimatedUsd: 0 },
           apiKeyEnvVar: this.config.apiKeyEnvVar,
           endpointUrl: this.endpointUrl(),
           responseId: null,
           warnings: [
-            `${this.config.adapterName} live call failed; used deterministic mock output. Reason: ${message}`
+            `${safeMessage} 原因：${message}`
           ]
         };
       }
     }
+
+    const safeMessage = `${providerDisplayName(this.config.providerId)} API Key 已配置，但 AIDIR_LLM_LIVE_MODE 未开启，已使用 MockProvider 保留可回放输出。`;
 
     return {
       ...mockOutput,
@@ -164,12 +220,17 @@ class CompatibleLlmProvider implements ModelProvider {
       adapterName: this.config.adapterName,
       adapterProtocol: this.config.adapterProtocol,
       executionMode: 'configured_adapter_stub',
+      mode: 'mock',
+      status: 'fallback',
+      errorClass: 'none',
+      safeMessage,
+      retryable: false,
+      usage: { inputTokens: 0, outputTokens: 0 },
+      cost: { estimatedUsd: 0 },
       apiKeyEnvVar: this.config.apiKeyEnvVar,
       endpointUrl: this.endpointUrl(),
       responseId: null,
-      warnings: [
-        `${this.config.adapterName} is configured; network execution is intentionally stubbed in this MVP adapter.`
-      ]
+      warnings: [safeMessage]
     };
   }
 
@@ -206,6 +267,13 @@ class CompatibleLlmProvider implements ModelProvider {
       adapterName: this.config.adapterName,
       adapterProtocol: this.config.adapterProtocol,
       executionMode: 'live_api',
+      mode: 'live',
+      status: 'succeeded',
+      errorClass: 'none',
+      safeMessage: `${providerDisplayName(this.config.providerId)} 调用成功，已记录 usage 和 generation_run。`,
+      retryable: false,
+      usage: { inputTokens: usage.tokenInput, outputTokens: usage.tokenOutput },
+      cost: { estimatedUsd: 0 },
       apiKeyEnvVar: this.config.apiKeyEnvVar,
       endpointUrl,
       responseId: typeof payload.id === 'string' ? payload.id : null,
@@ -284,6 +352,34 @@ export function createModelProvider(input: {
 function isLiveModeEnabled() {
   const value = process.env.AIDIR_LLM_LIVE_MODE?.trim().toLowerCase();
   return value === '1' || value === 'true' || value === 'yes' || value === 'on';
+}
+
+function providerDisplayName(providerId: string): string {
+  if (providerId === 'openai') return 'OpenAI';
+  if (providerId === 'deepseek') return 'DeepSeek';
+  return providerId;
+}
+
+function classifyProviderError(message: string): ModelProviderErrorClass {
+  const normalized = message.toLowerCase();
+
+  if (normalized.includes('401') || normalized.includes('403') || normalized.includes('unauthorized')) {
+    return 'invalid_api_key';
+  }
+
+  if (normalized.includes('timeout') || normalized.includes('abort')) {
+    return 'timeout';
+  }
+
+  if (normalized.includes('429') || normalized.includes('rate')) {
+    return 'rate_limited';
+  }
+
+  return 'provider_error';
+}
+
+function isRetryableProviderError(errorClass: ModelProviderErrorClass): boolean {
+  return errorClass === 'timeout' || errorClass === 'rate_limited' || errorClass === 'provider_error';
 }
 
 function joinUrl(baseUrl: string, path: string) {

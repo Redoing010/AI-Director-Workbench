@@ -348,7 +348,8 @@ export function ModelSettingsPanel() {
         <div className="settings-check-grid">
           <article>
             <strong>无 API Key 时</strong>
-            <p>GPT、DeepSeek 会走 provider adapter 的 missing_key_fallback，使用确定性 MockProvider 输出，但保留 provider、model、endpoint 和 generation_run 证据。</p>
+            <p>未配置 API Key 时，系统会使用 MockProvider，但仍记录 provider、model、参数和 generation_run。</p>
+            <p>GPT、DeepSeek 会走 provider adapter 的 missing_key_fallback，保留 endpoint 和可复盘的运行证据。</p>
           </article>
           <article>
             <strong>真实调用开关</strong>

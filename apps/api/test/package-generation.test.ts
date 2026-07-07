@@ -401,6 +401,12 @@ describe('package generation', () => {
     expect(run.json().parameters).toMatchObject({
       temperature: 0.35,
       providerExecutionMode: 'missing_key_fallback',
+      providerStatus: 'fallback',
+      providerErrorClass: 'missing_api_key',
+      providerSafeMessage: 'OpenAI API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。',
+      providerRetryable: false,
+      providerUsage: { inputTokens: 0, outputTokens: 0 },
+      providerCost: { estimatedUsd: 0 },
       providerAdapterName: 'openai-compatible-adapter',
       providerAdapterProtocol: 'openai_responses',
       providerEndpointUrl: 'https://api.openai.com/v1/responses',

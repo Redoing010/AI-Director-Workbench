@@ -4138,6 +4138,12 @@ describe('WorkspaceShell', () => {
               temperature: 0.25,
               sourceGenerationRunId: 'run_right_panel_package',
               providerExecutionMode: 'missing_key_fallback',
+              providerStatus: 'fallback',
+              providerErrorClass: 'missing_api_key',
+              providerSafeMessage: 'DeepSeek API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。',
+              providerRetryable: false,
+              providerUsage: { inputTokens: 0, outputTokens: 0 },
+              providerCost: { estimatedUsd: 0 },
               providerAdapterName: 'deepseek-compatible-adapter',
               providerAdapterProtocol: 'openai_chat_completions',
               providerEndpointUrl: 'https://api.deepseek.com/chat/completions',
@@ -4228,6 +4234,10 @@ describe('WorkspaceShell', () => {
       within(generationEvidence).getByText(
         '模型执行：missing_key_fallback · deepseek-compatible-adapter · openai_chat_completions'
       )
+    ).toBeTruthy();
+    expect(within(generationEvidence).getByText('Provider 状态：fallback · missing_api_key')).toBeTruthy();
+    expect(
+      within(generationEvidence).getByText('DeepSeek API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。')
     ).toBeTruthy();
     expect(within(generationEvidence).getByText('Endpoint：https://api.deepseek.com/chat/completions')).toBeTruthy();
     expect(within(generationEvidence).getByText('Response ID：未返回')).toBeTruthy();

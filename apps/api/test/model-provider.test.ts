@@ -38,6 +38,43 @@ describe('model provider registry', () => {
     expect(output.content.directorAnalysis).toContain('角色是否会暴露真实意图');
   });
 
+  it('returns a Chinese missing-key fallback contract without crashing live optional mode', async () => {
+    vi.stubEnv('OPENAI_API_KEY', '');
+    vi.stubEnv('AIDIR_LLM_LIVE_MODE', 'true');
+    const provider = createModelProvider({
+      providerId: 'openai',
+      modelName: 'gpt-5.4'
+    });
+
+    const output = await provider.generate({
+      taskType: 'shot_package',
+      providerId: 'openai',
+      modelName: 'gpt-5.4',
+      mode: 'live_optional',
+      parameters: { temperature: 0.25 },
+      scriptExcerpt: '角色站在门口，没有立刻进屋。',
+      shot: {
+        shotId: 'shot_missing_key',
+        primaryAction: '角色压住呼吸，手停在门把手前。',
+        dramaticQuestion: '角色是否会进入这个无法回头的空间？'
+      }
+    });
+
+    expect(output).toMatchObject({
+      mode: 'mock',
+      status: 'fallback',
+      errorClass: 'missing_api_key',
+      safeMessage: 'OpenAI API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。',
+      retryable: false,
+      usage: { inputTokens: 0, outputTokens: 0 },
+      cost: { estimatedUsd: 0 }
+    });
+    expect(output.warnings).toEqual(
+      expect.arrayContaining(['OpenAI API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。'])
+    );
+    expect(JSON.stringify(output)).not.toContain('sk-');
+  });
+
   it('creates a DeepSeek adapter with its own env key boundary', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', '');
     const provider = createModelProvider({

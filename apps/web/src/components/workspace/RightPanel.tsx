@@ -271,6 +271,9 @@ function resolveGenerationRunSkillSnapshot(run: GenerationRunDetail | null): Gen
 
 type ProviderExecutionEvidence = {
   mode: string;
+  status: string | null;
+  errorClass: string | null;
+  safeMessage: string | null;
   adapterName: string;
   adapterProtocol: string;
   endpointUrl: string | null;
@@ -281,6 +284,13 @@ type ProviderExecutionEvidence = {
 
 const providerExecutionParameterKeys = new Set([
   'providerExecutionMode',
+  'providerMode',
+  'providerStatus',
+  'providerErrorClass',
+  'providerSafeMessage',
+  'providerRetryable',
+  'providerUsage',
+  'providerCost',
   'providerAdapterName',
   'providerAdapterProtocol',
   'providerEndpointUrl',
@@ -328,6 +338,9 @@ function resolveProviderExecutionEvidence(run: GenerationRunDetail | null): Prov
 
   return {
     mode: mode ?? '未记录',
+    status: stringRunParameter(parameters, 'providerStatus'),
+    errorClass: stringRunParameter(parameters, 'providerErrorClass'),
+    safeMessage: stringRunParameter(parameters, 'providerSafeMessage'),
     adapterName: adapterName ?? '未记录',
     adapterProtocol: adapterProtocol ?? '未记录',
     endpointUrl: stringRunParameter(parameters, 'providerEndpointUrl'),
@@ -1006,6 +1019,12 @@ export function RightPanel(props: RightPanelProps) {
             {providerExecutionEvidence ? (
               <div aria-label="模型执行证据" className="model-provider-evidence">
                 <p>{`模型执行：${providerExecutionEvidence.mode} · ${providerExecutionEvidence.adapterName} · ${providerExecutionEvidence.adapterProtocol}`}</p>
+                {providerExecutionEvidence.status || providerExecutionEvidence.errorClass ? (
+                  <p>{`Provider 状态：${providerExecutionEvidence.status ?? '未记录'} · ${
+                    providerExecutionEvidence.errorClass ?? 'none'
+                  }`}</p>
+                ) : null}
+                {providerExecutionEvidence.safeMessage ? <p>{providerExecutionEvidence.safeMessage}</p> : null}
                 <p>{`Endpoint：${providerExecutionEvidence.endpointUrl ?? '未记录'}`}</p>
                 <p>{`Response ID：${providerExecutionEvidence.responseId ?? '未返回'}`}</p>
                 <p>{`API Key：${providerExecutionEvidence.apiKeyEnvVar ?? '未声明'}`}</p>
