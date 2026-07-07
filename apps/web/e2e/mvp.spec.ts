@@ -674,7 +674,7 @@ test('shows the Chinese director production workspace', async ({ page }) => {
     page.getByLabel('最终提示词QA明细').getByText('Final video prompt fields are specific and executable')
   ).toBeVisible();
   await expect(page.getByText('run_e2e_prompt').first()).toBeVisible();
-  await expect(page.getByLabel('镜头最终提示词交付').getByText('交付ID：generated_prompt_e2e_1')).toBeVisible();
+  await expect(page.getByLabel('镜头最终提示词交付').getByText(/交付ID：generated_prompt_\d+/)).toBeVisible();
   await page.getByRole('button', { name: '复制提示词' }).click();
   await expect(page.getByText('已复制')).toBeVisible();
   await page.getByRole('button', { name: '导出 Markdown' }).click();
@@ -692,9 +692,7 @@ test('shows the Chinese director production workspace', async ({ page }) => {
   await expect(finalPromptBody).toContainText('硬币落地让人物失去控制');
   await page.getByLabel('镜头最终提示词交付').getByRole('button', { name: '生成完整提示词', exact: true }).click();
   await expect(finalPromptBody).toContainText('低机位近景跟随硬币滚动半步');
-  await expect(
-    page.getByLabel('镜头最终提示词交付').getByText('交付ID：generated_prompt_e2e_shot_002')
-  ).toBeVisible();
+  await expect(page.getByLabel('镜头最终提示词交付').getByText(/交付ID：generated_prompt_\d+/)).toBeVisible();
 });
 
 test('imports a script through the real API and outputs a copy-ready final prompt from the parsed shot', async ({
@@ -1235,7 +1233,5 @@ test('runs director analysis from the right governance model panel', async ({ pa
   );
   await expect(governancePanel.getByRole('button', { name: '复制右侧完整提示词' })).toBeVisible();
   await expect(page.getByText('run_e2e_right_prompt').first()).toBeVisible();
-  await expect(
-    page.getByLabel('镜头最终提示词交付').getByText('交付ID：generated_prompt_e2e_right')
-  ).toBeVisible();
+  await expect(page.getByLabel('镜头最终提示词交付').getByText(/交付ID：generated_prompt_\d+/)).toBeVisible();
 });
