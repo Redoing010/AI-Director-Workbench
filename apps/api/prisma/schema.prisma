@@ -57,6 +57,10 @@ model Project {
   generationRuns        GenerationRun[]
   analysisResults       AnalysisResult[]
   generatedPrompts      GeneratedPrompt[]
+  shotExecutionPackages ShotExecutionPackage[]
+  modelPromptPackages   ModelPromptPackage[]
+  reviewResults         ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
   jobs                  Job[]
   skillBindings         SkillBinding[]
 }
@@ -168,6 +172,10 @@ model Shot {
   scene                Scene                  @relation(fields: [sceneId], references: [id])
   beat                 Beat                   @relation(fields: [beatId], references: [id])
   package              ShotProductionPackage?
+  executionPackages    ShotExecutionPackage[]
+  modelPromptPackages  ModelPromptPackage[]
+  reviewResults        ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
 }
 
 model ShotProductionPackage {
@@ -196,19 +204,74 @@ model FieldLock {
   package   ShotProductionPackage @relation(fields: [packageId], references: [id])
 }
 
+model ShotExecutionPackage {
+  id                    String                 @id @default(cuid())
+  workspaceId           String
+  projectId             String
+  shotId                String
+  sourceShot            Json
+  directorIntelligence  Json
+  executionNotes        Json                   @default("[]")
+  continuityNotes       Json                   @default("[]")
+  qaStatus              String                 @default("pending")
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  project               Project                @relation(fields: [projectId], references: [id])
+  shot                  Shot                   @relation(fields: [shotId], references: [id])
+  modelPromptPackages   ModelPromptPackage[]
+  generationRuns        GenerationRun[]
+  reviewResults         ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([shotId])
+}
+
+model ModelPromptPackage {
+  id                  String                 @id @default(cuid())
+  workspaceId         String
+  projectId           String
+  shotId              String
+  executionPackageId  String
+  modelName           String
+  promptFields        Json
+  finalPrompt         String
+  negativePrompt      String?
+  modelNotes          Json                   @default("[]")
+  compilerVersion     String
+  qaWarnings          Json                   @default("[]")
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  project             Project                @relation(fields: [projectId], references: [id])
+  shot                Shot                   @relation(fields: [shotId], references: [id])
+  executionPackage    ShotExecutionPackage   @relation(fields: [executionPackageId], references: [id])
+  generationRuns      GenerationRun[]
+  generatedPrompts    GeneratedPrompt[]
+  reviewResults       ReviewResult[]
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([projectId, shotId, modelName, createdAt])
+}
+
 model GenerationRun {
   id               String    @id @default(cuid())
   workspaceId      String
   projectId        String
+  executionPackageId String?
+  modelPromptPackageId String?
   targetType       String
   targetId         String
   taskType         String
   providerId       String
   modelName        String
+  mode             String    @default("mock")
   promptTemplateId String
   inputSnapshotId  String
   skillIds         Json
   parameters       Json
+  requestPayload   Json      @default("{}")
+  responsePayload  Json      @default("{}")
   inputHash        String
   outputHash       String?
   status           String
@@ -220,11 +283,18 @@ model GenerationRun {
   latencyMs        Int       @default(0)
   createdBy        String
   createdAt        DateTime  @default(now())
+  startedAt        DateTime  @default(now())
   completedAt      DateTime?
   project          Project   @relation(fields: [projectId], references: [id])
+  executionPackage ShotExecutionPackage? @relation(fields: [executionPackageId], references: [id])
+  modelPromptPackage ModelPromptPackage? @relation(fields: [modelPromptPackageId], references: [id])
   analysisResults  AnalysisResult[]
   generatedPrompts GeneratedPrompt[]
   jobs             Job[]
+
+  @@index([projectId, targetType, targetId, createdAt])
+  @@index([executionPackageId])
+  @@index([modelPromptPackageId])
 }
 
 model AnalysisResult {
@@ -259,11 +329,16 @@ model GeneratedPrompt {
   projectId         String
   shotId            String
   promptPackageId   String
+  modelPromptPackageId String?
   generationRunId   String
   providerId        String
   modelName         String
   targetModelFamily String
   chinesePrompt     String
+  finalPrompt       String?
+  negativePrompt    String?
+  promptStructure   Json          @default("{}")
+  qualityWarnings   Json          @default("[]")
   modelFormats      Json
   skillIds          Json          @default("[]")
   lockedPromptFields Json          @default("[]")
@@ -277,12 +352,64 @@ model GeneratedPrompt {
   deliveryStatus    String
   createdBy         String
   createdAt         DateTime      @default(now())
+  exportedAt        DateTime?
   project           Project       @relation(fields: [projectId], references: [id])
   generationRun     GenerationRun @relation(fields: [generationRunId], references: [id])
+  modelPromptPackage ModelPromptPackage? @relation(fields: [modelPromptPackageId], references: [id])
 
   @@index([workspaceId, projectId, createdAt])
   @@index([shotId])
   @@index([generationRunId])
+  @@index([modelPromptPackageId])
+}
+
+model ReviewResult {
+  id                   String                @id @default(cuid())
+  workspaceId          String
+  projectId            String
+  shotId               String
+  executionPackageId   String
+  modelPromptPackageId String?
+  resultType           String
+  severity             String
+  passed               Boolean
+  findings             Json
+  recommendations      Json
+  createdAt            DateTime              @default(now())
+  project              Project               @relation(fields: [projectId], references: [id])
+  shot                 Shot                  @relation(fields: [shotId], references: [id])
+  executionPackage     ShotExecutionPackage  @relation(fields: [executionPackageId], references: [id])
+  modelPromptPackage   ModelPromptPackage?   @relation(fields: [modelPromptPackageId], references: [id])
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([modelPromptPackageId])
+  @@index([severity, passed])
+}
+
+model SkillInvocationTrace {
+  id                 String                @id @default(cuid())
+  workspaceId        String
+  projectId          String
+  shotId             String
+  executionPackageId String?
+  skillId            String
+  skillName          String
+  skillVersion       String
+  sourceType         String
+  sourcePath         String?
+  invocationMode     String
+  matchedReasons     Json
+  score              Float
+  createdAt          DateTime              @default(now())
+  project            Project               @relation(fields: [projectId], references: [id])
+  shot               Shot                  @relation(fields: [shotId], references: [id])
+  executionPackage   ShotExecutionPackage? @relation(fields: [executionPackageId], references: [id])
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([skillId])
+  @@index([invocationMode])
 }
 
 model Skill {

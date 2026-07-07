@@ -7,6 +7,15 @@ describe('prisma schema', () => {
   const schemaPath = join(dirname(fileURLToPath(import.meta.url)), '../prisma/schema.prisma');
   const schema = readFileSync(schemaPath, 'utf8');
   const modelBlock = (modelName: string) => schema.match(new RegExp(`model ${modelName} \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
+  const expectModelFields = (modelName: string, fields: string[]) => {
+    const block = modelBlock(modelName);
+
+    expect(block, `${modelName} model should exist`).not.toBe('');
+
+    for (const field of fields) {
+      expect(block, `${modelName} should contain ${field}`).toContain(field);
+    }
+  };
 
   it('contains the P0 governance entities', () => {
     expect(schema).toContain('model GenerationRun');
@@ -64,5 +73,81 @@ describe('prisma schema', () => {
     expect(schema).toContain('model UserPreference');
     expect(schema).toContain('defaultProviderId');
     expect(schema).toContain('defaultModelName');
+  });
+
+  it('contains Phase 2 execution package persistence models and traceable prompt provenance links', () => {
+    expectModelFields('ShotExecutionPackage', [
+      'projectId',
+      'shotId',
+      'sourceShot',
+      'directorIntelligence',
+      'executionNotes',
+      'continuityNotes',
+      'qaStatus',
+      'modelPromptPackages',
+      'reviewResults',
+      'skillInvocationTraces',
+      'createdAt',
+      'updatedAt'
+    ]);
+    expectModelFields('ModelPromptPackage', [
+      'projectId',
+      'shotId',
+      'executionPackageId',
+      'modelName',
+      'promptFields',
+      'finalPrompt',
+      'negativePrompt',
+      'modelNotes',
+      'compilerVersion',
+      'qaWarnings',
+      'generationRuns',
+      'generatedPrompts',
+      'reviewResults',
+      'createdAt',
+      'updatedAt'
+    ]);
+    expectModelFields('GenerationRun', [
+      'executionPackageId',
+      'modelPromptPackageId',
+      'mode',
+      'requestPayload',
+      'responsePayload',
+      'startedAt'
+    ]);
+    expectModelFields('GeneratedPrompt', [
+      'modelPromptPackageId',
+      'finalPrompt',
+      'negativePrompt',
+      'promptStructure',
+      'qualityWarnings',
+      'exportedAt'
+    ]);
+    expectModelFields('ReviewResult', [
+      'projectId',
+      'shotId',
+      'executionPackageId',
+      'modelPromptPackageId',
+      'resultType',
+      'severity',
+      'passed',
+      'findings',
+      'recommendations',
+      'createdAt'
+    ]);
+    expectModelFields('SkillInvocationTrace', [
+      'projectId',
+      'shotId',
+      'executionPackageId',
+      'skillId',
+      'skillName',
+      'skillVersion',
+      'sourceType',
+      'sourcePath',
+      'invocationMode',
+      'matchedReasons',
+      'score',
+      'createdAt'
+    ]);
   });
 });
