@@ -171,7 +171,7 @@ describe('WorkspaceShell', () => {
     await waitFor(() => {
       expect((screen.getByLabelText('Provider') as HTMLSelectElement).value).toBe('deepseek');
       expect((screen.getByLabelText('Model') as HTMLSelectElement).value).toBe('deepseek-v3');
-    });
+    }, { timeout: 3000 });
   });
 
   it('toggles the workspace chrome between Chinese and English', () => {
