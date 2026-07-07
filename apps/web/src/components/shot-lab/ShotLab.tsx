@@ -1757,6 +1757,28 @@ export function ShotLab(props: {
           </div>
         </dl>
       </section>
+      <section className="shot-review-loop-panel" aria-label="复盘结果">
+        <div>
+          <p className="eyebrow">Review and Iteration</p>
+          <h2>复盘结果</h2>
+          <p>生成结果失败时先标记失败原因，再只改动对应字段，避免把镜头重新写散。</p>
+        </div>
+        <ul className="shot-review-loop-list">
+          <li>
+            <strong>表演不对</strong>
+            <span>只重写呼吸、停顿、眼神、肢体紧张度。</span>
+          </li>
+          <li>
+            <strong>镜头不对</strong>
+            <span>只重写景别、机位、运动和轴线。</span>
+          </li>
+          <li>
+            <strong>模型不遵循</strong>
+            <span>降低动作复杂度，保留镜头目标。</span>
+          </li>
+        </ul>
+        <p>只重写表演字段，不改变镜头运动和轴线。</p>
+      </section>
       <section className="shot-final-prompt-outlet" aria-label="当前镜头完整提示词出口">
         <div>
           <p className="eyebrow">最终输出</p>

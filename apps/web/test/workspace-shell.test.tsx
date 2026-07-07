@@ -54,6 +54,9 @@ describe('WorkspaceShell', () => {
     expect(screen.getAllByText('当前镜头主产物').length).toBeGreaterThan(0);
     expect(screen.getAllByText('模型提示词包').length).toBeGreaterThan(0);
     expect(screen.getAllByText('执行包溯源').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('复盘结果').length).toBeGreaterThan(0);
+    expect(screen.getByText('表演不对')).toBeTruthy();
+    expect(screen.getByText('只重写表演字段，不改变镜头运动和轴线。')).toBeTruthy();
     expect(screen.getByText('最终提示词出口')).toBeTruthy();
     const executionPackageHeading = screen.getAllByText('镜头执行包')[0]!;
     const finalPromptHeading = screen.getByText('最终提示词出口');

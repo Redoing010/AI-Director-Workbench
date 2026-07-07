@@ -1395,6 +1395,56 @@ button {
   word-break: break-word;
 }
 
+.shot-review-loop-panel {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(166, 106, 22, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 252, 247, 0.96);
+  padding: 14px 16px;
+}
+
+.shot-review-loop-panel h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.shot-review-loop-panel p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.shot-review-loop-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shot-review-loop-list li {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(166, 106, 22, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 10px;
+}
+
+.shot-review-loop-list strong {
+  font-size: 13px;
+}
+
+.shot-review-loop-list span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .shot-final-prompt-outlet {
   max-width: 960px;
   margin: 0 auto 14px;

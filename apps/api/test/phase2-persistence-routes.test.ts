@@ -174,6 +174,33 @@ describe('phase 2 persistence routes', () => {
     });
   });
 
+  it('records Chinese review findings for prompt iteration without changing the shot package', async () => {
+    const app = createServer({ useMemoryStore: true });
+
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/projects/project_001/shots/shot_001/review-results',
+      payload: {
+        workspaceId: 'workspace_001',
+        executionPackageId: 'execution_package_1',
+        modelPromptPackageId: 'model_prompt_package_1',
+        resultType: 'retake_review',
+        severity: 'high',
+        passed: false,
+        findings: [{ code: 'wrong_performance', label: '表演不对', message: '缺少压抑后的呼吸停顿。' }],
+        recommendations: ['只重写表演字段，不改变镜头运动和轴线。']
+      }
+    });
+
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({
+      resultType: 'retake_review',
+      passed: false,
+      findings: [{ code: 'wrong_performance', label: '表演不对', message: '缺少压抑后的呼吸停顿。' }],
+      recommendations: ['只重写表演字段，不改变镜头运动和轴线。']
+    });
+  });
+
   it('creates review results through the phase 2 top-level alias', async () => {
     const app = createServer({ useMemoryStore: true });
 
