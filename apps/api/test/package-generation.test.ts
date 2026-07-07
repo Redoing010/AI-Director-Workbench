@@ -530,6 +530,7 @@ describe('package generation', () => {
         workspaceId: 'workspace_001',
         projectId: 'project_final_prompt_api',
         shotId: 'shot_final_api',
+        modelPromptPackageId: expect.stringMatching(/^model_prompt_package_/),
         providerId: 'deepseek',
         modelName: 'deepseek-v3',
         targetModelFamily: 'text_to_video_prompt_package',
@@ -546,6 +547,25 @@ describe('package generation', () => {
         deliveryStatus: 'final'
       }
     });
+    expect(response.json().executionPackage).toMatchObject({
+      executionPackageId: expect.stringMatching(/^execution_package_/),
+      workspaceId: 'workspace_001',
+      projectId: 'project_final_prompt_api',
+      shotId: 'shot_final_api',
+      qaStatus: 'passed'
+    });
+    expect(response.json().modelPromptPackage).toMatchObject({
+      modelPromptPackageId: expect.stringMatching(/^model_prompt_package_/),
+      workspaceId: 'workspace_001',
+      projectId: 'project_final_prompt_api',
+      shotId: 'shot_final_api',
+      executionPackageId: response.json().executionPackage.executionPackageId,
+      modelName: 'deepseek-v3',
+      finalPrompt: expect.stringContaining('【完整提示词｜shot_final_api】')
+    });
+    expect(response.json().generatedPrompt.modelPromptPackageId).toBe(
+      response.json().modelPromptPackage.modelPromptPackageId
+    );
     expect(response.json().generatedPrompt.generationRunId).toBe(response.json().generationRunId);
     expect(response.json().generatedPrompt.promptPackageId).toBe(response.json().promptPackage.promptPackageId);
     expect(response.json().generatedPrompt.chinesePrompt).toContain('【完整提示词｜shot_final_api】');
@@ -630,8 +650,19 @@ describe('package generation', () => {
       inputSnapshotId: 'snapshot_final_prompt_api_001',
       skillIds: ['skill_ai_video_prompt', 'skill_actor_blocking']
     });
+    expect(run.json()).toMatchObject({
+      executionPackageId: response.json().executionPackage.executionPackageId,
+      modelPromptPackageId: response.json().modelPromptPackage.modelPromptPackageId,
+      tokenInput: 120,
+      tokenOutput: 420
+    });
     expect(run.json().parameters).toMatchObject({
       temperature: 0.25,
+      providerStatus: 'fallback',
+      providerErrorClass: 'missing_api_key',
+      providerSafeMessage: 'DeepSeek API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。',
+      providerUsage: { inputTokens: 0, outputTokens: 0 },
+      providerCost: { estimatedUsd: 0 },
       lockedPromptFields: ['lighting', 'continuity'],
       projectMetadata: {
         projectType: '电影短片',

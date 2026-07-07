@@ -51,9 +51,11 @@ type PromptPackageResponse = {
   outputHash: string;
   promptPackage: PromptPackage;
   promptQaReport?: QaReport;
+  executionPackage?: Phase2ShotExecutionPackageResponse | null;
+  modelPromptPackage?: Phase2ModelPromptPackageResponse | null;
 };
 
-type GeneratedPromptResponse = {
+type GeneratedPromptResponse = Partial<GeneratedPromptHistoryItem> & {
   generatedPromptId: string;
 };
 
@@ -725,6 +727,88 @@ export function ShotLab(props: {
     );
   }
 
+  function coerceGeneratedPromptHistoryItem(input: {
+    saved: GeneratedPromptResponse;
+    promptPackage: PromptPackage;
+    promptQaReport: QaReport | null;
+    generationRunId: string;
+    requestConfig: GenerationRequestConfig;
+  }): GeneratedPromptHistoryItem {
+    const { saved, promptPackage, promptQaReport, generationRunId, requestConfig } = input;
+
+    return {
+      ...saved,
+      generatedPromptId: saved.generatedPromptId,
+      workspaceId: saved.workspaceId ?? workspaceId,
+      projectId: saved.projectId ?? projectId,
+      shotId: saved.shotId ?? promptPackage.shotId,
+      promptPackageId: saved.promptPackageId ?? promptPackage.promptPackageId,
+      generationRunId: saved.generationRunId ?? generationRunId,
+      providerId: saved.providerId ?? requestConfig.providerId,
+      modelName: saved.modelName ?? requestConfig.modelName,
+      targetModelFamily: saved.targetModelFamily ?? promptPackage.targetModelFamily,
+      chinesePrompt: saved.chinesePrompt ?? promptPackage.chinesePrompt,
+      modelFormats: saved.modelFormats ?? promptPackage.modelFormats,
+      skillIds: saved.skillIds ?? generationSkillIds,
+      lockedPromptFields: saved.lockedPromptFields ?? lockedPromptFieldKeys,
+      versionSource: saved.versionSource ?? 'model_generated',
+      editedFromPromptPackageId: saved.editedFromPromptPackageId ?? null,
+      editedPromptFields: saved.editedPromptFields ?? [],
+      editSummary: saved.editSummary ?? [],
+      qaStatus: saved.qaStatus ?? promptPackage.qaStatus,
+      qaReportId: saved.qaReportId ?? promptQaReport?.qaReportId ?? null,
+      qaSummary:
+        saved.qaSummary ??
+        promptQaReport?.checks.map((check) => ({
+          ruleCode: check.ruleCode,
+          title: check.title,
+          result: check.result,
+          severity: check.severity
+        })) ??
+        [],
+      deliveryStatus: saved.deliveryStatus ?? (promptPackage.qaStatus === 'passed' ? 'final' : 'draft'),
+      createdAt: saved.createdAt ?? new Date().toISOString()
+    };
+  }
+
+  function applyServerFinalPromptChain(input: {
+    promptResponse: PromptPackageResponse;
+    generatedPrompt: GeneratedPromptResponse | null;
+    promptPackage: PromptPackage;
+    promptQaReport: QaReport | null;
+    requestConfig: GenerationRequestConfig;
+  }): GeneratedPromptHistoryItem | null {
+    const executionPackageId = input.promptResponse.executionPackage?.executionPackageId ?? null;
+    const modelPromptPackageId = input.promptResponse.modelPromptPackage?.modelPromptPackageId ?? null;
+
+    if (executionPackageId) {
+      setLatestExecutionPackageId(executionPackageId);
+    }
+
+    if (modelPromptPackageId) {
+      setLatestModelPromptPackageId(modelPromptPackageId);
+    }
+
+    if (!executionPackageId || !modelPromptPackageId || !input.generatedPrompt) {
+      return null;
+    }
+
+    const savedPrompt = coerceGeneratedPromptHistoryItem({
+      saved: input.generatedPrompt,
+      promptPackage: input.promptPackage,
+      promptQaReport: input.promptQaReport,
+      generationRunId: input.promptResponse.generationRunId,
+      requestConfig: input.requestConfig
+    });
+
+    updateLatestRunId(savedPrompt.generationRunId);
+    props.onGeneratedPromptChange?.(savedPrompt.generatedPromptId);
+    props.onGeneratedPromptSaved?.(savedPrompt);
+    props.onHistoryStatusChange?.('已保存到服务端镜头执行包链路');
+
+    return savedPrompt;
+  }
+
   async function persistPhase2FinalPrompt(input: {
     promptPackage: PromptPackage;
     sourceShotPackage: ShotProductionPackage;
@@ -821,7 +905,7 @@ export function ShotLab(props: {
         createdBy
       });
 
-      const saved = await apiPost<GeneratedPromptResponse & Partial<GeneratedPromptHistoryItem>>('/api/generated-prompts', {
+      const saved = await apiPost<GeneratedPromptResponse>('/api/generated-prompts', {
         workspaceId,
         projectId,
         createdBy,
@@ -852,40 +936,16 @@ export function ShotLab(props: {
         deliveryStatus: input.promptPackage.qaStatus === 'passed' ? 'final' : 'draft'
       });
 
-      return {
-        ...saved,
-        generatedPromptId: saved.generatedPromptId,
-        workspaceId: saved.workspaceId ?? workspaceId,
-        projectId: saved.projectId ?? projectId,
-        shotId: saved.shotId ?? input.promptPackage.shotId,
-        promptPackageId: saved.promptPackageId ?? input.promptPackage.promptPackageId,
-        generationRunId: saved.generationRunId ?? phase2Run.generationRunId,
-        providerId: saved.providerId ?? input.requestConfig.providerId,
-        modelName: saved.modelName ?? input.requestConfig.modelName,
-        targetModelFamily: saved.targetModelFamily ?? input.promptPackage.targetModelFamily,
-        chinesePrompt: saved.chinesePrompt ?? input.promptPackage.chinesePrompt,
-        modelFormats: saved.modelFormats ?? input.promptPackage.modelFormats,
-        skillIds: saved.skillIds ?? generationSkillIds,
-        lockedPromptFields: saved.lockedPromptFields ?? lockedPromptFieldKeys,
-        versionSource: saved.versionSource ?? 'model_generated',
-        editedFromPromptPackageId: saved.editedFromPromptPackageId ?? null,
-        editedPromptFields: saved.editedPromptFields ?? [],
-        editSummary: saved.editSummary ?? [],
-        qaStatus: saved.qaStatus ?? input.promptPackage.qaStatus,
-        qaReportId: saved.qaReportId ?? input.promptQaReport?.qaReportId ?? null,
-        qaSummary:
-          saved.qaSummary ??
-          input.promptQaReport?.checks.map((check) => ({
-            ruleCode: check.ruleCode,
-            title: check.title,
-            result: check.result,
-            severity: check.severity
-          })) ??
-          [],
-        deliveryStatus: saved.deliveryStatus ?? (input.promptPackage.qaStatus === 'passed' ? 'final' : 'draft'),
-        createdAt: saved.createdAt ?? new Date().toISOString()
-      };
-    } catch {
+      return coerceGeneratedPromptHistoryItem({
+        saved,
+        promptPackage: input.promptPackage,
+        promptQaReport: input.promptQaReport,
+        generationRunId: phase2Run.generationRunId,
+        requestConfig: input.requestConfig
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '未知错误';
+      props.onHistoryStatusChange?.(`镜头执行包链路保存失败：${message}`);
       return null;
     }
   }
@@ -1281,12 +1341,12 @@ export function ShotLab(props: {
         shotContext
       };
       let promptResponse: PromptPackageResponse;
-      let savedGeneratedPromptId: string | null = null;
+      let serverGeneratedPrompt: GeneratedPromptResponse | null = null;
 
       try {
         const finalPromptResponse = await apiPost<FinalPromptResponse>(`/api/shots/${shotId}/final-prompt`, promptRequest);
         promptResponse = finalPromptResponse;
-        savedGeneratedPromptId = finalPromptResponse.generatedPrompt.generatedPromptId;
+        serverGeneratedPrompt = finalPromptResponse.generatedPrompt;
       } catch (error) {
         const message = error instanceof Error ? error.message : '';
 
@@ -1319,23 +1379,34 @@ export function ShotLab(props: {
       setExportPreview(null);
       setExportFile(null);
       await governFinalPromptShotPackage(promptResponse.generationRunId);
-      const phase2SavedPrompt = await persistPhase2FinalPrompt({
-        promptPackage: nextPromptPackage,
-        sourceShotPackage: packageResponse.package,
+      const serverSavedPrompt = applyServerFinalPromptChain({
         promptResponse,
+        generatedPrompt: serverGeneratedPrompt,
+        promptPackage: nextPromptPackage,
         promptQaReport: nextPromptQaReport,
-        requestConfig,
-        inputSnapshotId,
-        generationParameters: promptRequest.parameters,
-        sourceGenerationRunId: promptResponse.generationRunId
+        requestConfig
       });
-      if (phase2SavedPrompt) {
+      const phase2SavedPrompt = serverSavedPrompt
+        ? null
+        : await persistPhase2FinalPrompt({
+            promptPackage: nextPromptPackage,
+            sourceShotPackage: packageResponse.package,
+            promptResponse,
+            promptQaReport: nextPromptQaReport,
+            requestConfig,
+            inputSnapshotId,
+            generationParameters: promptRequest.parameters,
+            sourceGenerationRunId: promptResponse.generationRunId
+          });
+      if (serverSavedPrompt) {
+        updateLatestRunId(serverSavedPrompt.generationRunId);
+      } else if (phase2SavedPrompt) {
         updateLatestRunId(phase2SavedPrompt.generationRunId);
         props.onGeneratedPromptChange?.(phase2SavedPrompt.generatedPromptId);
         props.onGeneratedPromptSaved?.(phase2SavedPrompt);
         props.onHistoryStatusChange?.('已保存到 Phase 2 提示词链路');
-      } else if (savedGeneratedPromptId) {
-        props.onGeneratedPromptChange?.(savedGeneratedPromptId);
+      } else if (serverGeneratedPrompt) {
+        props.onGeneratedPromptChange?.(serverGeneratedPrompt.generatedPromptId);
         props.onHistoryStatusChange?.('已保存到历史记录');
       } else {
         void saveGeneratedPrompt(nextPromptPackage, promptResponse.generationRunId);
@@ -1405,12 +1476,12 @@ export function ShotLab(props: {
         shotContext
       };
       let promptResponse: PromptPackageResponse;
-      let savedGeneratedPromptId: string | null = null;
+      let serverGeneratedPrompt: GeneratedPromptResponse | null = null;
 
       try {
         const finalPromptResponse = await apiPost<FinalPromptResponse>(`/api/shots/${shotId}/final-prompt`, promptRequest);
         promptResponse = finalPromptResponse;
-        savedGeneratedPromptId = finalPromptResponse.generatedPrompt.generatedPromptId;
+        serverGeneratedPrompt = finalPromptResponse.generatedPrompt;
       } catch (error) {
         const message = error instanceof Error ? error.message : '';
 
@@ -1443,23 +1514,34 @@ export function ShotLab(props: {
       setExportPreview(null);
       setExportFile(null);
       await governFinalPromptShotPackage(promptResponse.generationRunId);
-      const phase2SavedPrompt = await persistPhase2FinalPrompt({
-        promptPackage: nextPromptPackage,
-        sourceShotPackage: activeShotPackage,
+      const serverSavedPrompt = applyServerFinalPromptChain({
         promptResponse,
+        generatedPrompt: serverGeneratedPrompt,
+        promptPackage: nextPromptPackage,
         promptQaReport: nextPromptQaReport,
-        requestConfig,
-        inputSnapshotId,
-        generationParameters: promptRequest.parameters,
-        sourceGenerationRunId: promptResponse.generationRunId
+        requestConfig
       });
-      if (phase2SavedPrompt) {
+      const phase2SavedPrompt = serverSavedPrompt
+        ? null
+        : await persistPhase2FinalPrompt({
+            promptPackage: nextPromptPackage,
+            sourceShotPackage: activeShotPackage,
+            promptResponse,
+            promptQaReport: nextPromptQaReport,
+            requestConfig,
+            inputSnapshotId,
+            generationParameters: promptRequest.parameters,
+            sourceGenerationRunId: promptResponse.generationRunId
+          });
+      if (serverSavedPrompt) {
+        updateLatestRunId(serverSavedPrompt.generationRunId);
+      } else if (phase2SavedPrompt) {
         updateLatestRunId(phase2SavedPrompt.generationRunId);
         props.onGeneratedPromptChange?.(phase2SavedPrompt.generatedPromptId);
         props.onGeneratedPromptSaved?.(phase2SavedPrompt);
         props.onHistoryStatusChange?.('已保存到 Phase 2 提示词链路');
-      } else if (savedGeneratedPromptId) {
-        props.onGeneratedPromptChange?.(savedGeneratedPromptId);
+      } else if (serverGeneratedPrompt) {
+        props.onGeneratedPromptChange?.(serverGeneratedPrompt.generatedPromptId);
         props.onHistoryStatusChange?.('已保存到历史记录');
       } else {
         void saveGeneratedPrompt(nextPromptPackage, promptResponse.generationRunId);

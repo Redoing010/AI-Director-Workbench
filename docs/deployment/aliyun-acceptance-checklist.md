@@ -27,6 +27,9 @@ DATABASE_URL="postgresql://USER:PASSWORD@RDS_HOST:5432/aidir?schema=public"
 NODE_ENV="production"
 API_PORT="4000"
 WEB_PORT="3000"
+AIDIR_DATA_DIR="/var/lib/aidir"
+AIDIR_ENABLE_PRISMA_RUNTIME="false"
+AIDIR_DISABLE_PRISMA_RUNTIME="false"
 NEXT_PUBLIC_API_BASE_URL="https://api.example.com"
 API_INTERNAL_BASE_URL="http://api:4000"
 MODEL_PROVIDER_DEFAULT="mock"
@@ -85,7 +88,9 @@ Pass criteria:
 
 - Migration completes.
 - Prisma schema includes persisted tables/models for `ShotExecutionPackage`, `ModelPromptPackage`, `GenerationRun`, `GeneratedPrompt`, `ReviewResult`, and `SkillInvocationTrace`.
-- No generated prompt, review result, or generation run is stored only in volatile process memory during the accepted runtime path.
+- Default MVP runtime keeps `AIDIR_ENABLE_PRISMA_RUNTIME=false` and uses `AIDIR_DATA_DIR` for JSON-backed prototype persistence.
+- RDS runtime acceptance is blocked until Project, Shot, GenerationRun, GeneratedPrompt, and Phase 2 package repositories are verified against the same database; only then set `AIDIR_ENABLE_PRISMA_RUNTIME=true`.
+- No generated prompt, review result, or generation run is stored only in volatile process memory during a claimed RDS runtime acceptance path.
 
 ## Demo Flow
 

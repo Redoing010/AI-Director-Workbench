@@ -148,7 +148,13 @@ export function createServer(options: ServerOptions = {}) {
       shotPackageRepo,
       generatedPromptRepo,
       skillRepo,
-      modelProfileRepo
+      modelProfileRepo,
+      {
+        shotExecutionPackages: shotExecutionPackageRepo,
+        modelPromptPackages: modelPromptPackageRepo,
+        reviewResults: reviewResultRepo,
+        skillInvocationTraces: skillInvocationTraceRepo
+      }
     );
     await jobRoutes(scoped, jobRepo);
     await generationRunRoutes(scoped, generationRunRepo);

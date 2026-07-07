@@ -6,15 +6,24 @@ import {
   compilePromptPackage,
   sampleShotPackage
 } from '@aidir/core';
-import type { PromptModelFormat, PromptShotContext, PromptSkillContext, VideoPromptFields } from '@aidir/core';
+import type {
+  PromptModelFormat,
+  PromptShotContext,
+  PromptSkillContext,
+  ShotProductionPackage,
+  VideoPromptFields
+} from '@aidir/core';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { GeneratedPromptRepository } from '../repositories/generated-prompts';
 import type { GenerationRunRepository } from '../repositories/generation-runs';
 import type { MemoryJobRepository } from '../repositories/jobs';
+import type { ModelPromptPackageRecord } from '../repositories/model-prompt-packages';
 import type { ModelProfileRepository } from '../repositories/model-profiles';
+import type { ShotExecutionPackageRecord } from '../repositories/shot-execution-packages';
 import type { ShotPackageRepository } from '../repositories/shot-packages';
 import type { SkillRepository } from '../repositories/skills';
+import type { Phase2PersistenceRepositories } from './phase2-persistence';
 import { normalizeModelParameters } from '../services/model-parameters';
 import { hashText } from '../services/package-generator';
 import { createModelProvider, type ProviderOutput } from '../services/model-provider';
@@ -286,7 +295,8 @@ export async function promptPackageRoutes(
   shotPackages: ShotPackageRepository,
   generatedPrompts: GeneratedPromptRepository,
   skills?: SkillRepository,
-  modelProfiles?: ModelProfileRepository
+  modelProfiles?: ModelProfileRepository,
+  phase2Repositories?: Phase2PersistenceRepositories
 ) {
   app.post('/api/shots/:shotId/prompt-package', async (request, reply) => {
     const params = z.object({ shotId: z.string() }).parse(request.params);
@@ -300,7 +310,8 @@ export async function promptPackageRoutes(
       generationRuns,
       shotPackages,
       skills,
-      modelProfiles
+      modelProfiles,
+      phase2Repositories
     });
 
     return reply.code(201).send(compiled);
@@ -318,13 +329,15 @@ export async function promptPackageRoutes(
       generationRuns,
       shotPackages,
       skills,
-      modelProfiles
+      modelProfiles,
+      phase2Repositories
     });
-    const generatedPrompt = generatedPrompts.create({
+    const generatedPrompt = await generatedPrompts.create({
       workspaceId: input.workspaceId,
       projectId: input.projectId,
       shotId: params.shotId,
       promptPackageId: compiled.promptPackage.promptPackageId,
+      modelPromptPackageId: compiled.modelPromptPackage?.modelPromptPackageId ?? null,
       generationRunId: compiled.generationRunId,
       providerId: input.providerId,
       modelName: input.modelName,
@@ -364,6 +377,11 @@ type ProviderExecutionEvidence = {
   endpointUrl: string | null;
   responseId: string | null;
   warnings: string[];
+};
+
+type Phase2PromptChain = {
+  executionPackage: ShotExecutionPackageRecord;
+  modelPromptPackage: ModelPromptPackageRecord;
 };
 
 function providerExecutionFromOutput(output: ProviderOutput): ProviderExecutionEvidence {
@@ -440,6 +458,72 @@ async function resolvePromptProviderOutput(input: {
   });
 }
 
+function summarizePhase2QaWarnings(qaReport: PromptQaReport): string[] {
+  return qaReport.checks
+    .filter((check) => check.result !== 'pass')
+    .map((check) => `${check.title}: ${check.suggestion || check.evidence}`)
+    .filter(Boolean);
+}
+
+async function createFinalPromptPhase2Chain(input: {
+  repositories: Phase2PersistenceRepositories;
+  requestInput: PromptCompileInput;
+  shotId: string;
+  sourcePackage: ShotProductionPackage;
+  promptPackage: ReturnType<typeof attachPromptPackageQa>['promptPackage'];
+  promptQaReport: PromptQaReport;
+  shotContext: PromptShotContext | undefined;
+}): Promise<Phase2PromptChain> {
+  const { repositories, requestInput, shotId, sourcePackage, promptPackage, promptQaReport, shotContext } = input;
+  const executionPackage = await repositories.shotExecutionPackages.create({
+    workspaceId: requestInput.workspaceId,
+    projectId: requestInput.projectId,
+    shotId,
+    sourceShot: {
+      shotId,
+      primarySubject: shotContext?.primarySubject ?? null,
+      primaryAction: shotContext?.primaryAction ?? sourcePackage.sections.actorBlocking.content,
+      dramaticQuestion: shotContext?.dramaticQuestion ?? sourcePackage.sections.directorAnalysis.content,
+      scriptExcerpt: shotContext?.scriptExcerpt ?? null,
+      promptPackageId: promptPackage.promptPackageId
+    },
+    directorIntelligence: {
+      directorAnalysis: sourcePackage.sections.directorAnalysis.content,
+      actorBlocking: sourcePackage.sections.actorBlocking.content,
+      staging: sourcePackage.sections.staging.content,
+      cameraPlan: sourcePackage.sections.cameraPlan.content,
+      lightingPlan: sourcePackage.sections.lightingPlan.content,
+      soundPlan: sourcePackage.sections.soundPlan.content,
+      axisPlan: sourcePackage.sections.axisPlan.content
+    },
+    executionNotes: [
+      sourcePackage.sections.actorBlocking.content,
+      sourcePackage.sections.staging.content,
+      sourcePackage.sections.cameraPlan.content
+    ],
+    continuityNotes: [
+      sourcePackage.sections.axisPlan.content,
+      promptPackage.videoPromptFields.continuity
+    ].filter(Boolean),
+    qaStatus: promptPackage.qaStatus
+  });
+  const modelPromptPackage = await repositories.modelPromptPackages.create({
+    workspaceId: requestInput.workspaceId,
+    projectId: requestInput.projectId,
+    shotId,
+    executionPackageId: executionPackage.executionPackageId,
+    modelName: requestInput.modelName,
+    promptFields: promptPackage.videoPromptFields,
+    finalPrompt: promptPackage.chinesePrompt,
+    negativePrompt: promptPackage.videoPromptFields.negativePrompt,
+    modelNotes: [promptPackage.videoPromptFields.modelSpecificNotes].filter(Boolean),
+    compilerVersion: 'prompt-package-v1',
+    qaWarnings: summarizePhase2QaWarnings(promptQaReport)
+  });
+
+  return { executionPackage, modelPromptPackage };
+}
+
 async function compileShotPromptPackage(input: {
   shotId: string;
   input: PromptCompileInput;
@@ -450,8 +534,9 @@ async function compileShotPromptPackage(input: {
   shotPackages: ShotPackageRepository;
   skills: SkillRepository | undefined;
   modelProfiles: ModelProfileRepository | undefined;
+  phase2Repositories?: Phase2PersistenceRepositories | undefined;
 }) {
-  const { shotId, taskType, jobType, jobs, generationRuns, shotPackages, skills, modelProfiles } = input;
+  const { shotId, taskType, jobType, jobs, generationRuns, shotPackages, skills, modelProfiles, phase2Repositories } = input;
   const requestInput = input.input;
   const modelParameters = normalizeModelParameters(modelProfiles, {
     providerId: requestInput.providerId,
@@ -518,10 +603,24 @@ async function compileShotPromptPackage(input: {
     })
   );
   const outputHash = hashText(JSON.stringify(promptPackage));
+  const phase2Chain =
+    taskType === 'final_prompt' && phase2Repositories
+      ? await createFinalPromptPhase2Chain({
+          repositories: phase2Repositories,
+          requestInput,
+          shotId,
+          sourcePackage,
+          promptPackage,
+          promptQaReport,
+          shotContext
+        })
+      : null;
 
   const run = await generationRuns.create({
     workspaceId: requestInput.workspaceId,
     projectId: requestInput.projectId,
+    executionPackageId: phase2Chain?.executionPackage.executionPackageId ?? null,
+    modelPromptPackageId: phase2Chain?.modelPromptPackage.modelPromptPackageId ?? null,
     targetType: 'shot',
     targetId: shotId,
     taskType,
@@ -585,6 +684,8 @@ async function compileShotPromptPackage(input: {
     inputHash,
     outputHash,
     providerExecution,
+    executionPackage: phase2Chain?.executionPackage ?? null,
+    modelPromptPackage: phase2Chain?.modelPromptPackage ?? null,
     skillIds: effectiveSkillIds
   };
 }
