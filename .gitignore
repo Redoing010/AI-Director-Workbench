@@ -13,3 +13,5 @@ apps/api/prisma/dev.db
 playwright-report/
 test-results/
 external-sources/
+.cleanup-backups/
+.local-quarantine/
