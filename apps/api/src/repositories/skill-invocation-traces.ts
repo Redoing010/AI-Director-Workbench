@@ -1,3 +1,6 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 export type SkillInvocationMode = 'manual' | 'dry_run' | 'imported' | string;
 
 export type SkillInvocationTraceRecord = {
@@ -164,6 +167,80 @@ export class MemorySkillInvocationTraceRepository implements SkillInvocationTrac
         (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'imported'
       )
     );
+  }
+}
+
+export class FileSkillInvocationTraceRepository implements SkillInvocationTraceRepository {
+  private readonly filePath: string;
+  private records: SkillInvocationTraceRecord[];
+
+  constructor(dataDir: string) {
+    mkdirSync(dataDir, { recursive: true });
+    this.filePath = join(dataDir, 'skill-invocation-traces.json');
+    this.records = this.loadRecords();
+  }
+
+  async create(input: CreateSkillInvocationTraceInput): Promise<SkillInvocationTraceRecord> {
+    const record: SkillInvocationTraceRecord = {
+      skillInvocationTraceId: `skill_invocation_trace_${nextSkillInvocationTraceNumberFromIds(
+        this.records.map((item) => item.skillInvocationTraceId)
+      )}`,
+      ...input,
+      createdAt: new Date().toISOString()
+    };
+    this.records.push(record);
+    this.persist();
+    return record;
+  }
+
+  async getById(id: string): Promise<SkillInvocationTraceRecord | null> {
+    return this.records.find((record) => record.skillInvocationTraceId === id) ?? null;
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async listBySkillId(skillId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(this.records.filter((record) => record.skillId === skillId));
+  }
+
+  async listByExecutionPackage(executionPackageId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter((record) => record.executionPackageId === executionPackageId)
+    );
+  }
+
+  async listDryRunsByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter(
+        (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'dry_run'
+      )
+    );
+  }
+
+  async listImportedByShot(projectId: string, shotId: string): Promise<SkillInvocationTraceRecord[]> {
+    return sortSkillInvocationTracesByNewest(
+      this.records.filter(
+        (record) => record.projectId === projectId && record.shotId === shotId && record.invocationMode === 'imported'
+      )
+    );
+  }
+
+  private loadRecords(): SkillInvocationTraceRecord[] {
+    if (!existsSync(this.filePath)) {
+      writeFileSync(this.filePath, JSON.stringify([], null, 2));
+      return [];
+    }
+
+    const parsed = JSON.parse(readFileSync(this.filePath, 'utf8')) as SkillInvocationTraceRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  private persist() {
+    writeFileSync(this.filePath, JSON.stringify(this.records, null, 2));
   }
 }
 

@@ -1,3 +1,6 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 export type ReviewResultFinding = string | Record<string, unknown>;
 
 export type ReviewResultRecord = {
@@ -160,6 +163,71 @@ export class MemoryReviewResultRepository implements ReviewResultRepository {
 
   async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
     return await this.listByShot({ projectId, shotId, passed: false });
+  }
+}
+
+export class FileReviewResultRepository implements ReviewResultRepository {
+  private readonly filePath: string;
+  private records: ReviewResultRecord[];
+
+  constructor(dataDir: string) {
+    mkdirSync(dataDir, { recursive: true });
+    this.filePath = join(dataDir, 'review-results.json');
+    this.records = this.loadRecords();
+  }
+
+  async create(input: CreateReviewResultInput): Promise<ReviewResultRecord> {
+    const record: ReviewResultRecord = {
+      reviewResultId: `review_result_${nextReviewResultNumberFromIds(this.records.map((item) => item.reviewResultId))}`,
+      ...input,
+      createdAt: new Date().toISOString()
+    };
+    this.records.push(record);
+    this.persist();
+    return record;
+  }
+
+  async getById(id: string): Promise<ReviewResultRecord | null> {
+    return this.records.find((record) => record.reviewResultId === id) ?? null;
+  }
+
+  async listByShot(input: ListReviewResultsByShotInput): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records
+        .filter((record) => record.projectId === input.projectId && record.shotId === input.shotId)
+        .filter((record) => !input.severity || record.severity === input.severity)
+        .filter((record) => typeof input.passed !== 'boolean' || record.passed === input.passed)
+    );
+  }
+
+  async listByExecutionPackage(executionPackageId: string): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records.filter((record) => record.executionPackageId === executionPackageId)
+    );
+  }
+
+  async listByModelPromptPackage(modelPromptPackageId: string): Promise<ReviewResultRecord[]> {
+    return sortReviewResultsByNewest(
+      this.records.filter((record) => record.modelPromptPackageId === modelPromptPackageId)
+    );
+  }
+
+  async listFailingByShot(projectId: string, shotId: string): Promise<ReviewResultRecord[]> {
+    return await this.listByShot({ projectId, shotId, passed: false });
+  }
+
+  private loadRecords(): ReviewResultRecord[] {
+    if (!existsSync(this.filePath)) {
+      writeFileSync(this.filePath, JSON.stringify([], null, 2));
+      return [];
+    }
+
+    const parsed = JSON.parse(readFileSync(this.filePath, 'utf8')) as ReviewResultRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  private persist() {
+    writeFileSync(this.filePath, JSON.stringify(this.records, null, 2));
   }
 }
 

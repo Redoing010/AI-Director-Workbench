@@ -1,3 +1,6 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 export type ModelPromptPackageRecord = {
   modelPromptPackageId: string;
   workspaceId: string;
@@ -164,6 +167,71 @@ export class MemoryModelPromptPackageRepository implements ModelPromptPackageRep
     );
 
     return latest ?? null;
+  }
+}
+
+export class FileModelPromptPackageRepository implements ModelPromptPackageRepository {
+  private readonly filePath: string;
+  private records: ModelPromptPackageRecord[];
+
+  constructor(dataDir: string) {
+    mkdirSync(dataDir, { recursive: true });
+    this.filePath = join(dataDir, 'model-prompt-packages.json');
+    this.records = this.loadRecords();
+  }
+
+  async create(input: CreateModelPromptPackageInput): Promise<ModelPromptPackageRecord> {
+    const timestamp = new Date().toISOString();
+    const record: ModelPromptPackageRecord = {
+      modelPromptPackageId: `model_prompt_package_${nextModelPromptPackageNumberFromIds(
+        this.records.map((item) => item.modelPromptPackageId)
+      )}`,
+      ...input,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+    this.records.push(record);
+    this.persist();
+    return record;
+  }
+
+  async getById(id: string): Promise<ModelPromptPackageRecord | null> {
+    return this.records.find((record) => record.modelPromptPackageId === id) ?? null;
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<ModelPromptPackageRecord[]> {
+    return sortModelPromptPackagesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async getLatestByShotAndModel(input: {
+    projectId: string;
+    shotId: string;
+    modelName: string;
+  }): Promise<ModelPromptPackageRecord | null> {
+    const [latest] = sortModelPromptPackagesByNewest(
+      this.records.filter(
+        (record) =>
+          record.projectId === input.projectId && record.shotId === input.shotId && record.modelName === input.modelName
+      )
+    );
+
+    return latest ?? null;
+  }
+
+  private loadRecords(): ModelPromptPackageRecord[] {
+    if (!existsSync(this.filePath)) {
+      writeFileSync(this.filePath, JSON.stringify([], null, 2));
+      return [];
+    }
+
+    const parsed = JSON.parse(readFileSync(this.filePath, 'utf8')) as ModelPromptPackageRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  private persist() {
+    writeFileSync(this.filePath, JSON.stringify(this.records, null, 2));
   }
 }
 

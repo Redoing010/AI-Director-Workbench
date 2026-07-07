@@ -8,21 +8,24 @@ import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './re
 import { FileInputContentRepository, MemoryInputContentRepository } from './repositories/input-contents';
 import { MemoryJobRepository } from './repositories/jobs';
 import {
+  FileModelPromptPackageRepository,
   MemoryModelPromptPackageRepository,
   PrismaModelPromptPackageRepository
 } from './repositories/model-prompt-packages';
 import { MemoryModelProfileRepository } from './repositories/model-profiles';
 import { FileProjectRepository, MemoryProjectRepository } from './repositories/projects';
 import { MemoryPromptTemplateRepository } from './repositories/prompt-templates';
-import { MemoryReviewResultRepository, PrismaReviewResultRepository } from './repositories/review-results';
+import { FileReviewResultRepository, MemoryReviewResultRepository, PrismaReviewResultRepository } from './repositories/review-results';
 import { FileScriptRepository, MemoryScriptRepository } from './repositories/scripts';
 import {
+  FileShotExecutionPackageRepository,
   MemoryShotExecutionPackageRepository,
   PrismaShotExecutionPackageRepository
 } from './repositories/shot-execution-packages';
 import { FileShotPackageRepository, MemoryShotPackageRepository } from './repositories/shot-packages';
 import { FileSkillRepository, MemorySkillRepository } from './repositories/skills';
 import {
+  FileSkillInvocationTraceRepository,
   MemorySkillInvocationTraceRepository,
   PrismaSkillInvocationTraceRepository
 } from './repositories/skill-invocation-traces';
@@ -81,13 +84,19 @@ export function createServer(options: ServerOptions = {}) {
   const modelProfileRepo = new MemoryModelProfileRepository();
   const modelPromptPackageRepo = options.prisma
     ? new PrismaModelPromptPackageRepository(options.prisma)
+    : useFileStore
+      ? new FileModelPromptPackageRepository(options.dataDir!)
     : new MemoryModelPromptPackageRepository();
   const promptTemplateRepo = new MemoryPromptTemplateRepository();
   const reviewResultRepo = options.prisma
     ? new PrismaReviewResultRepository(options.prisma)
+    : useFileStore
+      ? new FileReviewResultRepository(options.dataDir!)
     : new MemoryReviewResultRepository();
   const shotExecutionPackageRepo = options.prisma
     ? new PrismaShotExecutionPackageRepository(options.prisma)
+    : useFileStore
+      ? new FileShotExecutionPackageRepository(options.dataDir!)
     : new MemoryShotExecutionPackageRepository();
   const shotPackageRepo = useFileStore
     ? new FileShotPackageRepository(options.dataDir!)
@@ -95,6 +104,8 @@ export function createServer(options: ServerOptions = {}) {
   const skillRepo = useFileStore ? new FileSkillRepository(options.dataDir!) : new MemorySkillRepository();
   const skillInvocationTraceRepo = options.prisma
     ? new PrismaSkillInvocationTraceRepository(options.prisma)
+    : useFileStore
+      ? new FileSkillInvocationTraceRepository(options.dataDir!)
     : new MemorySkillInvocationTraceRepository();
   const userPreferenceRepo = useFileStore
     ? new FileUserPreferenceRepository(options.dataDir!)

@@ -1,3 +1,6 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 export type ShotExecutionPackageRecord = {
   executionPackageId: string;
   workspaceId: string;
@@ -173,6 +176,77 @@ export class MemoryShotExecutionPackageRepository implements ShotExecutionPackag
     };
     this.records[index] = updated;
     return updated;
+  }
+}
+
+export class FileShotExecutionPackageRepository implements ShotExecutionPackageRepository {
+  private readonly filePath: string;
+  private records: ShotExecutionPackageRecord[];
+
+  constructor(dataDir: string) {
+    mkdirSync(dataDir, { recursive: true });
+    this.filePath = join(dataDir, 'shot-execution-packages.json');
+    this.records = this.loadRecords();
+  }
+
+  async create(input: CreateShotExecutionPackageInput): Promise<ShotExecutionPackageRecord> {
+    const timestamp = new Date().toISOString();
+    const record: ShotExecutionPackageRecord = {
+      executionPackageId: `execution_package_${nextShotExecutionPackageNumberFromIds(
+        this.records.map((item) => item.executionPackageId)
+      )}`,
+      ...input,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+    this.records.push(record);
+    this.persist();
+    return record;
+  }
+
+  async getById(id: string): Promise<ShotExecutionPackageRecord | null> {
+    return this.records.find((record) => record.executionPackageId === id) ?? null;
+  }
+
+  async listByProject(projectId: string): Promise<ShotExecutionPackageRecord[]> {
+    return sortShotExecutionPackagesByNewest(this.records.filter((record) => record.projectId === projectId));
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<ShotExecutionPackageRecord[]> {
+    return sortShotExecutionPackagesByNewest(
+      this.records.filter((record) => record.projectId === projectId && record.shotId === shotId)
+    );
+  }
+
+  async update(id: string, input: UpdateShotExecutionPackageInput): Promise<ShotExecutionPackageRecord> {
+    const index = this.records.findIndex((record) => record.executionPackageId === id);
+
+    if (index === -1) {
+      throw new Error('shot_execution_package_not_found');
+    }
+
+    const updated: ShotExecutionPackageRecord = {
+      ...this.records[index]!,
+      ...input,
+      updatedAt: new Date().toISOString()
+    };
+    this.records[index] = updated;
+    this.persist();
+    return updated;
+  }
+
+  private loadRecords(): ShotExecutionPackageRecord[] {
+    if (!existsSync(this.filePath)) {
+      writeFileSync(this.filePath, JSON.stringify([], null, 2));
+      return [];
+    }
+
+    const parsed = JSON.parse(readFileSync(this.filePath, 'utf8')) as ShotExecutionPackageRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  private persist() {
+    writeFileSync(this.filePath, JSON.stringify(this.records, null, 2));
   }
 }
 

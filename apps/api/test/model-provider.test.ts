@@ -72,6 +72,8 @@ describe('model provider registry', () => {
     expect(output.warnings).toEqual(
       expect.arrayContaining(['OpenAI API Key 未配置，已切换到 MockProvider 以保留 generation_run 记录。'])
     );
+    expect(output.warnings.join('\n')).not.toContain('is not configured');
+    expect(output.warnings.join('\n')).not.toContain('used deterministic mock output');
     expect(JSON.stringify(output)).not.toContain('sk-');
   });
 
@@ -182,6 +184,51 @@ describe('model provider registry', () => {
       }
     });
     expect(JSON.stringify(output)).not.toContain('sk-test-openai');
+  });
+
+  it('uses Chinese manual-review fallbacks for incomplete live provider JSON', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test-openai');
+    vi.stubEnv('AIDIR_LLM_LIVE_MODE', 'true');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({
+            id: 'resp_incomplete_openai_001',
+            output_text: JSON.stringify({
+              directorAnalysis: '只返回了导演分析。'
+            }),
+            usage: {
+              input_tokens: 11,
+              output_tokens: 12
+            }
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        )
+      )
+    );
+    const provider = createModelProvider({
+      providerId: 'openai',
+      modelName: 'gpt-5.4'
+    });
+
+    const output = await provider.generate({
+      taskType: 'shot_package',
+      providerId: 'openai',
+      modelName: 'gpt-5.4',
+      parameters: {},
+      scriptExcerpt: '角色停在门前。',
+      shot: {
+        shotId: 'shot_incomplete_live',
+        primaryAction: '角色停在门前。',
+        dramaticQuestion: '角色是否会进入？'
+      }
+    });
+
+    expect(output.content.directorAnalysis).toBe('只返回了导演分析。');
+    expect(output.content.actorBlocking).toBe('真实模型未返回 actorBlocking 字段，需要人工复核。');
+    expect(JSON.stringify(output.content)).not.toContain('Live provider omitted');
+    expect(JSON.stringify(output.content)).not.toContain('requires manual review');
   });
 
   it('can execute DeepSeek through the live chat completions adapter when explicitly enabled', async () => {

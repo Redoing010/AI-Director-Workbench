@@ -174,7 +174,7 @@ class CompatibleLlmProvider implements ModelProvider {
         responseId: null,
         warnings: [
           safeMessage,
-          `${this.config.apiKeyEnvVar} is not configured; used deterministic mock output while preserving provider provenance.`
+          `${this.config.apiKeyEnvVar} 未配置；已使用确定性 Mock 输出，并保留 provider 溯源。`
         ]
       };
     }
@@ -391,7 +391,7 @@ function buildDirectorPackagePrompt(input: ProviderInput) {
     ? input.skillContexts
         .map((skill) => `- ${skill.name} (${skill.category} v${skill.version}): ${skill.prompt}`)
         .join('\n')
-    : 'No bound skills.';
+    : '未绑定 Skill。';
 
   return {
     system: [
@@ -468,17 +468,20 @@ function parseProviderContent(responseText: string): Record<string, string> {
     ];
 
     return Object.fromEntries(
-      requiredKeys.map((key) => [key, typeof parsed[key] === 'string' ? parsed[key] : `Live provider omitted ${key}.`])
+      requiredKeys.map((key) => [
+        key,
+        typeof parsed[key] === 'string' ? parsed[key] : `真实模型未返回 ${key} 字段，需要人工复核。`
+      ])
     );
   } catch {
     return {
       directorAnalysis: responseText,
-      actorBlocking: 'Live provider returned non-JSON text; actor blocking requires manual review.',
-      staging: 'Live provider returned non-JSON text; staging requires manual review.',
-      cameraPlan: 'Live provider returned non-JSON text; camera plan requires manual review.',
-      lightingPlan: 'Live provider returned non-JSON text; lighting plan requires manual review.',
-      soundPlan: 'Live provider returned non-JSON text; sound plan requires manual review.',
-      axisPlan: 'Live provider returned non-JSON text; axis plan requires manual review.'
+      actorBlocking: '真实模型返回了非 JSON 文本；演员调度需要人工复核。',
+      staging: '真实模型返回了非 JSON 文本；场面调度需要人工复核。',
+      cameraPlan: '真实模型返回了非 JSON 文本；摄影机策略需要人工复核。',
+      lightingPlan: '真实模型返回了非 JSON 文本；光影方案需要人工复核。',
+      soundPlan: '真实模型返回了非 JSON 文本；同期声方案需要人工复核。',
+      axisPlan: '真实模型返回了非 JSON 文本；轴线方案需要人工复核。'
     };
   }
 }

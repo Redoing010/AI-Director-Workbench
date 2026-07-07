@@ -1315,7 +1315,13 @@ describe('WorkspaceShell', () => {
         expect(body.editedFromPromptPackageId).toBe(apiPromptPackage.promptPackageId);
         expect(body.editedPromptFields).toEqual(['camera', 'shotType', 'lens', 'continuity']);
         expect(body.editSummary).toEqual(['复盘失败类型：镜头不对；下一版建议：只重写景别、机位、运动和轴线。']);
+        expect(body.promptStructure.camera).toContain('复盘修正');
+        expect(body.promptStructure.shotType).toContain('复盘修正');
+        expect(body.promptStructure.lens).toContain('复盘修正');
+        expect(body.promptStructure.continuity).toContain('复盘修正');
+        expect(body.promptStructure.performance).toBe(apiPromptPackage.videoPromptFields.performance);
         expect(body.chinesePrompt).toContain('独立最终出口必须只根据当前镜头包输出完整提示词。');
+        expect(body.chinesePrompt).toContain('Camera / 摄影机运动：复盘修正');
 
         return new Response(
           JSON.stringify({
@@ -4264,7 +4270,7 @@ describe('WorkspaceShell', () => {
               providerResponseId: null,
               providerApiKeyEnvVar: 'DEEPSEEK_API_KEY',
               providerWarnings: [
-                'DEEPSEEK_API_KEY is not configured; used deterministic mock output while preserving provider provenance.'
+                'DEEPSEEK_API_KEY 未配置；已使用确定性 Mock 输出，并保留 provider 溯源。'
               ]
             },
             inputHash: 'prompt_input_hash',
@@ -4356,7 +4362,7 @@ describe('WorkspaceShell', () => {
     expect(within(generationEvidence).getByText('Endpoint：https://api.deepseek.com/chat/completions')).toBeTruthy();
     expect(within(generationEvidence).getByText('Response ID：未返回')).toBeTruthy();
     expect(within(generationEvidence).getByText('API Key：DEEPSEEK_API_KEY')).toBeTruthy();
-    expect(within(generationEvidence).getByText(/DEEPSEEK_API_KEY is not configured/)).toBeTruthy();
+    expect(within(generationEvidence).getByText(/DEEPSEEK_API_KEY 未配置/)).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/shots/shot_001/final-prompt',
       expect.objectContaining({ method: 'POST' })

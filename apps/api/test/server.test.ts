@@ -317,7 +317,36 @@ describe('api server', () => {
         deliveryStatus: expect.stringMatching(/draft|final/)
       })
     ]);
+    const executionPackageId = finalPrompt.json().executionPackage.executionPackageId;
+    const modelPromptPackageId = finalPrompt.json().modelPromptPackage.modelPromptPackageId;
     await secondApp.close();
+
+    const thirdApp = createServer({ dataDir });
+    const persistedExecutionPackage = await thirdApp.inject({
+      method: 'GET',
+      url: `/api/execution-packages/${executionPackageId}`
+    });
+    const persistedModelPromptPackages = await thirdApp.inject({
+      method: 'GET',
+      url: `/api/projects/${project.projectId}/shots/shot_final_prompt_persist_001/model-prompt-packages`
+    });
+
+    expect(persistedExecutionPackage.statusCode).toBe(200);
+    expect(persistedExecutionPackage.json()).toMatchObject({
+      executionPackageId,
+      projectId: project.projectId,
+      shotId: 'shot_final_prompt_persist_001',
+      qaStatus: finalPrompt.json().promptQaReport.status
+    });
+    expect(persistedModelPromptPackages.statusCode).toBe(200);
+    expect(persistedModelPromptPackages.json()).toEqual([
+      expect.objectContaining({
+        modelPromptPackageId,
+        executionPackageId,
+        finalPrompt: finalPrompt.json().promptPackage.chinesePrompt
+      })
+    ]);
+    await thirdApp.close();
   });
 
   it('persists skills, skill versions, and shot skill bindings across server instances', async () => {

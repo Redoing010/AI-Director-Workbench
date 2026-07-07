@@ -392,6 +392,16 @@ function summarizePromptFieldEdits(
   });
 }
 
+function buildReviewIterationFields(fields: VideoPromptFields, plan: ReviewIterationPlan): VideoPromptFields {
+  const nextFields = { ...fields };
+
+  for (const fieldKey of plan.targetFields) {
+    nextFields[fieldKey] = `复盘修正：${plan.recommendation} 原字段：${fields[fieldKey]}`;
+  }
+
+  return nextFields;
+}
+
 function renderEditedPrompt(
   prompt: PromptPackage,
   fields: VideoPromptFields,
@@ -1031,6 +1041,10 @@ export function ShotLab(props: {
         modelName,
         targetModelFamily: prompt.targetModelFamily,
         chinesePrompt: prompt.chinesePrompt,
+        finalPrompt: prompt.chinesePrompt,
+        negativePrompt: prompt.videoPromptFields.negativePrompt,
+        promptStructure: prompt.videoPromptFields,
+        qualityWarnings: [],
         modelFormats: prompt.modelFormats,
         skillIds: generationSkillIds,
         lockedPromptFields: lockedPromptFieldKeys,
@@ -1151,13 +1165,32 @@ export function ShotLab(props: {
     }
 
     setReviewResultStatus('正在保存复盘版本');
-    const saved = await saveGeneratedPrompt(deliveryPromptPackage, latestRunId ?? `review_iteration_${shotId}`, {
+    const reviewIterationFields = buildReviewIterationFields(deliveryPromptPackage.videoPromptFields, reviewIterationPlan);
+    const reviewIterationPromptPackage = buildPromptPackageWithFields(
+      reviewIterationFields,
+      `${deliveryPromptPackage.promptPackageId}_review_iteration`,
+      deliveryPromptPackage,
+      activeShotPackage
+    );
+    const reviewIterationQaReport = runPromptPackageQa(reviewIterationPromptPackage);
+    const reviewIterationPackageWithQa = {
+      ...reviewIterationPromptPackage,
+      qaStatus: reviewIterationQaReport.status
+    };
+    const saved = await saveGeneratedPrompt(reviewIterationPackageWithQa, latestRunId ?? `review_iteration_${shotId}`, {
       versionSource: 'manual_edit',
       editedFromPromptPackageId: deliveryPromptPackage.promptPackageId,
       editedPromptFields: reviewIterationPlan.targetFields,
       editSummary: [reviewIterationPlan.summary],
       syncHistory: true
     });
+
+    if (saved) {
+      markAuthoritativePromptPackage(reviewIterationPackageWithQa);
+      setPromptPackage(reviewIterationPackageWithQa);
+      setPromptQaReport(reviewIterationQaReport);
+      props.onFinalPromptPackageChange?.(reviewIterationPackageWithQa);
+    }
 
     setReviewResultStatus(saved ? '复盘版本已保存' : '复盘版本保存失败');
   }
@@ -1963,7 +1996,7 @@ export function ShotLab(props: {
       </section>
       <section className="shot-review-loop-panel" aria-label="复盘结果">
         <div>
-          <p className="eyebrow">Review and Iteration</p>
+          <p className="eyebrow">复盘与迭代</p>
           <h2>复盘结果</h2>
           <p>生成结果失败时先标记失败原因，再只改动对应字段，避免把镜头重新写散。</p>
         </div>
