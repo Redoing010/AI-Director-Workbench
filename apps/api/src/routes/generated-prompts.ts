@@ -26,7 +26,7 @@ export async function generatedPromptRoutes(app: FastifyInstance, repo: Generate
   app.post('/api/projects/:projectId/generated-prompts', async (request, reply) => {
     const params = z.object({ projectId: z.string().min(1) }).parse(request.params);
     const input = CreateGeneratedPromptSchema.parse(request.body);
-    const generatedPrompt = repo.create({
+    const generatedPrompt = await repo.create({
       ...input,
       deliveryStatus: deriveDeliveryStatus(input),
       projectId: params.projectId
@@ -39,7 +39,7 @@ export async function generatedPromptRoutes(app: FastifyInstance, repo: Generate
     const params = z.object({ projectId: z.string().min(1) }).parse(request.params);
     const query = z.object({ workspaceId: z.string().min(1) }).parse(request.query);
 
-    return repo.list({
+    return await repo.list({
       workspaceId: query.workspaceId,
       projectId: params.projectId
     });
