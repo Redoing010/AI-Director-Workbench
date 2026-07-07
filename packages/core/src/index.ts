@@ -28,6 +28,7 @@ export type {
   KnowledgeSource,
   SkillRule,
   SkillInvocationTrace,
+  Shot as DirectorShot,
   Shot as ExecutionPackageShot
 } from './execution-package/types';
 export * from './model-adapters/types';

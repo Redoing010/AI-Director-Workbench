@@ -7,6 +7,7 @@ import {
   findMissingDirectorIntelligenceLayers,
   hasConcretePerformanceDirection,
   sampleShotExecutionPackage,
+  type DirectorShot,
   type ExecutionPackageShot,
   type Shot,
   type Project,
@@ -289,6 +290,57 @@ describe('ShotExecutionPackage core model', () => {
     };
 
     expect(shot.id).toBe('shot_001');
+  });
+
+  it('exports DirectorShot as execution-package public alias while Shot remains legacy schema', () => {
+    const directorShot: DirectorShot = {
+      id: 'shot_alias_001',
+      sceneId: 'scene_alias_001',
+      beatId: 'beat_alias_001',
+      orderIndex: 1,
+      label: '1B',
+      scriptExcerpt: '角色停住呼吸，盯着门口。',
+      primaryAction: '倾听',
+      dramaticQuestion: '角色是否会迈过门槛？',
+      shotSize: 'MCU',
+      shotAngle: 'eye_level',
+      movementType: 'static',
+      estimatedDurationSec: 5,
+      screenDirection: 'left_to_right',
+      eyelineTarget: 'door',
+      continuityGroupId: null
+    };
+
+    const legacyShot: Shot = {
+      shotId: 'shot_legacy_alias_001',
+      sceneId: 'scene_alias_001',
+      beatId: 'beat_alias_001',
+      orderIndex: 2,
+      shotLabel: '1B',
+      shotSize: 'MCU',
+      shotAngle: 'eye_level',
+      movementType: 'static',
+      estimatedDurationSec: 5,
+      primarySubject: '角色',
+      primaryAction: '倾听',
+      dramaticQuestion: '角色是否会迈过门槛？',
+      startEmotionalState: '紧张',
+      endEmotionalState: '迟疑',
+      screenDirection: 'left_to_right',
+      eyelineTarget: 'door',
+      axisStatus: 'clear',
+      continuityGroupId: null,
+      packageStatus: 'empty',
+      lockedFields: []
+    };
+
+    // @ts-expect-error `DirectorShot` must remain the execution-package shape, not legacy `Shot`.
+    const _cannotAssignDirectorToLegacy: Shot = directorShot;
+
+    expect(directorShot.id).toBe('shot_alias_001');
+    expect(directorShot.label).toBe('1B');
+    expect(directorShot.scriptExcerpt).toBe('角色停住呼吸，盯着门口。');
+    expect(legacyShot.shotId).toBe('shot_legacy_alias_001');
   });
 });
 
