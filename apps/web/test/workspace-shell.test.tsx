@@ -1229,6 +1229,7 @@ describe('WorkspaceShell', () => {
     const phase2GenerationRunSpy = vi.fn();
     const phase2GeneratedPromptSpy = vi.fn();
     const reviewResultSpy = vi.fn();
+    const reviewIterationVersionSpy = vi.fn();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
       const body = init?.body ? JSON.parse(String(init.body)) : {};
@@ -1300,6 +1301,30 @@ describe('WorkspaceShell', () => {
             workspaceId: 'workspace_demo',
             projectId: 'project_demo',
             shotId: 'shot_direct_final_only',
+            createdAt: '2026-07-07T00:00:00.000Z',
+            ...body
+          }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
+      }
+
+      if (url === '/api/projects/project_demo/generated-prompts' && init?.method === 'POST') {
+        reviewIterationVersionSpy(body);
+        expect(body.generationRunId).toBe('run_direct_final_only');
+        expect(body.versionSource).toBe('manual_edit');
+        expect(body.editedFromPromptPackageId).toBe(apiPromptPackage.promptPackageId);
+        expect(body.editedPromptFields).toEqual([]);
+        expect(body.editSummary).toEqual(['复盘失败类型：镜头不对；下一版建议：只重写景别、机位、运动和轴线。']);
+        expect(body.chinesePrompt).toContain('独立最终出口必须只根据当前镜头包输出完整提示词。');
+
+        return new Response(
+          JSON.stringify({
+            generatedPromptId: 'generated_prompt_review_iteration',
+            workspaceId: 'workspace_demo',
+            projectId: 'project_demo',
+            shotId: 'shot_direct_final_only',
+            promptPackageId: body.promptPackageId,
+            generationRunId: body.generationRunId,
             createdAt: '2026-07-07T00:00:00.000Z',
             ...body
           }),
@@ -1402,7 +1427,11 @@ describe('WorkspaceShell', () => {
     fireEvent.change(screen.getByLabelText('复盘失败类型'), { target: { value: 'wrong_camera' } });
     fireEvent.click(screen.getByRole('button', { name: '记录镜头复盘' }));
     expect(await screen.findByText('复盘已记录：review_result_direct_final')).toBeTruthy();
+    expect(screen.getByText('下一版迭代建议：镜头不对 -> 只重写景别、机位、运动和轴线。')).toBeTruthy();
     expect(reviewResultSpy).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: '保存复盘版本' }));
+    expect(await screen.findByText('复盘版本已保存')).toBeTruthy();
+    expect(reviewIterationVersionSpy).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/shots/shot_direct_final_only/final-prompt',
       expect.objectContaining({ method: 'POST' })

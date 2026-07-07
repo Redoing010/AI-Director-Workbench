@@ -128,6 +128,11 @@ type ReviewFailureOption = {
   description: string;
   severity: 'high';
 };
+type ReviewIterationPlan = {
+  label: string;
+  recommendation: string;
+  summary: string;
+};
 
 const defaultReviewFailureOption: ReviewFailureOption = {
   code: 'wrong_performance',
@@ -631,6 +636,7 @@ export function ShotLab(props: {
   const [latestExecutionPackageId, setLatestExecutionPackageId] = useState<string | null>(null);
   const [latestModelPromptPackageId, setLatestModelPromptPackageId] = useState<string | null>(null);
   const [reviewResultStatus, setReviewResultStatus] = useState<string | null>(null);
+  const [reviewIterationPlan, setReviewIterationPlan] = useState<ReviewIterationPlan | null>(null);
   const [isRecordingReviewResult, setIsRecordingReviewResult] = useState(false);
   const [selectedReviewFailureCode, setSelectedReviewFailureCode] = useState<ReviewFailureCode>('wrong_performance');
   const [isGenerating, setIsGenerating] = useState(false);
@@ -1119,12 +1125,35 @@ export function ShotLab(props: {
       });
 
       setReviewResultStatus(`复盘已记录：${reviewResult.reviewResultId}`);
+      setReviewIterationPlan({
+        label: selectedReviewFailure.label,
+        recommendation: selectedReviewFailure.recommendation,
+        summary: `复盘失败类型：${selectedReviewFailure.label}；下一版建议：${selectedReviewFailure.recommendation}`
+      });
     } catch (error) {
       const message = error instanceof Error ? error.message : '未知错误';
       setReviewResultStatus(`复盘记录失败：${message}`);
     } finally {
       setIsRecordingReviewResult(false);
     }
+  }
+
+  async function handleSaveReviewIterationVersion() {
+    if (!reviewIterationPlan) {
+      setReviewResultStatus('请先记录复盘结果');
+      return;
+    }
+
+    setReviewResultStatus('正在保存复盘版本');
+    const saved = await saveGeneratedPrompt(deliveryPromptPackage, latestRunId ?? `review_iteration_${shotId}`, {
+      versionSource: 'manual_edit',
+      editedFromPromptPackageId: deliveryPromptPackage.promptPackageId,
+      editedPromptFields: [],
+      editSummary: [reviewIterationPlan.summary],
+      syncHistory: true
+    });
+
+    setReviewResultStatus(saved ? '复盘版本已保存' : '复盘版本保存失败');
   }
 
   function resolvePromptQaReport(response: PromptPackageResponse): QaReport | null {
@@ -1958,6 +1987,14 @@ export function ShotLab(props: {
           {isRecordingReviewResult ? '正在记录复盘' : `记录${selectedReviewFailure.actionLabel}复盘`}
         </button>
         {reviewResultStatus ? <p>{reviewResultStatus}</p> : null}
+        {reviewIterationPlan ? (
+          <div>
+            <p>{`下一版迭代建议：${reviewIterationPlan.label} -> ${reviewIterationPlan.recommendation}`}</p>
+            <button type="button" onClick={handleSaveReviewIterationVersion}>
+              保存复盘版本
+            </button>
+          </div>
+        ) : null}
         <p>{selectedReviewFailure.recommendation}</p>
       </section>
       <section className="shot-final-prompt-outlet" aria-label="当前镜头完整提示词出口">
