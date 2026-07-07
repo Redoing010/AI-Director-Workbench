@@ -289,4 +289,64 @@ describe('ShotExecutionPackage fixtures and guards', () => {
 
     expect(warnings).toEqual(['camera movement stack contains more than one primary move']);
   });
+
+  it('does not flag single push tokens as conflicting', () => {
+    expect(
+      findCameraConflictWarnings({
+        ...sampleShotExecutionPackage,
+        directorIntelligence: {
+          ...sampleShotExecutionPackage.directorIntelligence,
+          cameraStrategy: {
+            ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
+            movementDecision: '慢推'
+          }
+        }
+      })
+    ).toEqual([]);
+  });
+
+  it('does not flag slow push phrases as conflicting', () => {
+    expect(
+      findCameraConflictWarnings({
+        ...sampleShotExecutionPackage,
+        directorIntelligence: {
+          ...sampleShotExecutionPackage.directorIntelligence,
+          cameraStrategy: {
+            ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
+            movementDecision: '缓慢推进'
+          }
+        }
+      })
+    ).toEqual([]);
+  });
+
+  it('does not count angle phrases as additional movement', () => {
+    expect(
+      findCameraConflictWarnings({
+        ...sampleShotExecutionPackage,
+        directorIntelligence: {
+          ...sampleShotExecutionPackage.directorIntelligence,
+          cameraStrategy: {
+            ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
+            movementDecision: '低角度慢推'
+          }
+        }
+      })
+    ).toEqual([]);
+  });
+
+  it('still flags stacked movement categories', () => {
+    expect(
+      findCameraConflictWarnings({
+        ...sampleShotExecutionPackage,
+        directorIntelligence: {
+          ...sampleShotExecutionPackage.directorIntelligence,
+          cameraStrategy: {
+            ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
+            movementDecision: '快速推进 + 环绕 + 手持 + 变焦 + 低角度'
+          }
+        }
+      })
+    ).toEqual(['camera movement stack contains more than one primary move']);
+  });
 });

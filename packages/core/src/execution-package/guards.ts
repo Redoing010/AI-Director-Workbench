@@ -35,17 +35,49 @@ export function hasConcretePerformanceDirection(pkg: ShotExecutionPackage): bool
 }
 
 export function findCameraConflictWarnings(pkg: ShotExecutionPackage): string[] {
-  const movement = pkg.directorIntelligence.cameraStrategy.movementDecision;
-  const moveTokens = ['推进', '慢推', '推', '拉', '环绕', '手持', '变焦', '摇', '移', '跟', '平移', '跟拍', '低角度', '高角度', '快推'];
-  const englishMoveTokens = ['push', 'pull', 'zoom', 'pan', 'dolly', 'track', 'follow'];
-  const normalizedMovement = movement.replace(/\s+/g, '').toLowerCase();
+  const movement = pkg.directorIntelligence.cameraStrategy.movementDecision.toLowerCase();
+  const normalizedMovement = movement.replace(/\s+/g, '').replace(/[_,+，、+]/g, '');
 
-  const moveCount = [
-    ...moveTokens.filter((token) => normalizedMovement.includes(token)),
-    ...englishMoveTokens.filter((token) => normalizedMovement.includes(token))
-  ].length;
+  const movementCategories = [
+    {
+      category: 'push/pull',
+      patterns: [/缓推|慢推|快推|推进|后推|拉回|拉远|拉近|拉|pull|push|dolly/i]
+    },
+    {
+      category: 'pan/tilt',
+      patterns: [/平移|横移|摇|摇拍|摇镜|摆|pan|tilt|俯|仰|俯视|仰视/i]
+    },
+    {
+      category: 'track/follow',
+      patterns: [/跟(?:拍|随|踪|进)?|track|follow/i]
+    },
+    {
+      category: 'orbit',
+      patterns: [/环绕|绕拍|绕行|orbit/i]
+    },
+    {
+      category: 'handheld',
+      patterns: [/手持|手摇|handheld|steadicam/i]
+    },
+    {
+      category: 'zoom',
+      patterns: [/变焦|zoom|zoom in|zoom out|变距/i]
+    },
+    {
+      category: 'static',
+      patterns: [/静止|静态|固定|static/i]
+    }
+  ];
 
-  const hasMultiplePrimaryMoves = moveCount > 1;
+  const detectedCategorySet = new Set<string>();
+
+  for (const { category, patterns } of movementCategories) {
+    if (patterns.some((pattern) => pattern.test(normalizedMovement))) {
+      detectedCategorySet.add(category);
+    }
+  }
+
+  const hasMultiplePrimaryMoves = detectedCategorySet.size > 1;
 
   return hasMultiplePrimaryMoves ? ['camera movement stack contains more than one primary move'] : [];
 }
