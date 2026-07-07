@@ -5,23 +5,32 @@ export type GenerationRunRecord = {
   generationRunId: string;
   workspaceId: string;
   projectId: string;
+  executionPackageId?: string | null;
+  modelPromptPackageId?: string | null;
   targetType: string;
   targetId: string;
   taskType: string;
   providerId: string;
   modelName: string;
+  mode?: string;
   promptTemplateId: string;
   inputSnapshotId: string;
   skillIds: string[];
   parameters: Record<string, unknown>;
+  requestPayload?: Record<string, unknown>;
+  responsePayload?: Record<string, unknown> | null;
   inputHash: string;
   outputHash: string | null;
-  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled';
+  status: 'pending' | 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'canceled';
+  errorCode?: string | null;
+  errorMessage?: string | null;
   tokenInput: number;
   tokenOutput: number;
   estimatedCost: number;
   latencyMs: number;
   createdBy: string;
+  startedAt?: string | null;
+  completedAt?: string | null;
 };
 
 type MaybePromise<T> = T | Promise<T>;
@@ -36,6 +45,15 @@ export type GenerationRunRepository = {
     targetId?: string | undefined;
     taskType?: string | undefined;
   }): MaybePromise<GenerationRunRecord[]>;
+  markRunning(id: string): MaybePromise<GenerationRunRecord>;
+  markSucceeded(id: string, responsePayload: unknown): MaybePromise<GenerationRunRecord>;
+  markFailed(id: string, error: {
+    code: string;
+    message: string;
+    responsePayload?: unknown;
+  }): MaybePromise<GenerationRunRecord>;
+  listByProject(projectId: string): MaybePromise<GenerationRunRecord[]>;
+  listByShot(projectId: string, shotId: string): MaybePromise<GenerationRunRecord[]>;
 };
 
 type CreateGenerationRunInput = Parameters<GenerationRunRepository['create']>[0];
@@ -59,8 +77,19 @@ function nextGenerationRunNumberFromIds(ids: Iterable<string>): number {
 }
 
 function createGenerationRunRecord(input: CreateGenerationRunInput, generationRunId: string): GenerationRunRecord {
+  const now = new Date().toISOString();
+
   return {
     generationRunId,
+    executionPackageId: null,
+    modelPromptPackageId: null,
+    mode: 'mock',
+    requestPayload: {},
+    responsePayload: null,
+    errorCode: null,
+    errorMessage: null,
+    startedAt: now,
+    completedAt: null,
     ...input
   };
 }
@@ -95,6 +124,51 @@ export class MemoryGenerationRunRepository implements GenerationRunRepository {
   list(input: Parameters<GenerationRunRepository['list']>[0]): GenerationRunRecord[] {
     return listGenerationRuns(this.runs, input);
   }
+
+  markRunning(id: string): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'running',
+      startedAt: new Date().toISOString()
+    });
+  }
+
+  markSucceeded(id: string, responsePayload: unknown): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'succeeded',
+      responsePayload: coerceRecord(responsePayload),
+      completedAt: new Date().toISOString()
+    });
+  }
+
+  markFailed(id: string, error: { code: string; message: string; responsePayload?: unknown }): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'failed',
+      errorCode: error.code,
+      errorMessage: error.message,
+      responsePayload: error.responsePayload === undefined ? null : coerceRecord(error.responsePayload),
+      completedAt: new Date().toISOString()
+    });
+  }
+
+  listByProject(projectId: string): GenerationRunRecord[] {
+    return this.list({ projectId });
+  }
+
+  listByShot(projectId: string, shotId: string): GenerationRunRecord[] {
+    return this.list({ projectId, targetType: 'shot', targetId: shotId });
+  }
+
+  private updateRun(id: string, patch: Partial<GenerationRunRecord>): GenerationRunRecord {
+    const run = this.runs.get(id);
+
+    if (!run) {
+      throw new Error('generation_run_not_found');
+    }
+
+    const updated = { ...run, ...patch };
+    this.runs.set(id, updated);
+    return updated;
+  }
 }
 
 export class FileGenerationRunRepository implements GenerationRunRepository {
@@ -124,6 +198,39 @@ export class FileGenerationRunRepository implements GenerationRunRepository {
     return listGenerationRuns(this.runs, input);
   }
 
+  markRunning(id: string): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'running',
+      startedAt: new Date().toISOString()
+    });
+  }
+
+  markSucceeded(id: string, responsePayload: unknown): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'succeeded',
+      responsePayload: coerceRecord(responsePayload),
+      completedAt: new Date().toISOString()
+    });
+  }
+
+  markFailed(id: string, error: { code: string; message: string; responsePayload?: unknown }): GenerationRunRecord {
+    return this.updateRun(id, {
+      status: 'failed',
+      errorCode: error.code,
+      errorMessage: error.message,
+      responsePayload: error.responsePayload === undefined ? null : coerceRecord(error.responsePayload),
+      completedAt: new Date().toISOString()
+    });
+  }
+
+  listByProject(projectId: string): GenerationRunRecord[] {
+    return this.list({ projectId });
+  }
+
+  listByShot(projectId: string, shotId: string): GenerationRunRecord[] {
+    return this.list({ projectId, targetType: 'shot', targetId: shotId });
+  }
+
   private loadRuns(): Map<string, GenerationRunRecord> {
     if (!existsSync(this.filePath)) {
       writeFileSync(this.filePath, JSON.stringify([], null, 2));
@@ -138,16 +245,32 @@ export class FileGenerationRunRepository implements GenerationRunRepository {
   private persist() {
     writeFileSync(this.filePath, JSON.stringify(Array.from(this.runs.values()), null, 2));
   }
+
+  private updateRun(id: string, patch: Partial<GenerationRunRecord>): GenerationRunRecord {
+    const run = this.runs.get(id);
+
+    if (!run) {
+      throw new Error('generation_run_not_found');
+    }
+
+    const updated = { ...run, ...patch };
+    this.runs.set(id, updated);
+    this.persist();
+    return updated;
+  }
 }
 
 type PrismaGenerationRunRecord = Omit<GenerationRunRecord, 'generationRunId'> & {
   id: string;
   createdAt: Date;
+  startedAt?: Date | null;
   completedAt: Date | null;
   errorCode: string | null;
   errorMessage: string | null;
   skillIds: unknown;
   parameters: unknown;
+  requestPayload?: unknown;
+  responsePayload?: unknown;
 };
 
 type PrismaGenerationRunFindManyInput = {
@@ -167,6 +290,10 @@ type PrismaGenerationRunClient = {
     create(input: { data: Record<string, unknown> }): Promise<PrismaGenerationRunRecord>;
     findUnique(input: { where: { id: string } }): Promise<PrismaGenerationRunRecord | null>;
     findMany(input?: PrismaGenerationRunFindManyInput): Promise<Array<PrismaGenerationRunRecord | { id: string }>>;
+    update(input: {
+      where: { id: string };
+      data: Record<string, unknown>;
+    }): Promise<PrismaGenerationRunRecord>;
   };
 };
 
@@ -187,35 +314,47 @@ function toGenerationRunRecord(record: PrismaGenerationRunRecord): GenerationRun
     generationRunId: record.id,
     workspaceId: record.workspaceId,
     projectId: record.projectId,
+    executionPackageId: record.executionPackageId ?? null,
+    modelPromptPackageId: record.modelPromptPackageId ?? null,
     targetType: record.targetType,
     targetId: record.targetId,
     taskType: record.taskType,
     providerId: record.providerId,
     modelName: record.modelName,
+    mode: record.mode ?? 'mock',
     promptTemplateId: record.promptTemplateId,
     inputSnapshotId: record.inputSnapshotId,
     skillIds: coerceStringArray(record.skillIds),
     parameters: coerceRecord(record.parameters),
+    requestPayload: coerceRecord(record.requestPayload),
+    responsePayload: record.responsePayload === null || record.responsePayload === undefined
+      ? null
+      : coerceRecord(record.responsePayload),
     inputHash: record.inputHash,
     outputHash: record.outputHash,
     status: record.status,
+    errorCode: record.errorCode,
+    errorMessage: record.errorMessage,
     tokenInput: record.tokenInput,
     tokenOutput: record.tokenOutput,
     estimatedCost: record.estimatedCost,
     latencyMs: record.latencyMs,
-    createdBy: record.createdBy
+    createdBy: record.createdBy,
+    startedAt: record.startedAt ? record.startedAt.toISOString() : null,
+    completedAt: record.completedAt ? record.completedAt.toISOString() : null
   };
 }
 
 function toPrismaGenerationRunData(record: GenerationRunRecord): Record<string, unknown> {
-  const { generationRunId, ...data } = record;
+  const { generationRunId, startedAt, completedAt, errorCode, errorMessage, ...data } = record;
 
   return {
     id: generationRunId,
     ...data,
-    completedAt: null,
-    errorCode: null,
-    errorMessage: null,
+    startedAt: startedAt ? new Date(startedAt) : new Date(),
+    completedAt: completedAt ? new Date(completedAt) : null,
+    errorCode: errorCode ?? null,
+    errorMessage: errorMessage ?? null,
     createdAt: new Date()
   };
 }
@@ -257,8 +396,50 @@ export class PrismaGenerationRunRepository implements GenerationRunRepository {
     return records.map(toGenerationRunRecord);
   }
 
+  async markRunning(id: string): Promise<GenerationRunRecord> {
+    return this.updateRun(id, {
+      status: 'running',
+      startedAt: new Date()
+    });
+  }
+
+  async markSucceeded(id: string, responsePayload: unknown): Promise<GenerationRunRecord> {
+    return this.updateRun(id, {
+      status: 'succeeded',
+      responsePayload: coerceRecord(responsePayload),
+      completedAt: new Date()
+    });
+  }
+
+  async markFailed(id: string, error: { code: string; message: string; responsePayload?: unknown }): Promise<GenerationRunRecord> {
+    return this.updateRun(id, {
+      status: 'failed',
+      errorCode: error.code,
+      errorMessage: error.message,
+      responsePayload: error.responsePayload === undefined ? null : coerceRecord(error.responsePayload),
+      completedAt: new Date()
+    });
+  }
+
+  async listByProject(projectId: string): Promise<GenerationRunRecord[]> {
+    return this.list({ projectId });
+  }
+
+  async listByShot(projectId: string, shotId: string): Promise<GenerationRunRecord[]> {
+    return this.list({ projectId, targetType: 'shot', targetId: shotId });
+  }
+
   private async nextGenerationRunId(): Promise<string> {
     const records = (await this.db.generationRun.findMany({ select: { id: true } })) as Array<{ id: string }>;
     return `run_${nextGenerationRunNumberFromIds(records.map((record) => record.id))}`;
+  }
+
+  private async updateRun(id: string, data: Record<string, unknown>): Promise<GenerationRunRecord> {
+    const stored = await this.db.generationRun.update({
+      where: { id },
+      data
+    });
+
+    return toGenerationRunRecord(stored);
   }
 }

@@ -47,6 +47,20 @@ function createGenerationRunDb(seed: StoredGenerationRun[] = []) {
           }
 
           return filtered;
+        },
+        update: async ({ where, data }: { where: { id: string }; data: Partial<StoredGenerationRun> }) => {
+          const index = records.findIndex((record) => record.id === where.id);
+
+          if (index === -1) {
+            throw new Error('record_not_found');
+          }
+
+          const updated = {
+            ...records[index]!,
+            ...data
+          };
+          records[index] = updated;
+          return updated;
         }
       }
     }
@@ -136,5 +150,83 @@ describe('PrismaGenerationRunRepository', () => {
 
     expect(created.generationRunId).toBe('run_11');
     expect(listed.map((run) => run.generationRunId)).toEqual(['run_11', 'run_10', 'run_2']);
+  });
+
+  it('tracks Phase 2 package links and lifecycle transitions', async () => {
+    const db = createGenerationRunDb();
+    const repo = new PrismaGenerationRunRepository(db.client);
+
+    const created = await repo.create(
+      generationRunInput({
+        executionPackageId: 'execution_package_1',
+        modelPromptPackageId: 'model_prompt_package_1',
+        mode: 'mock',
+        status: 'pending',
+        requestPayload: {
+          shotId: 'shot_001',
+          promptKind: 'final_prompt'
+        },
+        responsePayload: {}
+      })
+    );
+
+    expect(created).toMatchObject({
+      generationRunId: 'run_1',
+      executionPackageId: 'execution_package_1',
+      modelPromptPackageId: 'model_prompt_package_1',
+      mode: 'mock',
+      status: 'pending',
+      requestPayload: {
+        shotId: 'shot_001',
+        promptKind: 'final_prompt'
+      }
+    });
+
+    const running = await repo.markRunning(created.generationRunId);
+
+    expect(running.status).toBe('running');
+    expect(running.startedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+
+    const succeeded = await repo.markSucceeded(created.generationRunId, {
+      providerResponseId: 'response_001'
+    });
+
+    expect(succeeded).toMatchObject({
+      status: 'succeeded',
+      responsePayload: {
+        providerResponseId: 'response_001'
+      }
+    });
+    expect(succeeded.completedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+
+    const projectRuns = await repo.listByProject('project_001');
+    const shotRuns = await repo.listByShot('project_001', 'shot_001');
+
+    expect(projectRuns.map((run) => run.generationRunId)).toEqual(['run_1']);
+    expect(shotRuns.map((run) => run.generationRunId)).toEqual(['run_1']);
+  });
+
+  it('marks failed runs with classified error and fallback response payload', async () => {
+    const db = createGenerationRunDb([storedRun('run_1', '2026-07-05T00:00:00.000Z', { status: 'running' })]);
+    const repo = new PrismaGenerationRunRepository(db.client);
+
+    const failed = await repo.markFailed('run_1', {
+      code: 'provider_timeout',
+      message: 'Provider timed out',
+      responsePayload: {
+        fallbackUsed: true
+      }
+    });
+
+    expect(failed).toMatchObject({
+      generationRunId: 'run_1',
+      status: 'failed',
+      errorCode: 'provider_timeout',
+      errorMessage: 'Provider timed out',
+      responsePayload: {
+        fallbackUsed: true
+      }
+    });
+    expect(failed.completedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 });
