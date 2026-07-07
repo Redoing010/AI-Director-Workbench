@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/executor-apply-board.schema.json",
+  "title": "AI Video Executor Apply Board",
+  "description": "Read-only queue of human-approved execution request packets that may be routed to a whitelisted local executor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "queue_status",
+    "source_directory",
+    "summary",
+    "apply_candidates",
+    "apply_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-executor-apply-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "queue_status": {"enum": ["empty", "executor_apply_ready", "blocked"]},
+    "source_directory": {"type": "string", "minLength": 1},
+    "summary": {"type": "object"},
+    "apply_candidates": {"type": "array"},
+    "apply_policy": {"type": "object"}
+  }
+}

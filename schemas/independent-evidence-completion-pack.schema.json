@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-evidence-completion-pack.schema.json",
+  "title": "AI Video Independent Evidence Completion Pack",
+  "description": "Capture-safe operator package for completing missing live independent evidence without embedding raw answers or permitting direct result writes.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "pack_id",
+    "created_on",
+    "run_id",
+    "project_id",
+    "current_status",
+    "source_artifacts",
+    "summary",
+    "boundary_contract",
+    "completed_tasks",
+    "pending_tasks",
+    "command_sequence_after_capture",
+    "unlock_condition",
+    "guardrails"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-evidence-completion-pack-v1"},
+    "pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "current_status": {
+      "enum": [
+        "waiting_for_missing_independent_outputs",
+        "needs_review_before_skill_upgrade",
+        "all_independent_outputs_imported_boundary_checked"
+      ]
+    },
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_task_count",
+        "completed_output_count",
+        "pending_output_count",
+        "pending_regression_ids",
+        "completed_regression_ids",
+        "skill_patch_allowed",
+        "direct_result_write_allowed",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "analysis_only"
+      ],
+      "properties": {
+        "total_task_count": {"type": "integer", "minimum": 0},
+        "completed_output_count": {"type": "integer", "minimum": 0},
+        "pending_output_count": {"type": "integer", "minimum": 0},
+        "pending_regression_ids": {"type": "array", "items": {"type": "string"}},
+        "completed_regression_ids": {"type": "array", "items": {"type": "string"}},
+        "skill_patch_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "analysis_only": {"const": true}
+      }
+    },
+    "boundary_contract": {"type": "object"},
+    "completed_tasks": {"type": "array"},
+    "pending_tasks": {"type": "array"},
+    "command_sequence_after_capture": {"type": "array", "items": {"type": "string"}},
+    "unlock_condition": {"type": "object"},
+    "guardrails": {"type": "object"}
+  }
+}

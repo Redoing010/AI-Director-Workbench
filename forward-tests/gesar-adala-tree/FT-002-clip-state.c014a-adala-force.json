@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "gesar-huoling-trailer",
+  "project_name": "格萨尔王之霍岭大战",
+  "project_type": "mythic_epic",
+  "sequence_id": "trailer",
+  "scene_id": "demon_realm_soul_tree",
+  "shot_id": "S014",
+  "clip_id": "C014A",
+  "clip_index": 1,
+  "source_shot_contract": {
+    "schema_ref": "schemas/shot-contract.schema.json",
+    "shot_contract_id": "S014",
+    "shot_contract_path": "forward-tests/gesar-adala-tree/FT-001-shot-contract.s014-adala-tree.json",
+    "locked_fields": [
+      "dramatic_purpose",
+      "visible_change_required",
+      "action_contract",
+      "camera_contract",
+      "light_contract",
+      "reference_roles",
+      "avoid_items"
+    ]
+  },
+  "model_adapter": {
+    "target_model": "seedance",
+    "platform": "local_workflow",
+    "adapter_skill": "yu-seedance-director",
+    "model_facts_verified": false,
+    "model_fact_notes": "本测试只验证本地工作流与协议字段，不声明当前平台价格、模型ID、接口或上传限制。"
+  },
+  "generation_mode": "R2V",
+  "current_unresolved_clip_only": true,
+  "compiled_contract": {
+    "clip_duration_seconds": 5,
+    "one_main_action": "阿达拉毛完成一次全身发力挥砍，刃口砍入寄魂树主干。",
+    "one_primary_camera_movement": "低机位三分之四侧面缓慢推进。",
+    "clear_start_state": "阿达拉毛偏右前景侧身蓄力，刃口尚未接触寄魂树。",
+    "clear_end_state": "刃口砍入树身，裂口刚开，黑汁只出现开端，完整崩裂尚未发生。",
+    "hard_constraints": [
+      "只处理当前 C014A clip",
+      "不出现鲁赞",
+      "不出现格萨尔",
+      "不中心构图",
+      "一个主动作",
+      "一个主镜头运动",
+      "仅同期声",
+      "不生成文字"
+    ],
+    "model_risk_notes": [
+      "手和刃柄容易融合",
+      "树身崩裂容易提前发生",
+      "阿达参考图的雪林背景不能迁移",
+      "魔域神光容易变成无源美容光"
+    ]
+  },
+  "input_assets": [
+    {
+      "asset_id": "[AdalaFilmStill]",
+      "asset_type": "identity",
+      "uri": "/Users/yu/Documents/格萨尔王/character-designs/adala-mao-snow-forest-still-v4.png",
+      "role": "阿达拉毛身份、黑紫战袍、旧银绿松石、真人电影帧质感",
+      "controls": [
+        "identity",
+        "wardrobe",
+        "film-still texture"
+      ],
+      "must_not_control": [
+        "snow forest location",
+        "final composition",
+        "demon-realm light"
+      ]
+    },
+    {
+      "asset_id": "[LuzanLock]",
+      "asset_type": "space",
+      "uri": "",
+      "role": "寄魂树根系、黑色汁液、魔域深渊空间",
+      "controls": [
+        "soul tree",
+        "black roots",
+        "demon realm texture"
+      ],
+      "must_not_control": [
+        "Luzan body appears in frame",
+        "Adala identity",
+        "camera movement"
+      ]
+    }
+  ],
+  "prompt_package": {
+    "language": "zh",
+    "positive_prompt": "参考角色：[AdalaFilmStill] 只控制阿达拉毛身份、黑紫战袍、旧银绿松石饰件和真人电影帧质感，不转移雪林地点、雪光、姿势或构图。[LuzanLock] 只控制寄魂树主干、黑色根系、黑色汁液和魔域深渊质感，不让鲁赞本体入镜。2.39:1 横版黑暗神话电影帧，魔域深渊寄魂树前，阿达拉毛位于画面右侧三分线，双手握住刃柄，眼神锁住左后方寄魂树主干。她短促吸气，肩线压低，重心前压，完成一次全身发力挥砍，刃口砍入寄魂树主干。镜头低机位三分之四侧面缓慢推进，只保留这个主动作和一个主镜头运动。光源来自寄魂树裂缝冷红暗光与地面冷火反射，侧后光擦过刃口和脸颊，正面保留阴影。尾帧停在刃口刚砍入树身、裂口刚开、黑汁只出现开端，树身尚未完整崩裂。",
+    "negative_prompt": "不要鲁赞入镜，不要格萨尔入镜，不要中心构图，不要固定海报镜头，不要完整崩裂提前发生，不要多次挥砍，不要连续打斗，不要雪林背景，不要现代舞台灯，不要无源神光，不要漂浮轮廓光，不要油亮皮肤，不要塑料皮肤，不要多余手指，不要手和刃柄融合，不要中文文字、logo、字幕。",
+    "reference_role_text": "[AdalaFilmStill]=identity/wardrobe only; [LuzanLock]=soul-tree/space only. 任何参考都不能同时控制身份、空间、光源和镜头。",
+    "continuity_capsule": "阿达拉毛同一成年女性身份、黑紫战袍、旧银绿松石、双手握刃、寄魂树在左后方或中后方、动作方向右前到左后、树裂光和地面冷火为光源。",
+    "sound_text": "仅同期声：短促吸气、衣料和饰件摩擦、刃口破风、树皮被切开的低闷声。无配乐、无吟诵、无氛围铺底。",
+    "postproduction_notes": "任何片名、字幕、魔域符号文字都后期添加；本 clip 不生成文字。"
+  },
+  "status": "compiled",
+  "planned_state": {
+    "planned_start_frame": "阿达拉毛偏右前景侧身蓄力，刃口尚未接触树身。",
+    "planned_end_frame": "刃口砍入寄魂树主干，裂口刚开。",
+    "planned_end_state": "树身被砍入但尚未完整崩裂，黑汁只出现开端。",
+    "planned_next_inheritance": "C014B 必须等待真实 observed_end_state，再从真实刃口位置和真实裂口状态开始。"
+  },
+  "observed_state": {
+    "has_generation_result": false,
+    "result_uri": "",
+    "observed_start_state": "",
+    "observed_end_state": "",
+    "observed_end_frame_uri": "",
+    "observed_notes": []
+  },
+  "acceptance": {
+    "accepted_as_canon": false,
+    "accepted_by": "pending",
+    "acceptance_notes": "",
+    "rejection_reason": ""
+  },
+  "continuity_drift": {
+    "identity": "unknown",
+    "wardrobe": "unknown",
+    "props": "unknown",
+    "space": "unknown",
+    "screen_direction": "unknown",
+    "action_endpoint": "unknown",
+    "camera": "unknown",
+    "light": "unknown",
+    "ui_or_text": "not_applicable",
+    "severity": "unknown"
+  },
+  "qc_summary": {
+    "passed": false,
+    "failed_layers": [
+      "unknown"
+    ],
+    "photographic_realism": "Pre-generation QC only; generated result not available.",
+    "story_integrity": "Compiled clip preserves S014 purpose but splits overloaded result.",
+    "retake_needed": false,
+    "retake_verdict_ref": ""
+  },
+  "next_clip_inheritance": {
+    "inheritance_source": "observed_end_state",
+    "must_inherit": [
+      "真实刃口位置",
+      "真实树身裂口形状",
+      "真实阿达拉毛姿态",
+      "真实光源落点"
+    ],
+    "must_not_inherit": [
+      "计划尾帧中未生成的黑汁量",
+      "计划尾帧中未生成的树身崩裂",
+      "想象中的鲁赞反应"
+    ],
+    "next_clip_start_state": "",
+    "notes": "C014B 不得从计划的树身状态续写；必须等 C014A 的真实尾帧或 accepted clip。"
+  }
+}

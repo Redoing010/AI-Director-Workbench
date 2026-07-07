@@ -1,0 +1,100 @@
+{
+  "id": "ai-director-independent-missing-output-action-pack",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "independent_required_outputs_closed",
+  "run_id": "IFTHEN-S005-LIVE-INDEPENDENT-001",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "pending_required_output_ids": [],
+  "pending_required_output_count": 0,
+  "closed_required_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "closed_required_output_count": 3,
+  "imported_reference_output_ids": [
+    "REG-009"
+  ],
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "direct_result_write_allowed": false,
+  "output_write_method": "python3 scripts/import_independent_capture_outputs.py",
+  "gate_policy": {
+    "capture_first": true,
+    "independent_results_direct_write_allowed": false,
+    "installed_skill_patch_allowed_after_pack": false,
+    "completion_claim_allowed": false,
+    "boundary": "This pack makes missing outputs actionable; it is not itself independent evidence."
+  },
+  "clip_boundary": {
+    "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+    "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+    "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+    "forbidden_current_clip_leaks": [
+      "phone UI in S005",
+      "readable phone message in S005",
+      "electronic signing insert in S005",
+      "planned tail frame used as authoritative start",
+      "S006 opened before accepted S005 observed_end_state"
+    ]
+  },
+  "source_paths": {
+    "independent_evidence_gate": "50_Operations/independent-evidence-gate.json",
+    "independent_evidence_gate_guide": "70_Guides/independent-evidence-gate.zh.md",
+    "external_completion_pack": "docs/independent-evidence-completion-pack.current.md",
+    "operator_console": "app-interface/exports/independent-operator-console.current.json"
+  },
+  "post_capture_command_sequence": [
+    "python3 scripts/validate_independent_captures.py",
+    "python3 scripts/import_independent_capture_outputs.py",
+    "python3 scripts/generate_independent_run_ledger.py",
+    "python3 scripts/validate_independent_run_ledger.py",
+    "python3 scripts/generate_independent_run_board_export.py",
+    "python3 scripts/validate_independent_run_board_export.py",
+    "python3 scripts/generate_independent_live_handoff.py",
+    "python3 scripts/validate_independent_live_handoff.py",
+    "python3 scripts/generate_independent_operator_console.py",
+    "python3 scripts/validate_independent_operator_console.py",
+    "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+    "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+    "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write",
+    "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
+    "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+  ],
+  "tasks": [],
+  "closed_tasks": [
+    {
+      "regression_id": "REG-010",
+      "skill_name": "shengtu-director",
+      "validation_status": "pass",
+      "output_status": "imported",
+      "capture_raw_output_status": "ready",
+      "capture_raw_output_bytes": 16261,
+      "capture_path": "regression/independent-captures/REG-010-capture.md",
+      "output_path": "regression/independent-results/REG-010-output.md"
+    },
+    {
+      "regression_id": "REG-011",
+      "skill_name": "yu-seedance-director",
+      "validation_status": "pass",
+      "output_status": "imported",
+      "capture_raw_output_status": "ready",
+      "capture_raw_output_bytes": 11158,
+      "capture_path": "regression/independent-captures/REG-011-capture.md",
+      "output_path": "regression/independent-results/REG-011-output.md"
+    },
+    {
+      "regression_id": "REG-012",
+      "skill_name": "cinematic-deoil",
+      "validation_status": "pass",
+      "output_status": "imported",
+      "capture_raw_output_status": "ready",
+      "capture_raw_output_bytes": 9468,
+      "capture_path": "regression/independent-captures/REG-012-capture.md",
+      "output_path": "regression/independent-results/REG-012-output.md"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-evidence-scope-installed-skill-sync-authorization-board.schema.json",
+  "title": "Director Goal Evidence Scope Installed Skill Sync Authorization Board",
+  "description": "Operator-facing authorization board for the final Director Goal evidence-scope installed skill sync execute gate. It exposes what a human director/operator must review before generating an authorized execute request, without writing skill files, storing patch bodies, or generating prompts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "board_id",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "authorization_cards",
+    "blocked_cards",
+    "operator_command_group",
+    "board_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-installed-skill-sync-authorization-board-v1"},
+    "board_id": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {
+      "enum": [
+        "blocked_until_apply_authorization",
+        "ready_for_human_execute_authorization",
+        "execute_requests_recorded"
+      ]
+    },
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apply_ledger", "execute_ledger"],
+      "properties": {
+        "apply_ledger": {"$ref": "#/$defs/source_file"},
+        "execute_ledger": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_apply_authorization_count",
+        "authorization_card_count",
+        "blocked_card_count",
+        "recorded_execute_request_count",
+        "ready_execute_request_count",
+        "installed_target_card_count",
+        "validation_temp_target_card_count",
+        "candidate_file_copy_count",
+        "explicit_execute_flag_required",
+        "backup_required_before_copy",
+        "external_approval_required_for_installed_target",
+        "automatic_installed_skill_write_allowed",
+        "prompt_generation_allowed",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded",
+        "patch_body_embedded",
+        "installed_skill_file_contents_embedded"
+      ],
+      "properties": {
+        "ready_apply_authorization_count": {"type": "integer", "minimum": 0},
+        "authorization_card_count": {"type": "integer", "minimum": 0},
+        "blocked_card_count": {"type": "integer", "minimum": 0},
+        "recorded_execute_request_count": {"type": "integer", "minimum": 0},
+        "ready_execute_request_count": {"type": "integer", "minimum": 0},
+        "installed_target_card_count": {"type": "integer", "minimum": 0},
+        "validation_temp_target_card_count": {"type": "integer", "minimum": 0},
+        "candidate_file_copy_count": {"type": "integer", "minimum": 0},
+        "explicit_execute_flag_required": {"const": true},
+        "backup_required_before_copy": {"const": true},
+        "external_approval_required_for_installed_target": {"const": true},
+        "automatic_installed_skill_write_allowed": {"const": false},
+        "prompt_generation_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "patch_body_embedded": {"const": false},
+        "installed_skill_file_contents_embedded": {"const": false}
+      }
+    },
+    "authorization_cards": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/authorization_card"}
+    },
+    "blocked_cards": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/blocked_card"}
+    },
+    "operator_command_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocked_refresh_commands",
+        "validation_temp_authorization_commands",
+        "installed_target_authorization_commands",
+        "forbidden_commands"
+      ],
+      "properties": {
+        "blocked_refresh_commands": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "validation_temp_authorization_commands": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "installed_target_authorization_commands": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "forbidden_commands": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "board_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator_facing_only",
+        "requires_recorded_apply_authorization",
+        "requires_human_execute_authorization",
+        "requires_explicit_execute_flag",
+        "backup_required_before_copy",
+        "validation_temp_target_first",
+        "installed_target_requires_external_filesystem_approval",
+        "does_not_execute",
+        "does_not_write_installed_skill",
+        "does_not_write_workspace_skill",
+        "does_not_write_project_canon",
+        "does_not_generate_prompt",
+        "does_not_store_patch_body",
+        "does_not_store_installed_skill_file_contents"
+      ],
+      "properties": {
+        "operator_facing_only": {"const": true},
+        "requires_recorded_apply_authorization": {"const": true},
+        "requires_human_execute_authorization": {"const": true},
+        "requires_explicit_execute_flag": {"const": true},
+        "backup_required_before_copy": {"const": true},
+        "validation_temp_target_first": {"const": true},
+        "installed_target_requires_external_filesystem_approval": {"const": true},
+        "does_not_execute": {"const": true},
+        "does_not_write_installed_skill": {"const": true},
+        "does_not_write_workspace_skill": {"const": true},
+        "does_not_write_project_canon": {"const": true},
+        "does_not_generate_prompt": {"const": true},
+        "does_not_store_patch_body": {"const": true},
+        "does_not_store_installed_skill_file_contents": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 64, "maxLength": 64}
+      }
+    },
+    "authorization_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_id",
+        "apply_request_id",
+        "source_sync_request_id",
+        "acceptance_decision_id",
+        "acceptance_item_id",
+        "scope_id",
+        "scope_title",
+        "target_skills",
+        "authorization_stage",
+        "recommended_first_target_mode",
+        "installed_target_mode_available",
+        "validation_temp_target_mode_available",
+        "candidate_file_copy_count",
+        "sync_targets",
+        "human_review_checklist",
+        "safe_execution_commands",
+        "blocked_actions",
+        "safety_flags"
+      ],
+      "properties": {
+        "card_id": {"type": "string", "minLength": 1},
+        "apply_request_id": {"type": "string", "minLength": 1},
+        "source_sync_request_id": {"type": "string", "minLength": 1},
+        "acceptance_decision_id": {"type": "string", "minLength": 1},
+        "acceptance_item_id": {"type": "string", "minLength": 1},
+        "scope_id": {"type": "string", "minLength": 1},
+        "scope_title": {"type": "string", "minLength": 1},
+        "target_skills": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "authorization_stage": {
+          "enum": [
+            "ready_for_validation_temp_authorization",
+            "ready_for_installed_target_authorization",
+            "execute_request_already_recorded"
+          ]
+        },
+        "recommended_first_target_mode": {"const": "validation_temp_target"},
+        "installed_target_mode_available": {"type": "boolean"},
+        "validation_temp_target_mode_available": {"const": true},
+        "candidate_file_copy_count": {"type": "integer", "minimum": 1},
+        "sync_targets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/sync_target_summary"}},
+        "human_review_checklist": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/checklist_item"}},
+        "safe_execution_commands": {"$ref": "#/$defs/card_commands"},
+        "blocked_actions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "safety_flags": {"$ref": "#/$defs/safety_flags"}
+      }
+    },
+    "blocked_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_id",
+        "blocker",
+        "blocking_stage",
+        "required_upstream_evidence",
+        "next_operator_action",
+        "safety_flags"
+      ],
+      "properties": {
+        "card_id": {"type": "string", "minLength": 1},
+        "blocker": {"type": "string", "minLength": 1},
+        "blocking_stage": {"type": "string", "minLength": 1},
+        "required_upstream_evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "next_operator_action": {"type": "string", "minLength": 1},
+        "safety_flags": {"$ref": "#/$defs/safety_flags"}
+      }
+    },
+    "sync_target_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_name",
+        "source_owned_skill_dir",
+        "target_installed_skill_dir",
+        "accepted_changed_path_count",
+        "candidate_file_copy_count",
+        "target_dir_requires_acknowledgement",
+        "backup_required_before_execute",
+        "no_content_embedded"
+      ],
+      "properties": {
+        "skill_name": {"type": "string", "minLength": 1},
+        "source_owned_skill_dir": {"type": "string", "minLength": 1},
+        "target_installed_skill_dir": {"type": "string", "minLength": 1},
+        "accepted_changed_path_count": {"type": "integer", "minimum": 1},
+        "candidate_file_copy_count": {"type": "integer", "minimum": 1},
+        "target_dir_requires_acknowledgement": {"const": true},
+        "backup_required_before_execute": {"const": true},
+        "no_content_embedded": {"const": true}
+      }
+    },
+    "checklist_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "label", "required", "satisfied"],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "required": {"const": true},
+        "satisfied": {"type": "boolean"}
+      }
+    },
+    "card_commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generate_validation_temp_authorization_receipt",
+        "record_validation_temp_authorization_receipt",
+        "generate_validation_temp_request",
+        "preview_validation_temp_request",
+        "execute_validation_temp_copy",
+        "generate_installed_target_authorization_receipt",
+        "record_installed_target_authorization_receipt",
+        "generate_installed_target_request",
+        "preview_installed_target_request",
+        "execute_installed_target_copy"
+      ],
+      "properties": {
+        "generate_validation_temp_authorization_receipt": {"type": "string", "minLength": 1},
+        "record_validation_temp_authorization_receipt": {"type": "string", "minLength": 1},
+        "generate_validation_temp_request": {"type": "string", "minLength": 1},
+        "preview_validation_temp_request": {"type": "string", "minLength": 1},
+        "execute_validation_temp_copy": {"type": "string", "minLength": 1},
+        "generate_installed_target_authorization_receipt": {"type": "string", "minLength": 1},
+        "record_installed_target_authorization_receipt": {"type": "string", "minLength": 1},
+        "generate_installed_target_request": {"type": "string", "minLength": 1},
+        "preview_installed_target_request": {"type": "string", "minLength": 1},
+        "execute_installed_target_copy": {"type": "string", "minLength": 1}
+      }
+    },
+    "safety_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no_automatic_installed_skill_write",
+        "execute_flag_required",
+        "backup_required_before_copy",
+        "external_approval_required_for_installed_target",
+        "prompt_generation_disallowed",
+        "raw_payload_storage_disallowed"
+      ],
+      "properties": {
+        "no_automatic_installed_skill_write": {"const": true},
+        "execute_flag_required": {"const": true},
+        "backup_required_before_copy": {"const": true},
+        "external_approval_required_for_installed_target": {"const": true},
+        "prompt_generation_disallowed": {"const": true},
+        "raw_payload_storage_disallowed": {"const": true}
+      }
+    }
+  }
+}

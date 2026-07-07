@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-evidence-scope-manual-protocol-design.schema.json",
+  "title": "Director Goal Evidence Scope Manual Protocol Design",
+  "description": "Read-only manual protocol design drafts derived from approved-or-candidate evidence scopes, gated by recorded human scope decisions before any skill patch, prompt generation, or canon write.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "design_pack_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "scope_decision_state",
+    "summary",
+    "skill_impact_summary",
+    "design_drafts",
+    "design_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-manual-protocol-design-v1"},
+    "design_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {
+      "enum": [
+        "blocked_until_recorded_evidence_scope_decision",
+        "ready_for_human_manual_protocol_design_after_recorded_scope_decision",
+        "blocked_until_evidence_scope_candidates"
+      ]
+    },
+    "source_artifacts": {"type": "object"},
+    "scope_decision_state": {"type": "object"},
+    "summary": {"type": "object"},
+    "skill_impact_summary": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "design_drafts": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "design_policy": {"type": "object"},
+    "next_step_recommendation": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": true
+}

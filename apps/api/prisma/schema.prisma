@@ -1,0 +1,532 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id        String       @id @default(cuid())
+  name      String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  projects  Project[]
+  users     Membership[]
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  displayName String
+  locale      String       @default("zh-CN")
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+  preferences UserPreference[]
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+}
+
+model Project {
+  id                    String          @id @default(cuid())
+  workspaceId           String
+  title                 String
+  logline               String
+  language              String          @default("zh-CN")
+  aspectRatio           String          @default("16:9")
+  targetRuntime         Int             @default(0)
+  productionStage       String          @default("script")
+  defaultCameraLanguage String          @default("classical_continuity")
+  defaultVisualStyle    String          @default("motivated_realism")
+  defaultSoundStyle     String          @default("sync_sound_first")
+  defaultPromptModel    String          @default("mock")
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  workspace             Workspace       @relation(fields: [workspaceId], references: [id])
+  inputContents         InputContent[]
+  scripts               ScriptDocument[]
+  scenes                Scene[]
+  generationRuns        GenerationRun[]
+  analysisResults       AnalysisResult[]
+  generatedPrompts      GeneratedPrompt[]
+  shotExecutionPackages ShotExecutionPackage[]
+  modelPromptPackages   ModelPromptPackage[]
+  reviewResults         ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
+  jobs                  Job[]
+  skillBindings         SkillBinding[]
+}
+
+model InputContent {
+  id             String   @id @default(cuid())
+  workspaceId    String
+  projectId      String
+  contentKind    String
+  title          String
+  rawText        String
+  metadata       Json
+  analysisStatus String   @default("pending")
+  createdBy      String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  project        Project  @relation(fields: [projectId], references: [id])
+
+  @@index([workspaceId, projectId, contentKind])
+  @@index([analysisStatus])
+}
+
+model UserPreference {
+  id                  String   @id @default(cuid())
+  workspaceId         String
+  userId              String
+  locale              String   @default("zh-CN")
+  defaultProviderId   String   @default("mock")
+  defaultModelName    String   @default("mock-director-v1")
+  defaultPromptFormat String   @default("general")
+  settings            Json
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  user                User     @relation(fields: [userId], references: [id])
+
+  @@unique([workspaceId, userId])
+}
+
+model ScriptDocument {
+  id                   String   @id @default(cuid())
+  projectId            String
+  title                String
+  sourceFormat         String
+  importStatus         String   @default("imported")
+  parserConfidence     Float    @default(1)
+  canonicalText        String
+  language             String   @default("zh-CN")
+  lineMap              Json
+  sceneDetectionStatus String   @default("pending")
+  createdAt            DateTime @default(now())
+  project              Project  @relation(fields: [projectId], references: [id])
+  scenes               Scene[]
+}
+
+model Scene {
+  id                  String         @id @default(cuid())
+  projectId           String
+  scriptId            String
+  orderIndex          Int
+  sceneNumber         String
+  scriptStartOffset   Int
+  scriptEndOffset     Int
+  summary             String
+  emotionalStateIn    String
+  emotionalStateOut   String
+  conflict            String
+  informationRevealed String
+  status              String         @default("parsed")
+  project             Project        @relation(fields: [projectId], references: [id])
+  script              ScriptDocument @relation(fields: [scriptId], references: [id])
+  beats               Beat[]
+  shots               Shot[]
+}
+
+model Beat {
+  id                String @id @default(cuid())
+  sceneId           String
+  orderIndex        Int
+  scriptStartOffset Int
+  scriptEndOffset   Int
+  action            String
+  revelation        String
+  powerShift        String
+  tensionLevel      Int
+  scene             Scene  @relation(fields: [sceneId], references: [id])
+  shots             Shot[]
+}
+
+model Shot {
+  id                   String                 @id @default(cuid())
+  sceneId              String
+  beatId               String
+  orderIndex           Int
+  shotLabel            String
+  shotSize             String
+  shotAngle            String
+  movementType         String
+  estimatedDurationSec Float
+  primarySubject       String
+  primaryAction        String
+  dramaticQuestion     String
+  startEmotionalState  String
+  endEmotionalState    String
+  screenDirection      String
+  eyelineTarget        String
+  axisStatus           String
+  packageStatus        String                 @default("empty")
+  lockedFields         Json
+  scene                Scene                  @relation(fields: [sceneId], references: [id])
+  beat                 Beat                   @relation(fields: [beatId], references: [id])
+  package              ShotProductionPackage?
+  executionPackages    ShotExecutionPackage[]
+  modelPromptPackages  ModelPromptPackage[]
+  reviewResults        ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
+}
+
+model ShotProductionPackage {
+  id                String      @id @default(cuid())
+  shotId            String      @unique
+  sections          Json
+  blenderPreviz     Json
+  promptPackage     Json
+  qaReportId        String?
+  completenessScore Float
+  status            String
+  createdFromRunId  String?
+  updatedFromRunId  String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  shot              Shot        @relation(fields: [shotId], references: [id])
+  locks             FieldLock[]
+}
+
+model FieldLock {
+  id        String                @id @default(cuid())
+  packageId String
+  fieldPath String
+  reason    String
+  createdAt DateTime              @default(now())
+  package   ShotProductionPackage @relation(fields: [packageId], references: [id])
+}
+
+model ShotExecutionPackage {
+  id                    String                 @id @default(cuid())
+  workspaceId           String
+  projectId             String
+  shotId                String
+  sourceShot            Json
+  directorIntelligence  Json
+  executionNotes        Json                   @default("[]")
+  continuityNotes       Json                   @default("[]")
+  qaStatus              String                 @default("pending")
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  project               Project                @relation(fields: [projectId], references: [id])
+  shot                  Shot                   @relation(fields: [shotId], references: [id])
+  modelPromptPackages   ModelPromptPackage[]
+  generationRuns        GenerationRun[]
+  reviewResults         ReviewResult[]
+  skillInvocationTraces SkillInvocationTrace[]
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([shotId])
+}
+
+model ModelPromptPackage {
+  id                  String                 @id @default(cuid())
+  workspaceId         String
+  projectId           String
+  shotId              String
+  executionPackageId  String
+  modelName           String
+  promptFields        Json
+  finalPrompt         String
+  negativePrompt      String?
+  modelNotes          Json                   @default("[]")
+  compilerVersion     String
+  qaWarnings          Json                   @default("[]")
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  project             Project                @relation(fields: [projectId], references: [id])
+  shot                Shot                   @relation(fields: [shotId], references: [id])
+  executionPackage    ShotExecutionPackage   @relation(fields: [executionPackageId], references: [id])
+  generationRuns      GenerationRun[]
+  generatedPrompts    GeneratedPrompt[]
+  reviewResults       ReviewResult[]
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([projectId, shotId, modelName, createdAt])
+}
+
+model GenerationRun {
+  id               String    @id @default(cuid())
+  workspaceId      String
+  projectId        String
+  executionPackageId String?
+  modelPromptPackageId String?
+  targetType       String
+  targetId         String
+  taskType         String
+  providerId       String
+  modelName        String
+  mode             String    @default("mock")
+  promptTemplateId String
+  inputSnapshotId  String
+  skillIds         Json
+  parameters       Json
+  requestPayload   Json      @default("{}")
+  responsePayload  Json      @default("{}")
+  inputHash        String
+  outputHash       String?
+  status           String
+  errorCode        String?
+  errorMessage     String?
+  tokenInput       Int       @default(0)
+  tokenOutput      Int       @default(0)
+  estimatedCost    Float     @default(0)
+  latencyMs        Int       @default(0)
+  createdBy        String
+  createdAt        DateTime  @default(now())
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+  project          Project   @relation(fields: [projectId], references: [id])
+  executionPackage ShotExecutionPackage? @relation(fields: [executionPackageId], references: [id])
+  modelPromptPackage ModelPromptPackage? @relation(fields: [modelPromptPackageId], references: [id])
+  analysisResults  AnalysisResult[]
+  generatedPrompts GeneratedPrompt[]
+  jobs             Job[]
+
+  @@index([projectId, targetType, targetId, createdAt])
+  @@index([executionPackageId])
+  @@index([modelPromptPackageId])
+}
+
+model AnalysisResult {
+  id              String        @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  inputSnapshotId String
+  generationRunId String
+  providerId      String
+  modelName       String
+  inputKind       String
+  summary         String
+  problems        Json
+  missingInfo     Json
+  suggestions     Json
+  professionalAdvice Json
+  skillIds        Json
+  skillMatches    Json
+  copyReadyPrompt String
+  createdBy       String
+  createdAt       DateTime      @default(now())
+  project         Project       @relation(fields: [projectId], references: [id])
+  generationRun   GenerationRun @relation(fields: [generationRunId], references: [id])
+
+  @@index([workspaceId, projectId, createdAt])
+  @@index([generationRunId])
+}
+
+model GeneratedPrompt {
+  id                String        @id @default(cuid())
+  workspaceId       String
+  projectId         String
+  shotId            String
+  promptPackageId   String
+  modelPromptPackageId String?
+  generationRunId   String
+  providerId        String
+  modelName         String
+  targetModelFamily String
+  chinesePrompt     String
+  finalPrompt       String?
+  negativePrompt    String?
+  promptStructure   Json          @default("{}")
+  qualityWarnings   Json          @default("[]")
+  modelFormats      Json
+  skillIds          Json          @default("[]")
+  lockedPromptFields Json          @default("[]")
+  versionSource     String        @default("model_generated")
+  editedFromPromptPackageId String?
+  editedPromptFields Json         @default("[]")
+  editSummary       Json          @default("[]")
+  qaStatus          String
+  qaReportId        String?
+  qaSummary         Json          @default("[]")
+  deliveryStatus    String
+  createdBy         String
+  createdAt         DateTime      @default(now())
+  exportedAt        DateTime?
+  project           Project       @relation(fields: [projectId], references: [id])
+  generationRun     GenerationRun @relation(fields: [generationRunId], references: [id])
+  modelPromptPackage ModelPromptPackage? @relation(fields: [modelPromptPackageId], references: [id])
+
+  @@index([workspaceId, projectId, createdAt])
+  @@index([shotId])
+  @@index([generationRunId])
+  @@index([modelPromptPackageId])
+}
+
+model ReviewResult {
+  id                   String                @id @default(cuid())
+  workspaceId          String
+  projectId            String
+  shotId               String
+  executionPackageId   String
+  modelPromptPackageId String?
+  resultType           String
+  severity             String
+  passed               Boolean
+  findings             Json
+  recommendations      Json
+  createdAt            DateTime              @default(now())
+  project              Project               @relation(fields: [projectId], references: [id])
+  shot                 Shot                  @relation(fields: [shotId], references: [id])
+  executionPackage     ShotExecutionPackage  @relation(fields: [executionPackageId], references: [id])
+  modelPromptPackage   ModelPromptPackage?   @relation(fields: [modelPromptPackageId], references: [id])
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([modelPromptPackageId])
+  @@index([severity, passed])
+}
+
+model SkillInvocationTrace {
+  id                 String                @id @default(cuid())
+  workspaceId        String
+  projectId          String
+  shotId             String
+  executionPackageId String?
+  skillId            String
+  skillName          String
+  skillVersion       String
+  sourceType         String
+  sourcePath         String?
+  invocationMode     String
+  matchedReasons     Json
+  score              Float
+  createdAt          DateTime              @default(now())
+  project            Project               @relation(fields: [projectId], references: [id])
+  shot               Shot                  @relation(fields: [shotId], references: [id])
+  executionPackage   ShotExecutionPackage? @relation(fields: [executionPackageId], references: [id])
+
+  @@index([workspaceId, projectId, shotId, createdAt])
+  @@index([executionPackageId])
+  @@index([skillId])
+  @@index([invocationMode])
+}
+
+model Skill {
+  id          String         @id @default(cuid())
+  workspaceId String
+  name        String
+  category    String
+  description String
+  prompt      String
+  status      String         @default("active")
+  version     Int            @default(1)
+  createdBy   String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  bindings    SkillBinding[]
+}
+
+model SkillBinding {
+  id          String   @id @default(cuid())
+  workspaceId String
+  projectId   String
+  skillId     String
+  targetType  String
+  targetId    String
+  createdBy   String
+  createdAt   DateTime @default(now())
+  project     Project  @relation(fields: [projectId], references: [id])
+  skill       Skill    @relation(fields: [skillId], references: [id])
+}
+
+model PromptTemplate {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  name              String
+  category          String
+  taskType          String
+  targetModelFamily String
+  templateText      String
+  variables         Json
+  qualityCriteria   Json
+  status            String   @default("active")
+  version           Int      @default(1)
+  createdBy         String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([workspaceId, taskType, status])
+}
+
+model ModelProfile {
+  id                  String   @id @default(cuid())
+  workspaceId          String?
+  providerId          String
+  providerLabel       String
+  modelName           String
+  displayName         String
+  taskTypes           Json
+  capabilities        Json
+  supportedParameters Json
+  defaultParameters   Json
+  apiKeyEnvVar        String?
+  enabled             Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([workspaceId, providerId, modelName])
+}
+
+model Job {
+  id              String         @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  type            String
+  status          String
+  progress        Int            @default(0)
+  targetType      String
+  targetId        String
+  generationRunId String?
+  createdBy       String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  project         Project        @relation(fields: [projectId], references: [id])
+  generationRun   GenerationRun? @relation(fields: [generationRunId], references: [id])
+}
+
+model QaReport {
+  id         String   @id @default(cuid())
+  targetType String
+  targetId   String
+  status     String
+  checks     Json
+  createdAt  DateTime @default(now())
+}
+
+model Version {
+  id            String   @id @default(cuid())
+  entityType    String
+  entityId      String
+  baseVersionId String?
+  versionNumber Int
+  snapshot      Json
+  diff          Json?
+  reason        String
+  createdBy     String
+  createdAt     DateTime @default(now())
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  projectId  String
+  targetType String
+  targetId   String
+  fieldPath  String?
+  textRange  Json?
+  body       String
+  status     String
+  createdBy  String
+  assignedTo String?
+  createdAt  DateTime @default(now())
+}

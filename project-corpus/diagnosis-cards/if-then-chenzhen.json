@@ -1,0 +1,110 @@
+{
+  "schema_version": "ai-video-project-diagnosis-card-v1",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "project_type": "screenplay_storyboard_hybrid",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/导演的建立",
+    "input_type": "project_memory",
+    "known_files": [
+      "docs/project-retrospective-matrix-v1.md",
+      "forward-tests/if-then-structure/FT-007-project-diagnosis.runtime-surgical-patch.json",
+      "forward-tests/if-then-structure/FT-009-retake-verdict.s003-mirror-reflection.json"
+    ],
+    "active_sequence_or_scene": "46 镜 / 600 秒结构与 S001-S003 生成闭环"
+  },
+  "current_stage": "retake",
+  "primary_blocker": "reference_roles",
+  "secondary_blockers": [
+    "story_logic",
+    "runtime",
+    "state_memory"
+  ],
+  "dramatic_objective": "把“如果当初”从平行人生展示改成一个人停止把责任外包给命运的电影结构。",
+  "visible_change_required": "观众必须看见硬币、黑车、合同、倒计时、后视镜等物件如何一步步把陈默推向不再抛硬币的行为。",
+  "must_not_break": [
+    "保留 46 镜 / 600 秒结构目标",
+    "不从头重写，只做 surgical patch",
+    "硬币不是随机工具，而是逃避责任的仪式",
+    "黑车机制必须统一回收分支",
+    "结尾重点是不再抛硬币，不是创业胜利"
+  ],
+  "project_specific_rules": [
+    "如果用户说在这个基础上改，默认保留当前结构。",
+    "每次结构修改后必须重算镜头数和秒数。",
+    "生成阶段必须防止未来镜头泄露、参考污染和计划尾帧覆盖真实尾帧。"
+  ],
+  "diagnostic_findings": [
+    {
+      "problem_id": "IFTHEN-P01",
+      "layer": "story_logic",
+      "finding": "四个痕迹如果没有现实触发，会像主题展厅。",
+      "risk": "观众理解概念，但没有感到陈默被现实压力推进。",
+      "repair_direction": "每个分支由现实消息、物件或黑车机制触发，并回到同一后悔系统。",
+      "required_gate": "causality_map"
+    },
+    {
+      "problem_id": "IFTHEN-P02",
+      "layer": "runtime",
+      "finding": "长篇剧本分镜在 patch 后容易时长漂移。",
+      "risk": "46 镜 / 600 秒结构失衡，局部修改破坏整体节奏。",
+      "repair_direction": "每次 surgical patch 后输出 runtime audit。",
+      "required_gate": "runtime_check"
+    },
+    {
+      "problem_id": "IFTHEN-P03",
+      "layer": "reference_roles",
+      "finding": "S003 后视镜反射参考容易把未来撞击、合同、外部城市和司机身份带进当前镜头。",
+      "risk": "当前镜头泄露 S004/S005，黑车空间和陈默视角被污染。",
+      "repair_direction": "只改 mirror_reflection_lock，限制后视镜只显示司机双眼和雨夜车内反射。",
+      "required_gate": "one_variable_retake"
+    },
+    {
+      "problem_id": "IFTHEN-P04",
+      "layer": "film_language",
+      "finding": "哲学主题容易被角色台词解释。",
+      "risk": "观众听到观点，但没有感受到选择的代价。",
+      "repair_direction": "让硬币、方向盘、合同、馄饨、孩子和车灯承担主题回环。",
+      "required_gate": "object_mechanism_expression"
+    }
+  ],
+  "director_goal_mapping": [
+    {
+      "goal_id": "IFTHEN-G01",
+      "director_target": "长篇项目先稳因果、层级和时长，再谈生成。",
+      "why_it_matters": "cinematic-director 必须拒绝过早进入执行层。",
+      "skill_owner": "cinematic-director",
+      "acceptance_signal": "story 阶段输出 surgical patch plan 和 runtime audit。"
+    },
+    {
+      "goal_id": "IFTHEN-G02",
+      "director_target": "资产服务结构机制，而不是扩张成漂亮设定图。",
+      "why_it_matters": "shengtu-director 必须把硬币、黑车、合同、手机 UI 做成生产控制件。",
+      "skill_owner": "shengtu-director",
+      "acceptance_signal": "production asset package 区分 object mechanism、hand-object、space geography。"
+    },
+    {
+      "goal_id": "IFTHEN-G03",
+      "director_target": "每条生成结果必须能进入 accept / retake / continuation 状态机。",
+      "why_it_matters": "yu-seedance-director 必须根据真实 generated take 更新 canon 或 rejected_takes。",
+      "skill_owner": "yu-seedance-director",
+      "acceptance_signal": "S001-S003 都有 generated take intake、retake verdict 和 state update。"
+    },
+    {
+      "goal_id": "IFTHEN-G04",
+      "director_target": "雨夜车内光源必须克制可信。",
+      "why_it_matters": "cinematic-deoil 需要识别不是所有失败都是光源失败，也要避免过度路由。",
+      "skill_owner": "cinematic-deoil",
+      "acceptance_signal": "S003 非光源失败时路由回 reference_roles，而不是乱改光。"
+    }
+  ],
+  "next_best_action": "继续用 S003 retake 链验证 reference-role 污染、one-variable repair 和真实尾帧继承；结构层只在用户要求改剧本时回到 cinematic-director。",
+  "required_skill_route": [
+    "yu-seedance-director",
+    "cinematic-director",
+    "shengtu-director",
+    "cinematic-deoil"
+  ],
+  "deliverable_now": "project diagnosis card + S003 retake route",
+  "handoff_needed": "如果继续实际生成，需要回传 S003 retake 视频或尾帧；如果继续剧本，需要指定要 patch 的镜号或段落。"
+}

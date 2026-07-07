@@ -1,0 +1,117 @@
+{
+  "id": "ai-director-skill-frontmatter-schema",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "schema_format": "json_schema_subset_v1",
+  "source_markdown_schema": "50_Operations/obsidian-frontmatter-schema.md",
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "marker": "skill_patch_allowed = False"
+  },
+  "note_types": [
+    "skill_card",
+    "skill_object_v1",
+    "source_card",
+    "production_framework",
+    "patch_queue",
+    "operations",
+    "example_library",
+    "template_library",
+    "operator_guide"
+  ],
+  "base_required_fields": [
+    "id",
+    "name",
+    "title",
+    "type",
+    "version",
+    "status",
+    "tags",
+    "owner_skill",
+    "source_status",
+    "source_checked",
+    "app_sync"
+  ],
+  "skill_object_v1": {
+    "required_fields": [
+      "id",
+      "name",
+      "title",
+      "type",
+      "version",
+      "status",
+      "tags",
+      "owner_skill",
+      "source_status",
+      "source_checked",
+      "app_sync",
+      "applicable_input",
+      "priority",
+      "applicable_scenarios",
+      "input_requirements",
+      "analysis_method",
+      "output_format",
+      "prompt_template",
+      "quality_criteria",
+      "good_examples",
+      "bad_examples",
+      "related_notes"
+    ],
+    "field_types": {
+      "id": "string",
+      "name": "string",
+      "title": "string",
+      "type": "string",
+      "version": "string",
+      "status": "string",
+      "tags": "list[string]",
+      "owner_skill": "list[string]",
+      "source_status": "string",
+      "source_checked": "string",
+      "app_sync": "object",
+      "applicable_input": "list[string]",
+      "priority": "integer",
+      "applicable_scenarios": "list[string]",
+      "input_requirements": "object",
+      "analysis_method": "list[string]",
+      "output_format": "object",
+      "prompt_template": "string",
+      "quality_criteria": "list[string]",
+      "good_examples": "list[string]",
+      "bad_examples": "list[string]",
+      "related_notes": "list[string]"
+    },
+    "app_sync_required": [
+      "parse",
+      "expose_to_search",
+      "expose_to_skill_router",
+      "requires_gate"
+    ],
+    "app_sync_policy": {
+      "parse": true,
+      "expose_to_search": true,
+      "expose_to_skill_router": false,
+      "requires_gate": true
+    },
+    "input_requirements_required": [
+      "required",
+      "optional"
+    ],
+    "output_format_required": [
+      "primary",
+      "sections"
+    ],
+    "prompt_template_prefix": "60_Examples/skill-template-library#",
+    "example_prefixes": [
+      "60_Examples/skill-example-library#"
+    ]
+  },
+  "consumer_policy": {
+    "parse_frontmatter_only_for_machine_contract": true,
+    "treat_markdown_body_as_human_editable_context": true,
+    "do_not_enable_runtime_router_from_schema": true,
+    "do_not_patch_installed_skills_from_schema": true
+  }
+}

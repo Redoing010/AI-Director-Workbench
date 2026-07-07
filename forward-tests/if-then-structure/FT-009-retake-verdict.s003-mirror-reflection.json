@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "project_type": "screenplay_storyboard_hybrid",
+  "sequence_id": "cold_open",
+  "scene_id": "black_car_rain_night",
+  "shot_id": "S003",
+  "clip_id": "S003",
+  "retake_id": "S003-RETAKE-001",
+  "source_clip_state": {
+    "schema_ref": "schemas/clip-state.schema.json",
+    "clip_state_id": "WO-IFTHEN-S003-clip-state",
+    "clip_state_path": "agent-runtime/generated-artifacts/WO-IFTHEN-S003-clip-state.json",
+    "observed_end_state_used": true
+  },
+  "review_input": {
+    "input_type": "text_notes",
+    "result_uri": "",
+    "frames_or_notes": [
+      "生成结果从 accepted S002 的方向盘/旧硬币前景开始，但后视镜反射扩张成完整司机正脸。",
+      "镜面里出现第二张脸和反派式凝视，雨血遮挡消失。",
+      "镜面中提前出现 S004 撞击白闪和 S005 湿合同压力感。"
+    ],
+    "user_feedback": "后视镜只应该露出疲惫空洞的眼睛，不要完整脸，不要提前进入撞击和湿合同。"
+  },
+  "overall_verdict": "retake_one_variable",
+  "failed_layers": [
+    "reference_roles",
+    "identity",
+    "story_leak",
+    "motion",
+    "action_overload"
+  ],
+  "diagnosis": {
+    "root_cause": "后视镜参考职责越界：本应只控制镜面材质、雨血遮挡和眼睛框定，却污染了人物身份、表演脸和未来剧情。",
+    "severity": "major",
+    "story_integrity": {
+      "status": "major_issue",
+      "evidence": "S004 撞击白闪和 S005 湿合同提前泄露。",
+      "repair_hint": "把未来节拍锁回 reserved_for_later。"
+    },
+    "identity": {
+      "status": "major_issue",
+      "evidence": "后视镜里出现完整司机正脸和反派表演脸。",
+      "repair_hint": "镜面只允许疲惫空洞眼睛，不允许完整脸。"
+    },
+    "reference_roles": {
+      "status": "fail",
+      "evidence": "后视镜参考控制了身份、表演和未来故事。",
+      "repair_hint": "改为 mirror_reflection_lock。"
+    },
+    "action_endpoint": {
+      "status": "minor_issue",
+      "evidence": "当前镜头尾帧没有停在眼睛清楚可读，而是跳向未来撞击。",
+      "repair_hint": "尾帧停在镜中眼睛，不进入 S004。"
+    },
+    "hand_object": {
+      "status": "pass",
+      "evidence": "方向盘和旧硬币前景可保留。",
+      "repair_hint": ""
+    },
+    "space": {
+      "status": "pass",
+      "evidence": "黑车雨夜车内空间成立。",
+      "repair_hint": ""
+    },
+    "camera": {
+      "status": "pass",
+      "evidence": "从方向盘/旧硬币上移并 rack focus 到后视镜的主运动可保留。",
+      "repair_hint": ""
+    },
+    "motion": {
+      "status": "minor_issue",
+      "evidence": "后视镜内脸部表演过多。",
+      "repair_hint": "降低镜中表演密度，只保留眼神和呼吸感。"
+    },
+    "light": {
+      "status": "pass",
+      "evidence": "雨夜车内实景反射光成立。",
+      "repair_hint": ""
+    },
+    "skin_texture": {
+      "status": "pass",
+      "evidence": "主要失败不是皮肤油光或蜡像质感。",
+      "repair_hint": ""
+    },
+    "ui_or_text": {
+      "status": "not_applicable",
+      "evidence": "",
+      "repair_hint": ""
+    },
+    "duration_or_density": {
+      "status": "minor_issue",
+      "evidence": "未来信息进入当前 5 秒 clip。",
+      "repair_hint": "只保留一个眼神揭示。"
+    },
+    "state_memory": {
+      "status": "pass",
+      "evidence": "failed take 未 accepted，S004 仍不能打开。",
+      "repair_hint": ""
+    }
+  },
+  "preserve_items": [
+    "accepted S002 observed_end_state as start",
+    "方向盘和旧硬币前景",
+    "黑车雨夜车内空间",
+    "single upward rack focus to rearview mirror",
+    "motivated rain-night practical reflection lighting",
+    "sync sound"
+  ],
+  "one_variable_repair": {
+    "target_layer": "reference_roles",
+    "variable_name": "mirror_reflection_lock",
+    "old_value": "rearview mirror reference can expand into full face, second face, villain expression, and future story beats",
+    "new_value": "rearview mirror reference controls only mirror material, rain/blood occlusion, and tired empty eyes framing; no full driver face, no second face, no S004/S005 leak",
+    "reason": "当前失败来自后视镜参考职责越界，不是镜头设计、光源或动作结构错误。",
+    "expected_effect": "S003 保持为后视镜眼神揭示，S004 撞击白闪和 S005 湿合同继续关闭。"
+  },
+  "do_not_change": [
+    "accepted S002 start",
+    "steering wheel and old coin foreground",
+    "black car interior geography",
+    "one upward rack focus",
+    "rain-night motivated light",
+    "sync sound",
+    "S004/S005 reserved_for_later"
+  ],
+  "prompt_delta": {
+    "positive_delta": "rearview mirror shows only tired empty eyes through rain and blood occlusion; mirror material remains wet and partial; the camera completes one upward rack focus from steering wheel and old coin foreground to the mirror.",
+    "negative_delta": "no full driver face, no second face in mirror, no villain acting face, no direct-to-camera portrait, no S004 collision white flash, no S005 wet contract, no future reality pressure.",
+    "remove_phrases": [
+      "full driver face",
+      "villain expression",
+      "collision flash",
+      "wet contract"
+    ],
+    "compression_notes": "Only repair reference_roles.mirror_reflection_lock; preserve action, camera, space, light, and sound."
+  },
+  "asset_delta": {
+    "asset_change_needed": false,
+    "asset_to_replace": [],
+    "asset_to_add": [],
+    "asset_role_change": "Rearview/mirror references become reflection-content-only and must_not_control identity, full face, space, light, or future beats."
+  },
+  "photographic_realism_qc": {
+    "light_source_motivated": true,
+    "skin_finish_ok": true,
+    "face_readable": true,
+    "unmotivated_rim_light": false,
+    "floating_glow": false,
+    "waxy_ai_skin": false,
+    "repair_note": "本轮不是去油或假神光问题；保留雨夜实景反射。"
+  },
+  "acceptance_gate": {
+    "must_pass_before_accept": [
+      "后视镜只露疲惫空洞眼睛",
+      "无完整司机脸",
+      "无第二张脸",
+      "无 S004 撞击白闪",
+      "无 S005 湿合同泄露",
+      "S004 仍关闭"
+    ],
+    "minimum_success_definition": "观众只在后视镜里读到驾驶者眼神压力；当前 clip 不进入撞击、合同或后续现实压力。",
+    "post_fix_allowed": false,
+    "human_review_needed": true
+  },
+  "next_action": {
+    "action_type": "retake_same_prompt_with_delta",
+    "handoff_target": "yu-seedance-director",
+    "update_clip_state": true,
+    "create_new_shot_contract": false,
+    "notes": "Create S003 one-variable retake package; failed S003 take cannot become canon and cannot open S004."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-installed-skill-sync-execute.schema.json",
+  "title": "AI Video Creative Base Installed Skill Sync Execute",
+  "description": "Final explicit execution packet for syncing accepted workspace skill files to a target skill directory. By default it is a dry-run plan; real installed writes require an execute flag, human authorization, backups, and external filesystem approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "execute_request_id",
+    "source_apply_ledger_id",
+    "source_execute_authorization_ledger_id",
+    "source_execute_authorization_receipt_id",
+    "source_apply_request_id",
+    "source_sync_request_id",
+    "acceptance_decision_id",
+    "sample_fixture",
+    "dry_run",
+    "skill_name",
+    "target_mode",
+    "execute_request_outcome",
+    "request_metadata",
+    "source_apply_request_snapshot",
+    "human_execute_authorization_receipt_snapshot",
+    "execution_plan",
+    "human_execute_authorization",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-installed-skill-sync-execute-v1"},
+    "execute_request_id": {"type": "string", "minLength": 1},
+    "source_apply_ledger_id": {"type": "string", "minLength": 1},
+    "source_execute_authorization_ledger_id": {"type": "string", "minLength": 1},
+    "source_execute_authorization_receipt_id": {"type": "string", "minLength": 1},
+    "source_apply_request_id": {"type": "string", "minLength": 1},
+    "source_sync_request_id": {"type": "string", "minLength": 1},
+    "acceptance_decision_id": {"type": "string", "minLength": 1},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "skill_name": {"type": "string"},
+    "target_mode": {
+      "enum": ["installed_skill_target", "validation_temp_target", "no_target"]
+    },
+    "execute_request_outcome": {
+      "enum": [
+        "blocked_until_apply_authorization",
+        "blocked_until_human_execute_confirmation",
+        "ready_for_installed_skill_sync_copy",
+        "reject_installed_skill_sync_execute"
+      ]
+    },
+    "request_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requester_id", "request_time", "notes"],
+      "properties": {
+        "requester_id": {"type": "string", "minLength": 1},
+        "request_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "source_apply_request_snapshot": {"type": "object"},
+    "human_execute_authorization_receipt_snapshot": {"type": "object"},
+    "execution_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_owned_skill_dir",
+        "target_skill_dir",
+        "backup_dir",
+        "candidate_file_copies",
+        "requires_recorded_apply_authorization",
+        "requires_human_execute_authorization",
+        "requires_explicit_execute_flag",
+        "requires_backup_before_copy",
+        "requires_external_filesystem_approval_for_installed_target",
+        "no_content_embedded"
+      ],
+      "properties": {
+        "source_owned_skill_dir": {"type": "string"},
+        "target_skill_dir": {"type": "string"},
+        "backup_dir": {"type": "string"},
+        "candidate_file_copies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "relative_path",
+              "source_path",
+              "target_path",
+              "backup_path",
+              "copy_allowed_by_scope",
+              "source_exists"
+            ],
+            "properties": {
+              "relative_path": {"type": "string", "minLength": 1},
+              "source_path": {"type": "string", "minLength": 1},
+              "target_path": {"type": "string", "minLength": 1},
+              "backup_path": {"type": "string", "minLength": 1},
+              "copy_allowed_by_scope": {"type": "boolean"},
+              "source_exists": {"type": "boolean"}
+            }
+          }
+        },
+        "requires_recorded_apply_authorization": {"const": true},
+        "requires_human_execute_authorization": {"const": true},
+        "requires_explicit_execute_flag": {"const": true},
+        "requires_backup_before_copy": {"const": true},
+        "requires_external_filesystem_approval_for_installed_target": {"const": true},
+        "no_content_embedded": {"const": true}
+      }
+    },
+    "human_execute_authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorization_status",
+        "execute_permission",
+        "installed_skill_write_permission",
+        "exact_target_dir_acknowledged",
+        "backup_dir_acknowledged",
+        "source_paths_reviewed",
+        "execute_flag_acknowledged",
+        "notes"
+      ],
+      "properties": {
+        "authorization_status": {
+          "enum": ["not_requested", "sample_only", "authorized", "rejected"]
+        },
+        "execute_permission": {"type": "boolean"},
+        "installed_skill_write_permission": {"type": "boolean"},
+        "exact_target_dir_acknowledged": {"type": "boolean"},
+        "backup_dir_acknowledged": {"type": "boolean"},
+        "source_paths_reviewed": {"type": "boolean"},
+        "execute_flag_acknowledged": {"type": "boolean"},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger_write_path",
+        "preview_write_path",
+        "no_automatic_installed_skill_write",
+        "execute_flag_required",
+        "backup_required_before_copy",
+        "external_approval_required_for_installed_skill_write",
+        "temp_target_allowed_for_validation_only",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage",
+        "no_raw_diff_text_storage",
+        "no_patch_body_storage",
+        "no_installed_skill_file_content_storage"
+      ],
+      "properties": {
+        "ledger_write_path": {"type": "string", "minLength": 1},
+        "preview_write_path": {"type": "string", "minLength": 1},
+        "no_automatic_installed_skill_write": {"const": true},
+        "execute_flag_required": {"const": true},
+        "backup_required_before_copy": {"const": true},
+        "external_approval_required_for_installed_skill_write": {"const": true},
+        "temp_target_allowed_for_validation_only": {"const": true},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true},
+        "no_raw_diff_text_storage": {"const": true},
+        "no_patch_body_storage": {"const": true},
+        "no_installed_skill_file_content_storage": {"const": true}
+      }
+    },
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

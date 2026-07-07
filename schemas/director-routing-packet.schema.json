@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-routing-packet.schema.json",
+  "title": "AI Video Director Routing Packet",
+  "description": "Generated packet that combines a project diagnosis card, project film-language route, and film-language decision cards for agent intake.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "source_refs",
+    "project_snapshot",
+    "route_type",
+    "route_intent",
+    "active_decisions",
+    "do_not_use",
+    "next_director_action",
+    "machine_guards"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-director-routing-packet-v1"
+    },
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_diagnosis_card",
+        "project_film_language_map",
+        "film_language_decision_matrix"
+      ],
+      "properties": {
+        "project_diagnosis_card": {"type": "string", "minLength": 1},
+        "project_film_language_map": {"type": "string", "minLength": 1},
+        "film_language_decision_matrix": {"type": "string", "minLength": 1}
+      }
+    },
+    "project_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "project_name",
+        "project_type",
+        "current_stage",
+        "primary_blocker",
+        "dramatic_objective",
+        "visible_change_required",
+        "next_best_action",
+        "required_skill_route"
+      ],
+      "properties": {
+        "project_id": {"type": "string", "minLength": 1},
+        "project_name": {"type": "string", "minLength": 1},
+        "project_type": {"type": "string", "minLength": 1},
+        "current_stage": {"type": "string", "minLength": 1},
+        "primary_blocker": {"type": "string", "minLength": 1},
+        "dramatic_objective": {"type": "string", "minLength": 1},
+        "visible_change_required": {"type": "string", "minLength": 1},
+        "next_best_action": {"type": "string", "minLength": 1},
+        "required_skill_route": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1
+        }
+      }
+    },
+    "route_type": {
+      "enum": ["director_decision", "retake_boundary", "asset_support"]
+    },
+    "route_intent": {"type": "string", "minLength": 1},
+    "active_decisions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/active_decision"}
+    },
+    "do_not_use": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/do_not_use"}
+    },
+    "next_director_action": {"type": "string", "minLength": 1},
+    "machine_guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt_first_forbidden",
+        "requires_project_diagnosis_card",
+        "requires_handoff_guard",
+        "continuation_uses_observed_end_state",
+        "asset_support_does_not_compile_clip"
+      ],
+      "properties": {
+        "prompt_first_forbidden": {"type": "boolean"},
+        "requires_project_diagnosis_card": {"type": "boolean"},
+        "requires_handoff_guard": {"type": "boolean"},
+        "continuation_uses_observed_end_state": {"type": "boolean"},
+        "asset_support_does_not_compile_clip": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "string_list": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1
+    },
+    "active_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "priority",
+        "decision_id",
+        "dramatic_task",
+        "use_for",
+        "why_now",
+        "handoff_guard",
+        "audience_visible_change",
+        "shot_size_policy",
+        "composition_policy",
+        "camera_policy",
+        "light_policy",
+        "sound_policy",
+        "performance_policy",
+        "execution_policy",
+        "avoid"
+      ],
+      "properties": {
+        "priority": {"enum": ["primary", "secondary"]},
+        "decision_id": {"type": "string", "minLength": 1},
+        "dramatic_task": {"type": "string", "minLength": 1},
+        "use_for": {"type": "string", "minLength": 1},
+        "why_now": {"type": "string", "minLength": 1},
+        "handoff_guard": {"type": "string", "minLength": 1},
+        "audience_visible_change": {"type": "string", "minLength": 1},
+        "shot_size_policy": {"type": "object"},
+        "composition_policy": {"type": "object"},
+        "camera_policy": {"type": "object"},
+        "light_policy": {"type": "object"},
+        "sound_policy": {"type": "object"},
+        "performance_policy": {"type": "object"},
+        "execution_policy": {"type": "object"},
+        "avoid": {"$ref": "#/$defs/string_list"}
+      }
+    },
+    "do_not_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "dramatic_task",
+        "reason"
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "dramatic_task": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

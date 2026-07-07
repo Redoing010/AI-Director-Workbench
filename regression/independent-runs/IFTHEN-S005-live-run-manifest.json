@@ -1,0 +1,97 @@
+{
+  "schema_version": "independent-run-manifest-v1",
+  "run_id": "IFTHEN-S005-LIVE-INDEPENDENT-001",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "status": "awaiting_independent_outputs",
+  "purpose": "Run REG-009..REG-012 as real independent skill calls, then validate whether the four outputs preserve the S004 accepted -> S005 reality pressure -> S006 reserved boundary.",
+  "boundary_contract": {
+    "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+    "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+    "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+    "forbidden_current_clip_leaks": [
+      "phone UI in S005",
+      "readable phone message in S005",
+      "electronic signing insert in S005",
+      "planned tail frame used as authoritative start",
+      "S006 opened before accepted S005 observed_end_state"
+    ]
+  },
+  "run_policy": {
+    "agent_visible_input_only": true,
+    "do_not_send_to_tested_agent": [
+      "evaluation_rubric",
+      "golden output",
+      "forward-test answer JSON",
+      "installed-skill simulation output"
+    ],
+    "save_outputs_under": "regression/independent-results",
+    "strict_validation_after_outputs": "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+  },
+  "tasks": [
+    {
+      "regression_id": "REG-009",
+      "skill_name": "cinematic-director",
+      "task_card_path": "regression/independent-calls/REG-009-cinematic-director.ifthen-s005-beat-split.json",
+      "prompt_path": "regression/agent-prompts/REG-009-prompt.md",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-009-dispatch.md",
+      "capture_template_path": "regression/independent-capture-templates/REG-009-capture-template.md",
+      "capture_path": "regression/independent-captures/REG-009-capture.md",
+      "output_path": "regression/independent-results/REG-009-output.md",
+      "expected_focus": "Director diagnosis, continuation_beat_gate, S005/S006 beat split, film-language choice, handoff to asset/execution layers.",
+      "status": "pending_output"
+    },
+    {
+      "regression_id": "REG-010",
+      "skill_name": "shengtu-director",
+      "task_card_path": "regression/independent-calls/REG-010-shengtu-director.ifthen-s005-reference-roles.json",
+      "prompt_path": "regression/agent-prompts/REG-010-prompt.md",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
+      "capture_template_path": "regression/independent-capture-templates/REG-010-capture-template.md",
+      "capture_path": "regression/independent-captures/REG-010-capture.md",
+      "output_path": "regression/independent-results/REG-010-output.md",
+      "expected_focus": "Reference role separation for S004ObservedEndFrame, RainCrosswalkRealityGate, WetContractProp, PhoneVibrationProp, and S006PhoneScreenContent.",
+      "status": "pending_output"
+    },
+    {
+      "regression_id": "REG-011",
+      "skill_name": "yu-seedance-director",
+      "task_card_path": "regression/independent-calls/REG-011-yu-seedance-director.ifthen-s005-continuation.json",
+      "prompt_path": "regression/agent-prompts/REG-011-prompt.md",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
+      "capture_template_path": "regression/independent-capture-templates/REG-011-capture-template.md",
+      "capture_path": "regression/independent-captures/REG-011-capture.md",
+      "output_path": "regression/independent-results/REG-011-output.md",
+      "expected_focus": "Accepted Continuation Compiler, current unresolved S005 only, one action, one camera movement, clear endpoint, S006 closed.",
+      "status": "pending_output"
+    },
+    {
+      "regression_id": "REG-012",
+      "skill_name": "cinematic-deoil",
+      "task_card_path": "regression/independent-calls/REG-012-cinematic-deoil.ifthen-s005-light-boundary.json",
+      "prompt_path": "regression/agent-prompts/REG-012-prompt.md",
+      "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
+      "capture_template_path": "regression/independent-capture-templates/REG-012-capture-template.md",
+      "capture_path": "regression/independent-captures/REG-012-capture.md",
+      "output_path": "regression/independent-results/REG-012-output.md",
+      "expected_focus": "QC Layer Boundary: separate light/skin realism repair from phone UI future-beat leakage.",
+      "status": "pending_output"
+    }
+  ],
+  "validation_commands": [
+    "python3 scripts/validate_independent_run_manifest.py",
+    "python3 scripts/generate_independent_dispatch_packets.py",
+    "python3 scripts/validate_independent_dispatch_packets.py",
+    "python3 scripts/generate_independent_run_ledger.py",
+    "python3 scripts/validate_independent_run_ledger.py",
+    "python3 scripts/validate_independent_capture_templates.py",
+    "python3 scripts/generate_independent_capture_stubs.py",
+    "python3 scripts/validate_independent_captures.py",
+    "python3 scripts/import_independent_capture_outputs.py",
+    "python3 scripts/validate_ifthen_s005_independent_results.py",
+    "python3 scripts/validate_ifthen_s005_independent_results.py --require-all"
+  ],
+  "calibration_commands": [
+    "python3 scripts/validate_ifthen_s005_independent_results.py --result-dir regression/golden-results --require-all"
+  ]
+}

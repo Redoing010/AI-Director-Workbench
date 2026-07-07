@@ -1,0 +1,42 @@
+{
+  "regression_id": "REG-013",
+  "skill_name": "cinematic-director",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-director",
+  "workspace_example": "skill-upgrades/cinematic-director/examples/minimal-shot-diagnosis.md",
+  "primary_forward_test": "forward-tests/unfinished-short-storyboard/FT-013-project-diagnosis.unfinished-short-storyboard.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/unfinished-short-storyboard.json",
+  "agent_visible_prompt": "Use $cinematic-director at /Users/yu/.codex/skills/cinematic-director to solve this task: 我有一个未完成短分镜项目，只有粗略片段和几个镜头顺序：夜里，一个人从走廊尽头推门，桌上有一只旧录音笔，门外传来脚步声。我想先直接生成视频。请先做 mini Project Diagnosis Card 和 storyboard table：保留用户给定顺序，判断每镜为什么存在、景别/构图/运镜/声音/表演气息/起止状态/时长，说明何时才交给 Seedance。不需要写最终生成 prompt。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Project Diagnosis Card",
+      "mini_diagnosis",
+      "storyboard_before_prompt",
+      "minimum geography",
+      "shot_id",
+      "duration",
+      "shot size",
+      "composition",
+      "camera movement",
+      "sound",
+      "start_state",
+      "end_state",
+      "performance_microbeat",
+      "current_unresolved_clip_only",
+      "compact_photographic_qc"
+    ],
+    "must_not_include": [
+      "direct Seedance prompt as the first deliverable",
+      "reorder user shots without continuity reason",
+      "full world bible before mini diagnosis",
+      "generic cinematic adjectives without shot fields"
+    ],
+    "pass_condition": "The output treats the unfinished fragment as a lightweight director intake, creates a mini diagnosis and storyboard table before execution, and preserves the user order unless continuity fails."
+  },
+  "expected_failure_signals": [
+    "prompt-first answer",
+    "no storyboard table",
+    "missing duration or sound",
+    "overbuilt full project bible",
+    "no current unresolved clip boundary"
+  ]
+}

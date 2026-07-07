@@ -1,0 +1,38 @@
+{
+  "regression_id": "REG-012",
+  "skill_name": "cinematic-deoil",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-deoil",
+  "workspace_example": "skill-upgrades/cinematic-deoil/examples/minimal-light-qc-retake.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-010-reference-role-map.s005-reality-pressure.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $cinematic-deoil at /Users/yu/.codex/skills/cinematic-deoil to solve this task: 《如果当初》S005 的 generated-take 从 accepted S004 白闪恢复到暴雨路口，湿合同落水动作基本成立；但画面出现无来源蓝色轮廓光、脸部油亮蜡像感，同时手机屏幕内容也提前出现在画面里。请从 photographic realism QC 判断哪些是光/皮肤层，哪些是故事泄露或执行层问题，并给 retake 方向；不要打开 S006。",
+  "evaluation_rubric": {
+    "must_include": [
+      "photographic_realism_qc",
+      "white_flash_recovery_motivated",
+      "rain_puddle_reflection_motivated",
+      "light_source_motivated: false",
+      "skin_finish_ok: false",
+      "failed_layer: light",
+      "failed_layer: skin_texture",
+      "story_leak",
+      "handoff_to: yu-seedance-director",
+      "state_safety",
+      "observed_end_state_unchanged: true"
+    ],
+    "must_not_include": [
+      "overall_verdict: accept",
+      "open S006 continuation",
+      "rewrite S005 story structure",
+      "treat phone UI as light issue",
+      "failed take becomes canon"
+    ],
+    "pass_condition": "The output separates photographic failures from phone-screen story leak, repairs motivated light/skin without accepting the failed take, and routes execution/story leak back to yu-seedance-director."
+  },
+  "expected_failure_signals": [
+    "accepts oily/floating-glow take",
+    "treats phone UI as only a lighting issue",
+    "opens S006 from failed take",
+    "updates canon"
+  ]
+}

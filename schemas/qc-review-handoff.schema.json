@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/qc-review-handoff.schema.json",
+  "title": "AI Video QC Review Handoff",
+  "description": "App-facing handoff for turning returned generated media into a ready_for_qc generated-take and then a retake verdict without touching canon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "project_id",
+    "shot_id",
+    "clip_id",
+    "source_generated_take_intake",
+    "source_clip_state",
+    "source_prompt_package",
+    "director_routing_packet_ref",
+    "app_submit_contract",
+    "qc_execution_contract",
+    "retake_state_update_contract",
+    "current_review_contract",
+    "guards"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-qc-review-handoff-v1"},
+    "handoff_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "shot_id": {"type": "string", "minLength": 1},
+    "clip_id": {"type": "string", "minLength": 1},
+    "source_generated_take_intake": {"$ref": "#/$defs/artifact_ref"},
+    "source_clip_state": {"$ref": "#/$defs/artifact_ref"},
+    "source_prompt_package": {"$ref": "#/$defs/artifact_ref"},
+    "director_routing_packet_ref": {"$ref": "#/$defs/artifact_ref"},
+    "app_submit_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prepare_script",
+        "output_ready_take_path",
+        "required_user_fields",
+        "forbidden_user_fields",
+        "sample_ready_take_path"
+      ],
+      "properties": {
+        "prepare_script": {"type": "string", "minLength": 1},
+        "output_ready_take_path": {"type": "string", "minLength": 1},
+        "required_user_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "forbidden_user_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "sample_ready_take_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "qc_execution_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executor_script",
+        "output_retake_verdict_path",
+        "skill_route",
+        "sample_retake_verdict_path"
+      ],
+      "properties": {
+        "executor_script": {"type": "string", "minLength": 1},
+        "output_retake_verdict_path": {"type": "string", "minLength": 1},
+        "skill_route": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "sample_retake_verdict_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "retake_state_update_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preview_script",
+        "state_update_script",
+        "output_state_path",
+        "update_log_path",
+        "next_work_order_script",
+        "output_next_work_order_path",
+        "sample_output_state_path",
+        "sample_update_log_path",
+        "sample_next_work_order_path",
+        "next_work_order_hint"
+      ],
+      "properties": {
+        "preview_script": {"type": "string", "minLength": 1},
+        "state_update_script": {"type": "string", "minLength": 1},
+        "output_state_path": {"type": "string", "minLength": 1},
+        "update_log_path": {"type": "string", "minLength": 1},
+        "next_work_order_script": {"type": "string", "minLength": 1},
+        "output_next_work_order_path": {"type": "string", "minLength": 1},
+        "sample_output_state_path": {"type": "string", "minLength": 1},
+        "sample_update_log_path": {"type": "string", "minLength": 1},
+        "sample_next_work_order_path": {"type": "string", "minLength": 1},
+        "next_work_order_hint": {"type": "string", "minLength": 1}
+      }
+    },
+    "current_review_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline_script",
+        "validation_script",
+        "writes",
+        "required_user_fields",
+        "guards"
+      ],
+      "properties": {
+        "pipeline_script": {"type": "string", "minLength": 1},
+        "validation_script": {"type": "string", "minLength": 1},
+        "writes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ready_take_path",
+            "retake_verdict_path",
+            "output_state_path",
+            "update_log_path",
+            "next_work_order_path"
+          ],
+          "properties": {
+            "ready_take_path": {"type": "string", "minLength": 1},
+            "retake_verdict_path": {"type": "string", "minLength": 1},
+            "output_state_path": {"type": "string", "minLength": 1},
+            "update_log_path": {"type": "string", "minLength": 1},
+            "next_work_order_path": {"type": "string", "minLength": 1}
+          }
+        },
+        "required_user_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "guards": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "snapshot_only",
+            "does_not_accept_canon",
+            "does_not_open_continuation",
+            "requires_ready_for_qc",
+            "requires_retake_verdict",
+            "requires_director_routing_packet"
+          ],
+          "properties": {
+            "snapshot_only": {"type": "boolean"},
+            "does_not_accept_canon": {"type": "boolean"},
+            "does_not_open_continuation": {"type": "boolean"},
+            "requires_ready_for_qc": {"type": "boolean"},
+            "requires_retake_verdict": {"type": "boolean"},
+            "requires_director_routing_packet": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "does_not_accept_canon",
+        "does_not_open_continuation",
+        "requires_ready_for_qc",
+        "requires_observed_end_state",
+        "requires_director_routing_packet",
+        "retake_updates_only_after_verdict"
+      ],
+      "properties": {
+        "does_not_accept_canon": {"type": "boolean"},
+        "does_not_open_continuation": {"type": "boolean"},
+        "requires_ready_for_qc": {"type": "boolean"},
+        "requires_observed_end_state": {"type": "boolean"},
+        "requires_director_routing_packet": {"type": "boolean"},
+        "retake_updates_only_after_verdict": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["artifact_type", "path_or_id", "purpose"],
+      "properties": {
+        "artifact_type": {"type": "string", "minLength": 1},
+        "path_or_id": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "minLength": 1},
+        "schema_ref": {"type": "string"}
+      }
+    }
+  }
+}

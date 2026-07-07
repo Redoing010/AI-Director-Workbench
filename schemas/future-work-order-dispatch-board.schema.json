@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/future-work-order-dispatch-board.schema.json",
+  "title": "AI Video Future Work-order Dispatch Board",
+  "description": "Read-only queue of future work orders waiting for a human dispatch packet. It never writes generated work orders, executions, canon, or state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "queue_status",
+    "source_directory",
+    "summary",
+    "future_work_orders",
+    "dispatch_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-future-work-order-dispatch-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "queue_status": {"enum": ["empty", "dispatch_ready", "blocked"]},
+    "source_directory": {"type": "string", "minLength": 1},
+    "summary": {"type": "object"},
+    "future_work_orders": {"type": "array"},
+    "dispatch_policy": {"type": "object"}
+  }
+}

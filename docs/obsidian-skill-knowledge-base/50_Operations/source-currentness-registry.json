@@ -1,0 +1,2185 @@
+{
+  "id": "ai-director-source-currentness-registry",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "source_currentness_contract": "source_dated_refresh_gate_v1",
+  "source_count": 52,
+  "refresh_lanes": [
+    {
+      "id": "volatile_provider_execution",
+      "purpose": "Provider/API/model-surface facts that can block execution unless refreshed immediately.",
+      "source_count": 2,
+      "source_ids": [
+        "bytedance-seedance-20-page",
+        "runway-model-list"
+      ],
+      "refresh_policy": {
+        "max_age_days_for_execution": 1,
+        "max_age_days_for_patch": 1,
+        "refresh_before_contexts": [
+          "active model ID",
+          "API payload",
+          "price",
+          "upload limit",
+          "region availability",
+          "provider policy"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "observed provider surface",
+          "source-gated execution note"
+        ]
+      }
+    },
+    {
+      "id": "repo_workflow_cache",
+      "purpose": "Pinned GitHub workflow caches used as evidence, not official platform contracts.",
+      "source_count": 2,
+      "source_ids": [
+        "emily2040-seedance-20",
+        "evolink-blender-seedance-workflow"
+      ],
+      "refresh_policy": {
+        "max_age_days_for_execution": 30,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "workflow import update",
+          "installed skill patch",
+          "new Blender/Seedance reference-role claim"
+        ],
+        "refresh_evidence_required": [
+          "git commit hash",
+          "local cache path",
+          "source-cache policy check"
+        ]
+      }
+    },
+    {
+      "id": "policy_and_rights_watch",
+      "purpose": "Legal, rights, likeness, copyright, and license sources that require current review before clearance claims.",
+      "source_count": 8,
+      "source_ids": [
+        "no-fakes-act-2025",
+        "usco-ai-initiative-page",
+        "usco-ai-registration-guidance",
+        "usco-ai-digital-replicas-report",
+        "usco-ai-copyrightability-report",
+        "usco-ai-training-report",
+        "usco-derivative-works-circular-14",
+        "creative-commons-licenses"
+      ],
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      }
+    },
+    {
+      "id": "stable_craft_reference",
+      "purpose": "Film, acting, color, sound, and AI-video research references that can support vocabulary but still need dated citation for patches.",
+      "source_count": 40,
+      "source_ids": [
+        "seedance-20-arxiv-model-card",
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera",
+        "yale-film-analysis-guide",
+        "yale-mise-en-scene-space",
+        "asc-about",
+        "american-cinema-editors-about",
+        "art-directors-guild-production-design",
+        "costume-designers-guild-costume-design",
+        "dga-craft-directing",
+        "academy-nicholl-scoring-rubric",
+        "bvr-script-supervisor-berufsbild",
+        "lee-strasberg-method-acting",
+        "stanislavski-system-overview",
+        "meisner-technique-overview",
+        "stella-adler-overview",
+        "practical-aesthetics-overview",
+        "michael-chekhov-overview",
+        "neighborhood-playhouse-meisner",
+        "atlantic-acting-school-practical-aesthetics",
+        "micha-michael-chekhov-technique",
+        "aces-color-management-docs",
+        "smpte-aces-standards-suite",
+        "aces-amf-specification",
+        "aces-common-lut-format",
+        "aces-output-transform-structure",
+        "opencolorio-color-management",
+        "cinema-audio-society-about",
+        "ebu-r128-loudness",
+        "csatf-safety-bulletins",
+        "intimacy-on-set-guidelines",
+        "sag-aftra-intimacy-coordinator-standards",
+        "cinetechbench",
+        "filmaster",
+        "camera-artist",
+        "av-phys-bench",
+        "multi-robot-moving-actors-filming",
+        "before-the-shutter-3d-portrait-planning",
+        "seed20-general-model-card"
+      ],
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      }
+    }
+  ],
+  "source_policies": [
+    {
+      "source_id": "bytedance-seedance-20-page",
+      "title": "ByteDance Seedance 2.0 page",
+      "category": "provider_surface",
+      "quality_tier": "official_marketing_surface",
+      "url": "https://seed.bytedance.com/en/seedance2_0",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "volatile_provider_execution",
+      "usage_gate": {
+        "source_gate_route": "seedance-2-operator",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "source-dated model positioning only; no API/runtime/provider claims"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 1,
+        "max_age_days_for_patch": 1,
+        "refresh_before_contexts": [
+          "active model ID",
+          "API payload",
+          "price",
+          "upload limit",
+          "region availability",
+          "provider policy"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "observed provider surface",
+          "source-gated execution note"
+        ]
+      },
+      "local_use": "Model positioning, multimodal/reference/control framing, and provider-claim source dating.",
+      "do_not_infer": "Do not infer active API model IDs, pricing, regions, upload limits, rights policy, or execution payloads.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "seedance-20-arxiv-model-card",
+      "title": "Seedance 2.0: Advancing Video Generation for World Complexity",
+      "category": "ai_video_research",
+      "quality_tier": "paper_model_card",
+      "url": "https://arxiv.org/abs/2604.14148",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Model-family context for modalities, duration/resolution baselines, and reference-input claims.",
+      "do_not_infer": "Do not treat paper claims as current hosted API limits or provider availability.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "runway-model-list",
+      "title": "Runway API model list",
+      "category": "provider_surface",
+      "quality_tier": "official_provider_docs",
+      "url": "https://docs.dev.runwayml.com/guides/models/",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "volatile_provider_execution",
+      "usage_gate": {
+        "source_gate_route": "seedance-2-operator",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "source-dated model positioning only; no API/runtime/provider claims"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 1,
+        "max_age_days_for_patch": 1,
+        "refresh_before_contexts": [
+          "active model ID",
+          "API payload",
+          "price",
+          "upload limit",
+          "region availability",
+          "provider policy"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "observed provider surface",
+          "source-gated execution note"
+        ]
+      },
+      "local_use": "Provider-surface signal for model-name availability in Runway-specific execution contexts.",
+      "do_not_infer": "Do not generalize Runway model names to ByteDance, Aliyun, or other Seedance surfaces.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "emily2040-seedance-20",
+      "title": "Emily2040/seedance-2.0",
+      "category": "github_workflow",
+      "quality_tier": "community_repo_local_cache",
+      "url": "https://github.com/Emily2040/seedance-2.0",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "repo_workflow_cache",
+      "usage_gate": {
+        "source_gate_route": "external-source-inventory",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "workflow comparison only; no official platform contract or installed skill behavior claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 30,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "workflow import update",
+          "installed skill patch",
+          "new Blender/Seedance reference-role claim"
+        ],
+        "refresh_evidence_required": [
+          "git commit hash",
+          "local cache path",
+          "source-cache policy check"
+        ]
+      },
+      "local_use": "Workflow evidence for sequence state, references, continuation, retake, and prompt governance.",
+      "do_not_infer": "Do not import repo behavior as installed skill behavior or official platform contract.",
+      "supports_notes": [
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "50_Operations/external-source-inventory.json"
+      ]
+    },
+    {
+      "source_id": "evolink-blender-seedance-workflow",
+      "title": "Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+      "category": "github_workflow",
+      "quality_tier": "community_repo_local_cache",
+      "url": "https://github.com/Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "repo_workflow_cache",
+      "usage_gate": {
+        "source_gate_route": "external-source-inventory",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "workflow comparison only; no official platform contract or installed skill behavior claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 30,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "workflow import update",
+          "installed skill patch",
+          "new Blender/Seedance reference-role claim"
+        ],
+        "refresh_evidence_required": [
+          "git commit hash",
+          "local cache path",
+          "source-cache policy check"
+        ]
+      },
+      "local_use": "Motion-previs evidence for camera path, timing, blocking, spatial layout, and reference-video limits.",
+      "do_not_infer": "Do not let Blender reference evidence control identity, final style, final lighting, or canon state.",
+      "supports_notes": [
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/external-source-inventory.json"
+      ]
+    },
+    {
+      "source_id": "blender-manual-cameras",
+      "title": "Blender Manual Cameras",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_tool_manual",
+      "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official Blender support for camera lens, field of view, safe areas, background image, and composition-guide terminology used by motion-previs shot contracts.",
+      "do_not_infer": "Do not infer Seedance provider behavior, final render fidelity, or generated-video adherence from Blender camera controls.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
+    },
+    {
+      "source_id": "blender-manual-keyframes",
+      "title": "Blender Manual Keyframes",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_tool_manual",
+      "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official Blender support for keyframe, interpolation, editing, and keying-set vocabulary used to describe camera/blocking timing evidence.",
+      "do_not_infer": "Do not infer character performance quality, Seedance motion compliance, or provider reference-video support from Blender keyframe vocabulary.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
+    },
+    {
+      "source_id": "blender-python-api-camera",
+      "title": "Blender Python API Camera",
+      "category": "blender_official_tooling",
+      "quality_tier": "official_api_reference",
+      "url": "https://docs.blender.org/api/current/bpy.types.Camera.html",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Official API support for Camera data fields such as lens, angle, sensor, depth of field, background images, composition guides, safe areas, and view-frame references.",
+      "do_not_infer": "Do not infer that an automated Blender scene or Camera API field guarantees downstream AI-video output behavior.",
+      "supports_notes": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "web_fetch_status": "pending_live_refresh",
+      "web_fetch_attempted_on": "2026-07-06",
+      "web_fetch_failure_reason": "Live web fetch was attempted in the current Codex environment on 2026-07-06, but the web tool returned 402 Payment Required and no page content. Keep this source at pending_live_refresh until documentation content is successfully fetched."
+    },
+    {
+      "source_id": "yale-film-analysis-guide",
+      "title": "Yale Film Analysis Guide",
+      "category": "film_studies",
+      "quality_tier": "academic_vocabulary_source",
+      "url": "https://filmanalysis.yale.edu/",
+      "checked_on": "2026-07-06",
+      "volatility": "low",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Film vocabulary for mise-en-scene, cinematography, editing, sound, and analysis terms.",
+      "do_not_infer": "Do not convert glossary terms into one-size-fits-all prompt style rules.",
+      "supports_notes": [
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/editing-continuity-core.md",
+        "20_Source_Registry/sound-design-core.md"
+      ]
+    },
+    {
+      "source_id": "yale-mise-en-scene-space",
+      "title": "Yale Mise-en-scene Space",
+      "category": "film_studies",
+      "quality_tier": "academic_vocabulary_source",
+      "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+      "checked_on": "2026-07-06",
+      "volatility": "low",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Film-studies source for staging depth, deep/shallow space, frontality, offscreen space, acting, decor, costume, and how space affects relationships in the diegetic world.",
+      "do_not_infer": "Do not convert film-analysis vocabulary into mandatory style rules, and do not treat examples as reusable protected shot templates.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "asc-about",
+      "title": "American Society of Cinematographers",
+      "category": "cinematography_professional",
+      "quality_tier": "professional_organization",
+      "url": "https://theasc.com/about/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional anchor for cinematography as an artistic and technical craft.",
+      "do_not_infer": "Do not turn ASC role language into delivery certification or guild/legal advice.",
+      "supports_notes": [
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md"
+      ]
+    },
+    {
+      "source_id": "american-cinema-editors-about",
+      "title": "American Cinema Editors",
+      "category": "editing_professional",
+      "quality_tier": "professional_organization",
+      "url": "https://americancinemaeditors.org/about-ace/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional anchor for editing as a creative motion-picture discipline.",
+      "do_not_infer": "Do not treat professional society copy as a technical edit-decision algorithm.",
+      "supports_notes": [
+        "20_Source_Registry/editing-continuity-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ]
+    },
+    {
+      "source_id": "art-directors-guild-production-design",
+      "title": "Art Directors Guild",
+      "category": "production_design_professional",
+      "quality_tier": "professional_organization",
+      "url": "https://adg.org/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional source for production design, art direction, set design, model making, illustration, scenic/graphic work, visual research, and physical/digital set elements.",
+      "do_not_infer": "Do not treat ADG role descriptions as authorization to copy protected designs, logos, artwork, architecture, or third-party production stills.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "costume-designers-guild-costume-design",
+      "title": "Costume Designers Guild Costume Design",
+      "category": "costume_design_professional",
+      "quality_tier": "professional_organization",
+      "url": "https://costumedesignersguild.com/what-is-costume-design/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional source for costume as visual storytelling: identity, era, status, emotional state, continuity, research, fitting, and character transformation.",
+      "do_not_infer": "Do not reduce costume design to fashion adjectives or copy recognizable protected costumes without rights review.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "dga-craft-directing",
+      "title": "DGA Craft",
+      "category": "directing_professional",
+      "quality_tier": "professional_organization_craft_source",
+      "url": "https://www.dga.org/Craft",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional directing-craft source for director Q&A, creative process, visual history, director-team awareness, and source-safe director-intent vocabulary.",
+      "do_not_infer": "Do not treat DGA craft articles or interviews as universal directing rules, legal advice, or authorization to copy a named director's style.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "academy-nicholl-scoring-rubric",
+      "title": "Academy Nicholl Scoring Rubric",
+      "category": "screenwriting_evaluation",
+      "quality_tier": "academy_screenwriting_rubric",
+      "url": "https://www.oscars.org/sites/oscars/files/2025-05/Nicholl_Scoring_Rubric_0.pdf?VersionId=aXuyjFCEk2BV.xAlWb9VJ2ubCenaKb82",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Screenplay evaluation source for story, voice, characters, craft, conflict, action causality, emotional connection, and theme/meaning gates.",
+      "do_not_infer": "Do not convert a competition scoring rubric into a formulaic story template or claim it is a universal industry standard.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "bvr-script-supervisor-berufsbild",
+      "title": "BVR Script Supervisor Berufsbild",
+      "category": "script_supervision_professional",
+      "quality_tier": "professional_directors_association_craft_profile",
+      "url": "https://www.regieverband.de/berufsbild/script-supervisor",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional craft source for script supervision, continuity preparation, actor/action/text continuity, camera axis/eyeline responsibility, prop/costume/makeup continuity support, reporting, and director/camera advisory boundaries.",
+      "do_not_infer": "Do not treat BVR role guidance as a universal labor contract, legal standard, or permission to override each department's continuity responsibility.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "lee-strasberg-method-acting",
+      "title": "Lee Strasberg Theatre and Film Institute Method Acting",
+      "category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "url": "https://strasberg.edu/about/what-is-method-acting/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Acting-lineage anchor for given circumstances, inner life, motivation, and role preparation.",
+      "do_not_infer": "Do not prompt real-person trauma recall, unsafe emotional pressure, or invasive performer direction.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ]
+    },
+    {
+      "source_id": "stanislavski-system-overview",
+      "title": "Stanislavski system overview",
+      "category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "url": "https://en.wikipedia.org/wiki/Stanislavski%27s_system",
+      "checked_on": "2026-07-05",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Placeholder overview for given circumstances, objective, obstacle, task, and through-line vocabulary.",
+      "do_not_infer": "Replace with primary text or institute source before treating as canon.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ]
+    },
+    {
+      "source_id": "meisner-technique-overview",
+      "title": "Meisner technique overview",
+      "category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "url": "https://en.wikipedia.org/wiki/Meisner_technique",
+      "checked_on": "2026-07-05",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Placeholder overview for listening, partner trigger, repetition, and truthful response concepts.",
+      "do_not_infer": "Do not use as a substitute for official curriculum or actor-training instruction.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ]
+    },
+    {
+      "source_id": "stella-adler-overview",
+      "title": "Stella Adler overview",
+      "category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "url": "https://en.wikipedia.org/wiki/Stella_Adler",
+      "checked_on": "2026-07-05",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Placeholder overview for imagination, external world, social scale, and text circumstances.",
+      "do_not_infer": "Replace with primary studio/source text before treating as an authoritative technique statement.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ]
+    },
+    {
+      "source_id": "practical-aesthetics-overview",
+      "title": "Practical Aesthetics overview",
+      "category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "url": "https://en.wikipedia.org/wiki/Practical_aesthetics",
+      "checked_on": "2026-07-05",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Placeholder overview for playable action and action-based script analysis.",
+      "do_not_infer": "Replace with primary school/source text before treating as definitive.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ]
+    },
+    {
+      "source_id": "michael-chekhov-overview",
+      "title": "Michael Chekhov overview",
+      "category": "acting_secondary",
+      "quality_tier": "secondary_overview",
+      "url": "https://en.wikipedia.org/wiki/Michael_Chekhov",
+      "checked_on": "2026-07-05",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Placeholder overview for psychological gesture and psychophysical impulse concepts.",
+      "do_not_infer": "Do not over-stylize screen performance or treat secondary overview as primary technique text.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md"
+      ]
+    },
+    {
+      "source_id": "neighborhood-playhouse-meisner",
+      "title": "Neighborhood Playhouse Meisner Technique",
+      "category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "url": "https://www.neighborhoodplayhouse.org/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Institute source for Meisner-based actor training, repetition, disciplined scene work, and truthful response to partner triggers.",
+      "do_not_infer": "Do not turn Meisner repetition into mechanical prompt repetition; translate it into observable trigger-response behavior.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ]
+    },
+    {
+      "source_id": "atlantic-acting-school-practical-aesthetics",
+      "title": "Atlantic Acting School Practical Aesthetics",
+      "category": "acting_institute",
+      "quality_tier": "acting_institute",
+      "url": "https://atlanticactingschool.org/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Institute source for Practical Aesthetics / Atlantic Technique, action-based script analysis, and learn-by-doing professional actor training.",
+      "do_not_infer": "Do not use Practical Aesthetics as a shortcut for private emotional recall; keep the AI-video translation action-based and physically testable.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ]
+    },
+    {
+      "source_id": "micha-michael-chekhov-technique",
+      "title": "MICHA Michael Chekhov Technique",
+      "category": "acting_institute",
+      "quality_tier": "acting_organization",
+      "url": "https://www.michaelchekhov.org/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Organization source for Michael Chekhov technique as psycho-physical actor training using movement and imagination.",
+      "do_not_infer": "Do not over-stylize screen performance; reduce psychological gesture into subtle, motivated body impulse.",
+      "supports_notes": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ]
+    },
+    {
+      "source_id": "no-fakes-act-2025",
+      "title": "NO FAKES Act of 2025",
+      "category": "legal_policy_watch",
+      "quality_tier": "official_legislation_tracker",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1367",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Policy watch for AI-generated digital replicas, voice/visual likeness authorization, and performer-rights boundaries in AI-video workflows.",
+      "do_not_infer": "Do not treat pending legislation as enacted law, legal advice, or a complete rights clearance process.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-ai-initiative-page",
+      "title": "US Copyright Office AI Initiative",
+      "category": "copyright_policy",
+      "quality_tier": "official_policy_hub",
+      "url": "https://www.copyright.gov/ai/",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Official hub for AI/copyright reports, registration guidance, digital replicas, copyrightability, and generative-AI training-policy materials.",
+      "do_not_infer": "Do not treat the hub as legal advice, global clearance, or proof that a specific reference asset/output is cleared.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-ai-registration-guidance",
+      "title": "USCO AI Registration Guidance",
+      "category": "copyright_registration_guidance",
+      "quality_tier": "official_policy_statement",
+      "url": "https://www.copyright.gov/ai/ai_policy_guidance.pdf",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Registration-boundary source for works containing AI-generated material, human authorship contribution, and AI-generated material disclosure.",
+      "do_not_infer": "Do not claim AI-generated material is copyrightable or registrable without human-authored contribution evidence and case-specific review.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-ai-digital-replicas-report",
+      "title": "USCO AI Digital Replicas Report",
+      "category": "copyright_policy",
+      "quality_tier": "official_policy_report",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-1-Digital-Replicas-Report.pdf",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Digital-replica source for realistic voice/appearance replication, unauthorized replica harms, proposed federal protection contours, and style-exclusion boundary.",
+      "do_not_infer": "Do not treat report recommendations as enacted law or as authorization to use a real person's likeness, voice, or performance.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-ai-copyrightability-report",
+      "title": "USCO AI Copyrightability Report",
+      "category": "copyright_policy",
+      "quality_tier": "official_policy_report",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Copyrightability source for generative-AI outputs and human authorship boundary in AI-assisted works.",
+      "do_not_infer": "Do not treat generated output ownership, copyrightability, or registration outcome as automatic or global.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-ai-training-report",
+      "title": "USCO AI Training Report",
+      "category": "copyright_policy",
+      "quality_tier": "official_prepublication_policy_report",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+      "checked_on": "2026-07-06",
+      "volatility": "high",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Policy source for generative-AI training, licensing, RAG, outputs, and liability discussion in source-risk review.",
+      "do_not_infer": "Do not use as provider-specific training-data clearance, fair-use conclusion, or production rights approval.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "usco-derivative-works-circular-14",
+      "title": "USCO Derivative Works Circular 14",
+      "category": "copyright_policy",
+      "quality_tier": "official_circular",
+      "url": "https://www.copyright.gov/circs/circ14.pdf",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Derivative-work and compilation boundary source for preexisting material, new additions, public-domain material, and authorization to prepare adaptations.",
+      "do_not_infer": "Do not treat a derivative or compilation workflow as clearance to use copyrighted material without rightsholder permission.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "creative-commons-licenses",
+      "title": "Creative Commons Licenses",
+      "category": "open_license_framework",
+      "quality_tier": "official_license_framework",
+      "url": "https://creativecommons.org/cc-licenses/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "policy_and_rights_watch",
+      "usage_gate": {
+        "source_gate_route": "rights-provenance-review",
+        "blocks_execution_without_refresh": true,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "general risk vocabulary only; no legal advice, clearance, or likeness authorization claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 7,
+        "max_age_days_for_patch": 7,
+        "refresh_before_contexts": [
+          "rights clearance claim",
+          "digital replica or likeness claim",
+          "AI copyright or registration claim",
+          "installed skill patch"
+        ],
+        "refresh_evidence_required": [
+          "official source URL",
+          "checked date",
+          "not legal advice marker",
+          "project-specific authorization record"
+        ]
+      },
+      "local_use": "Open-license source for attribution, ShareAlike, NoDerivatives, NonCommercial, and permission-in-advance reuse vocabulary.",
+      "do_not_infer": "Do not assume an asset is CC-licensed, commercially usable, derivative-usable, or attribution-complete without actual license-source evidence.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "aces-color-management-docs",
+      "title": "ACES Documentation",
+      "category": "color_management_standard",
+      "quality_tier": "official_project_documentation",
+      "url": "https://docs.acescentral.com/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Color-management reference for scene-referred color intent, multi-output viewing transforms, show-look notes, HDR/SDR caveats, and archive/delivery separation.",
+      "do_not_infer": "Do not treat ACES terminology as provider prompt controls, automatic delivery compliance, or proof that generated footage has a managed color pipeline.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "smpte-aces-standards-suite",
+      "title": "SMPTE ACES Standards Suite",
+      "category": "color_management_standard",
+      "quality_tier": "standards_body_reference",
+      "url": "https://www.smpte.org/standards/aces-standards",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Standards-suite anchor for ACES interchange, file layout, image sequences, IMF archive context, and device-independent color workflow language.",
+      "do_not_infer": "Do not claim SMPTE/ACES compliance unless an actual production pipeline, transforms, metadata, mastering, and QC evidence are present.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "aces-amf-specification",
+      "title": "ACES Metadata File Specification",
+      "category": "color_management_standard",
+      "quality_tier": "official_project_specification",
+      "url": "https://docs.acescentral.com/amf/specification/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Metadata source for recreating ACES viewing pipelines, carrying input transform, look transform, output transform, working-location, and archive intent evidence.",
+      "do_not_infer": "Do not claim an AI-generated clip contains AMF metadata, a complete viewing pipeline, or ACES archive evidence unless those sidecar files and transforms exist.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "aces-common-lut-format",
+      "title": "Common LUT Format",
+      "category": "color_management_standard",
+      "quality_tier": "official_project_specification",
+      "url": "https://docs.acescentral.com/clf/introduction/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Transform-exchange source for ordered color operators, LUTs, ASC-CDL, shaper functions, metadata, and cross-tool color workflow ambiguity.",
+      "do_not_infer": "Do not claim a real LUT/CLF was applied by the provider or app without transform files, ordering, and toolchain evidence.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "aces-output-transform-structure",
+      "title": "ACES Output Transform Structure",
+      "category": "color_management_standard",
+      "quality_tier": "official_project_documentation",
+      "url": "https://docs.acescentral.com/system-components/output-transforms/technical-details/rendering-overview/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Output-transform source for separating rendering transform, tone mapping, chroma/gamut compression, white limiting, display encoding, and device configuration.",
+      "do_not_infer": "Do not treat output-transform terminology as a prompt control, model guarantee, or HDR/SDR mastering certificate.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "opencolorio-color-management",
+      "title": "OpenColorIO",
+      "category": "color_pipeline_tooling",
+      "quality_tier": "official_project_documentation",
+      "url": "https://opencolorio.org/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Pipeline/tooling source for color-management configurations across motion picture production, VFX, computer animation, and supported application workflows.",
+      "do_not_infer": "Do not claim the current app, provider, or generated output ran an OCIO config unless that toolchain execution is present and verified.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "cinema-audio-society-about",
+      "title": "Cinema Audio Society",
+      "category": "sound_professional",
+      "quality_tier": "professional_organization",
+      "url": "https://cinemaaudiosociety.org/about-us/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional sound-mixing anchor for production, post-production, re-recording, foley, ADR, scoring, and sound-as-narrative-tool role awareness.",
+      "do_not_infer": "Do not treat CAS role language as a loudness standard, delivery spec, or proof that generated audio has professional mix/QC.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "ebu-r128-loudness",
+      "title": "EBU R 128 Loudness Normalisation",
+      "category": "audio_delivery_standard",
+      "quality_tier": "official_broadcast_recommendation",
+      "url": "https://tech.ebu.ch/publications/r128/",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Audio delivery reference for loudness, LUFS, loudness range, true peak, and keeping prompt sound contracts separate from mastering/QC claims.",
+      "do_not_infer": "Do not force EBU R 128 onto every film/AI-video job or claim compliance without measured audio, target platform requirements, and delivery QC.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/sound-design-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "csatf-safety-bulletins",
+      "title": "Contract Services Safety Bulletins",
+      "category": "stunt_action_safety",
+      "quality_tier": "industry_labor_management_safety_guidelines",
+      "url": "https://www.csatf.org/production-affairs-safety/safety-bulletins/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Industry safety-bulletin source for stunts, specialized activities, edged/projectile props, long/successive takes, and performer physical-activity boundaries in AI-video action design.",
+      "do_not_infer": "Do not treat safety bulletins as legal advice, a complete regulation set, stunt coordination, production safety clearance, or permission to direct real performers into hazardous action.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "intimacy-on-set-guidelines",
+      "title": "Intimacy On Set Guidelines",
+      "category": "performance_consent_safety",
+      "quality_tier": "professional_intimacy_guideline",
+      "url": "https://www.intimacyonset.com/intimacy-on-set-guidelines/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Professional guidance source for intimacy, simulated sex, nudity, closed set, agreed physical touch, plain-word choreography, modesty barriers, and performance consent boundaries.",
+      "do_not_infer": "Do not treat guidelines as legal advice, union contract text, intimacy coordinator availability, performer consent, nudity agreement, or permission to direct real performers.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "sag-aftra-intimacy-coordinator-standards",
+      "title": "SAG-AFTRA Standards and Protocols for the Use of Intimacy Coordinators Gateway",
+      "category": "performance_consent_safety",
+      "quality_tier": "union_industry_guidance_gateway",
+      "url": "https://www.intimacyonset.com/sag-aftra-standards-and-protocols-for-the-use-of-intimacy-coordinators/",
+      "checked_on": "2026-07-06",
+      "volatility": "medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "stable craft vocabulary only; no compliance, certification, or protected-style claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Gateway to SAG-AFTRA intimacy-coordinator standards language for hyper-exposed work, performer vulnerability, safety net, and specialized support boundaries.",
+      "do_not_infer": "Do not infer current SAG-AFTRA policy, contract obligations, training accreditation, legal compliance, performer consent, or production permission without refreshing the official SAG-AFTRA source.",
+      "supports_notes": [
+        "20_Source_Registry/source-registry.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "cinetechbench",
+      "title": "CineTechBench",
+      "category": "ai_video_research",
+      "quality_tier": "research_benchmark",
+      "url": "https://arxiv.org/abs/2505.15145",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Benchmark signal for camera-language dimensions and model evaluation limits.",
+      "do_not_infer": "Do not treat benchmark labels as provider API fields.",
+      "supports_notes": [
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/ai-video-research-core.md"
+      ]
+    },
+    {
+      "source_id": "filmaster",
+      "title": "FilMaster",
+      "category": "ai_video_research",
+      "quality_tier": "research_system_paper",
+      "url": "https://arxiv.org/abs/2506.18899",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "AI film-generation signal for camera-language design and post-production rhythm stages.",
+      "do_not_infer": "Do not pretend one generation prompt replaces edit planning or post-production workflow.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ]
+    },
+    {
+      "source_id": "camera-artist",
+      "title": "Camera Artist",
+      "category": "ai_video_research",
+      "quality_tier": "research_system_paper",
+      "url": "https://arxiv.org/abs/2604.09195",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "AI-video research signal for agentic cinematography, recursive storyboard, and shot-to-shot continuity.",
+      "do_not_infer": "Do not adopt its agent architecture as current product architecture without separate design review.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ]
+    },
+    {
+      "source_id": "av-phys-bench",
+      "title": "Do Joint Audio-Video Generation Models Understand Physics?",
+      "category": "ai_video_research",
+      "quality_tier": "research_benchmark",
+      "url": "https://arxiv.org/abs/2605.07061",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "AI-video benchmark signal for visual, audio, and cross-modal physical consistency, especially event and environment transitions.",
+      "do_not_infer": "Do not treat benchmark rankings as provider guarantees; keep physical consistency, sync sound, and transition dynamics under QC and retake review.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ]
+    },
+    {
+      "source_id": "multi-robot-moving-actors-filming",
+      "title": "Multi-Robot Planning for Filming Groups of Moving Actors",
+      "category": "ai_video_research",
+      "quality_tier": "research_planning_paper",
+      "url": "https://arxiv.org/abs/2404.03103",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Research signal for moving-actor formations, actor split/merge/reform behavior, view planning, occlusion/coverage thinking, and camera planning around groups in motion.",
+      "do_not_infer": "Do not import robotics objectives as film-directing rules, provider controls, or proof that AI video models can preserve multi-actor blocking.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "before-the-shutter-3d-portrait-planning",
+      "title": "Before the Shutter: 3D Portrait Planning",
+      "category": "ai_video_research",
+      "quality_tier": "research_planning_paper",
+      "url": "https://arxiv.org/abs/2605.30318",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Research signal for pre-capture planning of subject pose, camera configuration, lighting devices, scene affordances, subject-scene relations, and geometric/photometric feasibility.",
+      "do_not_infer": "Do not treat portrait-planning research as a film-blocking standard, prompt schema, or provider guarantee; use it only as a source-dated planning analogy.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    },
+    {
+      "source_id": "seed20-general-model-card",
+      "title": "Seed2.0 Model Card",
+      "category": "name_collision_watch",
+      "quality_tier": "research_model_card",
+      "url": "https://arxiv.org/abs/2607.00248",
+      "checked_on": "2026-07-06",
+      "volatility": "low_medium",
+      "refresh_lane": "stable_craft_reference",
+      "usage_gate": {
+        "source_gate_route": "source-refresh-log",
+        "blocks_execution_without_refresh": false,
+        "blocks_installed_skill_patch_without_refresh": true,
+        "allowed_without_refresh": "research context only; no provider guarantee or product architecture claim"
+      },
+      "refresh_policy": {
+        "max_age_days_for_execution": 180,
+        "max_age_days_for_patch": 30,
+        "refresh_before_contexts": [
+          "installed skill patch",
+          "new source-card claim",
+          "project-specific professional-standard claim"
+        ],
+        "refresh_evidence_required": [
+          "dated source URL",
+          "source bibliography entry",
+          "Do Not Infer boundary"
+        ]
+      },
+      "local_use": "Namespace collision watch: Seed2.0 general model-family card is not the same source as Seedance 2.0 video execution.",
+      "do_not_infer": "Do not conflate Seed2.0 general reasoning/search claims with Seedance 2.0 video model capabilities.",
+      "supports_notes": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md"
+      ]
+    }
+  ],
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "blocked_by": [
+      "skill_patch_allowed = False",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "global_policy": {
+    "source_fact_state": "source-dated",
+    "do_not_infer": "Do Not Infer volatile provider, legal, rights, API, model, price, region, upload, or policy facts from stale notes.",
+    "execution_gate": "Use seedance-2-operator before execution when a task depends on active Seedance/provider surfaces.",
+    "patch_gate": "Refresh relevant sources before converting any patch queue item into an installed skill diff.",
+    "pending_live_refresh": "When the current web tool did not return page content, only cached official-doc metadata may be used as source-dated vocabulary; do not cite it as current content verification."
+  }
+}

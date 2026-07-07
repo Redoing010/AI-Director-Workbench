@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/project-problem-analysis-board.schema.json",
+  "title": "AI Video Project Problem Analysis Board",
+  "description": "Read-only multi-project problem analysis board that converts project diagnosis cards and the director goal matrix into actionable analysis points without compiling prompts or patching skills.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "board_id",
+    "created_on",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "projects",
+    "cross_project_patterns",
+    "next_system_moves",
+    "board_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-project-problem-analysis-board-v1"},
+    "board_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_count",
+        "diagnostic_problem_count",
+        "director_analysis_point_count",
+        "cross_project_pattern_count",
+        "required_layer_count",
+        "skill_owner_count",
+        "prompt_compile_allowed_count",
+        "skill_patch_unlock_count",
+        "analysis_only"
+      ],
+      "properties": {
+        "project_count": {"type": "integer", "minimum": 0},
+        "diagnostic_problem_count": {"type": "integer", "minimum": 0},
+        "director_analysis_point_count": {"type": "integer", "minimum": 0},
+        "cross_project_pattern_count": {"type": "integer", "minimum": 0},
+        "required_layer_count": {"type": "integer", "minimum": 0},
+        "skill_owner_count": {"type": "integer", "minimum": 0},
+        "prompt_compile_allowed_count": {"type": "integer", "minimum": 0},
+        "skill_patch_unlock_count": {"type": "integer", "minimum": 0},
+        "analysis_only": {"type": "boolean"}
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "project_name",
+          "project_type",
+          "current_stage",
+          "primary_blocker",
+          "mapped_active_layer",
+          "analysis_status",
+          "current_problem_focus",
+          "misdiagnosis_risk",
+          "current_analysis_focus",
+          "diagnostic_findings",
+          "director_analysis_points",
+          "next_best_action",
+          "next_best_director_gate",
+          "required_skill_route",
+          "prompt_compile_policy",
+          "handoff_needed"
+        ],
+        "properties": {
+          "project_id": {"type": "string", "minLength": 1},
+          "project_name": {"type": "string", "minLength": 1},
+          "project_type": {"type": "string", "minLength": 1},
+          "current_stage": {"type": "string", "minLength": 1},
+          "primary_blocker": {"type": "string", "minLength": 1},
+          "mapped_active_layer": {"type": "string", "minLength": 1},
+          "analysis_status": {"type": "string", "minLength": 1},
+          "current_problem_focus": {"type": "string", "minLength": 1},
+          "misdiagnosis_risk": {"type": "string", "minLength": 1},
+          "current_analysis_focus": {"type": "object"},
+          "diagnostic_findings": {"type": "array", "minItems": 1},
+          "director_analysis_points": {"type": "array", "minItems": 1},
+          "next_best_action": {"type": "string", "minLength": 1},
+          "next_best_director_gate": {"type": "string", "minLength": 1},
+          "required_skill_route": {"type": "array", "items": {"type": "string"}},
+          "prompt_compile_policy": {"type": "object"},
+          "handoff_needed": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "cross_project_patterns": {"type": "array", "minItems": 1},
+    "next_system_moves": {"type": "array", "minItems": 1},
+    "board_policy": {"type": "object"}
+  }
+}

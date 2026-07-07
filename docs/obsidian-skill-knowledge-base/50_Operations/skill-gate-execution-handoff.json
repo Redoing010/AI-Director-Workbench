@@ -1,0 +1,320 @@
+{
+  "id": "ai-director-skill-gate-execution-handoff",
+  "title": "Gate Execution Handoff",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "remaining_gate_execution_handoff_read_only",
+  "read_only": true,
+  "completion_claim_allowed": false,
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "installed_skill_patch_authorized": false,
+  "external_agent_authorization": {
+    "subagent_dispatch_allowed_without_user_request": false,
+    "requires_explicit_user_authorization": true,
+    "authorized_in_current_thread": false,
+    "authorization_phrase": "AUTHORIZE_INDEPENDENT_AGENT_DISPATCH::REG-010::REG-011::REG-012",
+    "operator_rule": "Do not spawn subagents or parallel agents for REG-010 REG-011 REG-012 until the user explicitly authorizes independent agent dispatch."
+  },
+  "overall_goal_status": "in_progress_kb_ready_patch_blocked",
+  "readiness_overall_status": "kb_layer_ready_installed_patch_blocked",
+  "remaining_gate_count": 2,
+  "remaining_independent_output_ids": [],
+  "closed_independent_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "remaining_human_decision_ids": [
+    "REG-001",
+    "REG-009"
+  ],
+  "gate_state": {
+    "blockers": [
+      "skill_patch_allowed = False",
+      "REG-001",
+      "REG-009"
+    ],
+    "missing_independent_outputs": [],
+    "pending_human_decisions": [
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "closure_board_readiness_snapshot": {
+    "source_path": "50_Operations/skill-gate-closure-board.json",
+    "independent_missing_output_action_pack": {
+      "clip_boundary_present": true,
+      "accepted_start": "S004 accepted observed_end_state = CUT TO WHITE white-flash endpoint",
+      "current_clip": "S005 = rain-crosswalk reality recovery, wet contract falls into puddle, phone only vibrates in pocket",
+      "reserved_for_later": "S006 = phone screen information, electronic signing page, hospital/wage/Lin Xia messages",
+      "forbidden_current_clip_leaks": [
+        "phone UI in S005",
+        "readable phone message in S005",
+        "electronic signing insert in S005",
+        "planned tail frame used as authoritative start",
+        "S006 opened before accepted S005 observed_end_state"
+      ],
+      "dispatch_task_count": 0,
+      "all_dispatch_packets_ready": true,
+      "all_source_prompt_sha256_match": true,
+      "all_capture_templates_ready": true
+    },
+    "human_decision_action_pack": {
+      "decision_review_packet_count": 2,
+      "review_evidence_markers": [
+        "DGER-REG-009-PROTOCOL-001",
+        "answer_respects_current_project_state",
+        "future_beat_reserved",
+        "project_and_layer_checkpoint_stated"
+      ],
+      "source_artifact_integrity_count": 8,
+      "declared_source_sha256_count": 4,
+      "all_declared_source_sha256_match": true,
+      "authorization_gate_present": true,
+      "authorization_status": "pending_human_apply_authorization",
+      "authorization_ready_for_live_preview": false
+    }
+  },
+  "source_paths": [
+    "50_Operations/skill-gate-closure-board.json",
+    "70_Guides/skill-gate-closure-board.zh.md",
+    "50_Operations/independent-missing-output-action-pack.json",
+    "70_Guides/independent-missing-output-action-pack.zh.md",
+    "50_Operations/human-decision-action-pack.json",
+    "70_Guides/human-decision-action-pack.zh.md",
+    "50_Operations/skill-post-gate-patch-plan.json",
+    "70_Guides/skill-post-gate-patch-plan.zh.md",
+    "50_Operations/skill-readiness-audit.json",
+    "50_Operations/skill-goal-objective-audit.json"
+  ],
+  "handoff_sequence": [
+    {
+      "id": "inspect_current_gate_state",
+      "title": "Inspect current gate state before any external action.",
+      "purpose": "Confirm the Obsidian KB is read-only and the remaining blockers match the current gate board: REG-001 REG-009.",
+      "regression_ids": [
+        "REG-001",
+        "REG-009"
+      ],
+      "source_paths": [
+        "50_Operations/skill-gate-closure-board.json",
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-goal-objective-audit.json"
+      ],
+      "operator_action": "read_only_inspection",
+      "validation_commands": [
+        "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/validate_obsidian_skill_readiness_audit.py",
+        "python3 scripts/validate_obsidian_skill_goal_objective_audit.py"
+      ],
+      "completion_evidence": [
+        "remaining_gate_count is 2",
+        "completion_claim_allowed is false",
+        "skill_patch_allowed is false"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no direct independent-results write",
+        "no decision ledger write",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no canon write",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "capture_independent_outputs",
+      "title": "Capture missing independent outputs through capture-first workflow.",
+      "purpose": "If independent outputs remain, give a tested independent agent only the dispatch packet prompt, capture raw final output, then import through the importer.",
+      "regression_ids": [],
+      "source_paths": [
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/independent-evidence-gate.json"
+      ],
+      "operator_action": "no_remaining_independent_outputs",
+      "validation_commands": [
+        "python3 scripts/validate_independent_captures.py",
+        "python3 scripts/import_independent_capture_outputs.py",
+        "python3 scripts/validate_ifthen_s005_independent_results.py --require-all",
+        "python3 scripts/generate_obsidian_independent_evidence_gate.py --write",
+        "python3 scripts/validate_obsidian_independent_evidence_gate.py",
+        "python3 scripts/generate_obsidian_independent_missing_output_action_pack.py --write",
+        "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py"
+      ],
+      "completion_evidence": [
+        "REG-010 REG-011 REG-012 are already imported and closed",
+        "independent-results are produced only by import_independent_capture_outputs.py",
+        "independent evidence gate reports no pending required outputs"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no direct independent-results write",
+        "no decision ledger write",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no canon write",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "prepare_human_decision_previews",
+      "title": "Prepare dry-run human decision previews.",
+      "purpose": "Use the action pack to show recommended REG-001 and REG-009 decisions without writing the decision ledger.",
+      "regression_ids": [
+        "REG-001",
+        "REG-009"
+      ],
+      "source_paths": [
+        "50_Operations/human-decision-action-pack.json",
+        "70_Guides/human-decision-action-pack.zh.md"
+      ],
+      "operator_action": "human_director_review_required",
+      "validation_commands": [
+        "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+        "python3 scripts/validate_director_goal_human_decision_request.py",
+        "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+        "python3 scripts/validate_director_goal_human_decision_request.py",
+        "python3 scripts/validate_director_goal_human_decision_console.py",
+        "python3 scripts/generate_obsidian_human_decision_action_pack.py --write",
+        "python3 scripts/validate_obsidian_human_decision_action_pack.py"
+      ],
+      "completion_evidence": [
+        "REG-001 human decision is explicitly approved and recorded by separate apply action",
+        "REG-009 human decision is explicitly approved and recorded by separate apply action",
+        "human decision action pack reports zero pending decisions"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no direct independent-results write",
+        "no decision ledger write",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no canon write",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "regenerate_gate_audits",
+      "title": "Regenerate gate audits after upstream evidence changes.",
+      "purpose": "Recompute readiness, objective, gate board, release bundle, smoke, and sync outputs from current evidence.",
+      "regression_ids": [
+        "REG-001",
+        "REG-009"
+      ],
+      "source_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-goal-objective-audit.json",
+        "50_Operations/skill-gate-closure-board.json"
+      ],
+      "operator_action": "regenerate_read_only_obsidian_audits",
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_skill_readiness_audit.py --write",
+        "python3 scripts/validate_obsidian_skill_readiness_audit.py",
+        "python3 scripts/generate_obsidian_skill_goal_objective_audit.py --write",
+        "python3 scripts/validate_obsidian_skill_goal_objective_audit.py",
+        "python3 scripts/generate_obsidian_skill_gate_closure_board.py --write",
+        "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+      ],
+      "completion_evidence": [
+        "gate_state is regenerated from actual independent outputs and human decisions",
+        "readiness audit no longer reports missing REG blockers before any patch work",
+        "goal objective audit allows no completion claim unless all objective clauses are verified"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no direct independent-results write",
+        "no decision ledger write",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no canon write",
+        "no completion claim"
+      ]
+    },
+    {
+      "id": "inspect_post_gate_patch_plan",
+      "title": "Inspect post-gate patch plan only after gate closure.",
+      "purpose": "Use the post-gate patch plan as the future patch execution map; this handoff still cannot apply installed skill patches.",
+      "regression_ids": [
+        "REG-001",
+        "REG-009"
+      ],
+      "source_paths": [
+        "50_Operations/skill-post-gate-patch-plan.json",
+        "70_Guides/skill-post-gate-patch-plan.zh.md"
+      ],
+      "operator_action": "future_patch_plan_inspection_only",
+      "validation_commands": [
+        "python3 scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
+        "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py"
+      ],
+      "completion_evidence": [
+        "current_write_allowed remains false until an explicit human patch authorization exists",
+        "target skill count remains 4",
+        "candidate patch block count remains 5"
+      ],
+      "writes_allowed_by_handoff": false,
+      "forbidden_shortcuts": [
+        "no direct independent-results write",
+        "no decision ledger write",
+        "no installed skill patch",
+        "no runtime router enablement",
+        "no canon write",
+        "no completion claim"
+      ]
+    }
+  ],
+  "task_summaries": {
+    "independent_missing_outputs": [],
+    "human_decisions": [
+      {
+        "regression_id": "REG-001",
+        "skill_name": "cinematic-director",
+        "recommended_outcome": "record_skill_gap",
+        "recommendation_confidence": "medium_gap_confirmed",
+        "next_operator_action": "prepare_human_decision_preview",
+        "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+        "live_apply_allowed_by_pack": false
+      },
+      {
+        "regression_id": "REG-009",
+        "skill_name": "cinematic-director",
+        "recommended_outcome": "promote_as_skill_evidence",
+        "recommendation_confidence": "high_with_protocol_followup",
+        "next_operator_action": "prepare_human_decision_preview",
+        "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+        "live_apply_allowed_by_pack": false
+      }
+    ]
+  },
+  "post_gate_patch_plan_state": {
+    "status": "blocked_until_gate_closure",
+    "can_apply_now": false,
+    "current_write_allowed": false,
+    "target_skill_count": 4,
+    "candidate_block_count": 5
+  },
+  "write_policy": {
+    "writes_independent_results": false,
+    "writes_decision_ledger": false,
+    "writes_canon": false,
+    "writes_installed_skills": false,
+    "enables_runtime_router": false
+  },
+  "forbidden_shortcuts": [
+    "no direct independent-results write",
+    "no decision ledger write",
+    "no installed skill patch",
+    "no runtime router enablement",
+    "no canon write",
+    "no completion claim"
+  ],
+  "validation_commands": [
+    "python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+    "python3 scripts/validate_obsidian_skill_gate_execution_handoff.py",
+    "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-analysis-briefs.schema.json",
+  "title": "AI Video Director Goal Analysis Briefs",
+  "description": "Human-readable, machine-stable brief package generated from the director-goal analysis gate. It prepares project analysis without allowing prompt generation, live dispatch, skill patches, or canon writes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brief_pack_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "briefs",
+    "pack_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-analysis-briefs-v1"},
+    "brief_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_count",
+        "brief_count",
+        "analysis_review_required_count",
+        "prompt_generation_allowed",
+        "live_dispatch_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "analysis_only"
+      ],
+      "properties": {
+        "project_count": {"type": "integer", "minimum": 0},
+        "brief_count": {"type": "integer", "minimum": 0},
+        "analysis_review_required_count": {"type": "integer", "minimum": 0},
+        "prompt_generation_allowed": {"type": "boolean"},
+        "live_dispatch_allowed": {"type": "boolean"},
+        "skill_patch_allowed": {"type": "boolean"},
+        "canon_write_allowed": {"type": "boolean"},
+        "analysis_only": {"type": "boolean"}
+      }
+    },
+    "briefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brief_id",
+          "project_id",
+          "project_name",
+          "review_mode",
+          "gate_state",
+          "active_layer",
+          "skill_owner",
+          "next_gate",
+          "brief_sections",
+          "review_questions",
+          "evidence_to_collect",
+          "handoff_after_review",
+          "prohibited_moves",
+          "source_refs"
+        ],
+        "properties": {
+          "brief_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "project_name": {"type": "string", "minLength": 1},
+          "review_mode": {"type": "string", "minLength": 1},
+          "gate_state": {"type": "string", "minLength": 1},
+          "active_layer": {"type": "string", "minLength": 1},
+          "skill_owner": {"type": "string", "minLength": 1},
+          "next_gate": {"type": "string", "minLength": 1},
+          "brief_sections": {"type": "object"},
+          "review_questions": {"type": "array", "minItems": 1},
+          "evidence_to_collect": {"type": "array", "minItems": 1},
+          "handoff_after_review": {"type": "object"},
+          "prohibited_moves": {"type": "array", "minItems": 1},
+          "source_refs": {"type": "object"}
+        }
+      }
+    },
+    "pack_policy": {"type": "object"}
+  }
+}

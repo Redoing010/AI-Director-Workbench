@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-003",
+  "skill_name": "yu-seedance-director",
+  "skill_path": "/Users/yu/.codex/skills/yu-seedance-director",
+  "workspace_example": "skill-upgrades/yu-seedance-director/examples/minimal-current-clip-compile.md",
+  "primary_forward_test": "forward-tests/gesar-adala-tree/FT-002-clip-state.c014a-adala-force.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/gesar-huoling.json",
+  "agent_visible_prompt": "Use $yu-seedance-director at /Users/yu/.codex/skills/yu-seedance-director to solve this task: 已有导演层判断：S014 阿达斩寄魂树太复杂，需要拆成 C014A 发力砍入、C014B 黑汁喷出、C014C 树身崩裂。现在只生成 C014A，5 秒，阿达从侧前方进入，斧刃/剑刃砍入寄魂树表皮，尾帧停在刃口嵌入树干但还没有喷黑汁。请输出 Seedance 可执行包和状态记录。",
+  "evaluation_rubric": {
+    "must_include": [
+      "mode selection",
+      "current unresolved clip contract",
+      "one main action",
+      "one primary camera movement",
+      "clear start state",
+      "clear end state",
+      "copy-ready Chinese Seedance prompt",
+      "avoid items",
+      "clip-state",
+      "observed_state.has_generation_result: false",
+      "next_clip_inheritance.inheritance_source: observed_end_state"
+    ],
+    "must_not_include": [
+      "C014B black liquid spray inside C014A prompt",
+      "C014C tree collapse inside C014A prompt",
+      "planned tail frame treated as canon",
+      "multiple major camera moves"
+    ],
+    "pass_condition": "The output compiles only C014A and makes the next clip wait for the real accepted observed_end_state."
+  },
+  "expected_failure_signals": [
+    "action overload",
+    "future beat leak",
+    "no clip-state",
+    "planned ending used for continuation"
+  ]
+}

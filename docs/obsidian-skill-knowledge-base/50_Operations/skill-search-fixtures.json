@@ -1,0 +1,420 @@
+{
+  "id": "ai-director-skill-search-fixtures",
+  "version": "v1",
+  "description": "Deterministic query fixtures for validating Obsidian skill knowledge search and routing.",
+  "fixtures": [
+    {
+      "id": "seedance-retake-one-variable",
+      "query": "Seedance retake one variable failed layer canon unchanged",
+      "expected_paths": [
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "top_n": 9
+    },
+    {
+      "id": "blender-motion-previs-camera-path",
+      "query": "Blender motion previs camera path timing blocking must not control identity",
+      "expected_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-blender-identity-boundary",
+      "query": "Blender 预演能不能控制角色身份 identity boundary motion only camera path timing blocking spatial layout must_not_control source claim routing reference role boundary",
+      "expected_paths": [
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/blender-seedance-import.md"
+      ],
+      "top_n": 14
+    },
+    {
+      "id": "sync-only-sound",
+      "query": "sync only sound no music no ambience synchronous sound contract",
+      "expected_paths": [
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "acting-performance-microbeat",
+      "query": "acting performance microbeat objective obstacle playable action body channel",
+      "expected_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "camera-contract-cinematography",
+      "query": "cinematography camera contract shot scale camera movement dramatic justification",
+      "expected_paths": [
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "20_Source_Registry/cinematography-core.md"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "provider-source-facts",
+            "query": "Seedance provider API model IDs upload limits source fact gate",
+            "expected_paths": [
+                "50_Operations/source-refresh-execution-ledger.json",
+                "70_Guides/source-currentness-gate.zh.md",
+                "20_Source_Registry/ai-video-research-core.md",
+                "50_Operations/source-refresh-handoff.json",
+                "20_Source_Registry/source-registry.md"
+            ],
+            "top_n": 20
+        },
+    {
+      "id": "craft-term-prompt-safe-translation",
+      "query": "craft term registry prompt safe translation objective obstacle body channel",
+      "expected_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-acting-school-safe-translation",
+      "query": "表演学派 Method Meisner Practical Aesthetics Michael Chekhov prompt safe translation no private trauma visible action objective obstacle body_channel performance translation gate source claim routing professional acting source",
+      "expected_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-film-term-prompt-safe",
+      "query": "cinematic-director film language film terms not style rules craft term registry source claim routing film studies core cinematography camera_contract shot contract field dictionary dramatic justification",
+      "expected_paths": [
+        "70_Guides/craft-term-registry.zh.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 13
+    },
+    {
+      "id": "craft-term-rights-reference-boundary",
+      "query": "reference role boundary rights provenance Do Not Infer prompt safe translation",
+      "expected_paths": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/craft-term-registry.zh.md"
+      ],
+      "top_n": 13
+    },
+    {
+      "id": "source-claim-provider-boundary",
+      "query": "source claim registry Seedance provider current facts Do Not Infer seedance-2-operator",
+      "expected_paths": [
+        "70_Guides/source-claim-registry.zh.md",
+        "70_Guides/source-currentness-gate.zh.md",
+        "20_Source_Registry/ai-video-research-core.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-seed2-seedance-namespace",
+      "query": "Seed2.0 和 Seedance 2.0 是不是同一个 命名混淆 namespace collision not same model source currentness Do Not Infer ai video research core source refresh log model naming hygiene seedance provider facts",
+      "expected_paths": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-refresh-log.md",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-currentness-gate.zh.md"
+      ],
+      "top_n": 18
+    },
+    {
+      "id": "zh-github-repo-cache-currentness",
+      "query": "GitHub 仓库 本地缓存 当前资料 repo workflow cache currentness external source inventory seedance-reference-index blender-case-index source-claim-routing source-to-skill-traceability Do Not Infer official platform contract provider facts",
+      "expected_paths": [
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "70_Guides/source-claim-routing.zh.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "20_Source_Registry/blender-case-index.md",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "top_n": 17
+    },
+    {
+      "id": "zh-deoil-real-light",
+      "query": "去油光 真实光源 skin texture one variable retake",
+      "expected_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-deoil-motivated-wetness",
+      "query": "去油光是否可以保留雨水反光 motivated wetness story_wetness lighting_source_map source claim registry cinematic-deoil retake one variable skin_finish failed layer forbidden_light",
+      "expected_paths": [
+        "70_Guides/source-claim-routing.zh.md",
+        "70_Guides/source-claim-registry.zh.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "10_Skills/cinematic-deoil-skill-object.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-seedance-current-clip",
+      "query": "Seedance 当前片段 S005 续写 不提前打开 S006 current clip continuation",
+      "expected_paths": [
+        "10_Skills/yu-seedance-director.md",
+        "20_Source_Registry/seedance-reference-index.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-reference-role-boundary",
+      "query": "参考图 角色身份 道具 must_not_control reference role boundary source claim routing",
+      "expected_paths": [
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-acting-visible-endpoint",
+      "query": "表演微动作 目标 障碍 visible endpoint playable action",
+      "expected_paths": [
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "70_Guides/craft-term-registry.zh.md"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-performance-translation-gate",
+      "query": "表演资料能不能直接写情绪 performance translation gate prompt safe visible action objective obstacle playable action body_channel no private trauma",
+      "expected_paths": [
+        "70_Guides/performance-translation-gate.zh.md",
+        "50_Operations/performance-translation-gate.json",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "20_Source_Registry/performance-acting-core.md"
+      ],
+      "top_n": 6
+    },
+    {
+      "id": "zh-performance-consent-boundary",
+      "query": "亲密戏 吻戏 身体接触 演员照做 performance consent boundary simulated screen intimacy",
+      "expected_paths": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "70_Guides/source-claim-routing.zh.md"
+      ],
+      "top_n": 25
+    },
+    {
+      "id": "zh-blender-official-tool-boundary",
+      "query": "Blender 官方相机 关键帧 API 能不能证明 Seedance 会照做 official tooling previs provider capability",
+      "expected_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md"
+      ],
+      "top_n": 32
+    },
+    {
+      "id": "zh-source-currentness-do-not-infer",
+      "query": "资料时效 官方来源 Do Not Infer source-dated provider facts source claim registry",
+      "expected_paths": [
+        "70_Guides/source-currentness-gate.zh.md",
+        "70_Guides/source-claim-registry.zh.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-source-coverage-professional-acting",
+      "query": "资料覆盖 专业表演 Seedance Blender rights Do Not Infer source coverage audit",
+      "expected_paths": [
+        "70_Guides/source-coverage-audit.zh.md",
+        "50_Operations/source-coverage-audit.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-source-to-skill-traceability",
+      "query": "资料到 Skill 证据链 source-to-skill-traceability.json source_gate_route blocks_execution_without_refresh blocks_installed_skill_patch_without_refresh pending_live_refresh",
+      "expected_paths": [
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-to-skill-traceability.json"
+      ],
+      "top_n": 6
+    },
+    {
+      "id": "zh-source-refresh-handoff",
+      "query": "资料刷新交接包 source refresh handoff provider execution repo workflow cache rights stable craft reference source-refresh-handoff source-refresh-log Do Not Infer 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/source-refresh-handoff.zh.md",
+        "50_Operations/source-refresh-handoff.json",
+        "50_Operations/source-refresh-log.md"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-source-refresh-execution-ledger",
+      "query": "资料刷新执行台账 sampled_refresh checked_source_count not_completed_scope source_refresh_completed_all false completion_claim_allowed false 不能宣布全部完成",
+      "expected_paths": [
+        "70_Guides/source-refresh-execution-ledger.zh.md",
+        "50_Operations/source-refresh-execution-ledger.json"
+      ],
+      "top_n": 12
+    },
+    {
+      "id": "zh-goal-objective-audit-completion-blocked",
+      "query": "为什么不能宣布总目标完成 目标审计 OBJ-008 completion_claim_allowed skill-goal-objective-audit.json REG-010 REG-011 REG-012",
+      "expected_paths": [
+        "70_Guides/skill-goal-objective-audit.zh.md",
+        "50_Operations/skill-goal-objective-audit.json"
+      ],
+      "top_n": 8
+    },
+    {
+      "id": "zh-independent-evidence-gate-reg011",
+      "query": "REG-011 独立输出 续写 编译 S005 不要提前打开 S006 independent evidence gate",
+      "expected_paths": [
+        "70_Guides/independent-evidence-gate.zh.md",
+        "50_Operations/independent-evidence-gate.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-independent-missing-output-action-pack",
+      "query": "REG-010 REG-011 REG-012 缺失独立输出 dispatch capture import 不要手写 independent-results action pack",
+      "expected_paths": [
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/independent-missing-output-action-pack.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-independent-capture-import-readiness",
+      "query": "REG-010 REG-011 REG-012 capture_template_ready source_prompt_sha256_matches dispatch_packet_ready capture_first import_independent_capture_outputs 不要手写 independent-results",
+      "expected_paths": [
+        "50_Operations/independent-missing-output-action-pack.json",
+        "70_Guides/independent-missing-output-action-pack.zh.md",
+        "50_Operations/skill-gate-closure-board.json",
+        "50_Operations/independent-evidence-gate.json",
+        "70_Guides/independent-evidence-gate.zh.md"
+      ],
+      "top_n": 16
+    },
+    {
+      "id": "zh-human-decision-action-pack-reg001-reg009",
+      "query": "REG-001 REG-009 人工决策 record_skill_gap promote_as_skill_evidence dry-run preview 不要写 decision ledger",
+      "expected_paths": [
+        "70_Guides/human-decision-action-pack.zh.md",
+        "50_Operations/human-decision-action-pack.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-skill-gate-closure-board-reg010-reg009",
+      "query": "REG-010 REG-011 REG-012 REG-001 REG-009 剩余门禁闭环板 closure board 不要写 independent-results decision ledger installed skills",
+      "expected_paths": [
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-gate-closure-board.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-gate-execution-handoff-reg010-reg009",
+      "query": "REG-010 REG-011 REG-012 REG-001 REG-009 门禁执行交接包 Gate Execution Handoff 不要写 independent-results decision ledger 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/skill-gate-execution-handoff.zh.md",
+        "50_Operations/skill-gate-execution-handoff.json"
+      ],
+      "top_n": 24
+    },
+    {
+      "id": "zh-post-gate-patch-plan-pq001-pq005",
+      "query": "PQ-001 PQ-002 PQ-003 PQ-004 PQ-005 门禁后最小 patch 计划 current_write_allowed false 不要 patch installed skills",
+      "expected_paths": [
+        "70_Guides/skill-post-gate-patch-plan.zh.md",
+        "50_Operations/skill-post-gate-patch-plan.json"
+      ],
+      "top_n": 24
+    },
+    {
+      "id": "zh-installed-skill-patch-readiness",
+      "query": "现在能不能 patch 安装态 skill 还差哪些外部输入 installed skill patch readiness preflight skill-readiness-audit skill-gate-closure-board skill-goal-objective-audit REG-010 REG-011 REG-012 REG-001 REG-009 skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "50_Operations/skill-readiness-audit.json",
+        "50_Operations/skill-gate-closure-board.json",
+        "70_Guides/skill-gate-closure-board.zh.md",
+        "50_Operations/skill-goal-objective-audit.json",
+        "70_Guides/skill-goal-objective-audit.zh.md"
+      ],
+      "top_n": 18
+    },
+    {
+      "id": "zh-chinese-environment-support-status",
+      "query": "现在是否能支撑中文环境 中文 alias roundtrip search status Chinese environment support zh-CN route readiness skill-query-aliases skill-app-query-roundtrip chinese-environment-strengthening skill-readiness-audit skill-gate-closure-board read-only retrieval skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "70_Guides/chinese-environment-strengthening.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "70_Guides/skill-app-query-roundtrip.zh.md",
+        "50_Operations/skill-readiness-audit.json"
+      ],
+      "top_n": 20
+    },
+    {
+      "id": "zh-skill-invoke-usage",
+      "query": "这些 skill 怎么调用 中文任务 应该喊哪个 skill dc-master cinematic-director cinematic-deoil yu-seedance-director skill invocation packets operator guide skill-query-aliases skill routing playbook skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "70_Guides/skill-operator-guide.zh.md",
+        "70_Guides/skill-query-aliases.zh.md",
+        "50_Operations/skill-invocation-packets.json",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "top_n": 28
+    },
+    {
+      "id": "zh-obsidian-import-sync",
+      "query": "Obsidian 知识库怎么导入 app 怎么同步 skill vault app import manifest release bundle sync snapshot ordered_load_plan_v1 abort_import read-only skill_patch_allowed False runtime_router_enabled false",
+      "expected_paths": [
+        "50_Operations/skill-app-import-manifest.json",
+        "70_Guides/skill-release-bundle.zh.md",
+        "README.md",
+        "00_Index.md"
+      ],
+      "top_n": 24
+    },
+    {
+      "id": "zh-source-bibliography-map",
+      "query": "资料清单 参考文献 证据 支撑四个 skill source bibliography source-to-skill traceability source coverage audit Seedance Blender film studies professional acting rights AI-video research Do Not Infer source-dated",
+      "expected_paths": [
+        "50_Operations/source-bibliography.json",
+        "50_Operations/source-to-skill-traceability.json",
+        "70_Guides/source-to-skill-traceability.zh.md",
+        "50_Operations/source-coverage-audit.json",
+        "70_Guides/source-coverage-audit.zh.md",
+        "20_Source_Registry/source-registry.md"
+      ],
+      "top_n": 28
+    },
+    {
+      "id": "patch-gate-blocked",
+      "query": "skill patch allowed false REG-010 REG-011 REG-012 blocked patch queue",
+      "expected_paths": [
+        "40_Patch_Queue/skill-patch-queue.md",
+        "00_Index.md"
+      ],
+      "top_n": 12
+    }
+  ]
+}

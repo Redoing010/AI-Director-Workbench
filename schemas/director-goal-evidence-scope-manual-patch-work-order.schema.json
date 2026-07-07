@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-evidence-scope-manual-patch-work-order.schema.json",
+  "title": "Director Goal Evidence Scope Manual Patch Work Order",
+  "description": "Read-only work orders that turn approved evidence-scope manual protocol designs into human manual skill-patch tasks. This artifact cannot write skill files, installed skills, canon, captures, results, prompt packages, or patch bodies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "work_order_board_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "scope_decision_state",
+    "summary",
+    "manual_patch_work_orders",
+    "board_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-manual-patch-work-order-v1"},
+    "work_order_board_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "scope_decision_state": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "decision_id",
+        "approval_recorded",
+        "manual_protocol_design_authorized_by_recorded_decision",
+        "manual_patch_authorized_by_this_artifact"
+      ],
+      "properties": {
+        "decision_id": {"type": "string"},
+        "approval_recorded": {"type": "boolean"},
+        "manual_protocol_design_authorized_by_recorded_decision": {"type": "boolean"},
+        "manual_patch_authorized_by_this_artifact": {"const": false}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_design_count",
+        "manual_patch_work_order_count",
+        "ready_manual_patch_work_order_count",
+        "blocked_manual_patch_work_order_count",
+        "target_skill_count",
+        "target_scope_count",
+        "human_manual_edit_required",
+        "diff_review_required_before_acceptance",
+        "automatic_apply_allowed",
+        "workspace_skill_write_allowed_by_artifact",
+        "installed_skill_write_allowed",
+        "canon_write_allowed",
+        "capture_write_allowed",
+        "result_write_allowed",
+        "prompt_generation_allowed",
+        "patch_body_embedded",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded"
+      ],
+      "properties": {
+        "source_design_count": {"type": "integer", "minimum": 0},
+        "manual_patch_work_order_count": {"type": "integer", "minimum": 0},
+        "ready_manual_patch_work_order_count": {"type": "integer", "minimum": 0},
+        "blocked_manual_patch_work_order_count": {"type": "integer", "minimum": 0},
+        "target_skill_count": {"type": "integer", "minimum": 0},
+        "target_scope_count": {"type": "integer", "minimum": 0},
+        "human_manual_edit_required": {"const": true},
+        "diff_review_required_before_acceptance": {"const": true},
+        "automatic_apply_allowed": {"const": false},
+        "workspace_skill_write_allowed_by_artifact": {"const": false},
+        "installed_skill_write_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "capture_write_allowed": {"const": false},
+        "result_write_allowed": {"const": false},
+        "prompt_generation_allowed": {"const": false},
+        "patch_body_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false}
+      }
+    },
+    "manual_patch_work_orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "work_order_id",
+          "source_design_id",
+          "scope_id",
+          "target_skills",
+          "work_order_status",
+          "execution_mode",
+          "ready_for_manual_edit",
+          "automatic_apply_allowed",
+          "workspace_skill_write_allowed_by_artifact",
+          "installed_skill_write_allowed",
+          "patch_scope_contract",
+          "manual_design_steps",
+          "diff_submission_contract",
+          "safety_checks"
+        ],
+        "properties": {
+          "work_order_id": {"type": "string", "minLength": 1},
+          "source_design_id": {"type": "string", "minLength": 1},
+          "scope_id": {"type": "string", "minLength": 1},
+          "target_skills": {"type": "array", "items": {"type": "string"}},
+          "work_order_status": {"type": "string", "minLength": 1},
+          "execution_mode": {"const": "human_manual_edit_only"},
+          "ready_for_manual_edit": {"type": "boolean"},
+          "automatic_apply_allowed": {"const": false},
+          "workspace_skill_write_allowed_by_artifact": {"const": false},
+          "installed_skill_write_allowed": {"const": false},
+          "patch_scope_contract": {"type": "object"},
+          "manual_design_steps": {"type": "array", "minItems": 1},
+          "diff_submission_contract": {"type": "object"},
+          "safety_checks": {"type": "object"}
+        }
+      }
+    },
+    "board_policy": {"type": "object"},
+    "next_step_recommendation": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

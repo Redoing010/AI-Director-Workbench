@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/project-diagnosis-card.schema.json",
+  "title": "AI Video Project Diagnosis Card",
+  "description": "First-entry diagnosis object for classifying a project, finding the current blocker, and routing the next director-system action before prompt generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "source_context",
+    "current_stage",
+    "primary_blocker",
+    "secondary_blockers",
+    "dramatic_objective",
+    "visible_change_required",
+    "must_not_break",
+    "project_specific_rules",
+    "diagnostic_findings",
+    "director_goal_mapping",
+    "next_best_action",
+    "required_skill_route",
+    "deliverable_now",
+    "handoff_needed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-project-diagnosis-card-v1"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_type": {
+      "$ref": "#/$defs/project_type"
+    },
+    "source_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace",
+        "input_type",
+        "known_files",
+        "active_sequence_or_scene"
+      ],
+      "properties": {
+        "workspace": {
+          "type": "string"
+        },
+        "input_type": {
+          "enum": [
+            "script",
+            "storyboard",
+            "prompt",
+            "reference_asset",
+            "generated_video",
+            "user_revision",
+            "workflow_design",
+            "project_memory"
+          ]
+        },
+        "known_files": {
+          "$ref": "#/$defs/string_list"
+        },
+        "active_sequence_or_scene": {
+          "type": "string"
+        }
+      }
+    },
+    "current_stage": {
+      "$ref": "#/$defs/stage"
+    },
+    "primary_blocker": {
+      "$ref": "#/$defs/blocker"
+    },
+    "secondary_blockers": {
+      "$ref": "#/$defs/blocker_list"
+    },
+    "dramatic_objective": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "visible_change_required": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "must_not_break": {
+      "$ref": "#/$defs/string_list"
+    },
+    "project_specific_rules": {
+      "$ref": "#/$defs/string_list"
+    },
+    "diagnostic_findings": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/diagnostic_finding"
+      }
+    },
+    "director_goal_mapping": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/director_goal"
+      }
+    },
+    "next_best_action": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "required_skill_route": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/skill_name"
+      }
+    },
+    "deliverable_now": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "handoff_needed": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      }
+    },
+    "project_type": {
+      "enum": [
+        "mythic_epic",
+        "evidence_chain_thriller",
+        "screenplay_storyboard_hybrid",
+        "short_fragment_storyboard",
+        "asset_system",
+        "other"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "story",
+        "director_design",
+        "asset_planning",
+        "clip_compile",
+        "generation_review",
+        "retake",
+        "continuation",
+        "workflow_design"
+      ]
+    },
+    "blocker": {
+      "enum": [
+        "story_logic",
+        "film_language",
+        "continuity",
+        "assets",
+        "reference_roles",
+        "execution",
+        "qc",
+        "runtime",
+        "state_memory",
+        "unclear",
+        "none"
+      ]
+    },
+    "blocker_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/blocker"
+      }
+    },
+    "skill_name": {
+      "enum": [
+        "cinematic-director",
+        "shengtu-director",
+        "yu-seedance-director",
+        "cinematic-deoil",
+        "manual"
+      ]
+    },
+    "diagnostic_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "problem_id",
+        "layer",
+        "finding",
+        "risk",
+        "repair_direction",
+        "required_gate"
+      ],
+      "properties": {
+        "problem_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "layer": {
+          "$ref": "#/$defs/blocker"
+        },
+        "finding": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "risk": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "repair_direction": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "required_gate": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "director_goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal_id",
+        "director_target",
+        "why_it_matters",
+        "skill_owner",
+        "acceptance_signal"
+      ],
+      "properties": {
+        "goal_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "director_target": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "why_it_matters": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "skill_owner": {
+          "$ref": "#/$defs/skill_name"
+        },
+        "acceptance_signal": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    }
+  }
+}

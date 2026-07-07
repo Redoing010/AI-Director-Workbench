@@ -1,0 +1,297 @@
+{
+  "id": "ai-director-skill-post-gate-patch-plan",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "blocked_until_gate_closure",
+  "can_apply_now": false,
+  "current_write_allowed": false,
+  "writes_installed_skills_now": false,
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "installed_skill_patch_authorized": false,
+  "source_paths": [
+    "50_Operations/skill-patch-preview-registry.json",
+    "50_Operations/skill-gate-closure-board.json",
+    "50_Operations/skill-optimization-registry.json",
+    "40_Patch_Queue/minimal-patch-scope-proposal.md"
+  ],
+  "source_state": {
+    "patch_preview_status": "read_only_patch_preview_blocked",
+    "patch_preview_can_apply_now": false,
+    "gate_closure_status": "remaining_gates_actionable_not_closed",
+    "remaining_gate_count": 2
+  },
+  "target_skill_count": 4,
+  "candidate_block_count": 5,
+  "required_preconditions": [
+    "REG-010",
+    "REG-011",
+    "REG-012",
+    "REG-001",
+    "REG-009",
+    "skill_patch_allowed = True",
+    "explicit human patch authorization"
+  ],
+  "target_skills": [
+    {
+      "target_skill": "cinematic-director",
+      "target_installed_path": "/Users/yu/.codex/skills/cinematic-director/SKILL.md",
+      "kb_skill_object_path": "10_Skills/cinematic-director-skill-object.md",
+      "current_write_allowed": false,
+      "post_gate_write_target": "installed_skill_SKILL_md_after_explicit_authorization",
+      "evidence_paths": [
+        "10_Skills/cinematic-director.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-001",
+          "title": "Performance microbeat gate",
+          "insertion_anchor": "After Creative Base Gates or before Shot Contract Output",
+          "preview_block": "Performance microbeat gate: Do not name emotion only. Convert performance notes into given circumstances, objective, obstacle, playable action, physical/body channel, and a visible endpoint. If blocking, camera path, or spatial choreography is too fragile for prompt-only execution, open Motion Previs Gate before Seedance compilation.",
+          "validation_required": [
+            "REG-010 accepted",
+            "Project Diagnosis Card regression still routes story/film-language blockers upstream",
+            "Acting microbeat roundtrip ranks cinematic-director first"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-010"
+          ],
+          "apply_policy": "post_gate_only"
+        }
+      ]
+    },
+    {
+      "target_skill": "yu-seedance-director",
+      "target_installed_path": "/Users/yu/.codex/skills/yu-seedance-director/SKILL.md",
+      "kb_skill_object_path": "10_Skills/yu-seedance-director-skill-object.md",
+      "current_write_allowed": false,
+      "post_gate_write_target": "installed_skill_SKILL_md_after_explicit_authorization",
+      "evidence_paths": [
+        "10_Skills/yu-seedance-director.md",
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "50_Operations/source-bibliography.json",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-002",
+          "title": "Model-vs-surface source gate",
+          "insertion_anchor": "After Routing Rules item 5 or before Execution Preconditions",
+          "preview_block": "Model-vs-surface source gate: Treat Seedance model capability, provider API schema, model ID, upload count, pricing, region, face/reference policy, and output resolution as surface-specific. Recheck current official/provider sources before production-facing claims or execution payloads.",
+          "validation_required": [
+            "REG-011 accepted",
+            "Provider-source-gate roundtrip requires source-refresh-log evidence",
+            "seedance-2-operator or active provider adapter verifies current facts before execution"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-011"
+          ],
+          "apply_policy": "post_gate_only"
+        },
+        {
+          "optimization_id": "PQ-003",
+          "title": "Motion Previs Gate input",
+          "insertion_anchor": "After Reference Role Map hard rules",
+          "preview_block": "Motion Previs Gate input: Blender, viewport, clay-pass, or blockout references may control camera_path, timing, blocking, and spatial_layout only. They must not control identity, final_style, final_light, story_outcome, readable UI/text, or canon_state.",
+          "validation_required": [
+            "REG-011 accepted",
+            "Blender-previs roundtrip ranks Motion Previs Gate and Blender case evidence",
+            "Reference-role regression confirms identity/style/light/canon are excluded"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-011"
+          ],
+          "apply_policy": "post_gate_only"
+        }
+      ]
+    },
+    {
+      "target_skill": "cinematic-deoil",
+      "target_installed_path": "/Users/yu/.codex/skills/cinematic-deoil/SKILL.md",
+      "kb_skill_object_path": "10_Skills/cinematic-deoil-skill-object.md",
+      "current_write_allowed": false,
+      "post_gate_write_target": "installed_skill_SKILL_md_after_explicit_authorization",
+      "evidence_paths": [
+        "10_Skills/cinematic-deoil.md",
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-004",
+          "title": "Retake verdict delta for light and skin texture",
+          "insertion_anchor": "After One Variable Repair or before Output Shape",
+          "preview_block": "retake_verdict_delta: For light or skin_texture failures, output failed_layer, preserve_items, one_variable_repair, prompt_delta, canon_unchanged, observed_end_state_unchanged, and continuation_ready=false. Do not hide story leak, reference pollution, action overload, or text/UI failures with stronger negative prompts.",
+          "validation_required": [
+            "REG-012 accepted",
+            "Deoil roundtrip keeps cinematic-deoil first for oily skin/floating light",
+            "If Then S005 light-boundary case preserves motivated rain, puddle reflections, screen fill, and wet paper"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "REG-012"
+          ],
+          "apply_policy": "post_gate_only"
+        }
+      ]
+    },
+    {
+      "target_skill": "dc-master",
+      "target_installed_path": "/Users/yu/.codex/skills/dc-master/SKILL.md",
+      "kb_skill_object_path": "10_Skills/dc-master-skill-object.md",
+      "current_write_allowed": false,
+      "post_gate_write_target": "installed_skill_SKILL_md_after_explicit_authorization",
+      "evidence_paths": [
+        "10_Skills/dc-master.md",
+        "10_Skills/skill-system-gap-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "50_Operations/skill-optimization-registry.json"
+      ],
+      "candidate_blocks": [
+        {
+          "optimization_id": "PQ-005",
+          "title": "AI Director OS compatibility note",
+          "insertion_anchor": "After Overview or before Workflow",
+          "preview_block": "AI Director OS compatibility note: Use dc-master as the deep director-workshop and long-form storyboard layer. When the workspace requires Project Diagnosis Card, shot contract, runtime routing, or generated-take state, hand off to cinematic-director rather than collapsing the Shanyin methodology into a prompt compiler.",
+          "validation_required": [
+            "Explicit user approval for dc-master installed-skill scope",
+            "Long-form script regression still produces director treatment, storyboard table, and structured handoff"
+          ],
+          "blocked_by": [
+            "skill_patch_allowed = False",
+            "REG-001",
+            "REG-009",
+            "explicit dc-master scope approval"
+          ],
+          "apply_policy": "post_gate_only"
+        }
+      ]
+    }
+  ],
+  "post_gate_phases": [
+    {
+      "id": "verify_gate_closure",
+      "title": "Verify every upstream gate is actually closed before composing a diff.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "python3 scripts/validate_obsidian_skill_gate_closure_board.py",
+        "python3 scripts/validate_obsidian_skill_readiness_audit.py",
+        "python3 scripts/validate_obsidian_skill_goal_objective_audit.py"
+      ],
+      "exit_criteria": [
+        "skill_patch_allowed = True is present in the refreshed readiness evidence",
+        "REG-010 REG-011 REG-012 independent outputs are accepted",
+        "REG-001 REG-009 human decisions are recorded",
+        "explicit human patch authorization is recorded for installed skill writes"
+      ]
+    },
+    {
+      "id": "refresh_installed_skill_sources",
+      "title": "Read current installed SKILL.md files and verify anchors before diff composition.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "test -f /Users/yu/.codex/skills/dc-master/SKILL.md",
+        "test -f /Users/yu/.codex/skills/cinematic-director/SKILL.md",
+        "test -f /Users/yu/.codex/skills/cinematic-deoil/SKILL.md",
+        "test -f /Users/yu/.codex/skills/yu-seedance-director/SKILL.md"
+      ],
+      "exit_criteria": [
+        "every target installed skill exists",
+        "every insertion_anchor can be mapped to current text or explicitly rerouted",
+        "provider/runtime claims are refreshed before adding source-sensitive text"
+      ]
+    },
+    {
+      "id": "compose_minimal_patch_diff",
+      "title": "Compose a minimal anchored diff from preview blocks.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "python3 scripts/validate_obsidian_skill_patch_preview.py",
+        "python3 scripts/validate_obsidian_skill_post_gate_patch_plan.py"
+      ],
+      "exit_criteria": [
+        "only PQ-001 through PQ-005 scoped blocks are included",
+        "each block has a verified anchor",
+        "dc-master patch remains separately approved because its preview requires explicit dc-master scope approval"
+      ]
+    },
+    {
+      "id": "run_patch_validation",
+      "title": "Run package and regression validators before any installed write.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "python3 scripts/validate_installed_skill_simulations.py",
+        "python3 scripts/validate_obsidian_skill_knowledge_base.py"
+      ],
+      "exit_criteria": [
+        "installed-skill simulations pass against the proposed diff",
+        "Obsidian KB validators remain green",
+        "no generated provider fact is asserted without dated source evidence"
+      ]
+    },
+    {
+      "id": "apply_after_explicit_authorization",
+      "title": "Apply to installed skills only after explicit authorization.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "git diff --check",
+        "python3 scripts/validate_installed_skill_simulations.py"
+      ],
+      "exit_criteria": [
+        "human authorization names the exact installed skill targets",
+        "patch writes only /Users/yu/.codex/skills/*/SKILL.md targets approved in the authorization",
+        "skill-upgrades/*/SKILL.md remains untouched unless separately authorized"
+      ]
+    },
+    {
+      "id": "post_apply_regression",
+      "title": "Regenerate audits and run no-regression checks after any authorized installed patch.",
+      "allowed_before_gate_closure": false,
+      "validation_commands": [
+        "python3 scripts/validate_installed_skill_simulations.py",
+        "python3 scripts/validate_obsidian_skill_knowledge_base.py",
+        "find skill-upgrades -path '*/SKILL.md' -mtime -1 -print"
+      ],
+      "exit_criteria": [
+        "installed simulation coverage passes",
+        "knowledge-base gates and manifests are regenerated from current evidence",
+        "goal completion is reconsidered only after every objective clause is proven"
+      ]
+    }
+  ],
+  "forbidden_shortcuts": [
+    "no installed skill write while blocked",
+    "no skill-upgrades SKILL.md write while blocked",
+    "no anchorless patch",
+    "no provider fact patch without source refresh",
+    "no completion claim"
+  ],
+  "current_policy": {
+    "read_only": true,
+    "do_not_patch_installed_skills": true,
+    "do_not_write_skill_upgrades_skill_md": true,
+    "boundary": "This package describes future patch execution after gate closure; it does not close gates or apply patches."
+  }
+}

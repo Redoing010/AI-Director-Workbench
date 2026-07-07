@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/future-work-order-dispatch.schema.json",
+  "title": "AI Video Future Work-order Dispatch Request",
+  "description": "Human dispatch request for a future work-order. A live apply writes only a dispatch packet and never writes generated work orders or execution outputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dispatch_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "work_order_id",
+    "future_work_order_path",
+    "work_order_phase",
+    "dispatch_status",
+    "sample_fixture",
+    "dry_run",
+    "dispatch_metadata",
+    "dispatch_outcome",
+    "target_dispatch_packet_path",
+    "target_generated_work_order_path",
+    "work_order_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-future-work-order-dispatch-v1"},
+    "dispatch_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "future_work_order_path": {"type": "string", "minLength": 1},
+    "work_order_phase": {"type": "string", "minLength": 1},
+    "dispatch_status": {"enum": ["ready_for_dispatch", "blocked_generated_work_order_exists", "blocked_until_future_work_order"]},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "dispatch_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "dispatch_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "dispatch_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "dispatch_outcome": {"enum": ["write_dispatch_packet", "blocked_until_future_work_order"]},
+    "target_dispatch_packet_path": {"type": "string", "minLength": 1},
+    "target_generated_work_order_path": {"type": "string", "minLength": 1},
+    "work_order_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

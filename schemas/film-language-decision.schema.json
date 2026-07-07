@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/film-language-decision.schema.json",
+  "title": "AI Video Film Language Decision Matrix",
+  "description": "Reusable director-layer matrix that maps dramatic tasks to shot size, composition, camera, light, sound, performance, execution, and avoid policies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "matrix_id",
+    "purpose",
+    "decision_cards"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-film-language-decision-matrix-v1"
+    },
+    "matrix_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_cards": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "$ref": "#/$defs/decision_card"
+      }
+    }
+  },
+  "$defs": {
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "decision_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "dramatic_task",
+        "project_types",
+        "when_to_use",
+        "audience_visible_change",
+        "shot_size_policy",
+        "composition_policy",
+        "camera_policy",
+        "light_policy",
+        "sound_policy",
+        "performance_policy",
+        "execution_policy",
+        "avoid"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dramatic_task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_types": {
+          "$ref": "#/$defs/string_list"
+        },
+        "when_to_use": {
+          "$ref": "#/$defs/string_list"
+        },
+        "audience_visible_change": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shot_size_policy": {
+          "type": "object",
+          "required": ["preferred", "why"],
+          "additionalProperties": false,
+          "properties": {
+            "preferred": {"$ref": "#/$defs/string_list"},
+            "why": {"type": "string", "minLength": 1}
+          }
+        },
+        "composition_policy": {
+          "type": "object",
+          "required": ["primary", "subject_placement", "depth_or_negative_space"],
+          "additionalProperties": false,
+          "properties": {
+            "primary": {"type": "string", "minLength": 1},
+            "subject_placement": {"type": "string", "minLength": 1},
+            "depth_or_negative_space": {"type": "string", "minLength": 1}
+          }
+        },
+        "camera_policy": {
+          "type": "object",
+          "required": ["primary_movement", "camera_height", "camera_angle", "edit_strategy", "movement_reason", "forbidden"],
+          "additionalProperties": false,
+          "properties": {
+            "primary_movement": {"type": "string", "minLength": 1},
+            "camera_height": {"type": "string", "minLength": 1},
+            "camera_angle": {"type": "string", "minLength": 1},
+            "edit_strategy": {"type": "string", "minLength": 1},
+            "movement_reason": {"type": "string", "minLength": 1},
+            "forbidden": {"$ref": "#/$defs/string_list"}
+          }
+        },
+        "light_policy": {
+          "type": "object",
+          "required": ["motivated_sources", "contrast", "skin_or_surface", "forbidden"],
+          "additionalProperties": false,
+          "properties": {
+            "motivated_sources": {"$ref": "#/$defs/string_list"},
+            "contrast": {"type": "string", "minLength": 1},
+            "skin_or_surface": {"type": "string", "minLength": 1},
+            "forbidden": {"$ref": "#/$defs/string_list"}
+          }
+        },
+        "sound_policy": {
+          "type": "object",
+          "required": ["sync_sound_or_silence", "music_policy", "transition"],
+          "additionalProperties": false,
+          "properties": {
+            "sync_sound_or_silence": {"$ref": "#/$defs/string_list"},
+            "music_policy": {"type": "string", "minLength": 1},
+            "transition": {"type": "string", "minLength": 1}
+          }
+        },
+        "performance_policy": {
+          "type": "object",
+          "required": ["emotion_carriers", "microbeats", "forbidden"],
+          "additionalProperties": false,
+          "properties": {
+            "emotion_carriers": {"$ref": "#/$defs/string_list"},
+            "microbeats": {"$ref": "#/$defs/string_list"},
+            "forbidden": {"$ref": "#/$defs/string_list"}
+          }
+        },
+        "execution_policy": {
+          "type": "object",
+          "required": ["clip_density", "split_if", "handoff"],
+          "additionalProperties": false,
+          "properties": {
+            "clip_density": {"type": "string", "minLength": 1},
+            "split_if": {"$ref": "#/$defs/string_list"},
+            "handoff": {"$ref": "#/$defs/string_list"}
+          }
+        },
+        "avoid": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  }
+}

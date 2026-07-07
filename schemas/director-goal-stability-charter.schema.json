@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-stability-charter.schema.json",
+  "title": "AI Video Director Goal Stability Charter",
+  "description": "Candidate stable requirements and director goals synthesized from the multi-project retrospective before protocol synthesis, generation, live dispatch, canon mutation, or skill patching.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "charter_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "stable_core_need",
+    "non_negotiable_requirements",
+    "director_capability_targets",
+    "project_goal_contributions",
+    "cross_project_principles",
+    "next_step_ladder",
+    "charter_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-stability-charter-v1"},
+    "charter_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_count",
+        "stable_requirement_count",
+        "director_capability_count",
+        "cross_project_principle_count",
+        "human_review_required",
+        "candidate_protocol_input",
+        "prompt_generation_allowed",
+        "live_dispatch_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed"
+      ],
+      "properties": {
+        "project_count": {"type": "integer", "minimum": 0},
+        "stable_requirement_count": {"type": "integer", "minimum": 0},
+        "director_capability_count": {"type": "integer", "minimum": 0},
+        "cross_project_principle_count": {"type": "integer", "minimum": 0},
+        "human_review_required": {"const": true},
+        "candidate_protocol_input": {"const": true},
+        "prompt_generation_allowed": {"const": false},
+        "live_dispatch_allowed": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false}
+      }
+    },
+    "stable_core_need": {"type": "object"},
+    "non_negotiable_requirements": {"type": "array", "minItems": 1},
+    "director_capability_targets": {"type": "array", "minItems": 1},
+    "project_goal_contributions": {"type": "array", "minItems": 1},
+    "cross_project_principles": {"type": "array", "minItems": 1},
+    "next_step_ladder": {"type": "array", "minItems": 1},
+    "charter_policy": {"type": "object"}
+  }
+}

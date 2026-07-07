@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-evidence-scope-installed-skill-sync-execute-authorization-ledger.schema.json",
+  "title": "Director Goal Evidence Scope Installed Skill Sync Execute Authorization Ledger",
+  "description": "Ledger of human execute authorization receipts recorded after the authorization board and before a ready execute request is generated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ledger_id",
+    "source_authorization_board_id",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "authorization_receipts",
+    "ledger_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-installed-skill-sync-execute-authorization-ledger-v1"},
+    "ledger_id": {"type": "string", "minLength": 1},
+    "source_authorization_board_id": {"type": "string", "minLength": 1},
+    "overall_status": {
+      "enum": [
+        "blocked_until_authorization_card",
+        "awaiting_execute_authorization_receipt",
+        "execute_authorization_receipts_recorded"
+      ]
+    },
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_board"],
+      "properties": {
+        "authorization_board": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"type": "string", "minLength": 64, "maxLength": 64}
+          }
+        }
+      }
+    },
+    "summary": {"type": "object"},
+    "authorization_receipts": {"type": "array"},
+    "ledger_policy": {"type": "object"}
+  }
+}

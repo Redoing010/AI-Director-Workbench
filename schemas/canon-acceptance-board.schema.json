@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/canon-acceptance-board.schema.json",
+  "title": "AI Video Canon Acceptance Board",
+  "description": "Read-only board of generated takes and acceptance verdicts that may request canon acceptance. It never writes canon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "queue_status",
+    "source_sets",
+    "summary",
+    "acceptance_candidates",
+    "acceptance_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-canon-acceptance-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "queue_status": {"enum": ["empty", "canon_acceptance_request_ready", "blocked"]},
+    "source_sets": {"type": "array"},
+    "summary": {"type": "object"},
+    "acceptance_candidates": {"type": "array"},
+    "acceptance_policy": {"type": "object"}
+  }
+}

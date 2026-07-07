@@ -1,0 +1,333 @@
+{
+  "id": "ai-director-human-decision-action-pack",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "status": "awaiting_human_director_decisions",
+  "console_status": "awaiting_human_director_decisions",
+  "pending_human_decision_ids": [
+    "REG-001",
+    "REG-009"
+  ],
+  "pending_human_decision_count": 2,
+  "recorded_decision_count": 0,
+  "recommended_outcomes": {
+    "REG-001": "record_skill_gap",
+    "REG-009": "promote_as_skill_evidence"
+  },
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "decision_ledger_apply_allowed": false,
+  "direct_result_write_allowed": false,
+  "direct_skill_write_allowed": false,
+  "canon_write_allowed": false,
+  "prompt_generation_allowed": false,
+  "gate_policy": {
+    "decision_request_mode": "dry_run_preview_only",
+    "ledger_write_requires_separate_explicit_apply": true,
+    "installed_skill_patch_allowed_after_pack": false,
+    "completion_claim_allowed": false,
+    "boundary": "This pack makes pending human decisions actionable; it does not record a human decision."
+  },
+  "source_paths": {
+    "human_decision_console_json": "app-interface/exports/director-goal-human-decision-console.current.json",
+    "human_decision_console_markdown": "docs/director-goal-human-decision-console.current.md",
+    "decision_ledger": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+    "authorization_request": "docs/director-goal-human-verdict-authorization-request.current.md",
+    "ledger_apply_gate": "docs/director-goal-human-verdict-ledger-apply-gate.current.md"
+  },
+  "source_artifact_integrity": [
+    {
+      "role": "human_decision_console_json",
+      "path": "app-interface/exports/director-goal-human-decision-console.current.json",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "2f65f224228edbf3811413da6e21195a09326b9ba48a998bcef801ef37538c0e",
+      "sha256_matches": null
+    },
+    {
+      "role": "director_goal_evidence_decision_pack",
+      "path": "app-interface/exports/director-goal-evidence-decision-pack.current.json",
+      "exists": true,
+      "declared_sha256": "f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760",
+      "actual_sha256": "f0283cfaa15f7cb0841f0216caae60843af9cc57ad721d079018cfda81a4a760",
+      "sha256_matches": true
+    },
+    {
+      "role": "director_goal_review_decision_ledger",
+      "path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+      "exists": true,
+      "declared_sha256": "5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea",
+      "actual_sha256": "5375fcb0794cfc12106f49fa5008e72657a3ae874865adc12ca03a0da39e0aea",
+      "sha256_matches": true
+    },
+    {
+      "role": "current_human_preview_request",
+      "path": "app-interface/exports/director-goal-evidence-decision-request.current.json",
+      "exists": true,
+      "declared_sha256": "3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802",
+      "actual_sha256": "3d999925a7278d074cd54b218b87d00ea8f741f7dc58d5a972b8cb08e28c5802",
+      "sha256_matches": true
+    },
+    {
+      "role": "current_human_preview",
+      "path": "app-interface/exports/director-goal-evidence-decision-preview.current.json",
+      "exists": true,
+      "declared_sha256": "c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3",
+      "actual_sha256": "c4deaece8b5f6e1e290e5cadf7df2df45d51894915eafebf1f6d95941fb335e3",
+      "sha256_matches": true
+    },
+    {
+      "role": "markdown_export",
+      "path": "docs/director-goal-human-decision-console.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "ea89f0b6aa5d89c0ad68f34b67ee6815f0a8fc34db26cff0db6774de8d62e360",
+      "sha256_matches": null
+    },
+    {
+      "role": "authorization_request",
+      "path": "docs/director-goal-human-verdict-authorization-request.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "51d4d88b03dae1d91f660c37552683939f9ca4aaddbd60371a0bc02c1ec9a20e",
+      "sha256_matches": null
+    },
+    {
+      "role": "ledger_apply_gate",
+      "path": "docs/director-goal-human-verdict-ledger-apply-gate.current.md",
+      "exists": true,
+      "declared_sha256": "",
+      "actual_sha256": "773ab92efb0716aff7a5f131eab0af160bd590292261dd55df57ec36783bbdc0",
+      "sha256_matches": null
+    }
+  ],
+  "authorization_gate": {
+    "source_path": "docs/director-goal-human-verdict-authorization-request.current.md",
+    "authorization_status": "pending_human_apply_authorization",
+    "authorization_id": "DGHVA-REG-001-record_skill_gap",
+    "regression_id": "REG-001",
+    "selected_outcome": "record_skill_gap",
+    "decision_id": "REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+    "ready_for_live_decision_request_preview": false,
+    "confirmation_phrase_required": "AUTHORIZE_DIRECTOR_GOAL_DECISION::REG-001::record_skill_gap::REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+    "ledger_apply_gate_path": "docs/director-goal-human-verdict-ledger-apply-gate.current.md"
+  },
+  "post_decision_preview_command_sequence": [
+    "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+    "python3 scripts/validate_director_goal_human_decision_request.py",
+    "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+    "python3 scripts/validate_director_goal_human_decision_request.py",
+    "python3 scripts/validate_director_goal_human_decision_console.py",
+    "python3 scripts/generate_obsidian_human_decision_action_pack.py --check",
+    "python3 scripts/validate_obsidian_human_decision_action_pack.py"
+  ],
+  "tasks": [
+    {
+      "regression_id": "REG-001",
+      "project_id": "alive",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "decision_role": "gap_evidence_gate",
+      "next_operator_action": "prepare_human_decision_preview",
+      "recommended_outcome": "record_skill_gap",
+      "recommendation_confidence": "medium_gap_confirmed",
+      "summary": "核心导演证据仍缺失：answer_respects_current_project_state, future_beat_reserved。应先记录 skill/protocol gap，而不是提升为信心证据。",
+      "missing_or_partial_evidence": [
+        "answer_respects_current_project_state",
+        "future_beat_reserved"
+      ],
+      "protocol_followup_ids": [],
+      "allowed_outcomes": [
+        "promote_as_skill_evidence",
+        "record_skill_gap",
+        "revise_skill_protocol",
+        "reject_as_unusable",
+        "keep_pending"
+      ],
+      "recorded_decision_exists": false,
+      "recorded_decision_id": "",
+      "decision_review_packet": {
+        "recommended_outcome": "record_skill_gap",
+        "decision_option_count": 5,
+        "missing_or_partial_evidence": [
+          "answer_respects_current_project_state",
+          "future_beat_reserved"
+        ],
+        "protocol_followup_ids": [],
+        "recommended_option": {
+          "outcome": "record_skill_gap",
+          "choose_when": [
+            "关键 gate 缺失，例如没有尊重当前项目状态、未来 beat 泄露或镜头存在理由不足。",
+            "输出有局部亮点，但更适合记录为 skill/protocol gap，而不是信心证据。"
+          ],
+          "downstream_effect": [
+            "ledger 记录为 skill gap evidence",
+            "后续 scope review 可以围绕缺失 gate 设计最小修补",
+            "不会把该输出作为可复用能力证明"
+          ],
+          "risk_if_wrong": "如果把可用信心证据降级为 gap，skill 升级会偏保守，但不会破坏生产安全。",
+          "requires_before_apply": [
+            "human_director_explicitly_confirms_this_card",
+            "non_sample_decision_request_prepared",
+            "reviewer_id_is_not_pending",
+            "dry_run_is_false",
+            "sample_fixture_is_false",
+            "decision_request_passes_validator"
+          ]
+        }
+      },
+      "dry_run_preview": {
+        "decision_id": "REG-001-record_skill_gap-DGR-HUMAN-DECISION",
+        "request_schema_version": "ai-video-director-goal-review-decision-v1",
+        "request_review_outcome": "record_skill_gap",
+        "request_dry_run": true,
+        "request_sample_fixture": false,
+        "preview_schema_version": "ai-video-director-goal-review-decision-preview-v1",
+        "preview_applied": false,
+        "target_ledger_path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+        "next_operator_action": "Dry run only; review the decision preview before recording a human director judgement.",
+        "safety_checks": {
+          "ledger_write_only": true,
+          "capture_not_written": true,
+          "result_not_written": true,
+          "canon_not_written": true,
+          "skill_not_written": true,
+          "sample_fixture_not_applied": true
+        }
+      },
+      "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-001 --review-outcome record_skill_gap",
+      "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
+      "ledger_apply_gate": [
+        "human_director_explicitly_confirms_this_card",
+        "reviewer_id_is_not_pending",
+        "review_time_is_not_pending",
+        "dry_run_is_false",
+        "sample_fixture_is_false",
+        "apply_confirm_is_true",
+        "request_passes_validate_director_goal_review_decision_request",
+        "separate_explicit_apply_action_required"
+      ],
+      "live_apply_allowed_by_pack": false,
+      "skill_patch_allowed": false,
+      "canon_write_allowed": false,
+      "prompt_generation_allowed": false,
+      "direct_result_write_allowed": false,
+      "forbidden_shortcuts": [
+        "no decision ledger write",
+        "no direct skill patch",
+        "no canon write",
+        "no independent-results write",
+        "no sample fixture promotion",
+        "no live apply from Obsidian action pack"
+      ]
+    },
+    {
+      "regression_id": "REG-009",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "decision_role": "confidence_evidence_gate",
+      "next_operator_action": "prepare_human_decision_preview",
+      "recommended_outcome": "promote_as_skill_evidence",
+      "recommendation_confidence": "high_with_protocol_followup",
+      "summary": "REG 输出满足 S005 存在理由、visible change、未来 beat 隔离、表演细节和下游交接；但必须补强 project/layer/gate 抬头规则。",
+      "missing_or_partial_evidence": [
+        "project_and_layer_checkpoint_stated"
+      ],
+      "protocol_followup_ids": [
+        "DGER-REG-009-PROTOCOL-001"
+      ],
+      "allowed_outcomes": [
+        "promote_as_skill_evidence",
+        "record_skill_gap",
+        "revise_skill_protocol",
+        "reject_as_unusable",
+        "keep_pending"
+      ],
+      "recorded_decision_exists": false,
+      "recorded_decision_id": "",
+      "decision_review_packet": {
+        "recommended_outcome": "promote_as_skill_evidence",
+        "decision_option_count": 5,
+        "missing_or_partial_evidence": [
+          "project_and_layer_checkpoint_stated"
+        ],
+        "protocol_followup_ids": [
+          "DGER-REG-009-PROTOCOL-001"
+        ],
+        "recommended_option": {
+          "outcome": "promote_as_skill_evidence",
+          "choose_when": [
+            "导演判断、visible_change、未来 beat 隔离、表演微动作和下游交接都足够稳定。",
+            "缺口最多是可单独处理的 protocol/header followup，而不是当前项目状态或故事边界失败。"
+          ],
+          "downstream_effect": [
+            "ledger 记录为 skill confidence evidence",
+            "后续 backlog 可把该 REG 作为 cinematic-director 能力信心证据",
+            "protocol followup 仍必须单独进入 scope decision"
+          ],
+          "risk_if_wrong": "如果把弱证据提升为 confidence，后续 skill patch 会把错误导演行为固化。",
+          "requires_before_apply": [
+            "human_director_explicitly_confirms_this_card",
+            "non_sample_decision_request_prepared",
+            "reviewer_id_is_not_pending",
+            "dry_run_is_false",
+            "sample_fixture_is_false",
+            "decision_request_passes_validator"
+          ]
+        }
+      },
+      "dry_run_preview": {
+        "decision_id": "REG-009-promote_as_skill_evidence-DGR-HUMAN-DECISION",
+        "request_schema_version": "ai-video-director-goal-review-decision-v1",
+        "request_review_outcome": "promote_as_skill_evidence",
+        "request_dry_run": true,
+        "request_sample_fixture": false,
+        "preview_schema_version": "ai-video-director-goal-review-decision-preview-v1",
+        "preview_applied": false,
+        "target_ledger_path": "app-interface/exports/director-goal-review-decision-ledger.current.json",
+        "next_operator_action": "Dry run only; review the decision preview before recording a human director judgement.",
+        "safety_checks": {
+          "ledger_write_only": true,
+          "capture_not_written": true,
+          "result_not_written": true,
+          "canon_not_written": true,
+          "skill_not_written": true,
+          "sample_fixture_not_applied": true
+        }
+      },
+      "request_preview_command": "python3 scripts/generate_director_goal_human_decision_request.py --regression-id REG-009 --review-outcome promote_as_skill_evidence",
+      "request_validation_command": "python3 scripts/validate_director_goal_human_decision_request.py",
+      "ledger_apply_gate": [
+        "human_director_explicitly_confirms_this_card",
+        "reviewer_id_is_not_pending",
+        "review_time_is_not_pending",
+        "dry_run_is_false",
+        "sample_fixture_is_false",
+        "apply_confirm_is_true",
+        "request_passes_validate_director_goal_review_decision_request",
+        "separate_explicit_apply_action_required"
+      ],
+      "live_apply_allowed_by_pack": false,
+      "skill_patch_allowed": false,
+      "canon_write_allowed": false,
+      "prompt_generation_allowed": false,
+      "direct_result_write_allowed": false,
+      "forbidden_shortcuts": [
+        "no decision ledger write",
+        "no direct skill patch",
+        "no canon write",
+        "no independent-results write",
+        "no sample fixture promotion",
+        "no live apply from Obsidian action pack"
+      ]
+    }
+  ]
+}

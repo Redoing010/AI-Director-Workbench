@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/work-order-execution-request-packet.schema.json",
+  "title": "AI Video Work-order Execution Request Packet",
+  "description": "Applied execution request packet for one generated work order. It authorizes a later executor gate but does not execute.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "execution_request_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "work_order_id",
+    "work_order_path",
+    "execution_status",
+    "request_outcome",
+    "target_execution_request_path",
+    "work_order_snapshot",
+    "request_metadata",
+    "execution_contract",
+    "safety_checks"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-work-order-execution-request-packet-v1"},
+    "execution_request_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "work_order_path": {"type": "string", "minLength": 1},
+    "execution_status": {"const": "ready_for_execution_request"},
+    "request_outcome": {"const": "write_execution_request"},
+    "target_execution_request_path": {"type": "string", "minLength": 1},
+    "work_order_snapshot": {"type": "object"},
+    "request_metadata": {"type": "object"},
+    "execution_contract": {"type": "object"},
+    "safety_checks": {"type": "object"}
+  }
+}

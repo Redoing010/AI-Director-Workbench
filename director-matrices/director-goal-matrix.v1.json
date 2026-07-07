@@ -1,0 +1,465 @@
+{
+    "schema_version": "ai-video-director-goal-matrix-v1",
+    "matrix_id": "director-goal-matrix-v1",
+    "created_on": "2026-07-02",
+    "purpose": "Translate the multi-project retrospective into stable director goals, analysis questions, failure patterns, next gates, and skill ownership for the AI video creation operating system.",
+    "global_director_objective": "Build a director-production system that diagnoses story intent, film language, asset/reference roles, execution contracts, QC/retake variables, and state memory before any model prompt is compiled.",
+    "source_artifacts": [
+        "docs/multi-project-director-system-diagnosis.md",
+        "docs/project-retrospective-matrix-v1.md",
+        "docs/skill-upgrade-gap-analysis-v1.md",
+        "director-matrices/project-film-language-map.v1.json",
+        "project-corpus/diagnosis-cards"
+    ],
+    "required_layers": [
+        "story_intent",
+        "film_language",
+        "asset_reference",
+        "execution_generation",
+        "qc_repair",
+        "state_memory"
+    ],
+    "skill_role_targets": {
+        "cinematic-director": "Project diagnosis, shot existence reason, visible-change design, film-language choice, performance microbeats, and upstream blocker routing.",
+        "shengtu-director": "Production asset system, fixed/variable signal split, reference-role controls/must_not_control, scene geography, hand-object, UI, first/last/observed frame roles.",
+        "yu-seedance-director": "Current unresolved clip compiler, Seedance prompt package, clip-state, generated-take review, one-variable retake, continuation from accepted observed_end_state.",
+        "cinematic-deoil": "Photographic realism QC, motivated light source map, skin/material finish, floating glow and waxy skin diagnosis, light/skin retake variable."
+    },
+    "project_goals": [
+        {
+            "project_id": "gesar-huoling",
+            "project_diagnosis_card": "project-corpus/diagnosis-cards/gesar-huoling.json",
+            "project_type": "mythic_epic",
+            "director_training_role": "Train mythic-epic compression, reference-role boundaries, \u963f\u8fbe\u62c9\u6bdb action-causality split, motivated mythic light, and Seedance retake/state closure.",
+            "current_problem_focus": "Gesar shots can become spectacle-first: strong images without a clear visible change, \u5bc4\u9b42\u6811 action overload, old-frame reference pollution, floating divine light, and planned tail-frame inheritance.",
+            "misdiagnosis_risk": "The system may think the fix is a more majestic prompt, when the real need is shot-existence reasoning, clip split, reference-role exclusion, light motivation, or observed_end_state gating.",
+            "analysis_points": [
+                {
+                    "layer": "story_intent",
+                    "analysis_question": "What single mythic causality change does this shot prove: threat advances, Zhu Mu anchors home, Adala chooses, a weapon bites, or Gesar changes the world state?",
+                    "failure_pattern": "Every shot sounds sacred, vast, and tragic, but the audience cannot tell which story line moved.",
+                    "decision_rule": "Require `dramatic_purpose` and `visible_change_required` before any storyboard, asset, or prompt handoff.",
+                    "next_gate": "shot_existence_reason",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "The shot contract names one non-interchangeable visible change and one story consequence."
+                },
+                {
+                    "layer": "film_language",
+                    "analysis_question": "Should this beat be held, pushed, tracked, overhead, reverse-cut, inserted, or orbited because of power, geography, decision, or action endpoint?",
+                    "failure_pattern": "Center-framed static poster shots return whenever the prompt only says epic, sacred, or cinematic.",
+                    "decision_rule": "Choose FL-003/FL-004 for Adala tree action, FL-006 for fate-scale, and reject camera moves that do not change the power relation.",
+                    "next_gate": "film_language_choice",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "Camera movement has a stated dramatic reason and does not replace action causality."
+                },
+                {
+                    "layer": "asset_reference",
+                    "analysis_question": "Which asset controls identity, wardrobe, demon-realm space, axe/hand action, \u5723\u6e56 lake reflection content, style texture, or observed/first frame?",
+                    "failure_pattern": "A \u5723\u6e56\u5012\u5f71 frame or old video still silently controls Zhu Mu identity, sacred-lake geography, current light, and future beat content.",
+                    "decision_rule": "Every reference must declare `controls` and `must_not_control`; old video frame may control reflection_content only.",
+                    "next_gate": "reference_transfer_exclusion",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Reference roles isolate identity, space, action, lighting map, and reflection content without cross-contamination."
+                },
+                {
+                    "layer": "execution_generation",
+                    "analysis_question": "Can a 5-second clip execute this action as one main action, one primary camera move, and one clear endpoint?",
+                    "failure_pattern": "\u963f\u8fbe\u62c9\u6bdb Adala raising the axe, striking, blade entering, black liquid erupting, tree breaking, and reactions all appear in one overloaded clip.",
+                    "decision_rule": "Split `\u7279\u5199\u53d1\u529b -> \u65a7\u5203\u780d\u5165 -> \u6811\u8eab\u5d29\u88c2`; compile only the current unresolved action endpoint.",
+                    "next_gate": "clip_density_gate",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "The clip contract has `one_main_action`, `one_primary_camera_movement`, `clear_end_state`, and future beats quarantined."
+                },
+                {
+                    "layer": "qc_repair",
+                    "analysis_question": "What visible source causes every rim, glow, skin highlight, tree-crack reflection, blade glint, or ritual wetness?",
+                    "failure_pattern": "\u795e\u5149 becomes floating rim light, beauty glow, oily T-zone, or waxy CGI skin.",
+                    "decision_rule": "Map light to cloud gap, fire, lake bounce, tree crack, divine bow, palace slit, or practical ritual source; otherwise classify as light/skin failure.",
+                    "next_gate": "photographic_realism_qc",
+                    "skill_owner": "cinematic-deoil",
+                    "acceptance_evidence": "QC can state `light_source_motivated`, `skin_finish_ok`, `floating_glow`, and one repair variable if needed."
+                },
+                {
+                    "layer": "state_memory",
+                    "analysis_question": "What real generated state is authorized to open the next Gesar clip?",
+                    "failure_pattern": "A planned tail frame or failed generated frame is treated as the next clip's start authority.",
+                    "decision_rule": "Only accepted generated footage or accepted `observed_end_state` can open continuation; failed takes go to retake or remain quarantined.",
+                    "next_gate": "observed_end_state_gate",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Project state records accepted/rejected takes and continuation remains closed until canon apply."
+                }
+            ],
+            "next_best_director_gate": "For the next Gesar shot, run shot_existence_reason, reference_transfer_exclusion, clip_density_gate, photographic_realism_qc, then compile only the current unresolved clip."
+        },
+        {
+            "project_id": "alive",
+            "project_diagnosis_card": "project-corpus/diagnosis-cards/alive-evidence-chain.json",
+            "project_type": "evidence_chain_thriller",
+            "director_training_role": "Train evidence escalation, physical UI, normal-world abnormality, restrained performance, screen-content reference isolation, and modern photographic realism.",
+            "current_problem_focus": "ALIVE can collapse into a phone tutorial, full-screen UI/PPT, sci-fi spectacle, romance filler, or overexposed screen-light face if the system skips evidence and physical-device logic.",
+            "misdiagnosis_risk": "The system may think it should make the image more futuristic or emotional, when the real need is UI state order, physical phone blocking, evidence escalation, restrained performance, and screen exposure control.",
+            "analysis_points": [
+                {
+                    "layer": "story_intent",
+                    "analysis_question": "What does this evidence beat deny that the previous beat did not deny?",
+                    "failure_pattern": "WeChat, contacts, album, cafe system, and empty seat become repeated checking instead of escalating reality denial.",
+                    "decision_rule": "Name the evidence escalation before shot design: relationship denied, contact denied, memory denied, service record denied, or spatial presence denied.",
+                    "next_gate": "evidence_escalation",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "Each evidence beat has a unique `visible_change_required` and does not repeat the same UI action."
+                },
+                {
+                    "layer": "film_language",
+                    "analysis_question": "Should the camera stay normal while behavior/cadence becomes abnormal, or cut to a controlled insert so evidence is readable?",
+                    "failure_pattern": "Cafe entrance becomes a portal/horror scene, or phone evidence becomes a product demo.",
+                    "decision_rule": "Use FL-008 for physical UI evidence, FL-010 for glass/threshold abnormality, and FL-001 only after the evidence state is visible.",
+                    "next_gate": "film_language_choice",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "The frame keeps the normal world visible while the evidence layer changes."
+                },
+                {
+                    "layer": "asset_reference",
+                    "analysis_question": "Which reference controls phone body, hand pose, screen content, bedroom geography, cafe geography, right-window light, or style texture?",
+                    "failure_pattern": "UI references expand into full-frame screenshots and erase hands, phone body, bed/table, window key, and character reaction.",
+                    "decision_rule": "UI assets are `screen-content-only`; phone body, hand-object contact, space, and light are separate assets.",
+                    "next_gate": "physical_device_reference_roles",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Reference role map includes `screen-content-only` and forbids full-frame composition transfer."
+                },
+                {
+                    "layer": "execution_generation",
+                    "analysis_question": "Is this one current unresolved clip, or is it trying to show multiple UI states plus reaction plus next scene evidence?",
+                    "failure_pattern": "A single clip tries to perform too many app states and turns into UI blur, random pages, or future evidence leak.",
+                    "decision_rule": "Compile only the current UI/action state; future evidence goes to `reserved_for_later` and negative constraints.",
+                    "next_gate": "current_unresolved_clip_only",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Clip contract specifies one UI state transition, one hand/phone action, and continuation_ready false."
+                },
+                {
+                    "layer": "qc_repair",
+                    "analysis_question": "Is screen light a weak local fill inside a motivated room light plan, or has it become fake key light and waxy skin?",
+                    "failure_pattern": "Cold-white screen exposure flattens the face, over-brightens skin, or creates AI beauty glow.",
+                    "decision_rule": "Window/practical light remains key; phone screen is weak fill; classify over-bright face as light/skin failure, not story improvement.",
+                    "next_gate": "screen_exposure_qc",
+                    "skill_owner": "cinematic-deoil",
+                    "acceptance_evidence": "QC names key source, screen fill intensity, skin finish, and whether waxy_ai_skin/floating_glow is present."
+                },
+                {
+                    "layer": "state_memory",
+                    "analysis_question": "Has returned media recorded real observed_start_state and observed_end_state before the next evidence beat opens?",
+                    "failure_pattern": "The system uses the planned UI result to continue instead of waiting for generated footage and QC.",
+                    "decision_rule": "Generated take remains non-canon until review and acceptance; continuation opens only from accepted observed_end_state.",
+                    "next_gate": "generated_take_review",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Generated take intake, retake verdict or acceptance verdict, and state update exist before continuation."
+                }
+            ],
+            "next_best_director_gate": "For ALIVE, stabilize evidence_escalation and physical_device_reference_roles before any Seedance compile; compile one UI/evidence state at a time."
+        },
+        {
+            "project_id": "if-then-chenzhen",
+            "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+            "project_type": "screenplay_storyboard_hybrid",
+            "director_training_role": "Train long-form causality, 46-shot/600-second runtime discipline, object-mechanism philosophy, surgical patch behavior, retake state machine, and continuation from accepted states.",
+            "current_problem_focus": "If Then can drift into concept exposition, branch showroom structure, full rewrites, hand-object confusion, mirror reference pollution, runtime drift, and premature continuation.",
+            "misdiagnosis_risk": "The system may treat this as a prompt or multiverse style problem, when the real need is causality repair, object-action expression, runtime audit, surgical patching, and state-safe retake.",
+            "analysis_points": [
+                {
+                    "layer": "story_intent",
+                    "analysis_question": "Which object or action moves Chen Mo from outsourcing responsibility to holding responsibility himself?",
+                    "failure_pattern": "The four traces become an exhibition of alternate lives instead of pressure caused by real triggers and the black car mechanism.",
+                    "decision_rule": "Use causality_map and object_mechanism_expression before any shot rewrite; preserve surgical patch mode.",
+                    "next_gate": "causality_map",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "Patch plan names trigger, consequence, object mechanism, and does not reset the 46-shot structure."
+                },
+                {
+                    "layer": "film_language",
+                    "analysis_question": "Can the philosophical turn be shown through coin, steering wheel, mirror, contract, countdown, kitchen, child, or car light instead of explanatory dialogue?",
+                    "failure_pattern": "Characters explain choice, regret, fate, and responsibility before the audience feels the cost.",
+                    "decision_rule": "Use FL-009 for object-action philosophy and FL-001/FL-010 only where awareness or threshold changes are visible.",
+                    "next_gate": "object_mechanism_expression",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "Storyboard row names the object action that carries the theme and the dialogue can be reduced."
+                },
+                {
+                    "layer": "asset_reference",
+                    "analysis_question": "Which asset controls coin mechanism, black car interior, wet contract, mirror reflection, phone UI, hand-object contact, or level-of-reality boundary?",
+                    "failure_pattern": "Mirror or car references leak S004/S005 collision, wet contract, city exterior, full driver face, or future evidence into S003.",
+                    "decision_rule": "Retake reference roles by one variable such as `mirror_reflection_lock` or `hand_object_contact_lock`; do not rewrite valid shot design.",
+                    "next_gate": "reference_role_registry",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Reference map isolates mirror eyes, car interior, hand/coin contact, and UI/text layers."
+                },
+                {
+                    "layer": "execution_generation",
+                    "analysis_question": "Is the current clip carrying one evidence/action endpoint, or is it leaking future beats like collision, white flash, wet contract, phone messages, or salary/hospital information?",
+                    "failure_pattern": "S001/S002/S003/S004 retakes include future evidence or action results before the current clip is accepted.",
+                    "decision_rule": "Use current_clip_only, future_beat_quarantine, and one-variable retake; never compile the next clip from rejected footage.",
+                    "next_gate": "one_variable_retake_gate",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Retake package changes one named variable, preserves canon, and keeps continuation_ready false."
+                },
+                {
+                    "layer": "qc_repair",
+                    "analysis_question": "Is the failed layer really light/skin, or is it reference_roles, story_leak, hand_object, text, or state_memory?",
+                    "failure_pattern": "The system tries to solve mirror pollution, UI leaks, or future story leaks with generic negative glow/skin wording.",
+                    "decision_rule": "Use cinematic-deoil only for motivated-light or skin failures; route other layers back to the responsible skill.",
+                    "next_gate": "light_boundary_gate",
+                    "skill_owner": "cinematic-deoil",
+                    "acceptance_evidence": "QC separates rain/night motivated light from mirror reference pollution or future-beat leakage."
+                },
+                {
+                    "layer": "state_memory",
+                    "analysis_question": "Which accepted observed_end_state is the only authorized start for the next clip?",
+                    "failure_pattern": "The system opens S005/S006 from planned white flash, imagined wet contract, or rejected/failed footage.",
+                    "decision_rule": "Accepted observed_end_state overrides planned tail frame; S005 physical vibration and S006 phone screen content remain split.",
+                    "next_gate": "accepted_continuation_compiler",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Project state records accepted clips, rejected takes, retake verdicts, and next_clip_inheritance from accepted observed_end_state."
+                }
+            ],
+            "next_best_director_gate": "Continue If Then by deciding whether the task is structure patch or current retake; structure uses causality/runtime audit, retake uses one-variable state-safe execution."
+        },
+        {
+            "project_id": "unfinished-short-storyboard",
+            "project_diagnosis_card": "project-corpus/diagnosis-cards/unfinished-short-storyboard.json",
+            "project_type": "short_fragment_storyboard",
+            "director_training_role": "Train the lightweight entry path from fragment to mini diagnosis, minimum geography, storyboard table, runtime budget, minimal asset lock, and clip handoff.",
+            "current_problem_focus": "Unfinished fragments can be rushed into prompt writing before the shot order, geography, action endpoints, runtime, and asset locks exist.",
+            "misdiagnosis_risk": "The system may overbuild a full bible or underbuild a prompt-only answer, when the right move is a compact diagnosis and storyboard table first.",
+            "analysis_points": [
+                {
+                    "layer": "story_intent",
+                    "analysis_question": "What is the minimum dramatic change in this fragment: a decision, discovery, action result, reveal, or relationship turn?",
+                    "failure_pattern": "The fragment becomes a list of pretty images without a reason for each shot.",
+                    "decision_rule": "Generate mini Project Diagnosis Card before storyboard or prompt.",
+                    "next_gate": "mini_diagnosis",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "The fragment has project_type, primary_blocker, dramatic_objective, and visible_change_required."
+                },
+                {
+                    "layer": "film_language",
+                    "analysis_question": "Which minimum camera choices make the user-provided order readable without overdirecting the fragment?",
+                    "failure_pattern": "Shot size, composition, movement, sound, and endpoint are missing, so clips cannot cut together.",
+                    "decision_rule": "Preserve user shot order unless continuity fails; add shot table fields and runtime budget.",
+                    "next_gate": "storyboard_before_prompt",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "Storyboard table includes shot_id, duration, shot size, composition, movement, sound, start/end state."
+                },
+                {
+                    "layer": "asset_reference",
+                    "analysis_question": "What is the smallest useful asset lock: subject identity, key prop, space axis, first frame, or last frame?",
+                    "failure_pattern": "Each generated clip reinvents the subject, prop, or room because no minimal control asset exists.",
+                    "decision_rule": "Use minimum_asset_lock, not full production package, unless the fragment will become a longer sequence.",
+                    "next_gate": "minimum_asset_lock",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Asset list covers identity, key prop, geography axis, and frame-state roles only."
+                },
+                {
+                    "layer": "execution_generation",
+                    "analysis_question": "Which single storyboard row is the current unresolved clip, and can it be compiled without borrowing later rows?",
+                    "failure_pattern": "The prompt merges multiple storyboard rows and loses the intended cut rhythm.",
+                    "decision_rule": "Compile one storyboard row/clip at a time; if action density is high, split before Seedance.",
+                    "next_gate": "current_unresolved_clip_only",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Current clip contract has one_main_action, one_primary_camera_movement, clear_end_state, and reserved_for_later."
+                },
+                {
+                    "layer": "qc_repair",
+                    "analysis_question": "Does the fragment need a light/skin realism check, or are the main risks continuity and execution density?",
+                    "failure_pattern": "A lightweight fragment gets overloaded with generic cinematic glow or beauty-light language.",
+                    "decision_rule": "Run light realism only when light/skin is the blocker; otherwise keep QC notes compact and route to continuity/execution.",
+                    "next_gate": "compact_photographic_qc",
+                    "skill_owner": "cinematic-deoil",
+                    "acceptance_evidence": "QC notes identify motivated source if present and avoid unneeded glow/skin adjectives."
+                },
+                {
+                    "layer": "state_memory",
+                    "analysis_question": "What minimal state must be saved so the next fragment iteration patches forward instead of restarting?",
+                    "failure_pattern": "User says continue, but the system restarts from a different interpretation.",
+                    "decision_rule": "Record accepted shot order, unresolved shot, asset locks, and any generated observed_end_state.",
+                    "next_gate": "fragment_state_capsule",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "A compact state capsule preserves user order, current row, locks, and next action."
+                }
+            ],
+            "next_best_director_gate": "For an unfinished storyboard, first build mini diagnosis and storyboard table; only then produce current clip contract and minimal assets."
+        },
+        {
+            "project_id": "production-asset-system",
+            "project_diagnosis_card": "project-corpus/diagnosis-cards/production-asset-system.json",
+            "project_type": "asset_system",
+            "director_training_role": "Train asset-as-production-control: character DNA, wardrobe, expression, hand-object, prop, scene geography, UI content, lighting map, first/last/observed frame, and reference-role registry.",
+            "current_problem_focus": "Asset requests can stay at mood-frame or pretty-prompt level instead of becoming reusable, role-separated production controls for video continuity.",
+            "misdiagnosis_risk": "The system may output a beautiful single image, when the real need is an asset package with fixed/variable signals, controls, exclusions, and video handoff conditions.",
+            "analysis_points": [
+                {
+                    "layer": "story_intent",
+                    "analysis_question": "Which later story/shot/clip decision must this asset support?",
+                    "failure_pattern": "Assets look impressive but do not answer identity, action, geography, UI, or continuity needs.",
+                    "decision_rule": "State asset intent before prompt: identity, wardrobe, prop, hand action, space, UI, style texture, lighting map, first/last/observed frame.",
+                    "next_gate": "asset_intent_gate",
+                    "skill_owner": "cinematic-director",
+                    "acceptance_evidence": "The asset has a declared production purpose and downstream shot/clip usage."
+                },
+                {
+                    "layer": "film_language",
+                    "analysis_question": "Which film-language decision does the asset enable: geography, action causality, evidence insert, threshold, fate-scale, or realism QC?",
+                    "failure_pattern": "A scene image controls mood but not entrances, screen direction, camera lanes, or light consequence.",
+                    "decision_rule": "Scene assets must upgrade mood frame into master wide, top-down plan, elevation, material board, and camera-lighting map.",
+                    "next_gate": "production_asset_checklist",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Scene package includes geography, material, camera lanes, practical sources, and light consequences."
+                },
+                {
+                    "layer": "asset_reference",
+                    "analysis_question": "What does each asset control and what must it never control?",
+                    "failure_pattern": "One reference controls identity, pose, wardrobe, geography, style, light, and action at once.",
+                    "decision_rule": "Every reference role requires `controls`, `must_not_control`, `transfer_notes`, and `exclusion_notes`.",
+                    "next_gate": "reference_role_registry",
+                    "skill_owner": "shengtu-director",
+                    "acceptance_evidence": "Reference registry prevents identity/space/light/action/UI cross-contamination."
+                },
+                {
+                    "layer": "execution_generation",
+                    "analysis_question": "How should this asset be handed to a current clip compiler without overriding the shot contract?",
+                    "failure_pattern": "Seedance receives an asset image that silently rewrites camera, light, or future action.",
+                    "decision_rule": "Asset handoff must name allowed clip_ids, forbidden clip_ids, and which layer the asset controls.",
+                    "next_gate": "asset_to_clip_handoff",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Clip package consumes asset roles explicitly and keeps current clip constraints intact."
+                },
+                {
+                    "layer": "qc_repair",
+                    "analysis_question": "Does the asset encode a motivated light/material rule that prevents later oily skin, waxy AI face, or floating glow?",
+                    "failure_pattern": "A beautiful reference imports fake rim light or glossy AI skin into every downstream clip.",
+                    "decision_rule": "Every lighting map must include source, direction, quality, contrast, material finish, skin finish, and forbidden glow/shine.",
+                    "next_gate": "asset_light_map",
+                    "skill_owner": "cinematic-deoil",
+                    "acceptance_evidence": "Asset package contains motivated light source and material/skin finish constraints."
+                },
+                {
+                    "layer": "state_memory",
+                    "analysis_question": "Is this a planned first/last frame, a style reference, or an accepted observed_end_frame that can control continuation?",
+                    "failure_pattern": "A planned last frame replaces the real generated observed_end_state and corrupts continuation.",
+                    "decision_rule": "Observed accepted frame outranks planned last frame; planned assets remain non-canon until generation/QC/acceptance.",
+                    "next_gate": "observed_state_gate",
+                    "skill_owner": "yu-seedance-director",
+                    "acceptance_evidence": "Registry marks first_frame, last_frame, observed_end_frame, reserved_for_later, allowed_clip_ids, and forbidden_clip_ids."
+                }
+            ],
+            "next_best_director_gate": "For asset work, build reference-role registry and production asset checklist before image generation or video execution."
+        }
+    ],
+    "cross_project_patterns": [
+        {
+            "pattern_id": "DG-P001",
+            "name": "premature_generation",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "if-then-chenzhen",
+                "unfinished-short-storyboard",
+                "production-asset-system"
+            ],
+            "system_response": "Run diagnosis first; if primary blocker is not execution, do not compile a model prompt."
+        },
+        {
+            "pattern_id": "DG-P002",
+            "name": "reference_pollution",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "if-then-chenzhen",
+                "production-asset-system"
+            ],
+            "system_response": "Require reference role controls and must_not_control before I2V/R2V/FLF handoff."
+        },
+        {
+            "pattern_id": "DG-P003",
+            "name": "clip_overload",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "unfinished-short-storyboard",
+                "if-then-chenzhen"
+            ],
+            "system_response": "Enforce one_main_action, one_primary_camera_movement, clear_end_state, and split when overloaded."
+        },
+        {
+            "pattern_id": "DG-P004",
+            "name": "observed_end_state_authority",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "if-then-chenzhen",
+                "production-asset-system"
+            ],
+            "system_response": "Continuation starts only from accepted observed_end_state or accepted observed_end_frame."
+        },
+        {
+            "pattern_id": "DG-P005",
+            "name": "one_variable_repair",
+            "projects": [
+                "gesar-huoling",
+                "if-then-chenzhen",
+                "alive"
+            ],
+            "system_response": "Diagnose failed_layer before retake; change one named variable and preserve working contract fields."
+        },
+        {
+            "pattern_id": "DG-P006",
+            "name": "performance_microbeats",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "if-then-chenzhen",
+                "unfinished-short-storyboard"
+            ],
+            "system_response": "Translate emotion into gaze, breath, shoulder, hand, weight, distance, silence, or object action."
+        },
+        {
+            "pattern_id": "DG-P007",
+            "name": "motivated_light",
+            "projects": [
+                "gesar-huoling",
+                "alive",
+                "if-then-chenzhen",
+                "production-asset-system",
+                "unfinished-short-storyboard"
+            ],
+            "system_response": "Map every highlight, screen fill, rim, divine glow, wet reflection, and skin finish to a physical or story-motivated source."
+        },
+        {
+            "pattern_id": "DG-P008",
+            "name": "surgical_patch_vs_rewrite",
+            "projects": [
+                "if-then-chenzhen",
+                "alive",
+                "unfinished-short-storyboard"
+            ],
+            "system_response": "When the user continues from existing material, patch the current structure and state instead of restarting."
+        }
+    ],
+    "next_system_moves": [
+        {
+            "priority": "P0",
+            "move": "Use this matrix as the agent's first routing audit after Project Diagnosis Card.",
+            "owner": "cinematic-director",
+            "evidence": "For each project, the agent can state the active layer, analysis question, next gate, and skill owner before output."
+        },
+        {
+            "priority": "P0",
+            "move": "Back-propagate the matrix into independent skill regression prompts so outputs are judged on director goals, not decorative wording.",
+            "owner": "manual",
+            "evidence": "Independent regression includes checks for story_intent, film_language, asset_reference, execution_generation, qc_repair, and state_memory."
+        },
+        {
+            "priority": "P1",
+            "move": "Expose director-goal matrix in the app as a Project Diagnosis / Director Goals panel.",
+            "owner": "manual",
+            "evidence": "App can show per-project active gates and next-best director action."
+        }
+    ]
+}

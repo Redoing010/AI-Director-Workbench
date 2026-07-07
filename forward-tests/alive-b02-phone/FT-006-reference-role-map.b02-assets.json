@@ -1,0 +1,200 @@
+{
+  "project_id": "alive",
+  "project_name": "ALIVE",
+  "sequence_id": "B02",
+  "asset_intent": "把手机 UI、物理手机、卧室空间和消失后照片拆成不同参考职责，避免 UI 图污染整幅画面。",
+  "fixed_signal": {
+    "identity": [
+      "林辰只通过手、袖口、呼吸和手机操作存在",
+      "苏婉在 B02 不出现"
+    ],
+    "world_rules": [
+      "现实证据链驱动的科幻爱情悬疑",
+      "异常藏在普通手机 UI 与生活证据里"
+    ],
+    "wardrobe_or_material": [
+      "浅色睡衣袖口",
+      "棕色透明壳 iPhone",
+      "冷白床单"
+    ],
+    "key_props": [
+      "手机",
+      "UI 截图",
+      "相册照片"
+    ],
+    "space_geography": [
+      "冷白卧室床边",
+      "右侧窗光",
+      "手机周围可见袖口和床单边缘"
+    ],
+    "lighting_logic": [
+      "右侧窗光主光",
+      "手机屏幕弱补",
+      "屏幕不过曝"
+    ],
+    "style_texture": [
+      "2.39:1",
+      "ARRI ALEXA 35 digital cinema texture",
+      "低饱和灰蓝",
+      "轻微胶片颗粒"
+    ]
+  },
+  "variable_pool": {
+    "pose": [
+      "拇指停顿",
+      "轻扫解锁",
+      "点按微信",
+      "轻滑照片"
+    ],
+    "expression": [
+      "完整脸不入镜",
+      "情绪由手指停顿和呼吸表达"
+    ],
+    "crop": [
+      "手机占画面高度70%-85%",
+      "保留手机外缘",
+      "保留袖口和床单"
+    ],
+    "camera": [
+      "第一人称 POV",
+      "35-50mm 手机观看距离",
+      "轻微呼吸浮动"
+    ],
+    "action": [
+      "微信搜索",
+      "通讯录搜索",
+      "打开相册",
+      "连续滑看照片"
+    ],
+    "setting_variation": [
+      "冷白卧室边缘保持一致"
+    ],
+    "palette_variation": [
+      "手机照片内部可有生活暖光",
+      "手机外部保持冷白灰蓝"
+    ]
+  },
+  "risk_points": [
+    "UI 参考变成全屏 PPT",
+    "中文乱码",
+    "手机实体消失",
+    "手指遮挡关键文字",
+    "苏婉或女性残影误出现",
+    "屏幕过曝"
+  ],
+  "reference_roles": [
+    {
+      "ref_id": "lockscreen-01",
+      "asset_type": "ui_content",
+      "controls": [
+        "锁屏屏幕内容"
+      ],
+      "must_not_control": [
+        "整幅画面",
+        "手机外观",
+        "手部姿势",
+        "卧室光线"
+      ],
+      "transfer_notes": "仅作为手机屏幕内部首帧内容。",
+      "exclusion_notes": "不允许脱离手机边框。"
+    },
+    {
+      "ref_id": "home-screen",
+      "asset_type": "ui_content",
+      "controls": [
+        "主页 app 图标状态"
+      ],
+      "must_not_control": [
+        "镜头构图",
+        "手指位置"
+      ],
+      "transfer_notes": "只控制中间 UI 状态。",
+      "exclusion_notes": "不做全屏截图切换。"
+    },
+    {
+      "ref_id": "wechat-list",
+      "asset_type": "ui_content",
+      "controls": [
+        "微信列表屏幕内容"
+      ],
+      "must_not_control": [
+        "手机壳",
+        "房间",
+        "光源"
+      ],
+      "transfer_notes": "只作为手机屏幕内部状态。",
+      "exclusion_notes": "不出现苏婉头像或聊天记录。"
+    },
+    {
+      "ref_id": "wechat-no-result",
+      "asset_type": "ui_content",
+      "controls": [
+        "微信未找到联系人结果页",
+        "尾帧屏幕内容"
+      ],
+      "must_not_control": [
+        "全屏画面",
+        "构图",
+        "摄影视角",
+        "手部",
+        "卧室空间"
+      ],
+      "transfer_notes": "只控制尾帧手机屏幕内部。",
+      "exclusion_notes": "禁止 PPT 和屏幕录制感。"
+    },
+    {
+      "ref_id": "contact-no-result",
+      "asset_type": "ui_content",
+      "controls": [
+        "通讯录未找到联系人页"
+      ],
+      "must_not_control": [
+        "微信段画面",
+        "手机外观",
+        "卧室"
+      ],
+      "transfer_notes": "只用于 B02-POV-B 尾帧。",
+      "exclusion_notes": "不提前污染 B02-POV-A。"
+    },
+    {
+      "ref_id": "album-grid",
+      "asset_type": "ui_content",
+      "controls": [
+        "旅行相簿九宫格",
+        "照片数量"
+      ],
+      "must_not_control": [
+        "手机外部空间",
+        "人物姿势"
+      ],
+      "transfer_notes": "只用于 B02-POV-C。",
+      "exclusion_notes": "不把相册缩略图变成回忆闪回。"
+    },
+    {
+      "ref_id": "disappeared-photo-cafe",
+      "asset_type": "ui_content",
+      "controls": [
+        "手机照片内部咖啡厅照片内容"
+      ],
+      "must_not_control": [
+        "现实卧室",
+        "手机壳",
+        "手部",
+        "全片色调"
+      ],
+      "transfer_notes": "只显示在手机照片 app 内部。",
+      "exclusion_notes": "不让咖啡厅空间变成当前现实空间。"
+    }
+  ],
+  "handoff_to": "yu-seedance-director",
+  "continuity_locks": [
+    "UI references are screen-content-only",
+    "phone body remains visible",
+    "right-side window key remains main light",
+    "Su Wan never appears in B02",
+    "generated failed take cannot become canon"
+  ],
+  "missing_assets": [
+    "如要提升稳定性，建议补一张物理手持手机首帧参考：林辰袖口、手机壳、床单和右侧窗光同框。"
+  ]
+}

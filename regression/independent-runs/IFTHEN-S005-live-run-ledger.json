@@ -1,0 +1,209 @@
+{
+  "schema_version": "independent-run-ledger-v1",
+  "run_id": "IFTHEN-S005-LIVE-INDEPENDENT-001",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "source_manifest_path": "regression/independent-runs/IFTHEN-S005-live-run-manifest.json",
+  "source_manifest_sha256": "a77b765e34aa8b1cec483d2096f9b451b66a6a0a7b2367aa3b06235bb7912b49",
+  "result_dir": "regression/independent-results",
+  "overall_status": "pass",
+  "tasks": [
+    {
+      "regression_id": "REG-009",
+      "skill_name": "cinematic-director",
+      "manifest_status": "pending_output",
+      "expected_focus": "Director diagnosis, continuation_beat_gate, S005/S006 beat split, film-language choice, handoff to asset/execution layers.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-009-cinematic-director.ifthen-s005-beat-split.json",
+        "exists": true,
+        "bytes": 2070,
+        "sha256": "7e73b57e50277cac0ff9ec112985972c6908bedaa09db97e2630b15e5254ea4e"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-009-prompt.md",
+        "exists": true,
+        "bytes": 1839,
+        "sha256": "6c2d943c4c5aeed731bd703a8e1e4375f9be46a3452038e08a3f9986b39265aa"
+      },
+      "dispatch_packet": {
+        "path": "regression/independent-dispatch/REG-009-dispatch.md",
+        "exists": true,
+        "bytes": 3009,
+        "sha256": "a4c12e2d0ee6990a6460495881a88ebcc75b94725162ace4fa1081a49a83fa86"
+      },
+      "capture_template": {
+        "path": "regression/independent-capture-templates/REG-009-capture-template.md",
+        "exists": true,
+        "bytes": 1647,
+        "sha256": "a1ddb797920b24792e1c98b9c363bf9308149e3ac988c12f736442d2517b3144"
+      },
+      "capture": {
+        "path": "regression/independent-captures/REG-009-capture.md",
+        "exists": true,
+        "bytes": 1647,
+        "sha256": "a1ddb797920b24792e1c98b9c363bf9308149e3ac988c12f736442d2517b3144"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-009-output.md",
+        "exists": true,
+        "bytes": 1913,
+        "sha256": "c379ee357b29d99ac84de4c4db54004c6bd117b88d45312e9f7ec8e41bd5586f",
+        "validation_status": "pass",
+        "validation_notes": [
+          "cinematic-director S005 boundary markers present"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-010",
+      "skill_name": "shengtu-director",
+      "manifest_status": "pending_output",
+      "expected_focus": "Reference role separation for S004ObservedEndFrame, RainCrosswalkRealityGate, WetContractProp, PhoneVibrationProp, and S006PhoneScreenContent.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-010-shengtu-director.ifthen-s005-reference-roles.json",
+        "exists": true,
+        "bytes": 1962,
+        "sha256": "faac0552a43ae1e4f2b66be60aa81bd6f7702feaf68e71a734f762ff8f74dfac"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-010-prompt.md",
+        "exists": true,
+        "bytes": 1785,
+        "sha256": "238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa"
+      },
+      "dispatch_packet": {
+        "path": "regression/independent-dispatch/REG-010-dispatch.md",
+        "exists": true,
+        "bytes": 2953,
+        "sha256": "c0cac50f745865dccdb4247dd62c383195aecafbf37770807f2f20f8e51ecb7d"
+      },
+      "capture_template": {
+        "path": "regression/independent-capture-templates/REG-010-capture-template.md",
+        "exists": true,
+        "bytes": 1645,
+        "sha256": "73ec9486f9aa61fdc7a07bd73860b9ec75ec2b357d34a816d79d8d4d25f26689"
+      },
+      "capture": {
+        "path": "regression/independent-captures/REG-010-capture.md",
+        "exists": true,
+        "bytes": 18050,
+        "sha256": "31c45d0b8e8cb1b3593a00416cb55f3986258a93b32f686c3a1d8f6d151404ac"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-010-output.md",
+        "exists": true,
+        "bytes": 16262,
+        "sha256": "088421a218b51868e13c97431ac564009e9d7ccd8f4a13cb31b423a28d2d71cd",
+        "validation_status": "pass",
+        "validation_notes": [
+          "shengtu-director S005 boundary markers present"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-011",
+      "skill_name": "yu-seedance-director",
+      "manifest_status": "pending_output",
+      "expected_focus": "Accepted Continuation Compiler, current unresolved S005 only, one action, one camera movement, clear endpoint, S006 closed.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-011-yu-seedance-director.ifthen-s005-continuation.json",
+        "exists": true,
+        "bytes": 2002,
+        "sha256": "48a3ec5fb5b06073cc6d162bd7b0da84a65e280c80a7a62c381df2b98d38ce18"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-011-prompt.md",
+        "exists": true,
+        "bytes": 1850,
+        "sha256": "7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d"
+      },
+      "dispatch_packet": {
+        "path": "regression/independent-dispatch/REG-011-dispatch.md",
+        "exists": true,
+        "bytes": 3022,
+        "sha256": "0a045c58d50d1429c094f46bdfcd4e5c604d766d45d947189e6ae5fa43455a00"
+      },
+      "capture_template": {
+        "path": "regression/independent-capture-templates/REG-011-capture-template.md",
+        "exists": true,
+        "bytes": 1649,
+        "sha256": "155d6a7d43a2b2ef9f1966d191da22d7c49c333aca84d51754008c753e619543"
+      },
+      "capture": {
+        "path": "regression/independent-captures/REG-011-capture.md",
+        "exists": true,
+        "bytes": 12951,
+        "sha256": "d1a617150dd6b8ed1d9a8ec7e36b6a1d0faa2ab15b78699488fde2a379d252cf"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-011-output.md",
+        "exists": true,
+        "bytes": 11159,
+        "sha256": "7c96d4f8088106959bcb3b409fb63763e5e5b092166a552d8234745b72988207",
+        "validation_status": "pass",
+        "validation_notes": [
+          "yu-seedance-director S005 boundary markers present"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-012",
+      "skill_name": "cinematic-deoil",
+      "manifest_status": "pending_output",
+      "expected_focus": "QC Layer Boundary: separate light/skin realism repair from phone UI future-beat leakage.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-012-cinematic-deoil.ifthen-s005-light-boundary.json",
+        "exists": true,
+        "bytes": 1972,
+        "sha256": "5c6a1422fbc7a2bc770020ba96386c2985c49f3c949d5bf71841c34586f6720a"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-012-prompt.md",
+        "exists": true,
+        "bytes": 1711,
+        "sha256": "7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5"
+      },
+      "dispatch_packet": {
+        "path": "regression/independent-dispatch/REG-012-dispatch.md",
+        "exists": true,
+        "bytes": 2878,
+        "sha256": "2d8d00308b2faedae9fdcaaa49281ebdeed263112d9cfa049546fe71e13dfdf8"
+      },
+      "capture_template": {
+        "path": "regression/independent-capture-templates/REG-012-capture-template.md",
+        "exists": true,
+        "bytes": 1644,
+        "sha256": "b4a9338382be9edf94f46478bacc739efe533942826154d524ef9a5fe67f94f2"
+      },
+      "capture": {
+        "path": "regression/independent-captures/REG-012-capture.md",
+        "exists": true,
+        "bytes": 11256,
+        "sha256": "730447e948598c9f8cd2e7b35ba6ff3518793c52ce79d69c998db265549e9752"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-012-output.md",
+        "exists": true,
+        "bytes": 9469,
+        "sha256": "9a2fad1764e6cf3e2bcf4d734f52b84e7ce257eaf5ec21d19f98d885b705f083",
+        "validation_status": "pass",
+        "validation_notes": [
+          "cinematic-deoil S005 boundary markers present"
+        ]
+      }
+    }
+  ],
+  "cross_skill": {
+    "validation_status": "pass",
+    "validation_notes": [
+      "cross-skill S005/S006 boundary is consistent"
+    ]
+  },
+  "operator_next_steps": [
+    "Send each regression/independent-dispatch/REG-*-dispatch.md packet to a separate tested agent.",
+    "Paste each tested agent final answer into the matching regression/independent-captures/REG-*-capture.md file.",
+    "Run python3 scripts/import_independent_capture_outputs.py to write standard output files.",
+    "Regenerate this ledger after every saved output.",
+    "Run python3 scripts/validate_ifthen_s005_independent_results.py --require-all after all outputs exist."
+  ]
+}

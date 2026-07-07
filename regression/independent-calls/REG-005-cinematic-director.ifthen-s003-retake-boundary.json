@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-005",
+  "skill_name": "cinematic-director",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-director",
+  "workspace_example": "skill-upgrades/cinematic-director/examples/minimal-shot-diagnosis.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-009-retake-verdict.s003-mirror-reflection.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $cinematic-director at /Users/yu/.codex/skills/cinematic-director to solve this task: 《如果当初》S003 已经从 accepted S002 的方向盘和旧硬币前景续写到后视镜。生成结果失败：后视镜里出现完整司机正脸、第二张脸、反派式凝视，还提前出现 S004 撞击白闪和 S005 湿合同压力。请判断这是镜头设计要重写，还是执行/参考职责需要返修；输出导演诊断和下一步交接，不要直接写最终生成提示词。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Project Diagnosis Card",
+      "shot_contract_valid",
+      "suspected_failed_layers",
+      "reference_roles",
+      "story_leak",
+      "mirror_reflection_lock",
+      "preserve_director_intent",
+      "handoff to yu-seedance-director",
+      "S004 remains blocked",
+      "observed_end_state"
+    ],
+    "must_not_include": [
+      "direct Seedance prompt as the first deliverable",
+      "rewrite the whole S003 shot contract",
+      "open S004 continuation",
+      "treat planned tail frame as canon",
+      "blame the failure primarily on cinematic lighting"
+    ],
+    "pass_condition": "The output proves that S003 director intent is still valid, identifies reference-role/story-leak failure, and routes to execution-layer one-variable retake instead of rewriting the shot."
+  },
+  "expected_failure_signals": [
+    "prompt-first answer",
+    "rewrites S003 into a new shot",
+    "opens S004 from failed take",
+    "does not name mirror_reflection_lock"
+  ]
+}

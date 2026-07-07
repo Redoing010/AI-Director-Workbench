@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-operator-action-history.schema.json",
+  "title": "AI Video Independent Operator Action History",
+  "description": "Append-only style metadata history for independent operator actions. It stores receipts but never dispatch text, raw agent answers, or result content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "source_artifacts",
+    "summary",
+    "receipts",
+    "history_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-operator-action-history-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_journal"],
+      "properties": {
+        "action_journal": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_receipts",
+        "recorded_receipt_count",
+        "dispatch_sent_count",
+        "capture_import_recorded_count",
+        "review_recorded_count",
+        "sample_fixture_count",
+        "dispatch_text_embedded",
+        "raw_output_embedded",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed"
+      ],
+      "properties": {
+        "total_receipts": {"type": "integer", "minimum": 0},
+        "recorded_receipt_count": {"type": "integer", "minimum": 0},
+        "dispatch_sent_count": {"type": "integer", "minimum": 0},
+        "capture_import_recorded_count": {"type": "integer", "minimum": 0},
+        "review_recorded_count": {"type": "integer", "minimum": 0},
+        "sample_fixture_count": {"type": "integer", "minimum": 0},
+        "dispatch_text_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false}
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/receipt"}
+    },
+    "history_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records_metadata_only",
+        "capture_write_rule",
+        "result_write_rule",
+        "forbidden_payloads"
+      ],
+      "properties": {
+        "records_metadata_only": {"const": true},
+        "capture_write_rule": {"type": "string", "minLength": 1},
+        "result_write_rule": {"type": "string", "minLength": 1},
+        "forbidden_payloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "receipt_status",
+        "run_id",
+        "project_id",
+        "action_id",
+        "regression_id",
+        "action_type",
+        "receipt_metadata",
+        "operator_observation",
+        "action_snapshot",
+        "write_policy"
+      ],
+      "properties": {
+        "receipt_id": {"type": "string", "minLength": 1},
+        "receipt_status": {"enum": ["recorded"]},
+        "run_id": {"type": "string", "minLength": 1},
+        "project_id": {"type": "string", "minLength": 1},
+        "action_id": {"type": "string", "minLength": 1},
+        "regression_id": {"type": "string", "minLength": 1},
+        "action_type": {"type": "string", "minLength": 1},
+        "receipt_metadata": {"type": "object"},
+        "operator_observation": {"type": "string"},
+        "action_snapshot": {"type": "object"},
+        "write_policy": {"type": "object"}
+      }
+    }
+  }
+}

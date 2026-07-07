@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-evidence-scope-installed-skill-sync-request.schema.json",
+  "title": "Director Goal Evidence Scope Installed Skill Sync Request",
+  "description": "Explicit request packet for syncing an accepted Director Goal evidence-scope skill patch to installed skill surfaces. It records sync intent only; it cannot write installed skill files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sync_request_id",
+    "acceptance_decision_ledger_id",
+    "acceptance_decision_id",
+    "acceptance_item_id",
+    "sample_fixture",
+    "dry_run",
+    "scope_id",
+    "scope_title",
+    "target_skills",
+    "sync_request_outcome",
+    "request_metadata",
+    "source_acceptance_decision_snapshot",
+    "sync_scope",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-installed-skill-sync-request-v1"},
+    "sync_request_id": {"type": "string", "minLength": 1},
+    "acceptance_decision_ledger_id": {"type": "string", "minLength": 1},
+    "acceptance_decision_id": {"type": "string", "minLength": 1},
+    "acceptance_item_id": {"type": "string", "minLength": 1},
+    "source_review_id": {"type": "string"},
+    "source_work_order_id": {"type": "string"},
+    "source_design_id": {"type": "string"},
+    "source_scope_decision_id": {"type": "string"},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "scope_id": {"type": "string"},
+    "scope_title": {"type": "string"},
+    "delta_type": {"type": "string"},
+    "target_skills": {"type": "array", "items": {"type": "string"}},
+    "sync_request_outcome": {
+      "enum": [
+        "blocked_until_accepted_acceptance_decision",
+        "request_installed_skill_sync_from_accepted_evidence_scope_patch",
+        "request_repair_before_installed_sync",
+        "reject_installed_sync_request"
+      ]
+    },
+    "request_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requester_id", "request_time", "notes"],
+      "properties": {
+        "requester_id": {"type": "string", "minLength": 1},
+        "request_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "source_acceptance_decision_snapshot": {"type": "object"},
+    "sync_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sync_targets",
+        "requires_accepted_acceptance_decision",
+        "requires_human_sync_operator",
+        "sync_apply_request_permission",
+        "installed_sync_apply_gate",
+        "no_patch_body_embedded"
+      ],
+      "properties": {
+        "sync_targets": {"type": "array"},
+        "requires_accepted_acceptance_decision": {"const": true},
+        "requires_human_sync_operator": {"const": true},
+        "sync_apply_request_permission": {"type": "boolean"},
+        "installed_sync_apply_gate": {"type": "string", "minLength": 1},
+        "no_patch_body_embedded": {"const": true}
+      }
+    },
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger_write_path",
+        "forbidden_workspace_skill_write",
+        "forbidden_installed_skill_write",
+        "forbidden_canon_write",
+        "forbidden_capture_write",
+        "forbidden_result_write",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage",
+        "no_raw_diff_text_storage",
+        "no_patch_body_storage",
+        "no_workspace_skill_write",
+        "no_installed_skill_write",
+        "no_direct_canon_write",
+        "no_prompt_generation"
+      ],
+      "properties": {
+        "ledger_write_path": {"type": "string", "minLength": 1},
+        "forbidden_workspace_skill_write": {"type": "string", "minLength": 1},
+        "forbidden_installed_skill_write": {"type": "string", "minLength": 1},
+        "forbidden_canon_write": {"type": "string", "minLength": 1},
+        "forbidden_capture_write": {"type": "string", "minLength": 1},
+        "forbidden_result_write": {"type": "string", "minLength": 1},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true},
+        "no_raw_diff_text_storage": {"const": true},
+        "no_patch_body_storage": {"const": true},
+        "no_workspace_skill_write": {"const": true},
+        "no_installed_skill_write": {"const": true},
+        "no_direct_canon_write": {"const": true},
+        "no_prompt_generation": {"const": true}
+      }
+    },
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

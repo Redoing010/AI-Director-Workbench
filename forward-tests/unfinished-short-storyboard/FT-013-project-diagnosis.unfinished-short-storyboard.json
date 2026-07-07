@@ -1,0 +1,69 @@
+{
+  "schema_version": "ai-video-project-diagnosis-forward-test-v1",
+  "project_id": "unfinished-short-storyboard",
+  "project_name": "未完成短分镜项目",
+  "project_type": "short_fragment_storyboard",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/导演的建立",
+    "source_kind": "rough_storyboard_fragment",
+    "sample_fragment": "夜里，一个人从走廊尽头推门；桌上有一只旧录音笔；门外传来脚步声。"
+  },
+  "current_stage": "intake",
+  "primary_blocker": "film_language",
+  "secondary_blockers": [
+    "story_intent",
+    "continuity",
+    "runtime",
+    "assets",
+    "qc"
+  ],
+  "dramatic_objective": "把粗略镜头顺序升级成可拍、可生成、可返修的短分镜入口，而不是直接跳到视频提示词。",
+  "visible_change_required": "每个镜头必须有可见的信息变化、动作端点或情绪转折，观众能判断这一镜为什么存在。",
+  "next_best_action": "先输出 mini Project Diagnosis Card 和 storyboard table；只有 shot_id、duration、景别、构图、运镜、声音、start/end state 稳定后，才进入当前 clip contract。",
+  "required_skill_route": [
+    "cinematic-director",
+    "shengtu-director",
+    "yu-seedance-director",
+    "cinematic-deoil"
+  ],
+  "deliverable_now": "mini diagnosis + storyboard table requirements",
+  "mini_diagnosis_required": {
+    "must_name": [
+      "project_type",
+      "primary_blocker",
+      "dramatic_objective",
+      "visible_change_required",
+      "missing_information"
+    ],
+    "must_preserve": [
+      "user_provided_order",
+      "minimum_geography",
+      "runtime_budget",
+      "current_unresolved_clip_only"
+    ]
+  },
+  "storyboard_table_required_fields": [
+    "shot_id",
+    "duration",
+    "shot_size",
+    "composition",
+    "camera_movement",
+    "action_endpoint",
+    "sound",
+    "performance_microbeat",
+    "start_state",
+    "end_state"
+  ],
+  "must_not_break": [
+    "不跳过分镜表直接写生成提示词",
+    "不无理由重排用户给定镜头顺序",
+    "不把短片段过度扩展成完整世界观 bible",
+    "不省略声音、时长、起止状态或动作端点",
+    "不使用无源电影光、漂浮轮廓光、油亮皮肤或蜡像质感"
+  ],
+  "handoff_to": {
+    "shengtu-director": "minimum_asset_lock: subject identity, key prop, space axis, first/last frame role",
+    "yu-seedance-director": "current unresolved clip only after storyboard table is stable",
+    "cinematic-deoil": "compact_photographic_qc before accepting any generated take"
+  }
+}

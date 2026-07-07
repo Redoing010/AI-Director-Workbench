@@ -1,0 +1,127 @@
+{
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "project_type": "screenplay_storyboard_hybrid",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/如果当初",
+    "input_type": "screenplay",
+    "known_files": [
+      "/Users/yu/Documents/如果当初/script_diagnosis_8min_revision.md",
+      "/Users/yu/Documents/如果当初/if_then_chenzhen_10min_laper_script.md"
+    ],
+    "active_sequence_or_scene": "10分钟46镜混合稿"
+  },
+  "current_stage": "story",
+  "primary_blocker": "story_logic",
+  "secondary_blockers": [
+    "runtime",
+    "continuity"
+  ],
+  "dramatic_objective": "把“如果当初”从平行人生展示，稳定成陈默停止把责任外包给命运、愿意承担后果的电影结构。",
+  "visible_change_required": "观众必须看见陈默从准备抛硬币，转为接住硬币、不抛、攥紧，并在现实里承担“不签”的后果。",
+  "must_not_break": [
+    "10分钟目标",
+    "46镜结构",
+    "硬币机制",
+    "黑车机制",
+    "红灯43秒倒计时",
+    "不签但不是胜利宣言",
+    "后悔也算我的",
+    "不要从头重写"
+  ],
+  "project_specific_rules": [
+    "成功层和自由层为第三人称旁观",
+    "家庭层和普通层为第一人称亲历",
+    "反悔陈默不是反派，而是决策后懊悔实体化",
+    "哲学命题用硬币、黑车、合同、倒计时、馄饨、车灯表达，不靠解释台词"
+  ],
+  "runtime_check": {
+    "source_file": "/Users/yu/Documents/如果当初/if_then_chenzhen_10min_laper_script.md",
+    "shot_count": 46,
+    "total_seconds": 600,
+    "target_seconds": 600,
+    "missing_shots": [],
+    "duplicate_shots": [],
+    "status": "pass"
+  },
+  "object_mechanism_map": [
+    {
+      "object": "硬币",
+      "story_function": "把责任外包给命运的仪式",
+      "required_turn": "结尾从准备抛出变成接住、不抛、攥紧，最后落进现实雨水"
+    },
+    {
+      "object": "黑车",
+      "story_function": "反悔机制与决策后懊悔的实体",
+      "required_turn": "从开场威胁变成镜厅中所有反悔的聚合，再在现实里失去神秘性"
+    },
+    {
+      "object": "控制权出让协议",
+      "story_function": "现实压力与代价的物化",
+      "required_turn": "从被雨水泡烂的外部选择，变成陈默愿意承担的现实后果"
+    },
+    {
+      "object": "红灯43秒",
+      "story_function": "压缩选择时间与永恒轮回结构",
+      "required_turn": "在现实和折叠层反复变形，直到陈默停止借硬币逃避"
+    },
+    {
+      "object": "馄饨",
+      "story_function": "普通层核心审判，证明此刻和疼痛也值得被承担",
+      "required_turn": "不提供胜利，只提供愿意坐下的真实生活"
+    }
+  ],
+  "surgical_patch_policy": {
+    "mode": "preserve_current_structure",
+    "do_not_rewrite_from_scratch": true,
+    "patch_order": [
+      "先检查因果触发",
+      "再检查每个分支的得失账本",
+      "再检查物件机制是否贯穿",
+      "再检查镜头秒数是否仍为600秒",
+      "最后才做台词和镜头语言润色"
+    ],
+    "allowed_changes": [
+      "局部台词压缩",
+      "分支触发物强化",
+      "物件回环增强",
+      "单镜秒数微调但总时长必须回算",
+      "局部镜头顺序微调但不得破坏46镜连续性"
+    ],
+    "forbidden_changes": [
+      "重启成全新结构",
+      "把结尾拍成创业爽点",
+      "增加科幻规则解释",
+      "把反悔陈默改成普通反派",
+      "删掉硬币不抛的核心动作"
+    ]
+  },
+  "risk_points": [
+    {
+      "layer": "story_logic",
+      "risk": "四个分支仍可能被误读为主题展厅",
+      "repair": "每个分支必须由现实消息触发，并以同一辆黑车或车灯回收。"
+    },
+    {
+      "layer": "theme",
+      "risk": "不签可能被误读为热血胜利",
+      "repair": "强化失败后果：医院、员工、清算、雨水合同都仍在。"
+    },
+    {
+      "layer": "dialogue",
+      "risk": "哲学台词解释过多",
+      "repair": "用硬币、馄饨、合同、车灯、倒计时替代解释。"
+    },
+    {
+      "layer": "runtime",
+      "risk": "任何 patch 都可能破坏 600 秒结构",
+      "repair": "每次 patch 后重新统计镜头数和秒数。"
+    }
+  ],
+  "next_best_action": "不要进入 AI 视频 prompt。下一步应做结构级 surgical patch：检查四个分支的现实触发物、黑车回收、台词压缩和结尾“不签但不胜利”的后果保留。",
+  "required_skill_route": [
+    "cinematic-director"
+  ],
+  "deliverable_now": "Project Diagnosis Card + runtime audit + surgical patch policy",
+  "handoff_needed": "如果后续要进入视频生产，再逐场生成 shot-contract；当前阶段不进入 yu-seedance-director。"
+}

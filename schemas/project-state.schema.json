@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/project-state.schema.json",
+  "title": "AI Video Project State",
+  "description": "Persistent state capsule for an AI-video project. It records canon, active work, reference roles, gates, rejected takes, and the next action.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "current_stage",
+    "current_blocker",
+    "global_locks",
+    "canon",
+    "reference_registry",
+    "active_work",
+    "phase_gates",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-project-state-v1"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_type": {
+      "$ref": "#/$defs/project_type"
+    },
+    "current_stage": {
+      "$ref": "#/$defs/stage"
+    },
+    "current_blocker": {
+      "$ref": "#/$defs/blocker"
+    },
+    "global_locks": {
+      "type": "object",
+      "required": [
+        "story_rules",
+        "visual_rules",
+        "reference_rules",
+        "sound_rules",
+        "state_rules"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "story_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "visual_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "reference_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "sound_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "state_rules": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "canon": {
+      "type": "object",
+      "required": [
+        "completed_beats",
+        "accepted_shots",
+        "accepted_clips",
+        "observed_end_state",
+        "rejected_takes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "completed_beats": {
+          "$ref": "#/$defs/string_list"
+        },
+        "accepted_shots": {
+          "$ref": "#/$defs/string_list"
+        },
+        "accepted_clips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/accepted_clip"
+          }
+        },
+        "observed_end_state": {
+          "type": "object",
+          "required": [
+            "source_clip_id",
+            "description",
+            "frame_uri",
+            "is_authoritative"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "source_clip_id": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "frame_uri": {
+              "type": "string"
+            },
+            "is_authoritative": {
+              "type": "boolean"
+            }
+          }
+        },
+        "rejected_takes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rejected_take"
+          }
+        }
+      }
+    },
+    "reference_registry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference_asset"
+      }
+    },
+    "active_work": {
+      "type": "object",
+      "required": [
+        "work_order_id",
+        "shot_id",
+        "clip_id",
+        "deliverable",
+        "handoff_target"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "work_order_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "sequence_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "shot_id": {
+          "type": "string"
+        },
+        "clip_id": {
+          "type": "string"
+        },
+        "deliverable": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "handoff_target": {
+          "$ref": "#/$defs/skill_name"
+        }
+      }
+    },
+    "phase_gates": {
+      "type": "object",
+      "required": [
+        "story_intent_locked",
+        "film_language_locked",
+        "asset_roles_locked",
+        "execution_contract_locked",
+        "qc_ready",
+        "continuation_ready"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "story_intent_locked": {
+          "$ref": "#/$defs/gate"
+        },
+        "film_language_locked": {
+          "$ref": "#/$defs/gate"
+        },
+        "asset_roles_locked": {
+          "$ref": "#/$defs/gate"
+        },
+        "execution_contract_locked": {
+          "$ref": "#/$defs/gate"
+        },
+        "qc_ready": {
+          "$ref": "#/$defs/gate"
+        },
+        "continuation_ready": {
+          "$ref": "#/$defs/gate"
+        }
+      }
+    },
+    "next_action": {
+      "type": "object",
+      "required": [
+        "action_type",
+        "skill_route",
+        "deliverable",
+        "reason",
+        "requires_user_input"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "action_type": {
+          "enum": [
+            "diagnose",
+            "design_shot",
+            "plan_assets",
+            "compile_clip",
+            "review_generation",
+            "retake",
+            "continue_clip",
+            "update_state",
+            "workflow_design"
+          ]
+        },
+        "skill_route": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill_name"
+          }
+        },
+        "deliverable": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reason": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "requires_user_input": {
+          "type": "boolean"
+        },
+        "blocked_by": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "project_type": {
+      "enum": [
+        "mythic_epic",
+        "evidence_chain_thriller",
+        "screenplay_storyboard_hybrid",
+        "short_fragment_storyboard",
+        "asset_system",
+        "other"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "story",
+        "director_design",
+        "asset_planning",
+        "clip_compile",
+        "generation_review",
+        "retake",
+        "continuation",
+        "workflow_design"
+      ]
+    },
+    "blocker": {
+      "enum": [
+        "story_logic",
+        "film_language",
+        "continuity",
+        "assets",
+        "reference_roles",
+        "execution",
+        "qc",
+        "runtime",
+        "state_memory",
+        "unclear",
+        "none"
+      ]
+    },
+    "skill_name": {
+      "enum": [
+        "cinematic-director",
+        "shengtu-director",
+        "yu-seedance-director",
+        "cinematic-deoil",
+        "manual"
+      ]
+    },
+    "accepted_clip": {
+      "type": "object",
+      "required": [
+        "clip_id",
+        "shot_id",
+        "status",
+        "observed_end_state"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "clip_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "shot_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "status": {
+          "const": "accepted"
+        },
+        "observed_end_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "result_uri": {
+          "type": "string"
+        }
+      }
+    },
+    "rejected_take": {
+      "type": "object",
+      "required": [
+        "take_id",
+        "clip_id",
+        "failed_layers",
+        "reason"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "take_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "clip_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "failed_layers": {
+          "$ref": "#/$defs/string_list"
+        },
+        "reason": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "reference_asset": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "asset_type",
+        "status",
+        "controls",
+        "must_not_control"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "asset_type": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "status": {
+          "enum": [
+            "needed",
+            "draft",
+            "approved",
+            "rejected",
+            "missing"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "controls": {
+          "$ref": "#/$defs/string_list"
+        },
+        "must_not_control": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "evidence",
+        "blockers"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "$ref": "#/$defs/string_list"
+        },
+        "blockers": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  }
+}

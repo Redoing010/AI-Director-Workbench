@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-followup-work-order-apply.schema.json",
+  "title": "AI Video Independent Director Review Follow-up Work-order Apply",
+  "description": "Human apply request for a director-review follow-up work-order draft. It can only write a future work-order file after an explicit non-sample, non-dry-run apply request, and it never writes capture, result, canon, or state files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "apply_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "work_order_id",
+    "followup_id",
+    "decision_id",
+    "regression_id",
+    "work_order_status",
+    "sample_fixture",
+    "dry_run",
+    "apply_metadata",
+    "apply_outcome",
+    "target_work_order_path",
+    "work_order_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-followup-work-order-apply-v1"},
+    "apply_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "followup_id": {"type": "string", "minLength": 1},
+    "decision_id": {"type": "string", "minLength": 1},
+    "regression_id": {"type": "string", "minLength": 1},
+    "work_order_status": {
+      "enum": [
+        "draft_ready",
+        "draft_pending",
+        "draft_blocked",
+        "blocked_until_followup_work_order"
+      ]
+    },
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "apply_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "apply_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "apply_time": {"type": "string", "minLength": 1},
+        "notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "apply_outcome": {
+      "enum": [
+        "apply_future_work_order_draft",
+        "blocked_until_followup_work_order"
+      ]
+    },
+    "target_work_order_path": {"type": "string", "minLength": 1},
+    "work_order_snapshot": {"type": "object"},
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "future_work_order_write_path",
+        "future_work_order_write_only",
+        "forbidden_generated_work_order_write",
+        "forbidden_capture_write",
+        "forbidden_result_write",
+        "forbidden_canon_write",
+        "forbidden_state_write",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage"
+      ],
+      "properties": {
+        "future_work_order_write_path": {"type": "string", "minLength": 1},
+        "future_work_order_write_only": {"const": true},
+        "forbidden_generated_work_order_write": {"type": "string", "minLength": 1},
+        "forbidden_capture_write": {"type": "string", "minLength": 1},
+        "forbidden_result_write": {"type": "string", "minLength": 1},
+        "forbidden_canon_write": {"type": "string", "minLength": 1},
+        "forbidden_state_write": {"type": "string", "minLength": 1},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true}
+      }
+    },
+    "forbidden_material": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

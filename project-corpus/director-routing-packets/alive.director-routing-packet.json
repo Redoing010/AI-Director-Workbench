@@ -1,0 +1,418 @@
+{
+  "schema_version": "ai-video-director-routing-packet-v1",
+  "packet_id": "DRP-alive",
+  "source_refs": {
+    "project_diagnosis_card": "project-corpus/diagnosis-cards/alive-evidence-chain.json",
+    "project_film_language_map": "director-matrices/project-film-language-map.v1.json",
+    "film_language_decision_matrix": "director-matrices/film-language-decision-matrix.v1.json"
+  },
+  "project_snapshot": {
+    "project_id": "alive",
+    "project_name": "ALIVE / 分镜",
+    "project_type": "evidence_chain_thriller",
+    "current_stage": "clip_compile",
+    "primary_blocker": "execution",
+    "dramatic_objective": "让现实证据链逐步否认苏婉存在，悬疑来自正常世界中证据失效，而不是奇观或赛博 UI。",
+    "visible_change_required": "观众必须看见手机、相册、咖啡系统、空椅或空间证据的状态变化，并看见林辰用呼吸、手指停顿、眨眼和重心变化接收这个事实。",
+    "next_best_action": "从当前 B02 或未完成分镜开始，先锁 evidence beat 和 physical-device reference roles，再编译当前 unresolved clip。",
+    "required_skill_route": [
+      "cinematic-director",
+      "shengtu-director",
+      "yu-seedance-director",
+      "cinematic-deoil"
+    ]
+  },
+  "route_type": "director_decision",
+  "route_intent": "Keep evidence-chain shots grounded in physical UI, restrained performance, and normal-world abnormality.",
+  "active_decisions": [
+    {
+      "priority": "primary",
+      "decision_id": "FL-008",
+      "dramatic_task": "evidence_denial_physical_ui",
+      "use_for": "B02 手机搜索、微信无结果、相册/通讯录/系统证据否认。",
+      "why_now": "ALIVE 的 UI 是物理手机内部证据，不是全屏录屏或 PPT。",
+      "handoff_guard": "UI reference must be screen-content-only; phone body, hand, sleeve, bed/table and right-side window key remain visible.",
+      "audience_visible_change": "观众看见 UI 或物理证据从可期待结果转为否认结果，且手机仍是现实道具。",
+      "shot_size_policy": {
+        "preferred": [
+          "pov",
+          "insert",
+          "close_up"
+        ],
+        "why": "POV 和插入让屏幕信息可读，同时保留手、手机边框和现实空间。"
+      },
+      "composition_policy": {
+        "primary": "pov_device",
+        "subject_placement": "手机屏幕占主注意区，但边框、手指、袖口和床/桌边必须可见。",
+        "depth_or_negative_space": "屏幕外的现实空间证明这不是录屏或 PPT。"
+      },
+      "camera_policy": {
+        "primary_movement": "pov_handheld",
+        "camera_height": "eye_level",
+        "camera_angle": "pov",
+        "edit_strategy": "single_ui_state_path",
+        "movement_reason": "轻微手持呼吸感让 UI 证据保持物理存在。",
+        "forbidden": [
+          "full_screen_recording",
+          "screen_replaces_world",
+          "extra_reaction_cut_before_result"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "right-side window key",
+          "weak phone-screen fill",
+          "room practical if visible"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "phone glow remains weak; skin stays natural",
+        "forbidden": [
+          "phone as fake key light",
+          "overexposed UI",
+          "waxy face"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "tap",
+          "finger slide",
+          "phone grip shift",
+          "breath shallow"
+        ],
+        "music_policy": "none",
+        "transition": "tap stops when denial appears"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "hands",
+          "breath",
+          "operation rhythm"
+        ],
+        "microbeats": [
+          "finger hovers",
+          "tap stops",
+          "breath catches",
+          "phone tilts slightly"
+        ],
+        "forbidden": [
+          "big reaction face",
+          "voice explanation",
+          "crying before evidence"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "more than one app/page path changes",
+          "reaction face is needed after evidence"
+        ],
+        "handoff": [
+          "shengtu-director supplies screen-content-only UI reference",
+          "yu-seedance-director preserves physical phone"
+        ]
+      },
+      "avoid": [
+        "全屏 UI",
+        "PPT 感",
+        "UI reference controls whole frame"
+      ]
+    },
+    {
+      "priority": "primary",
+      "decision_id": "FL-001",
+      "dramatic_task": "first_realization",
+      "use_for": "林辰第一次意识到苏婉被现实系统否认。",
+      "why_now": "情绪要靠手指停顿、呼吸变浅和操作节奏减速，而不是哭喊。",
+      "handoff_guard": "Reaction only after the evidence state is visible; no Su Wan appearance in B02.",
+      "audience_visible_change": "观众看见人物从尚未承认到被迫承认：眼神停住、呼吸变浅、手部动作中断。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up"
+        ],
+        "why": "脸和上半身足够近，可以读到眼神、呼吸和肩颈，但仍保留道具或空间压力。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "主体偏三分线，给被否认的对象或证据留出负空间。",
+        "depth_or_negative_space": "负空间承担缺席感，前景道具或屏幕证据保持可读。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_or_single_reaction",
+        "movement_reason": "慢推只放大意识变化，不制造外部事件。",
+        "forbidden": [
+          "whip",
+          "orbit_without_power_change",
+          "random_zoom",
+          "multi_camera_motion"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "window key",
+          "practical lamp",
+          "weak screen fill"
+        ],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "matte skin with readable eyes, no cosmetic shine",
+        "forbidden": [
+          "unmotivated flash",
+          "beauty glow",
+          "floating halo"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "breath catch",
+          "cloth shift",
+          "phone tap stop",
+          "room tone drop"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound narrows after evidence lands"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "gaze",
+          "breath",
+          "hands",
+          "shoulders"
+        ],
+        "microbeats": [
+          "short blink",
+          "finger stops before next tap",
+          "shallow inhale",
+          "shoulder line tightens"
+        ],
+        "forbidden": [
+          "crying collapse",
+          "villain stare",
+          "explanatory line"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "UI state change plus large physical action both need to happen",
+          "the realization also triggers a location change"
+        ],
+        "handoff": [
+          "cinematic-director locks shot contract",
+          "yu-seedance-director compiles only after evidence state is stable"
+        ]
+      },
+      "avoid": [
+        "generic cinematic adjectives",
+        "full-screen UI takeover",
+        "music-driven emotion"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-010",
+      "dramatic_task": "threshold_crossing",
+      "use_for": "咖啡厅入口、玻璃阈值、城市正常但系统异常的段落。",
+      "why_now": "异常应藏在服务流程、玻璃反射和阈值声音变化里。",
+      "handoff_guard": "Do not create portal glow, horror jump, or unexplained space replacement.",
+      "audience_visible_change": "观众看见人物跨过边界后，现实规则、服务流程或空间反馈发生微妙变化。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_wide",
+          "medium",
+          "over_the_shoulder"
+        ],
+        "why": "阈值镜头要同时看见人物、边界和边界后的空间反馈。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "门框、玻璃、车窗或屏幕边缘作为前景框住人物。",
+        "depth_or_negative_space": "边界前后各保留一层空间，让规则变化可见。"
+      },
+      "camera_policy": {
+        "primary_movement": "dolly",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "cross_threshold_then_hold",
+        "movement_reason": "跟随跨越边界后停住，让异常由空间反馈显现。",
+        "forbidden": [
+          "teleport_cut",
+          "horror_jump_scare",
+          "abstract_transition_without_anchor"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "street practical",
+          "interior window key",
+          "glass reflection",
+          "dashboard light"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "glass reflections motivated and not face-replacing",
+        "forbidden": [
+          "portal glow",
+          "unmotivated color wash",
+          "reflection controls identity"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "door bell",
+          "step across threshold",
+          "street tone muffles",
+          "service-system beep"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound changes at exact threshold crossing"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "pace",
+          "head turn",
+          "pause",
+          "hand on door or phone"
+        ],
+        "microbeats": [
+          "step slows",
+          "eyes scan normal space",
+          "hand remains on handle",
+          "breath pauses after crossing"
+        ],
+        "forbidden": [
+          "explaining the rule change",
+          "instant panic",
+          "looking at camera"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "crossing and evidence reveal both need clarity",
+          "new character interaction starts after threshold"
+        ],
+        "handoff": [
+          "shengtu-director if geography or glass reference is missing"
+        ]
+      },
+      "avoid": [
+        "传送门光效",
+        "空间突然替换",
+        "玻璃参考污染人物身份"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-005",
+      "dramatic_task": "relationship_shift",
+      "use_for": "空椅、店员、系统服务和林辰之间的关系变化。",
+      "why_now": "关系变化靠距离、眼线、负空间和停顿，不靠浪漫 MV。",
+      "handoff_guard": "Use reverse cut only when two subjects both carry separate information.",
+      "audience_visible_change": "观众看见两人之间的距离、眼线、遮挡或负空间发生变化。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium",
+          "medium_close",
+          "over_the_shoulder"
+        ],
+        "why": "中景和过肩能同时保留人物关系和空间距离。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "一方占据主动空间，另一方被门框、桌面、玻璃或负空间压住。",
+        "depth_or_negative_space": "负空间显示关系断裂，前景遮挡显示信息隔阂。"
+      },
+      "camera_policy": {
+        "primary_movement": "locked_static",
+        "camera_height": "eye_level",
+        "camera_angle": "over_the_shoulder",
+        "edit_strategy": "reverse_cut_or_eyeline_match",
+        "movement_reason": "关系变化常靠反切、眼线和距离，而不是炫技运动。",
+        "forbidden": [
+          "unmotivated_orbit",
+          "random_push_on_both_faces",
+          "axis_flip"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "window key",
+          "table practical",
+          "street light through glass"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "natural skin and readable eye line",
+        "forbidden": [
+          "romance glow without source",
+          "beauty face flattening"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "room tone",
+          "cup or object contact",
+          "line ending breath",
+          "silence between replies"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "silence can replace explanatory dialogue"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "gaze",
+          "distance",
+          "hands",
+          "posture"
+        ],
+        "microbeats": [
+          "look away",
+          "hand withdraws",
+          "weight shifts back",
+          "reply delayed"
+        ],
+        "forbidden": [
+          "theme speech",
+          "melodrama",
+          "exaggerated confrontation"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "both characters need separate emotional turns",
+          "a prop action changes the relationship"
+        ],
+        "handoff": [
+          "cinematic-director may keep as shot/reverse-shot before execution"
+        ]
+      },
+      "avoid": [
+        "unmotivated orbit",
+        "decorative close-ups",
+        "dialogue explaining subtext"
+      ]
+    }
+  ],
+  "do_not_use": [
+    {
+      "decision_id": "FL-006",
+      "dramatic_task": "mythic_fate_presence",
+      "reason": "ALIVE 的异常不是神圣命运尺度，不能用无源史诗光替代现实证据。"
+    },
+    {
+      "decision_id": "FL-003",
+      "dramatic_task": "force_generation",
+      "reason": "手机证据链不是力量发力镜头，特写发力会误导为动作片。"
+    }
+  ],
+  "next_director_action": "Use FL-008 to keep the current physical-phone clip honest; use FL-001 only for the human realization after UI denial is visible.",
+  "machine_guards": {
+    "prompt_first_forbidden": true,
+    "requires_project_diagnosis_card": true,
+    "requires_handoff_guard": true,
+    "continuation_uses_observed_end_state": true,
+    "asset_support_does_not_compile_clip": false
+  }
+}

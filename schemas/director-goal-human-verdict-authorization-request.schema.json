@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-human-verdict-authorization-request.schema.json",
+  "title": "Director Goal Human Verdict Authorization Request",
+  "description": "Single-item human apply authorization gate compiled from a verdict confirmation item. It is a pending authorization request and cannot write the decision ledger, patch skills, write canon, or generate prompts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "created_on",
+    "language",
+    "authorization_status",
+    "source_artifacts",
+    "target_paths",
+    "source_confirmation",
+    "human_authorization",
+    "authorization_readiness",
+    "write_policy",
+    "safety_checks",
+    "forbidden_material",
+    "next_operator_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-human-verdict-authorization-request-v1"},
+    "authorization_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "authorization_status": {
+      "enum": [
+        "pending_human_apply_authorization",
+        "ready_for_live_decision_request_preview"
+      ]
+    },
+    "source_artifacts": {"type": "object"},
+    "target_paths": {"type": "object"},
+    "source_confirmation": {"type": "object"},
+    "human_authorization": {"type": "object"},
+    "authorization_readiness": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "safety_checks": {"type": "object"},
+    "forbidden_material": {"type": "array"},
+    "next_operator_action": {"type": "string", "minLength": 1}
+  }
+}

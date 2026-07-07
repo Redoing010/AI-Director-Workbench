@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-skill-patch-request.schema.json",
+  "title": "AI Video Director Goal Skill Patch Request",
+  "description": "Request object for reviewing a director-goal skill patch without writing skill files before independent evidence and human director review gates pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "run_id",
+    "work_order_id",
+    "skill_name",
+    "work_order_status",
+    "sample_fixture",
+    "dry_run",
+    "target_files",
+    "evidence_gate_snapshot",
+    "patch_proposal",
+    "write_policy",
+    "validation_commands_after_patch",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-skill-patch-request-v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "skill_name": {"type": "string", "minLength": 1},
+    "work_order_status": {"type": "string", "minLength": 1},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "target_files": {"type": "object"},
+    "evidence_gate_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "can_patch_now",
+        "actual_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "requires_human_director_review",
+        "requires_independent_evidence",
+        "regression_ids",
+        "review_item_ids",
+        "review_axes",
+        "project_coverage",
+        "layer_coverage",
+        "required_evidence_gates",
+        "diagnostic_questions"
+      ],
+      "properties": {
+        "can_patch_now": {"type": "boolean"},
+        "actual_skill_write_allowed": {"type": "boolean"},
+        "installed_skill_write_allowed": {"type": "boolean"},
+        "requires_human_director_review": {"type": "boolean"},
+        "requires_independent_evidence": {"type": "boolean"},
+        "regression_ids": {"type": "array", "items": {"type": "string"}},
+        "review_item_ids": {"type": "array", "items": {"type": "string"}},
+        "review_axes": {"type": "array", "items": {"type": "string"}},
+        "project_coverage": {"type": "array", "items": {"type": "string"}},
+        "layer_coverage": {"type": "array", "items": {"type": "string"}},
+        "required_evidence_gates": {"type": "array", "items": {"type": "string"}},
+        "diagnostic_questions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "patch_proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patch_outcome",
+        "patch_summary",
+        "owned_skill_surface",
+        "owned_example_surface",
+        "proposed_change_kinds",
+        "minimum_patch_rule",
+        "example_update_required",
+        "cross_skill_handoff_required",
+        "no_raw_output_instructions",
+        "no_dispatch_text_instructions"
+      ],
+      "properties": {
+        "patch_outcome": {"type": "string", "minLength": 1},
+        "patch_summary": {"type": "string", "minLength": 1},
+        "owned_skill_surface": {"type": "string", "minLength": 1},
+        "owned_example_surface": {"type": "string", "minLength": 1},
+        "proposed_change_kinds": {"type": "array", "items": {"type": "string"}},
+        "minimum_patch_rule": {"type": "string", "minLength": 1},
+        "example_update_required": {"type": "boolean"},
+        "cross_skill_handoff_required": {"type": "boolean"},
+        "no_raw_output_instructions": {"type": "boolean"},
+        "no_dispatch_text_instructions": {"type": "boolean"}
+      }
+    },
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preview_write_path",
+        "actual_skill_write_allowed",
+        "workspace_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "forbidden_before_ready",
+        "forbidden_direct_write",
+        "allowed_direct_write_now"
+      ],
+      "properties": {
+        "preview_write_path": {"type": "string", "minLength": 1},
+        "actual_skill_write_allowed": {"type": "boolean"},
+        "workspace_skill_write_allowed": {"type": "boolean"},
+        "installed_skill_write_allowed": {"type": "boolean"},
+        "forbidden_before_ready": {"type": "array", "items": {"type": "string"}},
+        "forbidden_direct_write": {"type": "array", "items": {"type": "string"}},
+        "allowed_direct_write_now": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "validation_commands_after_patch": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "forbidden_material": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

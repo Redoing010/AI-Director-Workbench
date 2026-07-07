@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/project-film-language-map.schema.json",
+  "title": "AI Video Project Film-Language Routing Map",
+  "description": "Project-level map from diagnosis cards to film-language decision cards. It turns project diagnosis into prioritized director decisions before shot-contract generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "map_id",
+    "source_matrix",
+    "routes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-project-film-language-map-v1"
+    },
+    "map_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_matrix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/project_route"
+      }
+    }
+  },
+  "$defs": {
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "decision_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "use_for",
+        "why_now",
+        "handoff_guard"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "use_for": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_now": {
+          "type": "string",
+          "minLength": 1
+        },
+        "handoff_guard": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "do_not_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "reason"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "project_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "project_diagnosis_card",
+        "project_type",
+        "current_stage",
+        "primary_blocker",
+        "route_type",
+        "route_intent",
+        "primary_decisions",
+        "secondary_decisions",
+        "do_not_use",
+        "next_director_action",
+        "validation_notes"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_diagnosis_card": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "current_stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_blocker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route_type": {
+          "enum": [
+            "director_decision",
+            "retake_boundary",
+            "asset_support"
+          ]
+        },
+        "route_intent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision_ref"
+          },
+          "minItems": 1
+        },
+        "secondary_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision_ref"
+          }
+        },
+        "do_not_use": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/do_not_use"
+          },
+          "minItems": 1
+        },
+        "next_director_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_notes": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  }
+}

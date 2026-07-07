@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.next/
+.vite/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.superpowers/
+apps/api/prisma/dev.db
+playwright-report/
+test-results/
+external-sources/
+.cleanup-backups/
+.local-quarantine/

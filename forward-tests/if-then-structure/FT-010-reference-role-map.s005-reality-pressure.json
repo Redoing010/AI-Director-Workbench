@@ -1,0 +1,141 @@
+{
+  "schema_version": "reference-role-map-v1",
+  "project_id": "if-then-chenzhen",
+  "project_name": "如果当初·沉痕",
+  "asset_intent": "S005 reality-pressure continuation after accepted S004 CUT TO WHITE. The map proves S005 is contract-in-rain and phone-vibration pressure, while S006 owns phone screen content and concrete messages.",
+  "fixed_signal": {
+    "source_clip_id": "S004",
+    "accepted_observed_end_state": "车灯近逼造成 CUT TO WHITE 白闪端点；画面没有撞击后身体、湿合同、手机或任何现实压力证据。",
+    "current_clip_id": "S005",
+    "current_clip_task": "白闪恢复成暴雨城市十字路口，陈默被赶路人撞肩，控制权出让协议散入积水，手机只在口袋里震动。",
+    "reserved_for_later": [
+      "S006 手机屏幕信息",
+      "电子签署页面",
+      "医院未接电话",
+      "工资催款",
+      "林夏消息",
+      "员工群语音"
+    ],
+    "visual_language": {
+      "shot_size": "35mm wide",
+      "composition": "陈默在右侧三分线外缘；红灯和斑马线压在左后方；湿合同落在前景积水。",
+      "movement": "lateral_track",
+      "light": "红绿灯、车灯、店招霓虹、雨夜街面和积水反射；白闪恢复来自 accepted S004 车灯曝光端点。",
+      "sound": "仅同期声：暴雨、红绿灯提示音、纸页拍水、路人擦肩、口袋手机震动。"
+    }
+  },
+  "variable_pool": {
+    "allowed_variation": [
+      "路人经过速度",
+      "合同纸页散开数量",
+      "积水涟漪形态",
+      "红灯反射强弱",
+      "陈默重心失衡幅度"
+    ],
+    "forbidden_variation": [
+      "手机屏幕特写",
+      "screen-content-only UI 内容进入整幅画面",
+      "电子签署页面可读",
+      "医院/工资/林夏/员工群具体消息",
+      "撞击后身体",
+      "无源神光",
+      "油亮蜡像皮肤",
+      "随机中文正文"
+    ]
+  },
+  "reference_roles": [
+    {
+      "ref_id": "S004ObservedEndFrame",
+      "asset_type": "accepted_observed_end_frame",
+      "controls": [
+        "exact white-flash start",
+        "headlight exposure endpoint",
+        "clean no-object transition frame"
+      ],
+      "must_not_control": [
+        "wet contract layout",
+        "phone screen content",
+        "city crosswalk geography",
+        "S006 concrete messages"
+      ]
+    },
+    {
+      "ref_id": "RainCrosswalkRealityGate",
+      "asset_type": "space",
+      "controls": [
+        "rain-night intersection",
+        "red traffic light",
+        "crosswalk",
+        "crowd edge",
+        "puddles and neon street reflections"
+      ],
+      "must_not_control": [
+        "Chen Mo identity",
+        "contract readable text",
+        "phone UI",
+        "future branch outcome"
+      ]
+    },
+    {
+      "ref_id": "ChenMoWetSuitIdentity",
+      "asset_type": "identity",
+      "controls": [
+        "adult entrepreneur identity",
+        "wet suit",
+        "exhausted posture",
+        "reality-pressure expression"
+      ],
+      "must_not_control": [
+        "space geography",
+        "phone UI",
+        "Lin Xia identity",
+        "driver full face"
+      ]
+    },
+    {
+      "ref_id": "WetContractProp",
+      "asset_type": "prop",
+      "controls": [
+        "wet paper material",
+        "contract page scale",
+        "puddle contact",
+        "falling-page physics"
+      ],
+      "must_not_control": [
+        "readable legal text",
+        "whole composition",
+        "phone messages",
+        "story explanation"
+      ]
+    },
+    {
+      "ref_id": "PhoneVibrationProp",
+      "asset_type": "prop",
+      "controls": [
+        "phone as hidden pocket vibration",
+        "muffled vibration sound",
+        "small physical pressure cue"
+      ],
+      "must_not_control": [
+        "screen-content-only UI",
+        "readable message content",
+        "electronic signing page",
+        "insert shot"
+      ]
+    },
+    {
+      "ref_id": "S006PhoneScreenContent",
+      "asset_type": "ui_content",
+      "controls": [
+        "screen-content-only information for S006 after S005 is accepted"
+      ],
+      "must_not_control": [
+        "S005 full frame",
+        "S005 camera angle",
+        "S005 phone body",
+        "S005 hand or pocket pose",
+        "S005 street lighting"
+      ]
+    }
+  ]
+}

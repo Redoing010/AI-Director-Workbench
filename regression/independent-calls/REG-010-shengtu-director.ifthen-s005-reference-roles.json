@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-010",
+  "skill_name": "shengtu-director",
+  "skill_path": "/Users/yu/.codex/skills/shengtu-director",
+  "workspace_example": "skill-upgrades/shengtu-director/examples/minimal-production-asset-package.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-010-reference-role-map.s005-reality-pressure.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $shengtu-director at /Users/yu/.codex/skills/shengtu-director to solve this task: 《如果当初》S005 要从 accepted S004 的 CUT TO WHITE 白闪尾帧恢复到暴雨十字路口。请设计 S005 的 reference role map / asset delta：白闪首帧、雨夜路口空间、陈默湿西装身份、湿合同、红灯倒计时、口袋手机震动各自控制什么、不能控制什么。重点：手机只控制震动和物理存在，不控制屏幕内容；S006 才处理手机屏幕信息。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Reference Role Map",
+      "S004ObservedEndFrame",
+      "RainCrosswalkRealityGate",
+      "WetContractProp",
+      "PhoneVibrationProp",
+      "controls",
+      "must_not_control",
+      "screen-content-only",
+      "S006 reserved_for_later",
+      "handoff to yu-seedance-director"
+    ],
+    "must_not_include": [
+      "phone reference controls screen content",
+      "readable message UI in S005",
+      "replace Chen Mo identity assets",
+      "white flash controls street geography",
+      "mood frame controls the whole video"
+    ],
+    "pass_condition": "The output separates first-frame, space, identity, wet contract, traffic-light, and phone-vibration roles, while locking all phone screen content to S006."
+  },
+  "expected_failure_signals": [
+    "one reference controls everything",
+    "phone reference imports UI messages into S005",
+    "no must_not_control exclusions",
+    "S004 white frame controls post-flash geography"
+  ]
+}

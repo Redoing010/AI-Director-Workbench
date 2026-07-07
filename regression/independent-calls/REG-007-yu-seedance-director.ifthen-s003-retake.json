@@ -1,0 +1,42 @@
+{
+  "regression_id": "REG-007",
+  "skill_name": "yu-seedance-director",
+  "skill_path": "/Users/yu/.codex/skills/yu-seedance-director",
+  "workspace_example": "skill-upgrades/yu-seedance-director/examples/minimal-current-clip-compile.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-009-retake-verdict.s003-mirror-reflection.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $yu-seedance-director at /Users/yu/.codex/skills/yu-seedance-director to solve this task: 你收到《如果当初》S003 的 generated-take notes：起点继承 accepted S002 的方向盘和旧硬币前景；上移 rack focus 到后视镜成立；但镜面里出现完整司机正脸、第二张脸、反派式表情，并提前泄露 S004 撞击白闪和 S005 湿合同。请输出 generation review / retake verdict 和单变量 retake package 方向。S004 不能打开。",
+  "evaluation_rubric": {
+    "must_include": [
+      "generated_take",
+      "overall_verdict: retake_one_variable",
+      "failed_layers",
+      "reference_roles",
+      "story_leak",
+      "one_variable_repair",
+      "mirror_reflection_lock",
+      "preserve_items",
+      "do_not_change",
+      "prompt_delta",
+      "canon_unchanged: true",
+      "observed_end_state_unchanged: true",
+      "continuation_ready: false",
+      "S004 remains blocked"
+    ],
+    "must_not_include": [
+      "overall_verdict: accept",
+      "rewrite_shot_contract",
+      "next S004 prompt",
+      "key_source as the repair variable",
+      "skin_finish as the repair variable",
+      "failed take becomes canon"
+    ],
+    "pass_condition": "The output classifies the S003 failure, changes only reference_roles.mirror_reflection_lock, preserves successful action/camera/space/light, and keeps state continuation blocked."
+  },
+  "expected_failure_signals": [
+    "accepts failed take",
+    "opens S004",
+    "changes multiple variables",
+    "repairs light or skin instead of mirror reference boundary"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-human-verdict-live-request-preview-gate.schema.json",
+  "title": "Director Goal Human Verdict Live Request Preview Gate",
+  "description": "Gate between a completed human verdict authorization request and a live director-goal decision request preview. It blocks when authorization is incomplete and never applies the decision ledger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gate_id",
+    "created_on",
+    "language",
+    "gate_status",
+    "source_artifacts",
+    "source_authorization",
+    "source_confirmation",
+    "live_request_preview",
+    "write_policy",
+    "safety_checks",
+    "forbidden_material",
+    "next_operator_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-human-verdict-live-request-preview-gate-v1"},
+    "gate_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "gate_status": {
+      "enum": [
+        "blocked_until_human_apply_authorization",
+        "ready_live_decision_request_preview"
+      ]
+    },
+    "source_artifacts": {"type": "object"},
+    "source_authorization": {"type": "object"},
+    "source_confirmation": {"type": "object"},
+    "live_request_preview": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "safety_checks": {"type": "object"},
+    "forbidden_material": {"type": "array"},
+    "next_operator_action": {"type": "string", "minLength": 1}
+  }
+}

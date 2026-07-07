@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/future-work-order-dispatch-packet.schema.json",
+  "title": "AI Video Future Work-order Dispatch Packet",
+  "description": "Dispatch packet created from a future work-order. It is still not an execution, not a generated-work-order promotion, and not a canon/state write.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dispatch_id",
+    "run_id",
+    "project_id",
+    "work_order_id",
+    "future_work_order_path",
+    "target_generated_work_order_path",
+    "dispatch_metadata",
+    "work_order_snapshot",
+    "dispatch_contract"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-future-work-order-dispatch-packet-v1"},
+    "dispatch_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "future_work_order_path": {"type": "string", "minLength": 1},
+    "target_generated_work_order_path": {"type": "string", "minLength": 1},
+    "dispatch_metadata": {"type": "object"},
+    "work_order_snapshot": {"type": "object"},
+    "dispatch_contract": {"type": "object"}
+  }
+}

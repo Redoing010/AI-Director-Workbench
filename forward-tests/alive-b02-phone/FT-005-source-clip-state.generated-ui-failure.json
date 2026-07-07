@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "alive",
+  "project_name": "ALIVE",
+  "project_type": "evidence_chain_thriller",
+  "sequence_id": "B02",
+  "scene_id": "bedroom_phone_evidence",
+  "shot_id": "B02-POV-A",
+  "clip_id": "B02-POV-A-take-01",
+  "clip_index": 1,
+  "source_shot_contract": {
+    "schema_ref": "schemas/shot-contract.schema.json",
+    "shot_contract_id": "B02-POV-A",
+    "shot_contract_path": "forward-tests/alive-b02-phone/FT-004-shot-contract.b02-pov-a.json",
+    "locked_fields": [
+      "dramatic_purpose",
+      "reference_roles",
+      "action_contract",
+      "camera_contract",
+      "continuity_locks"
+    ]
+  },
+  "model_adapter": {
+    "target_model": "seedance",
+    "platform": "local_workflow",
+    "adapter_skill": "yu-seedance-director",
+    "model_facts_verified": false,
+    "model_fact_notes": "本测试只模拟生成失败诊断，不声明平台实时限制。"
+  },
+  "generation_mode": "image_to_video_with_references",
+  "current_unresolved_clip_only": true,
+  "compiled_contract": {
+    "clip_duration_seconds": 15,
+    "one_main_action": "林辰以第一人称连续完成一次微信联系人求证。",
+    "one_primary_camera_movement": "第一人称手机观看距离的轻微呼吸浮动。",
+    "clear_start_state": "手机锁屏在林辰手中。",
+    "clear_end_state": "微信搜索结果页显示未找到联系人，手指停住。",
+    "hard_constraints": [
+      "UI 只在手机屏幕内部",
+      "手机实体始终存在",
+      "不全屏 UI",
+      "不 PPT",
+      "不屏幕录制",
+      "不出现苏婉"
+    ],
+    "model_risk_notes": [
+      "UI 参考图可能污染整幅画面",
+      "中文 UI 可能乱码",
+      "手机边框和手指可能消失"
+    ]
+  },
+  "input_assets": [
+    {
+      "asset_id": "wechat-no-result",
+      "asset_type": "ui_content",
+      "uri": "/Volumes/naxs/alive/资产/道具/手机/微信01.png",
+      "role": "尾帧手机屏幕内部微信无结果页",
+      "controls": [
+        "screen content",
+        "no-result page"
+      ],
+      "must_not_control": [
+        "whole frame",
+        "composition",
+        "camera",
+        "room",
+        "hand",
+        "lighting"
+      ]
+    }
+  ],
+  "prompt_package": {
+    "language": "zh",
+    "positive_prompt": "第一人称主观视角，林辰手持棕色透明壳 iPhone，从锁屏进入微信搜索苏婉，最终停在未找到联系人页。",
+    "negative_prompt": "不要全屏 UI，不要 PPT，不要屏幕录制，不要乱码，不要苏婉。",
+    "reference_role_text": "UI reference controls only phone screen content.",
+    "continuity_capsule": "手机在手中，屏幕朝向林辰，手指可见，冷白卧室边缘可见。",
+    "sound_text": "触屏声、解锁声、浅呼吸。",
+    "postproduction_notes": "中文 UI 最好以后期或关键帧控制。"
+  },
+  "status": "retake_needed",
+  "planned_state": {
+    "planned_start_frame": "手机锁屏在林辰手中。",
+    "planned_end_frame": "微信无结果页停在手机屏幕内部。",
+    "planned_end_state": "手机实体存在，手指停住，UI 在屏幕内。",
+    "planned_next_inheritance": "下一 clip 从真实微信无结果页的手机姿态继续。"
+  },
+  "observed_state": {
+    "has_generation_result": true,
+    "result_uri": "",
+    "observed_start_state": "画面直接成为手机 UI 截图式全屏，手机实体和卧室边缘不可见。",
+    "observed_end_state": "全屏微信无结果页面像 PPT 切换，手指、手机边框、袖口消失。",
+    "observed_end_frame_uri": "",
+    "observed_notes": [
+      "UI reference polluted whole frame",
+      "physical phone disappeared",
+      "hand-object continuity failed"
+    ]
+  },
+  "acceptance": {
+    "accepted_as_canon": false,
+    "accepted_by": "pending",
+    "acceptance_notes": "",
+    "rejection_reason": "失败结果不是第一人称手持手机，而是全屏 UI/PPT。"
+  },
+  "continuity_drift": {
+    "identity": "not_applicable",
+    "wardrobe": "major_drift",
+    "props": "fatal_drift",
+    "space": "fatal_drift",
+    "screen_direction": "major_drift",
+    "action_endpoint": "major_drift",
+    "camera": "major_drift",
+    "light": "unknown",
+    "ui_or_text": "major_drift",
+    "severity": "fatal"
+  },
+  "qc_summary": {
+    "passed": false,
+    "failed_layers": [
+      "ui",
+      "hand_object",
+      "reference_pollution"
+    ],
+    "photographic_realism": "失败不在皮肤光源，主要是 UI 脱离实体手机。",
+    "story_integrity": "证据链信息存在，但镜头表达方式错误。",
+    "retake_needed": true,
+    "retake_verdict_ref": "forward-tests/alive-b02-phone/FT-005-retake-verdict.ui-reference-pollution.json"
+  },
+  "next_clip_inheritance": {
+    "inheritance_source": "none",
+    "must_inherit": [],
+    "must_not_inherit": [
+      "全屏 UI",
+      "PPT 切换",
+      "屏幕录制构图"
+    ],
+    "next_clip_start_state": "",
+    "notes": "拒绝该 take，不能作为下一 clip canon。"
+  }
+}

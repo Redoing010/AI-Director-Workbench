@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-marker-review-rubric.schema.json",
+  "title": "AI Video Creative Base Marker Review Rubric",
+  "description": "Human director judgement rubric for deciding whether a Creative Base marker gap is real, naming-only, already covered, deferred, or eligible for a separate minimal skill patch request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "rubric_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "decision_axes",
+    "outcome_rules",
+    "marker_specific_questions",
+    "evidence_verdict_labels",
+    "rubric_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-marker-review-rubric-v1"},
+    "rubric_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_axis_count",
+        "outcome_rule_count",
+        "marker_question_count",
+        "human_director_review_required",
+        "independent_evidence_required",
+        "lexical_pass_is_not_skill_confidence",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "capture_write_allowed",
+        "result_write_allowed"
+      ],
+      "properties": {
+        "decision_axis_count": {"type": "integer", "minimum": 1},
+        "outcome_rule_count": {"type": "integer", "minimum": 1},
+        "marker_question_count": {"type": "integer", "minimum": 1},
+        "human_director_review_required": {"const": true},
+        "independent_evidence_required": {"const": true},
+        "lexical_pass_is_not_skill_confidence": {"const": true},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "capture_write_allowed": {"const": false},
+        "result_write_allowed": {"const": false}
+      }
+    },
+    "decision_axes": {"type": "array", "minItems": 1},
+    "outcome_rules": {"type": "array", "minItems": 1},
+    "marker_specific_questions": {"type": "array", "minItems": 1},
+    "evidence_verdict_labels": {"type": "array", "minItems": 1},
+    "rubric_policy": {"type": "object"},
+    "next_step_recommendation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

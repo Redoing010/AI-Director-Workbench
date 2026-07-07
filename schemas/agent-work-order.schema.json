@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/agent-work-order.schema.json",
+  "title": "AI Video Agent Work Order",
+  "description": "A bounded work order for the AI-video director agent. It tells the agent which phase to advance, which artifacts to use, what to output, and what not to do.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "work_order_id",
+    "project_id",
+    "project_name",
+    "phase",
+    "source_request",
+    "current_state_ref",
+    "primary_task",
+    "input_artifacts",
+    "skill_route",
+    "required_outputs",
+    "gate_checks",
+    "do_not_do",
+    "completion_evidence",
+    "state_update_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-agent-work-order-v1"
+    },
+    "work_order_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "phase": {
+      "$ref": "#/$defs/stage"
+    },
+    "source_request": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "current_state_ref": {
+      "type": "object",
+      "required": [
+        "schema_ref",
+        "state_path"
+      ],
+      "properties": {
+        "schema_ref": {
+          "const": "schemas/project-state.schema.json"
+        },
+        "state_path": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "primary_task": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "input_artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    },
+    "director_routing_packet_ref": {
+      "$ref": "#/$defs/artifact_ref"
+    },
+    "skill_route": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/skill_name"
+      }
+    },
+    "required_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    },
+    "gate_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      }
+    },
+    "do_not_do": {
+      "$ref": "#/$defs/string_list"
+    },
+    "completion_evidence": {
+      "$ref": "#/$defs/string_list"
+    },
+    "state_update_required": {
+      "type": "boolean"
+    },
+    "stop_rule": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "story",
+        "director_design",
+        "asset_planning",
+        "clip_compile",
+        "generation_review",
+        "retake",
+        "continuation",
+        "workflow_design"
+      ]
+    },
+    "skill_name": {
+      "enum": [
+        "cinematic-director",
+        "shengtu-director",
+        "yu-seedance-director",
+        "cinematic-deoil",
+        "manual"
+      ]
+    },
+    "artifact_ref": {
+      "type": "object",
+      "required": [
+        "artifact_type",
+        "path_or_id",
+        "purpose"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "artifact_type": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "path_or_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    }
+  }
+}

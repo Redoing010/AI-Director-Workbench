@@ -1,0 +1,48 @@
+{
+  "id": "ai-director-skill-object-routing-fixtures",
+  "version": "v1",
+  "description": "Deterministic matching fixtures for gated Obsidian skill_object_v1 entries.",
+  "fixtures": [
+    {
+      "id": "deep-storyboard-workshop",
+      "query": "deep director workshop long form storyboard rhythm script treatment continuity",
+      "expected_skill_object_ids": [
+        "dc-master-skill-object"
+      ],
+      "top_n": 1
+    },
+    {
+      "id": "shot-contract-router",
+      "query": "project diagnosis card visible change shot contract route next handoff film language",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object"
+      ],
+      "top_n": 1
+    },
+    {
+      "id": "photographic-realism-qc",
+      "query": "oily skin waxy ai skin unmotivated gloss floating rim light one variable retake",
+      "expected_skill_object_ids": [
+        "cinematic-deoil-skill-object"
+      ],
+      "top_n": 1
+    },
+    {
+      "id": "seedance-current-clip",
+      "query": "seedance current clip reference role map continuation observed end state retake prompt package",
+      "expected_skill_object_ids": [
+        "yu-seedance-director-skill-object"
+      ],
+      "top_n": 1
+    },
+    {
+      "id": "future-leak-diagnosis",
+      "query": "generated take future beat leakage visible change continuation split current clip diagnosis",
+      "expected_skill_object_ids": [
+        "cinematic-director-skill-object",
+        "yu-seedance-director-skill-object"
+      ],
+      "top_n": 2
+    }
+  ]
+}

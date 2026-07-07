@@ -1,0 +1,583 @@
+{
+  "id": "ai-director-skill-readiness-audit",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "overall_status": "kb_layer_ready_installed_patch_blocked",
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "installed_skill_patch_authorized": false,
+    "missing_independent_outputs": [],
+    "closed_independent_outputs": [
+      "REG-010",
+      "REG-011",
+      "REG-012"
+    ],
+    "pending_human_decisions": [
+      "REG-001",
+      "REG-009"
+    ],
+    "blocked_by": [
+      "skill_patch_allowed = False",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "gate_preflight_state": {
+    "independent_dispatch_preflight_ready": false,
+    "human_decision_preflight_ready": true,
+    "obsidian_action_packs_ready_for_external_inputs": false,
+    "installed_skill_patch_still_blocked": true,
+    "completion_claim_allowed": false,
+    "remaining_external_input_count": 2,
+    "remaining_external_inputs": {
+      "independent_agent_outputs": [],
+      "human_director_decisions": [
+        "REG-001",
+        "REG-009"
+      ]
+    },
+    "preflight_evidence": [
+      "independent dispatch_packet_ready = True for REG-010 REG-011 REG-012",
+      "independent source_prompt_sha256_matches = True for REG-010 REG-011 REG-012",
+      "independent capture_template_ready = True for REG-010 REG-011 REG-012",
+      "human source_artifact_integrity has matching declared source hashes",
+      "human authorization_gate exists and ready_for_live_decision_request_preview = False"
+    ]
+  },
+  "requirement_count": 6,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Analyze the four installed director and AI-video skills",
+      "status": "kb_ready",
+      "evidence": [
+        {
+          "path": "10_Skills/dc-master.md",
+          "role": "target skill analysis"
+        },
+        {
+          "path": "10_Skills/cinematic-director.md",
+          "role": "target skill analysis"
+        },
+        {
+          "path": "10_Skills/cinematic-deoil.md",
+          "role": "target skill analysis"
+        },
+        {
+          "path": "10_Skills/yu-seedance-director.md",
+          "role": "target skill analysis"
+        },
+        {
+          "path": "10_Skills/skill-system-gap-map.md",
+          "role": "cross-skill gap map"
+        }
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "title": "Capture optimization proposals without patching installed skills",
+      "status": "patch_queue_ready_blocked",
+      "evidence": [
+        {
+          "path": "50_Operations/skill-optimization-registry.json",
+          "role": "machine-readable optimization queue"
+        },
+        {
+          "path": "50_Operations/skill-patch-preview-registry.json",
+          "role": "read-only installed skill patch preview"
+        },
+        {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate patch execution plan"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "machine-readable independent evidence gate"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing independent output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide"
+        },
+        {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "dry-run human decision action pack"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-closure-board.json",
+          "role": "remaining gate closure board"
+        },
+        {
+          "path": "70_Guides/skill-gate-closure-board.zh.md",
+          "role": "Chinese remaining gate closure guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
+        },
+        {
+          "path": "40_Patch_Queue/skill-patch-queue.md",
+          "role": "blocked patch queue"
+        },
+        {
+          "path": "40_Patch_Queue/minimal-patch-scope-proposal.md",
+          "role": "minimal future patch scope"
+        }
+      ],
+      "remaining_gate": "Installed skill patches require REG-001, REG-009, skill_patch_allowed = True."
+    },
+    {
+      "id": "REQ-003",
+      "title": "Build an Obsidian-backed Markdown/YAML skill knowledge layer",
+      "status": "ready",
+      "evidence": [
+        {
+          "path": "50_Operations/obsidian-frontmatter-schema.md",
+          "role": "frontmatter schema"
+        },
+        {
+          "path": "50_Operations/skill-frontmatter-schema.json",
+          "role": "machine-readable frontmatter schema"
+        },
+        {
+          "path": "50_Operations/skill-object-note-template.md",
+          "role": "skill object note template"
+        },
+        {
+          "path": "50_Operations/skill-object-registry.json",
+          "role": "app-readable skill object registry"
+        },
+        {
+          "path": "50_Operations/skill-object-routing-fixtures.json",
+          "role": "routing fixture set"
+        },
+        {
+          "path": "50_Operations/skill-invocation-packets.json",
+          "role": "gated invocation packets"
+        },
+        {
+          "path": "50_Operations/skill-query-aliases.json",
+          "role": "machine-readable bilingual query aliases"
+        },
+        {
+          "path": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+          "role": "Chinese app query roundtrip fixtures"
+        },
+        {
+          "path": "50_Operations/skill-evaluation-scenarios.json",
+          "role": "Skill evaluation scenarios and pressure cases"
+        },
+        {
+          "path": "70_Guides/skill-evaluation-scenarios.zh.md",
+          "role": "Chinese skill evaluation scenarios guide"
+        },
+        {
+          "path": "50_Operations/skill-example-registry.json",
+          "role": "machine-readable good/bad example registry"
+        },
+        {
+          "path": "50_Operations/skill-template-registry.json",
+          "role": "machine-readable output template registry"
+        },
+        {
+          "path": "60_Examples/skill-example-library.md",
+          "role": "human-readable examples and anti-examples"
+        },
+        {
+          "path": "60_Examples/skill-template-library.md",
+          "role": "human-readable output templates"
+        },
+        {
+          "path": "70_Guides/skill-operator-guide.zh.md",
+          "role": "Chinese operator guide"
+        },
+        {
+          "path": "70_Guides/skill-query-aliases.zh.md",
+          "role": "Chinese query alias guide"
+        },
+        {
+          "path": "50_Operations/skill-knowledge-manifest.json",
+          "role": "vault manifest"
+        },
+        {
+          "path": "50_Operations/skill-search-index.json",
+          "role": "search index"
+        },
+        {
+          "path": "50_Operations/skill-search-fixtures.json",
+          "role": "search fixtures"
+        },
+        {
+          "path": "50_Operations/skill-link-report.json",
+          "role": "Obsidian link report"
+        },
+        {
+          "path": "50_Operations/skill-sync-snapshot.json",
+          "role": "content hash sync snapshot"
+        },
+        {
+          "path": "50_Operations/skill-release-bundle.json",
+          "role": "read-only release handoff bundle"
+        },
+        {
+          "path": "70_Guides/skill-release-bundle.zh.md",
+          "role": "Chinese release handoff guide"
+        },
+        {
+          "path": "50_Operations/skill-app-import-manifest.json",
+          "role": "ordered app import load plan"
+        },
+        {
+          "path": "50_Operations/skill-app-load-smoke-report.json",
+          "role": "app load smoke report"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "independent evidence gate"
+        },
+        {
+          "path": "70_Guides/independent-evidence-gate.zh.md",
+          "role": "Chinese independent evidence gate guide"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "missing independent output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing independent output action guide"
+        },
+        {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "human decision action pack"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-closure-board.json",
+          "role": "remaining gate closure board"
+        },
+        {
+          "path": "70_Guides/skill-gate-closure-board.zh.md",
+          "role": "Chinese remaining gate closure guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
+        },
+        {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "post-gate patch execution plan"
+        },
+        {
+          "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+          "role": "Chinese post-gate patch execution guide"
+        },
+        {
+          "path": "50_Operations/skill-goal-objective-audit.json",
+          "role": "objective-by-objective completion audit"
+        },
+        {
+          "path": "50_Operations/source-to-skill-traceability.json",
+          "role": "source-to-skill support graph"
+        },
+        {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "machine-readable source domain coverage audit"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide"
+        },
+        {
+          "path": "50_Operations/source-currentness-registry.json",
+          "role": "source currentness and refresh-gate registry"
+        },
+        {
+          "path": "70_Guides/source-currentness-gate.zh.md",
+          "role": "Chinese source currentness gate guide"
+        },
+        {
+          "path": "50_Operations/craft-term-registry.json",
+          "role": "machine-readable craft term registry"
+        },
+        {
+          "path": "70_Guides/craft-term-registry.zh.md",
+          "role": "Chinese craft term registry guide"
+        },
+        {
+          "path": "50_Operations/source-claim-registry.json",
+          "role": "machine-readable source claim registry"
+        },
+        {
+          "path": "70_Guides/source-claim-registry.zh.md",
+          "role": "Chinese source claim registry guide"
+        },
+        {
+          "path": "50_Operations/source-claim-routing-fixtures.json",
+          "role": "machine-readable source claim routing fixtures"
+        },
+        {
+          "path": "70_Guides/source-claim-routing.zh.md",
+          "role": "Chinese source claim routing guide"
+        }
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "title": "Import and summarize Seedance and Blender external repositories",
+      "status": "ready",
+      "evidence": [
+        {
+          "path": "20_Source_Registry/seedance-2.0-import.md",
+          "role": "Emily2040/seedance-2.0 import note"
+        },
+        {
+          "path": "20_Source_Registry/seedance-reference-index.md",
+          "role": "Seedance local reference index"
+        },
+        {
+          "path": "20_Source_Registry/blender-seedance-import.md",
+          "role": "Blender workflow import note"
+        },
+        {
+          "path": "20_Source_Registry/blender-case-index.md",
+          "role": "Blender case index"
+        },
+        {
+          "path": "20_Source_Registry/blender-official-tooling-core.md",
+          "role": "Blender official tooling boundary source"
+        },
+        {
+          "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+          "role": "Blender official tooling to previs map"
+        },
+        {
+          "path": "50_Operations/external-source-inventory.json",
+          "role": "external source inventory"
+        },
+        {
+          "path": "50_Operations/external-source-manifest.md",
+          "role": "external source manifest"
+        },
+        {
+          "path": "50_Operations/source-cache-policy.md",
+          "role": "source cache policy"
+        },
+        {
+          "path": "50_Operations/source-cache-rebuild.md",
+          "role": "source cache rebuild instructions"
+        }
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "title": "Add film studies, cinematography, editing, sound, acting, and AI-video research support",
+      "status": "ready",
+      "evidence": [
+        {
+          "path": "20_Source_Registry/film-studies-core.md",
+          "role": "film studies source card"
+        },
+        {
+          "path": "20_Source_Registry/cinematography-core.md",
+          "role": "cinematography source card"
+        },
+        {
+          "path": "20_Source_Registry/editing-continuity-core.md",
+          "role": "editing continuity source card"
+        },
+        {
+          "path": "20_Source_Registry/sound-design-core.md",
+          "role": "sound design source card"
+        },
+        {
+          "path": "20_Source_Registry/performance-acting-core.md",
+          "role": "professional acting source card"
+        },
+        {
+          "path": "20_Source_Registry/acting-schools-core.md",
+          "role": "acting schools source card"
+        },
+        {
+          "path": "20_Source_Registry/film-production-professional-standards.md",
+          "role": "production standards source card"
+        },
+        {
+          "path": "20_Source_Registry/ai-video-research-core.md",
+          "role": "AI-video research source card"
+        },
+        {
+          "path": "50_Operations/source-bibliography.json",
+          "role": "machine-readable bibliography"
+        },
+        {
+          "path": "50_Operations/source-coverage-audit.json",
+          "role": "source domain coverage audit"
+        },
+        {
+          "path": "70_Guides/source-coverage-audit.zh.md",
+          "role": "Chinese source coverage audit guide"
+        },
+        {
+          "path": "50_Operations/source-currentness-registry.json",
+          "role": "source currentness and usage-gate registry"
+        },
+        {
+          "path": "50_Operations/craft-term-registry.json",
+          "role": "source-backed craft term registry"
+        },
+        {
+          "path": "50_Operations/source-claim-registry.json",
+          "role": "source-dated claim registry"
+        },
+        {
+          "path": "50_Operations/source-to-skill-traceability.json",
+          "role": "machine-readable source-to-skill traceability"
+        },
+        {
+          "path": "50_Operations/source-refresh-log.md",
+          "role": "dated source refresh log"
+        }
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "title": "Apply improvements back to installed skills",
+      "status": "blocked",
+      "evidence": [
+        {
+          "path": "50_Operations/skill-optimization-registry.json",
+          "role": "blocked optimization registry"
+        },
+        {
+          "path": "50_Operations/skill-patch-preview-registry.json",
+          "role": "read-only patch preview registry"
+        },
+        {
+          "path": "50_Operations/skill-post-gate-patch-plan.json",
+          "role": "read-only post-gate patch execution plan"
+        },
+        {
+          "path": "50_Operations/independent-evidence-gate.json",
+          "role": "required independent outputs gate"
+        },
+        {
+          "path": "50_Operations/independent-missing-output-action-pack.json",
+          "role": "capture-first missing output action pack"
+        },
+        {
+          "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+          "role": "Chinese missing output action guide"
+        },
+        {
+          "path": "50_Operations/human-decision-action-pack.json",
+          "role": "human decision action pack"
+        },
+        {
+          "path": "70_Guides/human-decision-action-pack.zh.md",
+          "role": "Chinese human decision action guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-closure-board.json",
+          "role": "remaining gate closure board"
+        },
+        {
+          "path": "70_Guides/skill-gate-closure-board.zh.md",
+          "role": "Chinese remaining gate closure guide"
+        },
+        {
+          "path": "50_Operations/skill-gate-execution-handoff.json",
+          "role": "read-only gate execution handoff"
+        },
+        {
+          "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+          "role": "Chinese gate execution handoff guide"
+        },
+        {
+          "path": "40_Patch_Queue/skill-patch-queue.md",
+          "role": "registry gate notes"
+        }
+      ],
+      "remaining_gate": "Do not modify /Users/yu/.codex/skills/* or skill-upgrades/*/SKILL.md while skill_patch_allowed = False."
+    }
+  ],
+  "operational_checks": [
+    "scripts/validate_obsidian_skill_knowledge_base.py",
+    "scripts/validate_obsidian_skill_readiness_audit.py",
+    "scripts/generate_obsidian_skill_goal_objective_audit.py --check",
+    "scripts/validate_obsidian_skill_goal_objective_audit.py",
+    "scripts/generate_obsidian_skill_manifest.py --check",
+    "scripts/generate_obsidian_skill_search_index.py --check",
+    "scripts/generate_obsidian_skill_link_report.py --check",
+    "scripts/generate_obsidian_skill_release_bundle.py --check",
+    "scripts/validate_obsidian_skill_release_bundle.py",
+    "scripts/generate_obsidian_source_coverage_audit.py --check",
+    "scripts/validate_obsidian_source_coverage_audit.py",
+    "scripts/generate_obsidian_source_currentness_registry.py --check",
+    "scripts/validate_obsidian_source_currentness_registry.py",
+    "scripts/generate_obsidian_craft_term_registry.py --check",
+    "scripts/validate_obsidian_craft_term_registry.py",
+    "scripts/generate_obsidian_source_claim_registry.py --check",
+    "scripts/validate_obsidian_source_claim_registry.py",
+    "scripts/generate_obsidian_source_claim_routing_fixtures.py --check",
+    "scripts/validate_obsidian_source_claim_routing_fixtures.py",
+    "scripts/generate_obsidian_skill_app_import_manifest.py --check",
+    "scripts/validate_obsidian_skill_app_import_manifest.py",
+    "scripts/generate_obsidian_skill_app_load_smoke_report.py --check",
+    "scripts/validate_obsidian_skill_app_load_smoke_report.py",
+    "scripts/generate_obsidian_independent_evidence_gate.py --check",
+    "scripts/validate_obsidian_independent_evidence_gate.py",
+    "scripts/generate_obsidian_independent_missing_output_action_pack.py --check",
+    "scripts/validate_obsidian_independent_missing_output_action_pack.py",
+    "scripts/generate_obsidian_human_decision_action_pack.py --check",
+    "scripts/validate_obsidian_human_decision_action_pack.py",
+    "scripts/generate_obsidian_skill_gate_closure_board.py --check",
+    "scripts/validate_obsidian_skill_gate_closure_board.py",
+    "scripts/generate_obsidian_skill_gate_execution_handoff.py --check",
+    "scripts/validate_obsidian_skill_gate_execution_handoff.py",
+    "scripts/generate_obsidian_skill_post_gate_patch_plan.py --check",
+    "scripts/validate_obsidian_skill_post_gate_patch_plan.py",
+    "scripts/generate_obsidian_skill_frontmatter_schema.py --check",
+    "scripts/validate_obsidian_skill_frontmatter_schema.py",
+    "scripts/generate_obsidian_skill_example_registry.py --check",
+    "scripts/validate_obsidian_skill_examples.py",
+    "scripts/generate_obsidian_skill_template_registry.py --check",
+    "scripts/validate_obsidian_skill_templates.py",
+    "scripts/validate_obsidian_skill_operator_guide.py",
+    "scripts/generate_obsidian_skill_query_aliases.py --check",
+    "scripts/validate_obsidian_skill_query_aliases.py",
+    "scripts/generate_obsidian_skill_app_query_roundtrip.py --check",
+    "scripts/validate_obsidian_skill_app_query_roundtrip.py",
+    "scripts/generate_obsidian_skill_evaluation_scenarios.py --check",
+    "scripts/validate_obsidian_skill_evaluation_scenarios.py",
+    "scripts/generate_obsidian_skill_patch_preview.py --check",
+    "scripts/validate_obsidian_skill_patch_preview.py"
+  ]
+}

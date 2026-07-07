@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-human-verdict-authorization-preview.schema.json",
+  "title": "Director Goal Human Verdict Authorization Preview",
+  "description": "Read-only preview for a single human verdict authorization request. The preview never applies the decision ledger and never emits a live decision request object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "regression_id",
+    "selected_outcome",
+    "decision_id",
+    "authorization_status",
+    "authorization_ready_for_live_decision_request",
+    "would_generate_live_request",
+    "live_decision_request_generated",
+    "applied",
+    "target_ledger_path",
+    "write_policy",
+    "safety_checks",
+    "next_operator_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-human-verdict-authorization-preview-v1"},
+    "authorization_id": {"type": "string", "minLength": 1},
+    "regression_id": {"type": "string", "minLength": 1},
+    "selected_outcome": {"type": "string", "minLength": 1},
+    "decision_id": {"type": "string", "minLength": 1},
+    "authorization_status": {"type": "string", "minLength": 1},
+    "authorization_ready_for_live_decision_request": {"type": "boolean"},
+    "would_generate_live_request": {"type": "boolean"},
+    "live_decision_request_generated": {"const": false},
+    "applied": {"const": false},
+    "target_ledger_path": {"type": "string", "minLength": 1},
+    "write_policy": {"type": "object"},
+    "safety_checks": {"type": "object"},
+    "next_operator_action": {"type": "string", "minLength": 1}
+  }
+}

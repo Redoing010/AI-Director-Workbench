@@ -1,0 +1,626 @@
+{
+  "id": "ai-director-skill-sync-snapshot",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "hash_algorithm": "sha256",
+  "snapshot_scope": "All required vault files except this snapshot file, to avoid self-referential hash drift.",
+  "entry_count": 123,
+  "entries": [
+    {
+      "path": "README.md",
+      "size_bytes": 15866,
+      "sha256": "6e4b5a64a1a1d7633924128f1e3842cfeb73fa9a458fa8ff2dc0d8866d55462f"
+    },
+    {
+      "path": "00_Index.md",
+      "size_bytes": 10478,
+      "sha256": "c345f979e2b082ad811678df2e5c5ecb14cc1c84fa437a0d4cc01bf4444e3345"
+    },
+    {
+      "path": "10_Skills/dc-master.md",
+      "size_bytes": 2376,
+      "sha256": "e6e67715ae23a47a7df88775189650bc029d2715d3e99821db094c9e9f931fa5"
+    },
+    {
+      "path": "10_Skills/cinematic-director.md",
+      "size_bytes": 2489,
+      "sha256": "08a5244778b93d0cc3177096b060b57434d6814cf814e21fe5339ef330cf6305"
+    },
+    {
+      "path": "10_Skills/cinematic-deoil.md",
+      "size_bytes": 2160,
+      "sha256": "93e0e85b65bc5cffd29e3d64af967d39b227bed9f35df8aab3b791a27e67d7df"
+    },
+    {
+      "path": "10_Skills/yu-seedance-director.md",
+      "size_bytes": 2563,
+      "sha256": "ac3ab4c34d0928c867e4e2e8ed8756dee0816f530fcb0eb0f914ca45403182c3"
+    },
+    {
+      "path": "10_Skills/dc-master-skill-object.md",
+      "size_bytes": 4273,
+      "sha256": "4e17b9e84b4f22e1346a63d5e0f21754586abff1c1ac4716150c80d477d3efed"
+    },
+    {
+      "path": "10_Skills/cinematic-director-skill-object.md",
+      "size_bytes": 4482,
+      "sha256": "c5d190b07d4d56991d0b2af4f9e824d363ea930c838a7af11b3414734ca11ec3"
+    },
+    {
+      "path": "10_Skills/cinematic-deoil-skill-object.md",
+      "size_bytes": 4114,
+      "sha256": "a411778a9359c3e31b54761e3d938ab5f50e0724e7a01a46498096711e5ed0f1"
+    },
+    {
+      "path": "10_Skills/yu-seedance-director-skill-object.md",
+      "size_bytes": 4467,
+      "sha256": "bacb31bb573f2deb7ed1e1f97a39f0db32d908c08dbf4469399eb30cdd3b6b4f"
+    },
+    {
+      "path": "10_Skills/skill-system-gap-map.md",
+      "size_bytes": 2662,
+      "sha256": "f348a768a564eeb548fbb3772d8b8baa35264256e836ce347eefaaf6d7d0e000"
+    },
+    {
+      "path": "20_Source_Registry/source-registry.md",
+      "size_bytes": 16760,
+      "sha256": "84dc8b9d8afecff14785bc71f8192603b58a8af8005b365d06cf85f104753f1d"
+    },
+    {
+      "path": "20_Source_Registry/seedance-2.0-import.md",
+      "size_bytes": 2923,
+      "sha256": "065d0baaadf35026a4bc4047e731986d0f3dbe8e4e6035db0039cf9cf2dee88b"
+    },
+    {
+      "path": "20_Source_Registry/seedance-reference-index.md",
+      "size_bytes": 4520,
+      "sha256": "d9f7d07b1ec8078f87fc2eeff4b1a679fb8ed7249c0c17c587270b1e9f59b572"
+    },
+    {
+      "path": "20_Source_Registry/blender-seedance-import.md",
+      "size_bytes": 2682,
+      "sha256": "6596b7f857d0da12ca236128616f6ebca09e38be9ed348e61e2cd3e20e278489"
+    },
+    {
+      "path": "20_Source_Registry/blender-case-index.md",
+      "size_bytes": 5642,
+      "sha256": "f16157acb49de3e423bf998066ec3ebbdf21d2ed5aa119b732e2e8d352b3e529"
+    },
+    {
+      "path": "20_Source_Registry/blender-official-tooling-core.md",
+      "size_bytes": 3002,
+      "sha256": "7de6ddd421a951da0b2f189865de6870d84920a2e14abe916d9eb060e82a0601"
+    },
+    {
+      "path": "20_Source_Registry/film-studies-core.md",
+      "size_bytes": 2788,
+      "sha256": "5c7e8ec185ea6a620cd7f31b6aaa5128e017e2cd35959fe80e21b8a05b786ffa"
+    },
+    {
+      "path": "20_Source_Registry/directing-screenwriting-core.md",
+      "size_bytes": 3323,
+      "sha256": "a4c8e1da7dbf68aa756c9f02292a47d2482da559c26bfab0741f8604947bfeaa"
+    },
+    {
+      "path": "20_Source_Registry/cinematography-core.md",
+      "size_bytes": 2510,
+      "sha256": "e215435cb007ac9cfb116ee957f7ef0864cd860c0093f3fd1c9dbbb02e90689f"
+    },
+    {
+      "path": "20_Source_Registry/editing-continuity-core.md",
+      "size_bytes": 2191,
+      "sha256": "f735580900d200c8c1edf83ca459cad6eb0f39843804d26abeba9c75abd0f4d9"
+    },
+    {
+      "path": "20_Source_Registry/script-supervision-continuity-core.md",
+      "size_bytes": 4002,
+      "sha256": "3a726d801c235b9db667db079eab9d87f20758624a5d8ed2bad4142f4fea6e64"
+    },
+    {
+      "path": "20_Source_Registry/blocking-staging-core.md",
+      "size_bytes": 4180,
+      "sha256": "ce8d22f826774a6019c1c7d91cd3d85d57fff2d8aae311bc9671d6187b179afa"
+    },
+    {
+      "path": "20_Source_Registry/color-management-delivery-core.md",
+      "size_bytes": 4113,
+      "sha256": "5f5fa881b563e19f8a244fb88a08f3df87e6bceac6ee3a038512c60e2db13107"
+    },
+    {
+      "path": "20_Source_Registry/sound-design-core.md",
+      "size_bytes": 2932,
+      "sha256": "71c668004d185709fc81c225eb21cf10f48608f9ed5b0866eed5364a851b75b0"
+    },
+    {
+      "path": "20_Source_Registry/production-design-core.md",
+      "size_bytes": 3441,
+      "sha256": "b60e585de4055f891d86f1c02056b9407581a55d56aae85b9ce80daaf3801408"
+    },
+    {
+      "path": "20_Source_Registry/performance-acting-core.md",
+      "size_bytes": 5685,
+      "sha256": "fde4f284fd5c4a6c94d59741c72a8fd9448e362bb8531a18edefe21306ebdba4"
+    },
+    {
+      "path": "20_Source_Registry/acting-schools-core.md",
+      "size_bytes": 3144,
+      "sha256": "1246d020c10f347b4dba5cbb1da0ae72b4760df6b9bc35597111e5285740d1a9"
+    },
+    {
+      "path": "20_Source_Registry/performance-consent-safety-core.md",
+      "size_bytes": 4645,
+      "sha256": "24a40d2a9ba0a15aef18749eaef231324c1cc2665813410ac39a653a023207d9"
+    },
+    {
+      "path": "20_Source_Registry/rights-provenance-authorization-core.md",
+      "size_bytes": 4634,
+      "sha256": "49c7b264ef55604942e172c4538031b7653600571eb7863cf3363c14a81c32b9"
+    },
+    {
+      "path": "20_Source_Registry/film-production-professional-standards.md",
+      "size_bytes": 7648,
+      "sha256": "2858e0aca6dd275d39d548547ca092c040d8f6dfbbe0a444a951f3c70ddcb66c"
+    },
+    {
+      "path": "20_Source_Registry/stunt-action-safety-core.md",
+      "size_bytes": 4100,
+      "sha256": "77570d6a437a366c30e4b937087d7bc0dc5b6f6f59ad2cd4451e7979d5bc4aeb"
+    },
+    {
+      "path": "20_Source_Registry/ai-video-research-core.md",
+      "size_bytes": 4760,
+      "sha256": "ff74a2722fb9c9f752ae87ed2bca01eeb38b9c0a28811625e8a20578936048ec"
+    },
+    {
+      "path": "30_Production_Frameworks/ai-video-os-protocol-map.md",
+      "size_bytes": 2370,
+      "sha256": "7e15dfd61f2bd05d8ed9adf9b4299f3f003d6d8c7a33b4c4de19e45c5ecc54d8"
+    },
+    {
+      "path": "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+      "size_bytes": 2148,
+      "sha256": "a4ea7fb95ca6ed28a52c9055d8e944307901977ccab0ba70f62371e5a96557aa"
+    },
+    {
+      "path": "30_Production_Frameworks/motion-previs-gate.md",
+      "size_bytes": 3701,
+      "sha256": "e65fd23a9ceb9d973b643aeae584af4e5f20afb3af80a91f6da4fdb12079b029"
+    },
+    {
+      "path": "30_Production_Frameworks/blender-previs-tooling-map.md",
+      "size_bytes": 3233,
+      "sha256": "b38b1322b683433db210c034dbf087d94e9a527e8e2136ea40beb0805afa75c2"
+    },
+    {
+      "path": "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+      "size_bytes": 4167,
+      "sha256": "f56275a332762f2b7b7583f48fb11b17e1fdf899b8116aaff9e7739aa38b1742"
+    },
+    {
+      "path": "30_Production_Frameworks/cinematography-to-prompt-map.md",
+      "size_bytes": 2651,
+      "sha256": "2cc09228fbbc3f3ad7cc29d367bd68ecc19314752c600e063af66398348c6db4"
+    },
+    {
+      "path": "30_Production_Frameworks/editing-sound-continuity-map.md",
+      "size_bytes": 2241,
+      "sha256": "d26f99c2aa33553e97f7e25ba1b906bbfad32e88359b71c055c17e1c1e47b2e5"
+    },
+    {
+      "path": "30_Production_Frameworks/production-design-to-prompt-map.md",
+      "size_bytes": 2515,
+      "sha256": "b483331a1c0fd10ba00666415bc08e8668f78a803a37b4d85cd0a7becaaeee64"
+    },
+    {
+      "path": "30_Production_Frameworks/continuity-tracking-map.md",
+      "size_bytes": 3666,
+      "sha256": "7ca2bf15bfa9f912f4b98bd9bc87369777f1ef0404965697e53a6b28f0b69810"
+    },
+    {
+      "path": "30_Production_Frameworks/blocking-performance-camera-map.md",
+      "size_bytes": 3591,
+      "sha256": "9742e7f06a24c0f57e41c255ff0677d9a38fb047bc926afc334c825c2a137613"
+    },
+    {
+      "path": "30_Production_Frameworks/action-safety-to-prompt-map.md",
+      "size_bytes": 3918,
+      "sha256": "7529e11968b224bc7855b25a2904b1c9af31ec3a2679b834ff794500d898c56c"
+    },
+    {
+      "path": "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+      "size_bytes": 4554,
+      "sha256": "880350c89ebf6b400226a18bf378d76a64784d671bb1817b85afbed5adb38426"
+    },
+    {
+      "path": "30_Production_Frameworks/color-pipeline-delivery-map.md",
+      "size_bytes": 3218,
+      "sha256": "e27886797bc69e7c61d675de3518bb4b863d3933f6db14747dfa291fd41a58d5"
+    },
+    {
+      "path": "30_Production_Frameworks/film-craft-qc-checklist.md",
+      "size_bytes": 4533,
+      "sha256": "90fc98d65d16fa119dfa2f569af95ea6a981ae9c60a8cafe3030b445961cfb69"
+    },
+    {
+      "path": "30_Production_Frameworks/reference-role-boundary-matrix.md",
+      "size_bytes": 3846,
+      "sha256": "4e0e37b817a37b94b6d5d2a2a5148e98356f99161166b4f30b46bba65de6f9eb"
+    },
+    {
+      "path": "30_Production_Frameworks/rights-clearance-reference-map.md",
+      "size_bytes": 4193,
+      "sha256": "280d0371a5bd93d2ecbfcc9ac59bfb4556a671ecea0cdb2dfc056b649492fe3c"
+    },
+    {
+      "path": "30_Production_Frameworks/shot-contract-field-dictionary.md",
+      "size_bytes": 5684,
+      "sha256": "d7b6b2fb4d736bfe78a7c7df248190ad7d5d88570f6bb211816db2620ea2a9d7"
+    },
+    {
+      "path": "30_Production_Frameworks/retake-qc-taxonomy.md",
+      "size_bytes": 3108,
+      "sha256": "481d58f875c2f04ccaf4240d8556042292563a75cdb54430ed2194f2cb6a9dca"
+    },
+    {
+      "path": "30_Production_Frameworks/skill-routing-playbook.md",
+      "size_bytes": 3878,
+      "sha256": "7bc7d972982560d6fde13776dde84e0046f8722830e48e2afa69b069551191d6"
+    },
+    {
+      "path": "40_Patch_Queue/skill-patch-queue.md",
+      "size_bytes": 2491,
+      "sha256": "e3e7f2dfc21ceb4a005ec9a3f66b97288390eda859be8e29abc89cb5f0227f23"
+    },
+    {
+      "path": "40_Patch_Queue/minimal-patch-scope-proposal.md",
+      "size_bytes": 2090,
+      "sha256": "5caa0e32fc2577d32a9fd0bb48f45b67712ed4c363918ace23a4b31601b1eb60"
+    },
+    {
+      "path": "60_Examples/skill-example-library.md",
+      "size_bytes": 6499,
+      "sha256": "ca4eed19273ae63491bf6e5282b2a67b64804606a202f6c89c7fdf072d6b0bfd"
+    },
+    {
+      "path": "60_Examples/skill-template-library.md",
+      "size_bytes": 4642,
+      "sha256": "dcc26c4808fdaae63f6db702e4aca0c51d840a930dedf586aac8d4971655f1d2"
+    },
+    {
+      "path": "70_Guides/skill-operator-guide.zh.md",
+      "size_bytes": 8625,
+      "sha256": "9d8aa2782f173c87e275bad444d6a24bcf0e20694d40e486c3404c35cfecc92f"
+    },
+    {
+      "path": "70_Guides/skill-query-aliases.zh.md",
+      "size_bytes": 29927,
+      "sha256": "226d93cc43d07451f46697fda74eb1f912b5be87413329e98012fa0942f5cdcf"
+    },
+    {
+      "path": "70_Guides/chinese-environment-strengthening.zh.md",
+      "size_bytes": 1701,
+      "sha256": "7be921b222b51bd2231cc7762a9b448eca7ef57f5801842615ff8319f27fbc3b"
+    },
+    {
+      "path": "70_Guides/independent-evidence-gate.zh.md",
+      "size_bytes": 1850,
+      "sha256": "b4e1d2266f84b7cc617f710cc5ca0816946ae53fa8f777732183ba1974b86532"
+    },
+    {
+      "path": "70_Guides/independent-missing-output-action-pack.zh.md",
+      "size_bytes": 4223,
+      "sha256": "7471fefafd64fa2d1db9da51d949abe4088d64150c3781099d1eb033b4d2a88b"
+    },
+    {
+      "path": "70_Guides/human-decision-action-pack.zh.md",
+      "size_bytes": 6292,
+      "sha256": "83b166167c8b18d31e8b2845b68c3235ce180c8e771da525c9618b89929a7294"
+    },
+    {
+      "path": "70_Guides/skill-gate-closure-board.zh.md",
+      "size_bytes": 2946,
+      "sha256": "1a2189878567e34c6162e2440fddd97cb2b1f05ee2bf69e3d5165239db1d12d3"
+    },
+    {
+      "path": "70_Guides/skill-gate-execution-handoff.zh.md",
+      "size_bytes": 3595,
+      "sha256": "a1cad0ac3e8089526ff851572fa1f265092062a82f405111e51300130672d23c"
+    },
+    {
+      "path": "70_Guides/skill-post-gate-patch-plan.zh.md",
+      "size_bytes": 2699,
+      "sha256": "afcafad0bb0d30067ed50dc0b944eb585c4eaa980b0c5f63f7fda10ea4d259e6"
+    },
+    {
+      "path": "70_Guides/skill-goal-objective-audit.zh.md",
+      "size_bytes": 3386,
+      "sha256": "eff5c6c3ab0919dbddc2958735dfd3a44135ef601c66cc515d6033d6f426e0a4"
+    },
+    {
+      "path": "70_Guides/skill-app-query-roundtrip.zh.md",
+      "size_bytes": 7624,
+      "sha256": "54bd087905a38b1a78a4f56948e14c9994eb65d2505df9156d5aea1e1e12cf2d"
+    },
+    {
+      "path": "70_Guides/skill-patch-preview.zh.md",
+      "size_bytes": 1470,
+      "sha256": "020c744240c4d5fea2a870a85c5031a5f4604d82fdcbb7b95822834c3f756225"
+    },
+    {
+      "path": "70_Guides/skill-release-bundle.zh.md",
+      "size_bytes": 4780,
+      "sha256": "6ce1d52a12a10de4e391066b9ec423c63a2e8bc025fdc6fc4848ecc52db1ea40"
+    },
+    {
+      "path": "70_Guides/skill-evaluation-scenarios.zh.md",
+      "size_bytes": 2437,
+      "sha256": "40def92eb46e78cf0374bcd3c6c9e4bfcd07049386e0bdffc85770e6ed01f7c6"
+    },
+    {
+      "path": "70_Guides/source-currentness-gate.zh.md",
+      "size_bytes": 3489,
+      "sha256": "e0bc58083642f690646949e4caf9f639b1d5025a0d2fae70508e51b2c365edaf"
+    },
+    {
+      "path": "70_Guides/source-to-skill-traceability.zh.md",
+      "size_bytes": 17574,
+      "sha256": "fa327e3a56a4e4ad8ace287867e1aadb062187821e81112fc7e8b955ae59e175"
+    },
+    {
+      "path": "70_Guides/source-refresh-handoff.zh.md",
+      "size_bytes": 5506,
+      "sha256": "d5ccc2ff23c56d1d8195195d6e7be3b7197366a56de85582cd80bb060eef9cb8"
+    },
+    {
+      "path": "70_Guides/source-refresh-execution-ledger.zh.md",
+      "size_bytes": 7014,
+      "sha256": "db3333754fb078a571ba575a7ff48ae579b0a5938761d2eecc89e46babbff9be"
+    },
+    {
+      "path": "70_Guides/source-coverage-audit.zh.md",
+      "size_bytes": 2411,
+      "sha256": "1bb6f93df8eb6768341c23bad421706b21e6b5464f0df2cd90a7e028630eba95"
+    },
+    {
+      "path": "70_Guides/craft-term-registry.zh.md",
+      "size_bytes": 7760,
+      "sha256": "a6f880325e373bbb45bc8c746d1e2cc8bfafd14c0cc9b95d7cdd5bc94e5f6c8c"
+    },
+    {
+      "path": "70_Guides/performance-translation-gate.zh.md",
+      "size_bytes": 10546,
+      "sha256": "ce0d52668edd946d2bd534bd5eb9dc7be92ba7bb508df695e85e3837bbc5494c"
+    },
+    {
+      "path": "70_Guides/source-claim-registry.zh.md",
+      "size_bytes": 6130,
+      "sha256": "1a06a7bc699286a32e6509649767475755c96eba26fb2ca0b537f76ca3cf0548"
+    },
+    {
+      "path": "70_Guides/source-claim-routing.zh.md",
+      "size_bytes": 6921,
+      "sha256": "66c6f015003154e2b0f8fc63ab9dd2597425f9b757df4cf6435d0624caf32cce"
+    },
+    {
+      "path": "50_Operations/source-cache-policy.md",
+      "size_bytes": 1703,
+      "sha256": "ed3472b09bc2fc790dd2afeb7705d8e7f12f6060885a2ef479902dcf0b8b1f38"
+    },
+    {
+      "path": "50_Operations/external-source-manifest.md",
+      "size_bytes": 3104,
+      "sha256": "edce3ab6883bd475051db4f35f96b40f8b2da4ad9a897c36abe6a260249e2f64"
+    },
+    {
+      "path": "50_Operations/external-source-inventory.json",
+      "size_bytes": 5002,
+      "sha256": "de8be9bb277ac7ae7f8fcd3528290b44c5312a5cef8dfee1b30071ac6b62b378"
+    },
+    {
+      "path": "50_Operations/source-bibliography.json",
+      "size_bytes": 47013,
+      "sha256": "f65702c16b5597e2d34afd4b7df5a31e9372e4f93726747d5c2afa0cba566e71"
+    },
+    {
+      "path": "50_Operations/source-coverage-audit.json",
+      "size_bytes": 28949,
+      "sha256": "72a5dcb8f2234ed3208d12d4b4eb4714d4a1ccf388b267b68356bbc4d7445cb2"
+    },
+    {
+      "path": "50_Operations/source-currentness-registry.json",
+      "size_bytes": 96893,
+      "sha256": "f3529371588377599c30c8fc3368f4504f5f4c27272d42f36c7e6c2b8123a8a4"
+    },
+    {
+      "path": "50_Operations/source-refresh-handoff.json",
+      "size_bytes": 15778,
+      "sha256": "a0ef3f4c78cb6726e02a70c685499c785eedb1c54f91c7e255f31d8e4a667d27"
+    },
+    {
+      "path": "50_Operations/source-refresh-execution-ledger.json",
+      "size_bytes": 13058,
+      "sha256": "825c5177f4f3c8b54c8dd6e938922954229af058edb461aa57a5cd2013f91d32"
+    },
+    {
+      "path": "50_Operations/craft-term-registry.json",
+      "size_bytes": 50972,
+      "sha256": "33504a289e3c30a91bfe11de68b6459476e46ccf9b3a9dbf9457c6c96ce91730"
+    },
+    {
+      "path": "50_Operations/performance-translation-gate.json",
+      "size_bytes": 14772,
+      "sha256": "c473058d637a36c666acc9afa9b4ad64ab3321131f20171b60506ced3d71530d"
+    },
+    {
+      "path": "50_Operations/source-claim-registry.json",
+      "size_bytes": 55016,
+      "sha256": "7443d01d0bfed89499de3eecd0099bdf66014452d94439280835a498b075a708"
+    },
+    {
+      "path": "50_Operations/source-claim-routing-fixtures.json",
+      "size_bytes": 37621,
+      "sha256": "3816f716783ee26b392b1c3abf2c561b617ed02d4154b5015881cebf46a65d70"
+    },
+    {
+      "path": "50_Operations/independent-evidence-gate.json",
+      "size_bytes": 7758,
+      "sha256": "a7c431dab90ed231a500c797615753297abf12c15907a67a1a1f118698ecb33a"
+    },
+    {
+      "path": "50_Operations/independent-missing-output-action-pack.json",
+      "size_bytes": 4352,
+      "sha256": "062fb0a99479b0cd21a07c9d2edf0a1426d9a725a97ff975abf208a0cab90fff"
+    },
+    {
+      "path": "50_Operations/human-decision-action-pack.json",
+      "size_bytes": 14749,
+      "sha256": "b04b5e84407c5ea5df844fed3b5ad3b8733819cabafe96d7205fb0dbaacfaf2e"
+    },
+    {
+      "path": "50_Operations/skill-gate-closure-board.json",
+      "size_bytes": 12379,
+      "sha256": "73af20a4007cb0b17ee74c28f0048211bd5f467cccaf261d8ce8b8eccd433136"
+    },
+    {
+      "path": "50_Operations/skill-gate-execution-handoff.json",
+      "size_bytes": 13511,
+      "sha256": "fc5e015f0bed5498f3bcc9bae610a487e6ef3e50a62f359cf4c0feabe5ffc126"
+    },
+    {
+      "path": "50_Operations/source-to-skill-traceability.json",
+      "size_bytes": 89861,
+      "sha256": "c7c895b33d326b6baf91a5284a9cd18d80727d717ac1e9666265763dd3bd0053"
+    },
+    {
+      "path": "50_Operations/source-cache-rebuild.md",
+      "size_bytes": 1728,
+      "sha256": "9146c5493f6421fb359df99e54ee08d9b00ffe9c1de7cf8725579a519cd42b06"
+    },
+    {
+      "path": "50_Operations/source-refresh-log.md",
+      "size_bytes": 22038,
+      "sha256": "1f98898f3edb6a9616bfb14eb8cc0f89f71d98493ceff5cca1f3c2b9f02a523c"
+    },
+    {
+      "path": "50_Operations/obsidian-frontmatter-schema.md",
+      "size_bytes": 6159,
+      "sha256": "f5104be12f8bada412c9059fe406850c27f828c85442de212fc0a4b267041d72"
+    },
+    {
+      "path": "50_Operations/skill-frontmatter-schema.json",
+      "size_bytes": 2932,
+      "sha256": "bbb8433e55252832c3f496a8d586d952a6787797ea62cd56df77232c5e43896f"
+    },
+    {
+      "path": "50_Operations/skill-object-note-template.md",
+      "size_bytes": 3514,
+      "sha256": "50c47488593d1d8426a84d39d8714ec6194a68813bd3efebf3cbca8d2fadeb2c"
+    },
+    {
+      "path": "50_Operations/skill-knowledge-coverage-matrix.md",
+      "size_bytes": 29545,
+      "sha256": "a8be468b4041729c794849f3e95b67a474535ca34fc9d9bbfc1bdceda6c60812"
+    },
+    {
+      "path": "50_Operations/skill-goal-objective-audit.json",
+      "size_bytes": 28182,
+      "sha256": "6763ca22ff74383646f64b8e8903a854fcf4d4402503cbe7df3f67353c18ef3c"
+    },
+    {
+      "path": "50_Operations/skill-readiness-audit.json",
+      "size_bytes": 21167,
+      "sha256": "973ccf27f5563ea1855b7e86a1a8c6bd0917693fc67a89b77087ee46400c4dd9"
+    },
+    {
+      "path": "50_Operations/skill-optimization-registry.json",
+      "size_bytes": 7027,
+      "sha256": "e004b032ad1156df86a4d330b198065a66e9b262c0a722881724bf1cd07828f5"
+    },
+    {
+      "path": "50_Operations/skill-patch-preview-registry.json",
+      "size_bytes": 9004,
+      "sha256": "16bb2627d5e43f1e3158d40abfdf720692b5f104a6d012985b5adc6cb5b89ca8"
+    },
+    {
+      "path": "50_Operations/skill-post-gate-patch-plan.json",
+      "size_bytes": 13486,
+      "sha256": "2efd72d19b64bdb95f7568818ecc0f2e9a8e864875831d34cf1b8b5e48f742c6"
+    },
+    {
+      "path": "50_Operations/skill-release-bundle.json",
+      "size_bytes": 13722,
+      "sha256": "b9d193e1da430b4d771b1a6f5de6d2b99c16837b0e657bb79209a9162e1cb1fe"
+    },
+    {
+      "path": "50_Operations/skill-evaluation-scenarios.json",
+      "size_bytes": 27556,
+      "sha256": "37e12fe3a27eb94c4fbed0966f14dfeed26a1cbfe470136268b97586aefdd873"
+    },
+    {
+      "path": "50_Operations/skill-object-registry.json",
+      "size_bytes": 9872,
+      "sha256": "1245df0ed224e6f5b5bb8645bf361cd53551015f3608a98ca89319d5b2131515"
+    },
+    {
+      "path": "50_Operations/skill-object-routing-fixtures.json",
+      "size_bytes": 1526,
+      "sha256": "29333ba1befe7540d45102ee660714123def78aa0e6451baaecbe593b33409c1"
+    },
+    {
+      "path": "50_Operations/skill-invocation-packets.json",
+      "size_bytes": 17038,
+      "sha256": "42ca92e38594cfcff7a5f2afa7a7725ac7060b39b06651a004e14a9f5c58ed70"
+    },
+    {
+      "path": "50_Operations/skill-query-aliases.json",
+      "size_bytes": 44230,
+      "sha256": "fc142d2f995951f4b9deb58e7899b849d17d0efccdbf15dc731bb68e54a24ba0"
+    },
+    {
+      "path": "50_Operations/skill-app-query-roundtrip-fixtures.json",
+      "size_bytes": 55748,
+      "sha256": "a1a03af189658a9ba3dba75740ac70b67cdc1d1489ad6f9cabc648c92c34e270"
+    },
+    {
+      "path": "50_Operations/skill-example-registry.json",
+      "size_bytes": 9154,
+      "sha256": "704b5f78d151c3f476eae56bf001987ed8c860e1af3df04f7cf42341047bcb03"
+    },
+    {
+      "path": "50_Operations/skill-template-registry.json",
+      "size_bytes": 4899,
+      "sha256": "b8012b341b2a69d7cfed099f6d6401568ab6311dd7ed4c4466c2d6a1b059d43a"
+    },
+    {
+      "path": "50_Operations/skill-knowledge-manifest.json",
+      "size_bytes": 19516,
+      "sha256": "0e1ca07f9696a91e3f7711d37eb29ae5fc5ab16f8a1b3a7e77d227bdc6052e65"
+    },
+    {
+      "path": "50_Operations/skill-search-index.json",
+      "size_bytes": 611901,
+      "sha256": "c32d4bbfd4f5281c71709cd43e1108923a20218e1fce2e8901e0eab4ce116869"
+    },
+    {
+      "path": "50_Operations/skill-search-fixtures.json",
+      "size_bytes": 18281,
+      "sha256": "004bc1c4b9e1e79f30456117d60b80076a3acbec8416ce6ddfc70480b2e96a27"
+    },
+    {
+      "path": "50_Operations/skill-link-report.json",
+      "size_bytes": 331272,
+      "sha256": "f06d534be1d0c68735d3e9e5d558b361c2b3f98c4e293cbcce58bd2c6c3feff4"
+    },
+    {
+      "path": "50_Operations/skill-app-import-manifest.json",
+      "size_bytes": 9825,
+      "sha256": "ad6945ef5d8c301a1eb4f33a7a30a00cc4bd2c002be947af54241898131f59b3"
+    },
+    {
+      "path": "50_Operations/skill-app-load-smoke-report.json",
+      "size_bytes": 6528,
+      "sha256": "9528dfe08568e896622eff70387d9582084829a8593d7616a5a6d737469fb679"
+    }
+  ]
+}

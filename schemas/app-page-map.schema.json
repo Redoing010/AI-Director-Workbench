@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/app-page-map.schema.json",
+  "title": "AI Video App Page Map",
+  "description": "Maps application pages to protocol objects, allowed writes, gate checks, and prohibited actions.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "app_id",
+    "project_id",
+    "project_name",
+    "source_state",
+    "pages",
+    "navigation_order",
+    "global_rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-app-page-map-v1"
+    },
+    "app_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "source_state": {
+      "type": "object",
+      "required": [
+        "schema_ref",
+        "state_path"
+      ],
+      "properties": {
+        "schema_ref": {
+          "const": "schemas/project-state.schema.json"
+        },
+        "state_path": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "navigation_order": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/page_id"
+      }
+    },
+    "global_rules": {
+      "$ref": "#/$defs/string_list"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "page_id": {
+      "enum": [
+        "project_bible",
+        "shot_lab",
+        "reference_board",
+        "prompt_compiler",
+        "qc_board",
+        "retake_console",
+        "state_timeline"
+      ]
+    },
+    "protocol_object": {
+      "enum": [
+        "project-state",
+        "director-routing-packet",
+        "agent-work-order",
+        "shot-contract",
+        "production-asset-package",
+        "clip-state",
+        "retake-verdict",
+        "generated-result",
+        "independent-regression",
+        "manual-note"
+      ]
+    },
+    "skill_name": {
+      "enum": [
+        "cinematic-director",
+        "shengtu-director",
+        "yu-seedance-director",
+        "cinematic-deoil",
+        "manual"
+      ]
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "page_id",
+        "display_name",
+        "purpose",
+        "reads",
+        "writes",
+        "primary_actions",
+        "skill_routes",
+        "gate_checks",
+        "prohibited_actions",
+        "validation"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "page_id": {
+          "$ref": "#/$defs/page_id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/protocol_object"
+          }
+        },
+        "writes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/protocol_object"
+          }
+        },
+        "primary_actions": {
+          "$ref": "#/$defs/string_list"
+        },
+        "skill_routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill_name"
+          }
+        },
+        "gate_checks": {
+          "$ref": "#/$defs/string_list"
+        },
+        "prohibited_actions": {
+          "$ref": "#/$defs/string_list"
+        },
+        "validation": {
+          "type": "object",
+          "required": [
+            "local_checks",
+            "acceptance_evidence"
+          ],
+          "properties": {
+            "local_checks": {
+              "$ref": "#/$defs/string_list"
+            },
+            "acceptance_evidence": {
+              "$ref": "#/$defs/string_list"
+            }
+          }
+        }
+      }
+    }
+  }
+}

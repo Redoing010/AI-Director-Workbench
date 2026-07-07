@@ -1,0 +1,162 @@
+{
+  "id": "ai-director-skill-template-registry",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "template_library_path": "60_Examples/skill-template-library.md",
+  "template_count": 4,
+  "gate_state": {
+    "skill_patch_allowed": false,
+    "runtime_router_enabled": false,
+    "installed_skill_patch_authorized": false,
+    "gate_markers": [
+      "skill_patch_allowed = False",
+      "runtime_router_enabled = false",
+      "REG-010",
+      "REG-011",
+      "REG-012",
+      "REG-001",
+      "REG-009"
+    ]
+  },
+  "templates": [
+    {
+      "id": "TPL-CIN-SHOT-CONTRACT",
+      "label": "Project diagnosis and shot-contract output",
+      "type": "output_template",
+      "owner_skill": "cinematic-director",
+      "template_path": "60_Examples/skill-template-library#TPL-CIN-SHOT-CONTRACT",
+      "applicable_inputs": [
+        "raw_scene_idea",
+        "screenplay_fragment",
+        "storyboard",
+        "generated_take_notes"
+      ],
+      "required_sections": [
+        "Project Diagnosis Card",
+        "Shot Existence Test",
+        "Shot Contract",
+        "Handoff"
+      ],
+      "required_fields": [
+        "visible_change",
+        "dramatic_purpose",
+        "camera_contract",
+        "blocking_contract",
+        "sound_policy",
+        "handoff_to"
+      ],
+      "evidence_paths": [
+        "10_Skills/cinematic-director-skill-object.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "gate_markers": [
+        "skill_patch_allowed = False",
+        "runtime_router_enabled = false"
+      ]
+    },
+    {
+      "id": "TPL-SEE-CURRENT-CLIP",
+      "label": "Seedance current clip and reference-role package",
+      "type": "output_template",
+      "owner_skill": "yu-seedance-director",
+      "template_path": "60_Examples/skill-template-library#TPL-SEE-CURRENT-CLIP",
+      "applicable_inputs": [
+        "shot_contract",
+        "reference_role_map",
+        "generated_take_notes",
+        "continuation_request"
+      ],
+      "required_sections": [
+        "Current Clip Contract",
+        "Reference Role Map",
+        "Seedance Prompt Or Retake",
+        "State Update Notes"
+      ],
+      "required_fields": [
+        "current_clip_contract",
+        "reference_role_map",
+        "prompt_scope",
+        "observed_end_state",
+        "do_not_infer_provider_facts"
+      ],
+      "evidence_paths": [
+        "10_Skills/yu-seedance-director-skill-object.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "gate_markers": [
+        "skill_patch_allowed = False",
+        "runtime_router_enabled = false"
+      ]
+    },
+    {
+      "id": "TPL-DEOIL-RETAKE-QC",
+      "label": "Photographic realism QC and one-variable retake",
+      "type": "output_template",
+      "owner_skill": "cinematic-deoil",
+      "template_path": "60_Examples/skill-template-library#TPL-DEOIL-RETAKE-QC",
+      "applicable_inputs": [
+        "generated_take_notes",
+        "image_prompt",
+        "storyboard_lighting_note"
+      ],
+      "required_sections": [
+        "Lighting Source Map",
+        "Photographic Realism QC",
+        "Retake Verdict Delta",
+        "Route Away If Needed"
+      ],
+      "required_fields": [
+        "lighting_source_map",
+        "motivated_highlights",
+        "unmotivated_gloss",
+        "one_variable_change",
+        "canon_unchanged"
+      ],
+      "evidence_paths": [
+        "10_Skills/cinematic-deoil-skill-object.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md"
+      ],
+      "gate_markers": [
+        "skill_patch_allowed = False",
+        "runtime_router_enabled = false"
+      ]
+    },
+    {
+      "id": "TPL-DC-STORYBOARD-WORKSHOP",
+      "label": "Director workshop and storyboard handoff",
+      "type": "output_template",
+      "owner_skill": "dc-master",
+      "template_path": "60_Examples/skill-template-library#TPL-DC-STORYBOARD-WORKSHOP",
+      "applicable_inputs": [
+        "screenplay_fragment",
+        "story_outline",
+        "storyboard_revision"
+      ],
+      "required_sections": [
+        "Director Treatment",
+        "Storyboard Table",
+        "Continuity Notes",
+        "Handoff"
+      ],
+      "required_fields": [
+        "director_treatment",
+        "storyboard_table",
+        "continuity_notes",
+        "handoff_to_cinematic_director"
+      ],
+      "evidence_paths": [
+        "10_Skills/dc-master-skill-object.md",
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md"
+      ],
+      "gate_markers": [
+        "skill_patch_allowed = False",
+        "runtime_router_enabled = false"
+      ]
+    }
+  ]
+}

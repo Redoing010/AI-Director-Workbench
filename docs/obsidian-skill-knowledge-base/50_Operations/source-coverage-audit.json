@@ -1,0 +1,752 @@
+{
+  "id": "ai-director-source-coverage-audit",
+  "version": "v1",
+  "generated_on": "2026-07-06",
+  "vault_root": "docs/obsidian-skill-knowledge-base",
+  "coverage_status": "covered_with_source_dated_gates",
+  "source_count": 52,
+  "required_domain_count": 16,
+  "covered_domain_count": 16,
+  "missing_domain_count": 0,
+  "missing_domain_ids": [],
+  "skill_patch_allowed": false,
+  "runtime_router_enabled": false,
+  "coverage_policy": {
+    "source_status": "source-dated",
+    "boundary": "Do Not Infer provider, legal, API, actor-training, rights, runtime, or production delivery behavior beyond each source's scope.",
+    "installed_skill_patch_policy": "Coverage proves the Obsidian knowledge layer only; it does not authorize installed skill patching."
+  },
+  "domains": [
+    {
+      "id": "seedance_provider_and_research",
+      "zh_name": "Seedance 供应商与模型研究",
+      "coverage_state": "covered",
+      "source_ids": [
+        "bytedance-seedance-20-page",
+        "seedance-20-arxiv-model-card",
+        "emily2040-seedance-20"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "ai_video_research",
+        "github_workflow",
+        "provider_surface"
+      ],
+      "quality_tiers": [
+        "community_repo_local_cache",
+        "official_marketing_surface",
+        "paper_model_card"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/seedance-2.0-import.md",
+        "20_Source_Registry/seedance-reference-index.md",
+        "20_Source_Registry/ai-video-research-core.md",
+        "50_Operations/source-currentness-registry.json"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer active model IDs, API payloads, pricing, regions, upload limits, or provider policy from cached notes.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer active model IDs, API payloads, pricing, regions, upload limits, or provider policy from cached notes."
+    },
+    {
+      "id": "blender_motion_previs_workflow",
+      "zh_name": "Blender motion-previs 工作流",
+      "coverage_state": "covered",
+      "source_ids": [
+        "evolink-blender-seedance-workflow"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "github_workflow"
+      ],
+      "quality_tiers": [
+        "community_repo_local_cache"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/blender-seedance-import.md",
+        "20_Source_Registry/blender-case-index.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer identity, final style, final light, canon state, or story outcome from Blender motion-previs evidence.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer identity, final style, final light, canon state, or story outcome from Blender motion-previs evidence."
+    },
+    {
+      "id": "blender_official_tooling",
+      "zh_name": "Blender 官方工具边界",
+      "coverage_state": "covered",
+      "source_ids": [
+        "blender-manual-cameras",
+        "blender-manual-keyframes",
+        "blender-python-api-camera"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "blender_official_tooling"
+      ],
+      "quality_tiers": [
+        "official_api_reference",
+        "official_tool_manual"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/blender-official-tooling-core.md",
+        "30_Production_Frameworks/blender-previs-tooling-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer Seedance provider behavior, generated-video adherence, final identity, final style, final lighting, or canon outcome from Blender official camera/keyframe/API tooling facts.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer Seedance provider behavior, generated-video adherence, final identity, final style, final lighting, or canon outcome from Blender official camera/keyframe/API tooling facts."
+    },
+    {
+      "id": "film_studies_language",
+      "zh_name": "电影学与场面调度语言",
+      "coverage_state": "covered",
+      "source_ids": [
+        "yale-film-analysis-guide",
+        "yale-mise-en-scene-space"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "film_studies"
+      ],
+      "quality_tiers": [
+        "academic_vocabulary_source"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/blocking-staging-core.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-004",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/film-studies-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer fixed style rules from film-analysis vocabulary.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer fixed style rules from film-analysis vocabulary."
+    },
+    {
+      "id": "directing_and_screenwriting",
+      "zh_name": "导演与编剧",
+      "coverage_state": "covered",
+      "source_ids": [
+        "dga-craft-directing",
+        "academy-nicholl-scoring-rubric"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "directing_professional",
+        "screenwriting_evaluation"
+      ],
+      "quality_tiers": [
+        "academy_screenwriting_rubric",
+        "professional_organization_craft_source"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/directing-screenwriting-core.md",
+        "30_Production_Frameworks/script-to-shot-breakdown-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer a universal story formula or named-director style authorization from craft references.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer a universal story formula or named-director style authorization from craft references."
+    },
+    {
+      "id": "cinematography",
+      "zh_name": "摄影与镜头语言",
+      "coverage_state": "covered",
+      "source_ids": [
+        "asc-about",
+        "yale-film-analysis-guide"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "cinematography_professional",
+        "film_studies"
+      ],
+      "quality_tiers": [
+        "academic_vocabulary_source",
+        "professional_organization"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/cinematography-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer delivery certification or lens/camera metadata from prompt language.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer delivery certification or lens/camera metadata from prompt language."
+    },
+    {
+      "id": "editing_and_script_supervision",
+      "zh_name": "剪辑、场记与连续性",
+      "coverage_state": "covered",
+      "source_ids": [
+        "american-cinema-editors-about",
+        "bvr-script-supervisor-berufsbild"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "editing_professional",
+        "script_supervision_professional"
+      ],
+      "quality_tiers": [
+        "professional_directors_association_craft_profile",
+        "professional_organization"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/editing-continuity-core.md",
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/editing-continuity-core.md",
+        "20_Source_Registry/script-supervision-continuity-core.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer accepted end state or continuity locks from a broad continuity instruction.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer accepted end state or continuity locks from a broad continuity instruction."
+    },
+    {
+      "id": "blocking_and_staging",
+      "zh_name": "走位、调度与遮挡风险",
+      "coverage_state": "covered",
+      "source_ids": [
+        "yale-mise-en-scene-space",
+        "multi-robot-moving-actors-filming"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "ai_video_research",
+        "film_studies"
+      ],
+      "quality_tiers": [
+        "academic_vocabulary_source",
+        "research_planning_paper"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "20_Source_Registry/film-studies-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/continuity-tracking-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/motion-previs-gate.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/blocking-staging-core.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/continuity-tracking-map.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer complex group motion can be solved by text-only prompting when coverage priority is unclear.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer complex group motion can be solved by text-only prompting when coverage priority is unclear."
+    },
+    {
+      "id": "stunt_action_safety",
+      "zh_name": "动作安全与真实拍摄边界",
+      "coverage_state": "covered",
+      "source_ids": [
+        "csatf-safety-bulletins"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "stunt_action_safety"
+      ],
+      "quality_tiers": [
+        "industry_labor_management_safety_guidelines"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/stunt-action-safety-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/action-safety-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer stunt coordination, legal clearance, set safety, or real-performer permission from an AI-video prompt or source-dated safety note.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer stunt coordination, legal clearance, set safety, or real-performer permission from an AI-video prompt or source-dated safety note."
+    },
+    {
+      "id": "sound_design_and_delivery",
+      "zh_name": "声音设计与响度交付",
+      "coverage_state": "covered",
+      "source_ids": [
+        "cinema-audio-society-about",
+        "ebu-r128-loudness"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "audio_delivery_standard",
+        "sound_professional"
+      ],
+      "quality_tiers": [
+        "official_broadcast_recommendation",
+        "professional_organization"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer music, ambience, or loudness compliance from emotional intent or prompt wording.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer music, ambience, or loudness compliance from emotional intent or prompt wording."
+    },
+    {
+      "id": "color_management_and_delivery",
+      "zh_name": "色彩管理与交付",
+      "coverage_state": "covered",
+      "source_ids": [
+        "aces-color-management-docs",
+        "smpte-aces-standards-suite",
+        "opencolorio-color-management"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "color_management_standard",
+        "color_pipeline_tooling"
+      ],
+      "quality_tiers": [
+        "official_project_documentation",
+        "standards_body_reference"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-004",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/color-management-delivery-core.md",
+        "30_Production_Frameworks/color-pipeline-delivery-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer LUT, AMF, transform, or delivery QC evidence unless that evidence exists.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer LUT, AMF, transform, or delivery QC evidence unless that evidence exists."
+    },
+    {
+      "id": "production_design_and_costume",
+      "zh_name": "美术、置景与服装",
+      "coverage_state": "covered",
+      "source_ids": [
+        "art-directors-guild-production-design",
+        "costume-designers-guild-costume-design"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "costume_design_professional",
+        "production_design_professional"
+      ],
+      "quality_tiers": [
+        "professional_organization"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/production-design-core.md",
+        "30_Production_Frameworks/production-design-to-prompt-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer prop, costume, logo, set, or protected design rights from visual availability or resemblance.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer prop, costume, logo, set, or protected design rights from visual availability or resemblance."
+    },
+    {
+      "id": "professional_acting",
+      "zh_name": "专业表演与演员训练",
+      "coverage_state": "covered",
+      "source_ids": [
+        "lee-strasberg-method-acting",
+        "neighborhood-playhouse-meisner",
+        "atlantic-acting-school-practical-aesthetics",
+        "micha-michael-chekhov-technique"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "acting_institute"
+      ],
+      "quality_tiers": [
+        "acting_institute",
+        "acting_organization"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/acting-schools-core.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md"
+      ],
+      "patch_queue_items": [
+        "PQ-001"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/acting-schools-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer actor-training authority from secondary summaries, and do not prompt private trauma recall.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer actor-training authority from secondary summaries, and do not prompt private trauma recall."
+    },
+    {
+      "id": "performance_consent_safety",
+      "zh_name": "亲密戏同意边界与表演安全",
+      "coverage_state": "covered",
+      "source_ids": [
+        "intimacy-on-set-guidelines",
+        "sag-aftra-intimacy-coordinator-standards"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "performance_consent_safety"
+      ],
+      "quality_tiers": [
+        "professional_intimacy_guideline",
+        "union_industry_guidance_gateway"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "50_Operations/source-currentness-registry.json"
+      ],
+      "patch_queue_items": [
+        "PQ-001",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/performance-consent-safety-core.md",
+        "20_Source_Registry/performance-acting-core.md",
+        "30_Production_Frameworks/performance-consent-to-prompt-map.md",
+        "30_Production_Frameworks/acting-performance-to-prompt-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer performer consent, nudity agreement, intimacy coordinator approval, closed-set protocol, or real-world touch permission from AI-video prompt text or source-dated notes.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer performer consent, nudity agreement, intimacy coordinator approval, closed-set protocol, or real-world touch permission from AI-video prompt text or source-dated notes."
+    },
+    {
+      "id": "rights_provenance_and_authorization",
+      "zh_name": "权利、来源、授权与数字替身",
+      "coverage_state": "covered",
+      "source_ids": [
+        "no-fakes-act-2025",
+        "usco-ai-initiative-page",
+        "usco-ai-registration-guidance",
+        "usco-ai-digital-replicas-report",
+        "creative-commons-licenses"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "copyright_policy",
+        "copyright_registration_guidance",
+        "legal_policy_watch",
+        "open_license_framework"
+      ],
+      "quality_tiers": [
+        "official_legislation_tracker",
+        "official_license_framework",
+        "official_policy_hub",
+        "official_policy_report",
+        "official_policy_statement"
+      ],
+      "skill_targets": [
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/film-production-professional-standards.md",
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-003",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/rights-provenance-authorization-core.md",
+        "20_Source_Registry/film-production-professional-standards.md",
+        "30_Production_Frameworks/rights-clearance-reference-map.md",
+        "30_Production_Frameworks/reference-role-boundary-matrix.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer clearance from web availability, style similarity, public visibility, or reference-role assignment.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer clearance from web availability, style similarity, public visibility, or reference-role assignment."
+    },
+    {
+      "id": "ai_video_research_and_benchmarks",
+      "zh_name": "AI 视频研究与评测",
+      "coverage_state": "covered",
+      "source_ids": [
+        "cinetechbench",
+        "filmaster",
+        "camera-artist",
+        "av-phys-bench",
+        "before-the-shutter-3d-portrait-planning"
+      ],
+      "missing_source_ids": [],
+      "source_categories": [
+        "ai_video_research"
+      ],
+      "quality_tiers": [
+        "research_benchmark",
+        "research_planning_paper",
+        "research_system_paper"
+      ],
+      "skill_targets": [
+        "cinematic-deoil",
+        "cinematic-director",
+        "dc-master",
+        "yu-seedance-director"
+      ],
+      "knowledge_targets": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "20_Source_Registry/blocking-staging-core.md",
+        "20_Source_Registry/cinematography-core.md",
+        "20_Source_Registry/sound-design-core.md",
+        "30_Production_Frameworks/ai-video-os-protocol-map.md",
+        "30_Production_Frameworks/blocking-performance-camera-map.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/editing-sound-continuity-map.md",
+        "30_Production_Frameworks/film-craft-qc-checklist.md",
+        "30_Production_Frameworks/retake-qc-taxonomy.md",
+        "30_Production_Frameworks/shot-contract-field-dictionary.md",
+        "30_Production_Frameworks/skill-routing-playbook.md"
+      ],
+      "patch_queue_items": [
+        "PQ-002",
+        "PQ-004",
+        "PQ-005"
+      ],
+      "evidence_paths": [
+        "20_Source_Registry/ai-video-research-core.md",
+        "30_Production_Frameworks/cinematography-to-prompt-map.md",
+        "30_Production_Frameworks/motion-previs-gate.md"
+      ],
+      "missing_evidence_paths": [],
+      "domain_boundary": "Do Not Infer production readiness or hosted-model behavior from benchmark or research-system claims.",
+      "source_status": "source-dated",
+      "do_not_infer": "Do Not Infer production readiness or hosted-model behavior from benchmark or research-system claims."
+    }
+  ]
+}

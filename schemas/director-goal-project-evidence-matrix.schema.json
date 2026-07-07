@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-project-evidence-matrix.schema.json",
+  "title": "Director Goal Project Evidence Matrix",
+  "description": "Read-only cross-project retrospective evidence matrix for deriving director-goal upgrade implications before any prompt generation, canon mutation, or skill patch.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "matrix_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "project_syntheses",
+    "evidence_items",
+    "cross_project_problem_signals",
+    "skill_upgrade_implications",
+    "next_review_actions",
+    "matrix_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-project-evidence-matrix-v1"},
+    "matrix_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_count",
+        "evidence_item_count",
+        "cross_project_problem_signal_count",
+        "covered_layer_count",
+        "covered_skill_count",
+        "project_with_evidence_count",
+        "prompt_generation_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "skill_patch_unlock_count",
+        "analysis_only"
+      ],
+      "properties": {
+        "project_count": {"type": "integer", "minimum": 1},
+        "evidence_item_count": {"type": "integer", "minimum": 1},
+        "cross_project_problem_signal_count": {"type": "integer", "minimum": 1},
+        "covered_layer_count": {"type": "integer", "minimum": 1},
+        "covered_skill_count": {"type": "integer", "minimum": 1},
+        "project_with_evidence_count": {"type": "integer", "minimum": 1},
+        "prompt_generation_allowed": {"type": "boolean"},
+        "skill_patch_allowed": {"type": "boolean"},
+        "canon_write_allowed": {"type": "boolean"},
+        "skill_patch_unlock_count": {"type": "integer", "minimum": 0},
+        "analysis_only": {"type": "boolean"}
+      }
+    },
+    "project_syntheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/project_synthesis"}
+    },
+    "evidence_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/evidence_item"}
+    },
+    "cross_project_problem_signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/problem_signal"}
+    },
+    "skill_upgrade_implications": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/skill_implication"}
+    },
+    "next_review_actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "object"}
+    },
+    "matrix_policy": {"type": "object"}
+  },
+  "$defs": {
+    "project_synthesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "project_name",
+        "project_type",
+        "current_stage",
+        "primary_blocker",
+        "evidence_item_ids",
+        "dominant_problem_layers",
+        "director_goal_value",
+        "main_misdiagnosis_risk",
+        "next_evidence_review_question",
+        "must_not_jump_to"
+      ],
+      "properties": {
+        "project_id": {"type": "string", "minLength": 1},
+        "project_name": {"type": "string", "minLength": 1},
+        "project_type": {"type": "string", "minLength": 1},
+        "current_stage": {"type": "string", "minLength": 1},
+        "primary_blocker": {"type": "string", "minLength": 1},
+        "evidence_item_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "dominant_problem_layers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "director_goal_value": {"type": "string", "minLength": 1},
+        "main_misdiagnosis_risk": {"type": "string", "minLength": 1},
+        "next_evidence_review_question": {"type": "string", "minLength": 1},
+        "must_not_jump_to": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "project_id",
+        "project_type",
+        "source_case",
+        "problem_layer",
+        "evidence_kind",
+        "observed_pattern",
+        "root_cause",
+        "director_lesson",
+        "protocol_field_implications",
+        "skill_upgrade_targets",
+        "next_gate",
+        "acceptance_probe",
+        "must_not_do",
+        "status"
+      ],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "project_id": {"type": "string", "minLength": 1},
+        "project_type": {"type": "string", "minLength": 1},
+        "source_case": {"type": "string", "minLength": 1},
+        "problem_layer": {"type": "string", "minLength": 1},
+        "evidence_kind": {"type": "string", "minLength": 1},
+        "observed_pattern": {"type": "string", "minLength": 1},
+        "root_cause": {"type": "string", "minLength": 1},
+        "director_lesson": {"type": "string", "minLength": 1},
+        "protocol_field_implications": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "skill_upgrade_targets": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "next_gate": {"type": "string", "minLength": 1},
+        "acceptance_probe": {"type": "string", "minLength": 1},
+        "must_not_do": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "status": {"const": "analysis_evidence_only"}
+      }
+    },
+    "problem_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "problem_id",
+        "problem_name",
+        "covered_projects",
+        "primary_layer",
+        "target_protocol_gate",
+        "target_skills",
+        "evidence_item_ids",
+        "director_question",
+        "skill_upgrade_meaning"
+      ],
+      "properties": {
+        "problem_id": {"type": "string", "minLength": 1},
+        "problem_name": {"type": "string", "minLength": 1},
+        "covered_projects": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "primary_layer": {"type": "string", "minLength": 1},
+        "target_protocol_gate": {"type": "string", "minLength": 1},
+        "target_skills": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "evidence_item_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "director_question": {"type": "string", "minLength": 1},
+        "skill_upgrade_meaning": {"type": "string", "minLength": 1}
+      }
+    },
+    "skill_implication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_name",
+        "evidence_item_ids",
+        "upgrade_claim",
+        "required_behavior",
+        "blocked_until"
+      ],
+      "properties": {
+        "skill_name": {"type": "string", "minLength": 1},
+        "evidence_item_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "upgrade_claim": {"type": "string", "minLength": 1},
+        "required_behavior": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "blocked_until": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    }
+  }
+}

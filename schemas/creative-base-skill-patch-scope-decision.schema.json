@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-skill-patch-scope-decision.schema.json",
+  "title": "AI Video Creative Base Skill Patch Scope Decision",
+  "description": "Human director scope decision for a reviewed Creative Base skill patch request draft. It records approval or rejection for manual minimal patch design only and cannot write skill, canon, capture, or result files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "review_id",
+    "review_item_id",
+    "sample_fixture",
+    "dry_run",
+    "skill_name",
+    "marker",
+    "scope_review_outcome",
+    "decision_metadata",
+    "director_scope_judgement",
+    "source_review_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-skill-patch-scope-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "review_id": {"type": "string", "minLength": 1},
+    "review_item_id": {"type": "string", "minLength": 1},
+    "source_handoff_item_id": {"type": "string"},
+    "source_candidate_id": {"type": "string"},
+    "source_decision_id": {"type": "string"},
+    "draft_request_id": {"type": "string"},
+    "target_work_order_id": {"type": "string"},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "skill_name": {"type": "string"},
+    "marker": {"type": "string"},
+    "marker_group": {"type": "string"},
+    "scope_review_outcome": {
+      "enum": [
+        "blocked_until_request_review",
+        "approve_for_manual_minimal_patch_design",
+        "request_narrower_scope",
+        "block_until_more_evidence"
+      ]
+    },
+    "decision_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_id", "review_time", "notes"],
+      "properties": {
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "review_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "director_scope_judgement": {"type": "object"},
+    "source_review_snapshot": {"type": "object"},
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger_write_path",
+        "forbidden_skill_write",
+        "forbidden_canon_write",
+        "forbidden_capture_write",
+        "forbidden_result_write",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage",
+        "no_direct_skill_patch",
+        "no_direct_canon_write"
+      ],
+      "properties": {
+        "ledger_write_path": {"type": "string", "minLength": 1},
+        "forbidden_skill_write": {"type": "string", "minLength": 1},
+        "forbidden_canon_write": {"type": "string", "minLength": 1},
+        "forbidden_capture_write": {"type": "string", "minLength": 1},
+        "forbidden_result_write": {"type": "string", "minLength": 1},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true},
+        "no_direct_skill_patch": {"const": true},
+        "no_direct_canon_write": {"const": true}
+      }
+    },
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

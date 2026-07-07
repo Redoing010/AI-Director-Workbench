@@ -1,0 +1,118 @@
+{
+  "schema_version": "ai-video-project-diagnosis-card-v1",
+  "project_id": "alive",
+  "project_name": "ALIVE / 分镜",
+  "project_type": "evidence_chain_thriller",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/导演的建立",
+    "input_type": "project_memory",
+    "known_files": [
+      "docs/project-retrospective-matrix-v1.md",
+      "forward-tests/alive-b02-phone/FT-004-shot-contract.b02-pov-a.json",
+      "forward-tests/alive-b02-phone/FT-006-reference-role-map.b02-assets.json"
+    ],
+    "active_sequence_or_scene": "B02 手机证据链与现实空间异常"
+  },
+  "current_stage": "clip_compile",
+  "primary_blocker": "execution",
+  "secondary_blockers": [
+    "reference_roles",
+    "continuity",
+    "qc"
+  ],
+  "dramatic_objective": "让现实证据链逐步否认苏婉存在，悬疑来自正常世界中证据失效，而不是奇观或赛博 UI。",
+  "visible_change_required": "观众必须看见手机、相册、咖啡系统、空椅或空间证据的状态变化，并看见林辰用呼吸、手指停顿、眨眼和重心变化接收这个事实。",
+  "must_not_break": [
+    "UI 不能全屏录屏或 PPT 化",
+    "手机必须作为物理道具存在于手里",
+    "页面状态必须按 app/path 顺序变化",
+    "异常藏在现实流程和证据顺序里",
+    "情绪不能靠夸张哭喊或浪漫 MV 氛围"
+  ],
+  "project_specific_rules": [
+    "UI reference is screen-content-only。",
+    "右侧窗光是主要现实光源，手机光只做弱补光。",
+    "每次 evidence beat 必须回答：这一条证据比上一条多否认了什么。"
+  ],
+  "diagnostic_findings": [
+    {
+      "problem_id": "ALIVE-P01",
+      "layer": "continuity",
+      "finding": "证据链容易变成重复的手机操作。",
+      "risk": "观众觉得在看教程，而不是看到现实被系统性改写。",
+      "repair_direction": "给每个证据设定不同戏剧强度：微信否认关系，通讯录否认联系人，相册否认共同记忆。",
+      "required_gate": "evidence_escalation"
+    },
+    {
+      "problem_id": "ALIVE-P02",
+      "layer": "reference_roles",
+      "finding": "UI 参考容易污染整幅构图和镜头语言。",
+      "risk": "画面变成全屏屏幕录制，人物和空间消失。",
+      "repair_direction": "UI 只控制手机屏幕内部内容，不控制手机机身、手、卧室、光源和相机。",
+      "required_gate": "physical_device_lock"
+    },
+    {
+      "problem_id": "ALIVE-P03",
+      "layer": "film_language",
+      "finding": "现实异常容易被拍成鬼片、科幻装置或爱情 MV。",
+      "risk": "项目核心从证据链悬疑滑向类型错位。",
+      "repair_direction": "保持城市和房间正常，把异常放进节奏、反射、服务流程和证据缺席。",
+      "required_gate": "normal_world_abnormal_evidence"
+    },
+    {
+      "problem_id": "ALIVE-P04",
+      "layer": "qc",
+      "finding": "屏幕光容易变成假主光，脸部变蜡像。",
+      "risk": "现实质感被 AI 美颜和过曝屏幕破坏。",
+      "repair_direction": "以窗光或室内 practical 为主光，屏幕只做低强度局部补光，保留 matte skin。",
+      "required_gate": "screen_exposure_qc"
+    },
+    {
+      "problem_id": "ALIVE-P05",
+      "layer": "execution",
+      "finding": "B02 已具备当前 clip 编译条件，但不能顺手续写后续证据镜头。",
+      "risk": "系统用计划 UI 结果替代真实 observed_end_state，导致下一镜从假状态继续。",
+      "repair_direction": "只编译 B02-POV-A 当前 unresolved clip，生成通过 QC 前 continuation_ready 保持 false。",
+      "required_gate": "current_unresolved_clip_only"
+    }
+  ],
+  "director_goal_mapping": [
+    {
+      "goal_id": "ALIVE-G01",
+      "director_target": "把证据链设计成情绪递进，而不是操作流程。",
+      "why_it_matters": "cinematic-director 必须判断每个 UI 状态的戏剧功能。",
+      "skill_owner": "cinematic-director",
+      "acceptance_signal": "每个 evidence beat 都有独立 visible_change_required。"
+    },
+    {
+      "goal_id": "ALIVE-G02",
+      "director_target": "把 UI 资产限制在物理手机内部。",
+      "why_it_matters": "shengtu-director 必须拆分 UI 内容、手机机身、手部姿态和空间资产。",
+      "skill_owner": "shengtu-director",
+      "acceptance_signal": "reference role 明确写出 screen-content-only 和 full-frame 禁止项。"
+    },
+    {
+      "goal_id": "ALIVE-G03",
+      "director_target": "当前 clip 编译后等待真实生成结果，不用计划结果续写。",
+      "why_it_matters": "yu-seedance-director 必须把 observed_end_state 留空直到生成通过 QC。",
+      "skill_owner": "yu-seedance-director",
+      "acceptance_signal": "continuation_ready 在 accepted clip 前保持 false。"
+    },
+    {
+      "goal_id": "ALIVE-G04",
+      "director_target": "保持现代写实摄影可信度。",
+      "why_it_matters": "cinematic-deoil 要检查屏幕曝光、皮肤质感和真实光源强弱。",
+      "skill_owner": "cinematic-deoil",
+      "acceptance_signal": "QC 能拒绝全屏 UI、过曝手机光和 waxy skin。"
+    }
+  ],
+  "next_best_action": "从当前 B02 或未完成分镜开始，先锁 evidence beat 和 physical-device reference roles，再编译当前 unresolved clip。",
+  "required_skill_route": [
+    "cinematic-director",
+    "shengtu-director",
+    "yu-seedance-director",
+    "cinematic-deoil"
+  ],
+  "deliverable_now": "project diagnosis card + physical-phone clip compile route",
+  "handoff_needed": "继续具体片段时，需要当前 UI 状态顺序、手机画面内容和是否已有生成尾帧。"
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-skill-gap-evidence-queue.schema.json",
+  "title": "AI Video Creative Base Skill Gap Evidence Queue",
+  "description": "Operator-facing evidence capture queue for Creative Base skill gap review. It references existing REG dispatch, capture, and import paths without embedding dispatch text or authorizing prompt generation, skill patches, or canon writes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "queue_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "priority_actions",
+    "marker_to_action_map",
+    "post_capture_refresh_commands",
+    "queue_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-skill-gap-evidence-queue-v1"},
+    "queue_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marker_review_item_count",
+        "priority_action_count",
+        "p0_marker_evidence_action_count",
+        "p1_confidence_action_count",
+        "awaiting_capture_count",
+        "ready_for_import_count",
+        "ready_for_human_review_count",
+        "dispatch_text_embedded",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "new_live_dispatch_allowed",
+        "existing_dispatch_bundle_send_ready",
+        "skill_patch_allowed",
+        "canon_write_allowed"
+      ],
+      "properties": {
+        "marker_review_item_count": {"type": "integer", "minimum": 0},
+        "priority_action_count": {"type": "integer", "minimum": 0},
+        "p0_marker_evidence_action_count": {"type": "integer", "minimum": 0},
+        "p1_confidence_action_count": {"type": "integer", "minimum": 0},
+        "awaiting_capture_count": {"type": "integer", "minimum": 0},
+        "ready_for_import_count": {"type": "integer", "minimum": 0},
+        "ready_for_human_review_count": {"type": "integer", "minimum": 0},
+        "dispatch_text_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "new_live_dispatch_allowed": {"const": false},
+        "existing_dispatch_bundle_send_ready": {"const": true},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false}
+      }
+    },
+    "priority_actions": {"type": "array", "minItems": 1},
+    "marker_to_action_map": {"type": "array"},
+    "post_capture_refresh_commands": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "queue_policy": {"type": "object"}
+  }
+}
