@@ -1,0 +1,267 @@
+{
+  "schema_version": "ai-video-project-film-language-map-v1",
+  "map_id": "project-film-language-map-v1",
+  "source_matrix": "director-matrices/film-language-decision-matrix.v1.json",
+  "routes": [
+    {
+      "project_id": "gesar-huoling",
+      "project_diagnosis_card": "project-corpus/diagnosis-cards/gesar-huoling.json",
+      "project_type": "mythic_epic",
+      "current_stage": "generation_review",
+      "primary_blocker": "reference_roles",
+      "route_type": "retake_boundary",
+      "route_intent": "Use mythic action and fate decisions only after reference-role and observed_end_state boundaries are locked.",
+      "primary_decisions": [
+        {
+          "decision_id": "FL-003",
+          "use_for": "阿达斩寄魂树的发力、刃口砍入和身体重心因果。",
+          "why_now": "格萨尔项目最容易把动作结果提前塞进同一 clip；FL-003 先锁力量如何产生。",
+          "handoff_guard": "只允许当前 clip 的 one_main_action；黑汁喷出和树身崩裂必须 reserved_for_later。"
+        },
+        {
+          "decision_id": "FL-004",
+          "use_for": "刃口嵌入、树皮裂开、黑汁喷出或树身崩裂等动作端点。",
+          "why_now": "生成后返修需要 clear_end_state；FL-004 用来判断是否只展示结果而不再开新动作。",
+          "handoff_guard": "结果镜头必须等待前一 accepted observed_end_state，不使用计划尾帧。"
+        }
+      ],
+      "secondary_decisions": [
+        {
+          "decision_id": "FL-006",
+          "use_for": "格萨尔归来、神山、王者命运感和史诗尺度。",
+          "why_now": "神圣感必须来自尺度、环境和有动机光源，不来自无源神光。",
+          "handoff_guard": "环绕只在权力关系变化时使用；否则保留广景/静止/环境运动对比。"
+        },
+        {
+          "decision_id": "FL-007",
+          "use_for": "阿达、魔域、寄魂树、诱惑或污染相关镜头。",
+          "why_now": "污染必须来自反射、低位实景光或物件边界，而不是泛紫滤镜。",
+          "handoff_guard": "reflection/style reference 不得控制身份、空间或未来剧情。"
+        }
+      ],
+      "do_not_use": [
+        {
+          "decision_id": "FL-001",
+          "reason": "若不是人物第一次意识到事实，不应用中近景情绪反应替代动作因果。"
+        },
+        {
+          "decision_id": "FL-005",
+          "reason": "阿达斩树当前不是双人关系变化，反切会稀释动作端点。"
+        }
+      ],
+      "next_director_action": "For any new Gesar shot, choose FL-003/FL-004 for action causality or FL-006 for fate-scale, then build a shot contract before Seedance compile.",
+      "validation_notes": [
+        "Gesar route must prioritize action split, motivated mythic light, and reference-role exclusion.",
+        "No route may open future clips from failed generated takes."
+      ]
+    },
+    {
+      "project_id": "alive",
+      "project_diagnosis_card": "project-corpus/diagnosis-cards/alive-evidence-chain.json",
+      "project_type": "evidence_chain_thriller",
+      "current_stage": "clip_compile",
+      "primary_blocker": "execution",
+      "route_type": "director_decision",
+      "route_intent": "Keep evidence-chain shots grounded in physical UI, restrained performance, and normal-world abnormality.",
+      "primary_decisions": [
+        {
+          "decision_id": "FL-008",
+          "use_for": "B02 手机搜索、微信无结果、相册/通讯录/系统证据否认。",
+          "why_now": "ALIVE 的 UI 是物理手机内部证据，不是全屏录屏或 PPT。",
+          "handoff_guard": "UI reference must be screen-content-only; phone body, hand, sleeve, bed/table and right-side window key remain visible."
+        },
+        {
+          "decision_id": "FL-001",
+          "use_for": "林辰第一次意识到苏婉被现实系统否认。",
+          "why_now": "情绪要靠手指停顿、呼吸变浅和操作节奏减速，而不是哭喊。",
+          "handoff_guard": "Reaction only after the evidence state is visible; no Su Wan appearance in B02."
+        }
+      ],
+      "secondary_decisions": [
+        {
+          "decision_id": "FL-010",
+          "use_for": "咖啡厅入口、玻璃阈值、城市正常但系统异常的段落。",
+          "why_now": "异常应藏在服务流程、玻璃反射和阈值声音变化里。",
+          "handoff_guard": "Do not create portal glow, horror jump, or unexplained space replacement."
+        },
+        {
+          "decision_id": "FL-005",
+          "use_for": "空椅、店员、系统服务和林辰之间的关系变化。",
+          "why_now": "关系变化靠距离、眼线、负空间和停顿，不靠浪漫 MV。", 
+          "handoff_guard": "Use reverse cut only when two subjects both carry separate information."
+        }
+      ],
+      "do_not_use": [
+        {
+          "decision_id": "FL-006",
+          "reason": "ALIVE 的异常不是神圣命运尺度，不能用无源史诗光替代现实证据。"
+        },
+        {
+          "decision_id": "FL-003",
+          "reason": "手机证据链不是力量发力镜头，特写发力会误导为动作片。"
+        }
+      ],
+      "next_director_action": "Use FL-008 to keep the current physical-phone clip honest; use FL-001 only for the human realization after UI denial is visible.",
+      "validation_notes": [
+        "ALIVE route must keep UI inside the phone.",
+        "The route must preserve right-side window key and weak phone-screen fill."
+      ]
+    },
+    {
+      "project_id": "if-then-chenzhen",
+      "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+      "project_type": "screenplay_storyboard_hybrid",
+      "current_stage": "retake",
+      "primary_blocker": "reference_roles",
+      "route_type": "retake_boundary",
+      "route_intent": "Preserve the screenplay-storyboard structure while routing S003 mirror failure to reference-role retake, not shot rewrite.",
+      "primary_decisions": [
+        {
+          "decision_id": "FL-009",
+          "use_for": "硬币、方向盘、合同、倒计时等物件承担责任主题。",
+          "why_now": "《如果当初》的哲学必须落在手和物件动作上，不是主题台词。",
+          "handoff_guard": "If story layer is reopened, keep surgical patch and runtime audit; do not rewrite 46-shot structure."
+        },
+        {
+          "decision_id": "FL-001",
+          "use_for": "陈默第一次意识到黑车机制、后视镜眼睛或选择后果。",
+          "why_now": "S003 的后视镜应是意识压力，而不是新角色展示。",
+          "handoff_guard": "Mirror reflection can show tired eyes only; full driver face, second face and villain acting stay forbidden."
+        }
+      ],
+      "secondary_decisions": [
+        {
+          "decision_id": "FL-005",
+          "use_for": "陈默与不同人生痕迹、家人、投资人或旧自我的关系变化。",
+          "why_now": "关系变化应靠眼线、距离、物件和负空间，而不是台词解释。",
+          "handoff_guard": "Use only when both sides of the relationship are present and the scene is not a pure object decision."
+        },
+        {
+          "decision_id": "FL-010",
+          "use_for": "黑车、后视镜、车门、合同空间和现实层级阈值。",
+          "why_now": "层级边界要通过门、镜、雨夜车内声音和空间反馈建立。",
+          "handoff_guard": "No portal glow; no S004 collision continuation from failed S003."
+        }
+      ],
+      "do_not_use": [
+        {
+          "decision_id": "FL-006",
+          "reason": "《如果当初》的哲学重量不是神话史诗尺度，不能用王者归来式环绕替代物件机制。"
+        },
+        {
+          "decision_id": "FL-003",
+          "reason": "S003 后视镜失败不是身体发力问题，不能用动作发力逻辑修参考污染。"
+        }
+      ],
+      "next_director_action": "For S003, preserve the valid rack-focus shot and route mirror_reflection_lock to yu-seedance-director; for story patch, use FL-009 to keep responsibility embodied in object action.",
+      "validation_notes": [
+        "If Then route must mention 46-shot / 600-second structure indirectly through surgical patch guard.",
+        "S004 remains blocked until S003 retake is accepted."
+      ]
+    },
+    {
+      "project_id": "unfinished-short-storyboard",
+      "project_diagnosis_card": "project-corpus/diagnosis-cards/unfinished-short-storyboard.json",
+      "project_type": "short_fragment_storyboard",
+      "current_stage": "intake",
+      "primary_blocker": "film_language",
+      "route_type": "director_decision",
+      "route_intent": "Turn unfinished fragments into a minimal diagnosis, storyboard table, and clip path without premature generation.",
+      "primary_decisions": [
+        {
+          "decision_id": "FL-002",
+          "use_for": "先建立入口、出口、人物路线、道具位置和声音来源。",
+          "why_now": "短分镜最容易因为缺最小 geography 而剪不起来。",
+          "handoff_guard": "Do not compile until screen direction, key prop and start/end state are clear."
+        },
+        {
+          "decision_id": "FL-001",
+          "use_for": "短片段里的人物意识转折或第一反应。",
+          "why_now": "未完成分镜常需要先锁情绪变化，而不是直接生成画面。",
+          "handoff_guard": "Use only when the visible change is emotional realization, not a physical action endpoint."
+        }
+      ],
+      "secondary_decisions": [
+        {
+          "decision_id": "FL-003",
+          "use_for": "短动作片段里需要证明发力来源的镜头。",
+          "why_now": "如果用户给的是动作顺序，先分清发力与结果。",
+          "handoff_guard": "Split before execution if the result also needs its own clear endpoint."
+        },
+        {
+          "decision_id": "FL-010",
+          "use_for": "门口、路口、车门、房间入口等短片段阈值。",
+          "why_now": "阈值能把片段从普通移动变成戏剧转折。",
+          "handoff_guard": "Keep physical geography visible; no abstract transition without anchor."
+        }
+      ],
+      "do_not_use": [
+        {
+          "decision_id": "FL-006",
+          "reason": "短分镜除非明确是史诗神话，不应默认使用神圣命运尺度。"
+        },
+        {
+          "decision_id": "FL-008",
+          "reason": "只有当片段核心是物理 UI 证据时才使用，不能把所有短片段都做成手机 POV。"
+        }
+      ],
+      "next_director_action": "Generate mini Project Diagnosis Card, pick FL-002 for minimum geography or FL-001 for realization, then make a storyboard table before any prompt.",
+      "validation_notes": [
+        "Short-storyboard route must preserve user shot order unless continuity fails.",
+        "The first output should be a storyboard table, not a generation prompt."
+      ]
+    },
+    {
+      "project_id": "production-asset-system",
+      "project_diagnosis_card": "project-corpus/diagnosis-cards/production-asset-system.json",
+      "project_type": "asset_system",
+      "current_stage": "asset_planning",
+      "primary_blocker": "assets",
+      "route_type": "asset_support",
+      "route_intent": "Use the film-language matrix to decide what production assets must support, without turning an asset request into a shot prompt.",
+      "primary_decisions": [
+        {
+          "decision_id": "FL-002",
+          "use_for": "master_wide、top_down_plan、elevation 和 camera_lighting_map 的空间支持。",
+          "why_now": "资产系统必须先服务空间理解和银幕方向。",
+          "handoff_guard": "Scene references control geography only; they must not control character identity or final shot composition."
+        },
+        {
+          "decision_id": "FL-003",
+          "use_for": "hand-object、武器、道具和动作谱资产的发力支持。",
+          "why_now": "视频资产必须能支持动作因果，而不只是漂亮设定图。",
+          "handoff_guard": "Pose/action references do not control face, wardrobe, scene light or future action result."
+        }
+      ],
+      "secondary_decisions": [
+        {
+          "decision_id": "FL-006",
+          "use_for": "史诗场景、神山、魔域、王帐和终局尺度资产。",
+          "why_now": "史诗资产必须把神性落实为尺度、地形和有动机光源。",
+          "handoff_guard": "No unmotivated glow in mood frame or lighting map."
+        },
+        {
+          "decision_id": "FL-008",
+          "use_for": "ALIVE 手机 UI、相册、系统界面和物理屏幕资产。",
+          "why_now": "UI 资产必须 screen-content-only，并服务物理手机镜头。",
+          "handoff_guard": "UI reference cannot control whole-frame composition, hand pose, phone body or bedroom light."
+        }
+      ],
+      "do_not_use": [
+        {
+          "decision_id": "FL-005",
+          "reason": "资产系统本身不直接决定双人关系调度，除非已进入具体 shot contract。"
+        },
+        {
+          "decision_id": "FL-009",
+          "reason": "责任主题物件可以做资产，但不能由资产层替代故事结构判断。"
+        }
+      ],
+      "next_director_action": "Use route_type asset_support: build production assets that can support the likely FL decisions, then hand off to cinematic-director for shot-specific selection.",
+      "validation_notes": [
+        "Asset support route may reference project types indirectly.",
+        "Every asset-driven decision must include controls and must_not_control boundaries."
+      ]
+    }
+  ]
+}

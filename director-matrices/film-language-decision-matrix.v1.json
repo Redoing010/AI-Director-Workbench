@@ -1,0 +1,467 @@
+{
+  "schema_version": "ai-video-film-language-decision-matrix-v1",
+  "matrix_id": "film-language-decision-matrix-v1",
+  "purpose": "Map dramatic tasks to concrete director decisions before AI-video prompt compilation.",
+  "decision_cards": [
+    {
+      "decision_id": "FL-001",
+      "dramatic_task": "first_realization",
+      "project_types": ["evidence_chain_thriller", "screenplay_storyboard_hybrid", "short_fragment_storyboard"],
+      "when_to_use": ["人物第一次意识到现实、命运或关系状态已经变化", "情绪需要通过身体细节而不是台词爆发"],
+      "audience_visible_change": "观众看见人物从尚未承认到被迫承认：眼神停住、呼吸变浅、手部动作中断。",
+      "shot_size_policy": {
+        "preferred": ["medium_close", "close_up"],
+        "why": "脸和上半身足够近，可以读到眼神、呼吸和肩颈，但仍保留道具或空间压力。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "主体偏三分线，给被否认的对象或证据留出负空间。",
+        "depth_or_negative_space": "负空间承担缺席感，前景道具或屏幕证据保持可读。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_or_single_reaction",
+        "movement_reason": "慢推只放大意识变化，不制造外部事件。",
+        "forbidden": ["whip", "orbit_without_power_change", "random_zoom", "multi_camera_motion"]
+      },
+      "light_policy": {
+        "motivated_sources": ["window key", "practical lamp", "weak screen fill"],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "matte skin with readable eyes, no cosmetic shine",
+        "forbidden": ["unmotivated flash", "beauty glow", "floating halo"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["breath catch", "cloth shift", "phone tap stop", "room tone drop"],
+        "music_policy": "none or score_later",
+        "transition": "sound narrows after evidence lands"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["gaze", "breath", "hands", "shoulders"],
+        "microbeats": ["short blink", "finger stops before next tap", "shallow inhale", "shoulder line tightens"],
+        "forbidden": ["crying collapse", "villain stare", "explanatory line"]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": ["UI state change plus large physical action both need to happen", "the realization also triggers a location change"],
+        "handoff": ["cinematic-director locks shot contract", "yu-seedance-director compiles only after evidence state is stable"]
+      },
+      "avoid": ["generic cinematic adjectives", "full-screen UI takeover", "music-driven emotion"]
+    },
+    {
+      "decision_id": "FL-002",
+      "dramatic_task": "spatial_orientation",
+      "project_types": ["mythic_epic", "evidence_chain_thriller", "screenplay_storyboard_hybrid", "short_fragment_storyboard"],
+      "when_to_use": ["观众必须理解入口、出口、阵营、路线或人物相对位置", "下一镜依赖银幕方向或地理继承"],
+      "audience_visible_change": "观众从不知道空间规则，到能判断人物将从哪里来、去哪里、危险来自哪边。",
+      "shot_size_policy": {
+        "preferred": ["wide", "extreme_wide", "medium_wide"],
+        "why": "广景和中远景能建立轴线、前中后景和可行动空间。"
+      },
+      "composition_policy": {
+        "primary": "deep_space",
+        "subject_placement": "主体放在可行动路线的一端，危险或目标放在相反方向。",
+        "depth_or_negative_space": "前景建立遮挡，中景给行动路线，后景标记目标或威胁。"
+      },
+      "camera_policy": {
+        "primary_movement": "lateral_track",
+        "camera_height": "slightly_high",
+        "camera_angle": "high_angle",
+        "edit_strategy": "single_geography_setup_before_detail",
+        "movement_reason": "横移或略高角度让空间关系展开，不靠台词解释地理。",
+        "forbidden": ["face_only_close_up", "axis_flip", "decorative_orbit"]
+      },
+      "light_policy": {
+        "motivated_sources": ["sky light", "window key", "fire practical", "street practical"],
+        "contrast": "medium",
+        "skin_or_surface": "surface detail prioritized over face glamour",
+        "forbidden": ["light with no visible source", "day-night drift"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["footsteps by direction", "wind or room tone by distance", "offscreen threat from correct side"],
+        "music_policy": "none or score_later",
+        "transition": "sound can lead from the direction of next action"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["body orientation", "walking line", "head turn"],
+        "microbeats": ["pause at threshold", "look toward target", "weight shifts before moving"],
+        "forbidden": ["front-facing posing", "unmotivated stillness"]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": ["geography reveal and action result both need emphasis", "crowd motion overwhelms the route"],
+        "handoff": ["shengtu-director if top_down_plan or master_wide is missing"]
+      },
+      "avoid": ["only face close-up", "unclear screen direction", "random background scale"]
+    },
+    {
+      "decision_id": "FL-003",
+      "dramatic_task": "force_generation",
+      "project_types": ["mythic_epic", "short_fragment_storyboard"],
+      "when_to_use": ["观众必须先看见力量如何产生", "动作结果要靠身体发力建立因果"],
+      "audience_visible_change": "观众看见力量从重心、肩颈、手部和道具接触中产生，而不是只看见结果。",
+      "shot_size_policy": {
+        "preferred": ["medium_close", "close_up", "insert"],
+        "why": "近景和插入能读清手部、刃口、肩颈和重心变化。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "手、武器或道具压在前景，肩颈和脸部在中景承担发力气息。",
+        "depth_or_negative_space": "背景只保留目标表面或受力对象，减少无关反应。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_until_contact",
+        "movement_reason": "低位短推把力量集中到手部和刃口接触，不偷跑到结果。",
+        "forbidden": ["wide_explosion_first", "multiple_major_camera_moves", "reaction_cut_before_contact"]
+      },
+      "light_policy": {
+        "motivated_sources": ["fire practical", "tree crack light", "weapon glint from source", "wet stone bounce"],
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface": "sweat or wetness only if physically motivated",
+        "forbidden": ["greasy T-zone shine", "floating rim light", "unmotivated divine glow"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["breath compression", "cloth strain", "weapon grip", "impact start"],
+        "music_policy": "none or score_later",
+        "transition": "sync sound tightens before impact"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["hands", "shoulders", "weight", "jaw"],
+        "microbeats": ["fingers lock", "shoulder drops", "breath held", "weight drives forward"],
+        "forbidden": ["generic angry face", "overacting scream", "floating weapon"]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": ["impact result also needs to be shown", "environment collapse begins in same beat"],
+        "handoff": ["yu-seedance-director compiles one contact action only"]
+      },
+      "avoid": ["only result explosion", "future beat leak", "unmotivated hero pose"]
+    },
+    {
+      "decision_id": "FL-004",
+      "dramatic_task": "action_result",
+      "project_types": ["mythic_epic", "short_fragment_storyboard", "screenplay_storyboard_hybrid"],
+      "when_to_use": ["观众已经理解动作来源，现在必须看见动作端点", "生成模型容易把动作结果和新动作混在一起"],
+      "audience_visible_change": "一个物体、身体、空间或状态在镜头结束时明确改变。",
+      "shot_size_policy": {
+        "preferred": ["insert", "medium", "medium_close"],
+        "why": "结果镜头需要端点清楚，不一定需要完整人物。"
+      },
+      "composition_policy": {
+        "primary": "insert_evidence",
+        "subject_placement": "结果位置占画面主注意区，人物反应退居次要或完全移除。",
+        "depth_or_negative_space": "背景减法，确保观众只读动作端点。"
+      },
+      "camera_policy": {
+        "primary_movement": "tilt",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "result_insert_or_cutaway",
+        "movement_reason": "轻微 tilt 或短插入把视线带到结果，不打开新事件。",
+        "forbidden": ["new_action_after_result", "reaction_clutter", "collapse_plus_escape_same_clip"]
+      },
+      "light_policy": {
+        "motivated_sources": ["same key source as previous clip", "impact spark from contact", "practical reflection"],
+        "contrast": "medium or high",
+        "skin_or_surface": "surface finish of result object prioritized",
+        "forbidden": ["new unexplained light source", "result hidden by smoke"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["impact end", "material crack", "metal stop", "brief silence after result"],
+        "music_policy": "none or score_later",
+        "transition": "sound endpoint marks clip end"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["hands release", "gaze lands on result", "body freezes"],
+        "microbeats": ["hand stops", "eyes land", "breath releases"],
+        "forbidden": ["new emotional monologue", "large reaction crowd"]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": ["result triggers a second event", "reaction is dramatically important enough for its own shot"],
+        "handoff": ["yu-seedance-director locks clear_end_state"]
+      },
+      "avoid": ["extra action after endpoint", "unclear end frame", "planned tail treated as canon"]
+    },
+    {
+      "decision_id": "FL-005",
+      "dramatic_task": "relationship_shift",
+      "project_types": ["evidence_chain_thriller", "screenplay_storyboard_hybrid", "short_fragment_storyboard"],
+      "when_to_use": ["两人关系、权力或距离发生变化", "同一空间内的信息不对称需要被看见"],
+      "audience_visible_change": "观众看见两人之间的距离、眼线、遮挡或负空间发生变化。",
+      "shot_size_policy": {
+        "preferred": ["medium", "medium_close", "over_the_shoulder"],
+        "why": "中景和过肩能同时保留人物关系和空间距离。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "一方占据主动空间，另一方被门框、桌面、玻璃或负空间压住。",
+        "depth_or_negative_space": "负空间显示关系断裂，前景遮挡显示信息隔阂。"
+      },
+      "camera_policy": {
+        "primary_movement": "locked_static",
+        "camera_height": "eye_level",
+        "camera_angle": "over_the_shoulder",
+        "edit_strategy": "reverse_cut_or_eyeline_match",
+        "movement_reason": "关系变化常靠反切、眼线和距离，而不是炫技运动。",
+        "forbidden": ["unmotivated_orbit", "random_push_on_both_faces", "axis_flip"]
+      },
+      "light_policy": {
+        "motivated_sources": ["window key", "table practical", "street light through glass"],
+        "contrast": "medium",
+        "skin_or_surface": "natural skin and readable eye line",
+        "forbidden": ["romance glow without source", "beauty face flattening"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["room tone", "cup or object contact", "line ending breath", "silence between replies"],
+        "music_policy": "none or score_later",
+        "transition": "silence can replace explanatory dialogue"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["gaze", "distance", "hands", "posture"],
+        "microbeats": ["look away", "hand withdraws", "weight shifts back", "reply delayed"],
+        "forbidden": ["theme speech", "melodrama", "exaggerated confrontation"]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": ["both characters need separate emotional turns", "a prop action changes the relationship"],
+        "handoff": ["cinematic-director may keep as shot/reverse-shot before execution"]
+      },
+      "avoid": ["unmotivated orbit", "decorative close-ups", "dialogue explaining subtext"]
+    },
+    {
+      "decision_id": "FL-006",
+      "dramatic_task": "mythic_fate_presence",
+      "project_types": ["mythic_epic"],
+      "when_to_use": ["需要神圣、命运或王者归来的压迫感", "人物和世界尺度关系比动作本身更重要"],
+      "audience_visible_change": "观众看见人物从普通空间进入命运中心，环境反应或尺度关系改变。",
+      "shot_size_policy": {
+        "preferred": ["extreme_wide", "wide", "full"],
+        "why": "神性来自尺度、环境和空间代价，不来自脸部发光。"
+      },
+      "composition_policy": {
+        "primary": "deep_space",
+        "subject_placement": "人物可小，但必须被地形、旗帜、云缝、火线或人群方向组织。",
+        "depth_or_negative_space": "环境运动与人物静止形成对比，命运感来自空间压力。"
+      },
+      "camera_policy": {
+        "primary_movement": "orbit",
+        "camera_height": "low",
+        "camera_angle": "low_angle",
+        "edit_strategy": "scale_hold_before_cut",
+        "movement_reason": "环绕只在权力关系发生变化时使用，让观众进入命运中心。",
+        "forbidden": ["decorative_orbit", "center_poster_without_reason", "full_body_glow"]
+      },
+      "light_policy": {
+        "motivated_sources": ["cloud break sky light", "fire line", "snow bounce", "ritual practical"],
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface": "weathered skin or armor surface, no polished AI glamour",
+        "forbidden": ["unmotivated divine glow", "floating halo", "glowing body outline"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["wind", "flag snap", "armor shift", "distant hoof or crowd stop"],
+        "music_policy": "score_later or none",
+        "transition": "sound can drop to near silence at fate turn"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["stillness", "gaze direction", "weight grounded"],
+        "microbeats": ["breath steadies", "chin lowers", "eyes lock on threat"],
+        "forbidden": ["posing for poster", "constant shouting", "superhero landing"]
+      },
+      "execution_policy": {
+        "clip_density": "low or medium",
+        "split_if": ["environment reaction and character action both need endpoints", "orbit plus action becomes too dense"],
+        "handoff": ["cinematic-deoil checks motivated sacred light", "yu-seedance-director keeps one camera movement"]
+      },
+      "avoid": ["无源神光", "中心海报站桩", "全身发光"]
+    },
+    {
+      "decision_id": "FL-007",
+      "dramatic_task": "contamination_or_seduction",
+      "project_types": ["mythic_epic", "evidence_chain_thriller"],
+      "when_to_use": ["人物、空间或证据被污染、诱惑、腐蚀", "危险需要贴近但不能色情化或酒吧化"],
+      "audience_visible_change": "观众看见污染从物件、反射、距离或低位光进入人物周围。",
+      "shot_size_policy": {
+        "preferred": ["medium_close", "close_up", "insert"],
+        "why": "污染通常从局部细节进入，近景能控制边界。"
+      },
+      "composition_policy": {
+        "primary": "reflection",
+        "subject_placement": "污染源在前景、镜面、杯面、树脂或屏幕边缘，人物不被完全吞没。",
+        "depth_or_negative_space": "用遮挡和反射制造不稳定，而不是全画面风格化。"
+      },
+      "camera_policy": {
+        "primary_movement": "lateral_track",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "creeping_reveal",
+        "movement_reason": "横移让污染源慢慢进入关系空间，避免直接展示成类型符号。",
+        "forbidden": ["music_video_pan", "sexualized_camera", "purple_filter_as_logic"]
+      },
+      "light_policy": {
+        "motivated_sources": ["low practical", "object reflection", "fire or screen edge", "wet surface bounce"],
+        "contrast": "high or controlled_high_contrast",
+        "skin_or_surface": "intentional wetness only where source explains it",
+        "forbidden": ["club lighting without source", "beauty glow", "oil shine sold as corruption"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["liquid shift", "fabric scrape", "low breath", "object tap"],
+        "music_policy": "none or score_later",
+        "transition": "sound detail gets closer as contamination enters"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["distance", "hands", "gaze avoidance", "breath"],
+        "microbeats": ["hand hesitates", "eyes avoid source", "breath slows", "body leans then resists"],
+        "forbidden": ["seductive posing", "villain grin", "generic trance"]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": ["contamination causes a separate physical result", "character changes allegiance in same beat"],
+        "handoff": ["shengtu-director separates reflection reference from identity reference"]
+      },
+      "avoid": ["泛紫滤镜替代动机", "色情化", "一图多控"]
+    },
+    {
+      "decision_id": "FL-008",
+      "dramatic_task": "evidence_denial_physical_ui",
+      "project_types": ["evidence_chain_thriller"],
+      "when_to_use": ["手机、屏幕、相册、系统或物理证据否认一个人或事实", "UI 状态本身是戏剧证据"],
+      "audience_visible_change": "观众看见 UI 或物理证据从可期待结果转为否认结果，且手机仍是现实道具。",
+      "shot_size_policy": {
+        "preferred": ["pov", "insert", "close_up"],
+        "why": "POV 和插入让屏幕信息可读，同时保留手、手机边框和现实空间。"
+      },
+      "composition_policy": {
+        "primary": "pov_device",
+        "subject_placement": "手机屏幕占主注意区，但边框、手指、袖口和床/桌边必须可见。",
+        "depth_or_negative_space": "屏幕外的现实空间证明这不是录屏或 PPT。"
+      },
+      "camera_policy": {
+        "primary_movement": "pov_handheld",
+        "camera_height": "eye_level",
+        "camera_angle": "pov",
+        "edit_strategy": "single_ui_state_path",
+        "movement_reason": "轻微手持呼吸感让 UI 证据保持物理存在。",
+        "forbidden": ["full_screen_recording", "screen_replaces_world", "extra_reaction_cut_before_result"]
+      },
+      "light_policy": {
+        "motivated_sources": ["right-side window key", "weak phone-screen fill", "room practical if visible"],
+        "contrast": "medium",
+        "skin_or_surface": "phone glow remains weak; skin stays natural",
+        "forbidden": ["phone as fake key light", "overexposed UI", "waxy face"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["tap", "finger slide", "phone grip shift", "breath shallow"],
+        "music_policy": "none",
+        "transition": "tap stops when denial appears"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["hands", "breath", "operation rhythm"],
+        "microbeats": ["finger hovers", "tap stops", "breath catches", "phone tilts slightly"],
+        "forbidden": ["big reaction face", "voice explanation", "crying before evidence"]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": ["more than one app/page path changes", "reaction face is needed after evidence"],
+        "handoff": ["shengtu-director supplies screen-content-only UI reference", "yu-seedance-director preserves physical phone"]
+      },
+      "avoid": ["全屏 UI", "PPT 感", "UI reference controls whole frame"]
+    },
+    {
+      "decision_id": "FL-009",
+      "dramatic_task": "responsibility_decision_object",
+      "project_types": ["screenplay_storyboard_hybrid"],
+      "when_to_use": ["哲学主题要通过物件和行为落地", "人物从逃避责任转向承担责任"],
+      "audience_visible_change": "观众看见人物不再把选择交给机制：手停住、物件被攥住、动作没有被执行。",
+      "shot_size_policy": {
+        "preferred": ["insert", "close_up", "medium_close"],
+        "why": "物件机制需要手、道具和脸部边缘共同承担主题。"
+      },
+      "composition_policy": {
+        "primary": "insert_evidence",
+        "subject_placement": "硬币、合同、方向盘或药盒在前景，人物脸部可只保留局部。",
+        "depth_or_negative_space": "负空间让未选择的路径存在，但不变成解释台词。"
+      },
+      "camera_policy": {
+        "primary_movement": "locked_static",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "object_motif_repeat",
+        "movement_reason": "静止让动作是否发生成为重点，避免把主题拍成宣言。",
+        "forbidden": ["victory_push_in", "speech_close_up_first", "new_symbol_without_setup"]
+      },
+      "light_policy": {
+        "motivated_sources": ["rain street reflection", "dashboard light", "kitchen practical", "hospital practical"],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "object texture and hand pressure readable",
+        "forbidden": ["heroic glow", "glossy success ad light"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["coin scrape", "hand tighten", "paper shift", "rain on glass", "breath release"],
+        "music_policy": "none or score_later",
+        "transition": "silence replaces theme explanation"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["hands", "breath", "weight", "gaze off object"],
+        "microbeats": ["thumb stops coin", "fingers close", "breath releases", "eyes do not seek permission"],
+        "forbidden": ["theme monologue", "triumphant smile", "easy victory pose"]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": ["decision triggers a new external event", "object action and dialogue both carry climax"],
+        "handoff": ["cinematic-director keeps surgical patch and runtime audit before execution"]
+      },
+      "avoid": ["哲学台词化", "结尾变爽点", "不签等于胜利宣言"]
+    },
+    {
+      "decision_id": "FL-010",
+      "dramatic_task": "threshold_crossing",
+      "project_types": ["evidence_chain_thriller", "screenplay_storyboard_hybrid", "short_fragment_storyboard"],
+      "when_to_use": ["人物进入新空间、系统边界或现实层级", "异常藏在门、玻璃、车门、咖啡厅入口或屏幕阈值"],
+      "audience_visible_change": "观众看见人物跨过边界后，现实规则、服务流程或空间反馈发生微妙变化。",
+      "shot_size_policy": {
+        "preferred": ["medium_wide", "medium", "over_the_shoulder"],
+        "why": "阈值镜头要同时看见人物、边界和边界后的空间反馈。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "门框、玻璃、车窗或屏幕边缘作为前景框住人物。",
+        "depth_or_negative_space": "边界前后各保留一层空间，让规则变化可见。"
+      },
+      "camera_policy": {
+        "primary_movement": "dolly",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "cross_threshold_then_hold",
+        "movement_reason": "跟随跨越边界后停住，让异常由空间反馈显现。",
+        "forbidden": ["teleport_cut", "horror_jump_scare", "abstract_transition_without_anchor"]
+      },
+      "light_policy": {
+        "motivated_sources": ["street practical", "interior window key", "glass reflection", "dashboard light"],
+        "contrast": "medium",
+        "skin_or_surface": "glass reflections motivated and not face-replacing",
+        "forbidden": ["portal glow", "unmotivated color wash", "reflection controls identity"]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": ["door bell", "step across threshold", "street tone muffles", "service-system beep"],
+        "music_policy": "none or score_later",
+        "transition": "sound changes at exact threshold crossing"
+      },
+      "performance_policy": {
+        "emotion_carriers": ["pace", "head turn", "pause", "hand on door or phone"],
+        "microbeats": ["step slows", "eyes scan normal space", "hand remains on handle", "breath pauses after crossing"],
+        "forbidden": ["explaining the rule change", "instant panic", "looking at camera"]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": ["crossing and evidence reveal both need clarity", "new character interaction starts after threshold"],
+        "handoff": ["shengtu-director if geography or glass reference is missing"]
+      },
+      "avoid": ["传送门光效", "空间突然替换", "玻璃参考污染人物身份"]
+    }
+  ]
+}
