@@ -75,6 +75,10 @@ type FinalPromptResponse = PromptPackageResponse & {
   generatedPrompt: GeneratedPromptResponse;
 };
 
+type ReviewResultResponse = {
+  reviewResultId: string;
+};
+
 type InputContentResponse = {
   inputContentId: string;
 };
@@ -584,6 +588,8 @@ export function ShotLab(props: {
   const [latestRunId, setLatestRunId] = useState<string | null>(null);
   const [latestExecutionPackageId, setLatestExecutionPackageId] = useState<string | null>(null);
   const [latestModelPromptPackageId, setLatestModelPromptPackageId] = useState<string | null>(null);
+  const [reviewResultStatus, setReviewResultStatus] = useState<string | null>(null);
+  const [isRecordingReviewResult, setIsRecordingReviewResult] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
@@ -1037,6 +1043,42 @@ export function ShotLab(props: {
       });
     } catch {
       // Governance is evidence for the right panel, but prompt delivery should still succeed offline.
+    }
+  }
+
+  async function handleRecordPerformanceReview() {
+    if (!latestExecutionPackageId || !latestModelPromptPackageId) {
+      setReviewResultStatus('请先生成镜头执行包和模型提示词包');
+      return;
+    }
+
+    setIsRecordingReviewResult(true);
+    setReviewResultStatus('正在记录复盘结果');
+
+    try {
+      const reviewResult = await apiPost<ReviewResultResponse>(`/api/projects/${projectId}/shots/${shotId}/review-results`, {
+        workspaceId,
+        executionPackageId: latestExecutionPackageId,
+        modelPromptPackageId: latestModelPromptPackageId,
+        resultType: 'retake_review',
+        severity: 'high',
+        passed: false,
+        findings: [
+          {
+            code: 'wrong_performance',
+            label: '表演不对',
+            message: '缺少压抑后的呼吸停顿。'
+          }
+        ],
+        recommendations: ['只重写表演字段，不改变镜头运动和轴线。']
+      });
+
+      setReviewResultStatus(`复盘已记录：${reviewResult.reviewResultId}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '未知错误';
+      setReviewResultStatus(`复盘记录失败：${message}`);
+    } finally {
+      setIsRecordingReviewResult(false);
     }
   }
 
@@ -1859,6 +1901,10 @@ export function ShotLab(props: {
             <span>降低动作复杂度，保留镜头目标。</span>
           </li>
         </ul>
+        <button type="button" onClick={handleRecordPerformanceReview} disabled={isRecordingReviewResult}>
+          {isRecordingReviewResult ? '正在记录复盘' : '记录表演复盘'}
+        </button>
+        {reviewResultStatus ? <p>{reviewResultStatus}</p> : null}
         <p>只重写表演字段，不改变镜头运动和轴线。</p>
       </section>
       <section className="shot-final-prompt-outlet" aria-label="当前镜头完整提示词出口">

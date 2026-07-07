@@ -1228,6 +1228,7 @@ describe('WorkspaceShell', () => {
     const phase2ModelPromptPackageSpy = vi.fn();
     const phase2GenerationRunSpy = vi.fn();
     const phase2GeneratedPromptSpy = vi.fn();
+    const reviewResultSpy = vi.fn();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
       const body = init?.body ? JSON.parse(String(init.body)) : {};
@@ -1277,6 +1278,33 @@ describe('WorkspaceShell', () => {
         return new Response(JSON.stringify({ error: 'server_final_prompt_should_own_generated_prompt' }), {
           status: 500
         });
+      }
+
+      if (url === '/api/projects/project_demo/shots/shot_direct_final_only/review-results' && init?.method === 'POST') {
+        reviewResultSpy(body);
+        expect(body.workspaceId).toBe('workspace_demo');
+        expect(body.executionPackageId).toBe('execution_package_direct_final');
+        expect(body.modelPromptPackageId).toBe('model_prompt_package_direct_final');
+        expect(body.findings).toEqual([
+          {
+            code: 'wrong_performance',
+            label: '表演不对',
+            message: '缺少压抑后的呼吸停顿。'
+          }
+        ]);
+        expect(body.recommendations).toEqual(['只重写表演字段，不改变镜头运动和轴线。']);
+
+        return new Response(
+          JSON.stringify({
+            reviewResultId: 'review_result_direct_final',
+            workspaceId: 'workspace_demo',
+            projectId: 'project_demo',
+            shotId: 'shot_direct_final_only',
+            createdAt: '2026-07-07T00:00:00.000Z',
+            ...body
+          }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
       }
 
       if (url === '/api/shots/shot_direct_final_only/generate-package') {
@@ -1371,6 +1399,9 @@ describe('WorkspaceShell', () => {
     expect(phase2ModelPromptPackageSpy).not.toHaveBeenCalled();
     expect(phase2GenerationRunSpy).not.toHaveBeenCalled();
     expect(phase2GeneratedPromptSpy).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: '记录表演复盘' }));
+    expect(await screen.findByText('复盘已记录：review_result_direct_final')).toBeTruthy();
+    expect(reviewResultSpy).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/shots/shot_direct_final_only/final-prompt',
       expect.objectContaining({ method: 'POST' })
