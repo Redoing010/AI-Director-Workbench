@@ -57,6 +57,18 @@ type GeneratedPromptResponse = {
   generatedPromptId: string;
 };
 
+type Phase2ShotExecutionPackageResponse = {
+  executionPackageId: string;
+};
+
+type Phase2ModelPromptPackageResponse = {
+  modelPromptPackageId: string;
+};
+
+type Phase2GenerationRunResponse = {
+  generationRunId: string;
+};
+
 type FinalPromptResponse = PromptPackageResponse & {
   generatedPrompt: GeneratedPromptResponse;
 };
@@ -702,6 +714,178 @@ export function ShotLab(props: {
     }
   }
 
+  function summarizePhase2QaWarnings(qaReport: QaReport | null): string[] {
+    return (
+      qaReport?.checks
+        .filter((check) => check.result !== 'pass')
+        .map((check) => `${check.title}: ${check.suggestion || check.evidence}`)
+        .filter(Boolean) ?? []
+    );
+  }
+
+  async function persistPhase2FinalPrompt(input: {
+    promptPackage: PromptPackage;
+    sourceShotPackage: ShotProductionPackage;
+    promptResponse: PromptPackageResponse;
+    promptQaReport: QaReport | null;
+    requestConfig: GenerationRequestConfig;
+    inputSnapshotId: string;
+    generationParameters: Record<string, unknown>;
+    sourceGenerationRunId?: string | undefined;
+  }): Promise<GeneratedPromptHistoryItem | null> {
+    try {
+      const qualityWarnings = summarizePhase2QaWarnings(input.promptQaReport);
+      const executionPackage = await apiPost<Phase2ShotExecutionPackageResponse>(
+        `/api/projects/${projectId}/shots/${input.promptPackage.shotId}/execution-packages`,
+        {
+          workspaceId,
+          sourceShot: {
+            shotId: input.promptPackage.shotId,
+            shotTitle,
+            primaryAction,
+            dramaticQuestion,
+            scriptExcerpt
+          },
+          directorIntelligence: {
+            directorAnalysis: input.sourceShotPackage.sections.directorAnalysis.content,
+            actorBlocking: input.sourceShotPackage.sections.actorBlocking.content,
+            staging: input.sourceShotPackage.sections.staging.content,
+            cameraPlan: input.sourceShotPackage.sections.cameraPlan.content,
+            lightingPlan: input.sourceShotPackage.sections.lightingPlan.content,
+            soundPlan: input.sourceShotPackage.sections.soundPlan.content,
+            axisPlan: input.sourceShotPackage.sections.axisPlan.content
+          },
+          executionNotes: [
+            input.sourceShotPackage.sections.actorBlocking.content,
+            input.sourceShotPackage.sections.staging.content,
+            input.sourceShotPackage.sections.cameraPlan.content
+          ],
+          continuityNotes: [
+            input.sourceShotPackage.sections.axisPlan.content,
+            input.promptPackage.videoPromptFields.continuity
+          ].filter(Boolean),
+          qaStatus: input.promptPackage.qaStatus
+        }
+      );
+
+      const modelPromptPackage = await apiPost<Phase2ModelPromptPackageResponse>(
+        `/api/projects/${projectId}/shots/${input.promptPackage.shotId}/model-prompt-packages`,
+        {
+          workspaceId,
+          executionPackageId: executionPackage.executionPackageId,
+          modelName: input.requestConfig.modelName,
+          promptFields: input.promptPackage.videoPromptFields,
+          finalPrompt: input.promptPackage.chinesePrompt,
+          negativePrompt: input.promptPackage.videoPromptFields.negativePrompt,
+          modelNotes: [input.promptPackage.videoPromptFields.modelSpecificNotes].filter(Boolean),
+          compilerVersion: 'prompt-package-v1',
+          qaWarnings: qualityWarnings
+        }
+      );
+
+      const phase2Run = await apiPost<Phase2GenerationRunResponse>('/api/generation-runs', {
+        workspaceId,
+        projectId,
+        executionPackageId: executionPackage.executionPackageId,
+        modelPromptPackageId: modelPromptPackage.modelPromptPackageId,
+        targetType: 'shot',
+        targetId: input.promptPackage.shotId,
+        taskType: 'final_prompt',
+        providerId: input.requestConfig.providerId,
+        modelName: input.requestConfig.modelName,
+        mode: 'mock',
+        promptTemplateId,
+        inputSnapshotId: input.inputSnapshotId,
+        skillIds: generationSkillIds,
+        parameters: input.generationParameters,
+        requestPayload: {
+          source: 'shot_lab_final_prompt',
+          sourceGenerationRunId: input.sourceGenerationRunId ?? input.promptResponse.generationRunId,
+          promptPackageId: input.promptPackage.promptPackageId
+        },
+        responsePayload: {
+          promptPackageId: input.promptPackage.promptPackageId,
+          qaReportId: input.promptQaReport?.qaReportId ?? null
+        },
+        inputHash: input.promptResponse.inputHash,
+        outputHash: input.promptResponse.outputHash,
+        status: 'succeeded',
+        tokenInput: 0,
+        tokenOutput: 0,
+        estimatedCost: 0,
+        latencyMs: 0,
+        createdBy
+      });
+
+      const saved = await apiPost<GeneratedPromptResponse & Partial<GeneratedPromptHistoryItem>>('/api/generated-prompts', {
+        workspaceId,
+        projectId,
+        createdBy,
+        shotId: input.promptPackage.shotId,
+        promptPackageId: input.promptPackage.promptPackageId,
+        modelPromptPackageId: modelPromptPackage.modelPromptPackageId,
+        generationRunId: phase2Run.generationRunId,
+        providerId: input.requestConfig.providerId,
+        modelName: input.requestConfig.modelName,
+        targetModelFamily: input.promptPackage.targetModelFamily,
+        chinesePrompt: input.promptPackage.chinesePrompt,
+        finalPrompt: input.promptPackage.chinesePrompt,
+        negativePrompt: input.promptPackage.videoPromptFields.negativePrompt,
+        promptStructure: input.promptPackage.videoPromptFields,
+        qualityWarnings,
+        modelFormats: input.promptPackage.modelFormats,
+        skillIds: generationSkillIds,
+        lockedPromptFields: lockedPromptFieldKeys,
+        qaStatus: input.promptPackage.qaStatus,
+        qaReportId: input.promptQaReport?.qaReportId ?? null,
+        qaSummary:
+          input.promptQaReport?.checks.map((check) => ({
+            ruleCode: check.ruleCode,
+            title: check.title,
+            result: check.result,
+            severity: check.severity
+          })) ?? [],
+        deliveryStatus: input.promptPackage.qaStatus === 'passed' ? 'final' : 'draft'
+      });
+
+      return {
+        ...saved,
+        generatedPromptId: saved.generatedPromptId,
+        workspaceId: saved.workspaceId ?? workspaceId,
+        projectId: saved.projectId ?? projectId,
+        shotId: saved.shotId ?? input.promptPackage.shotId,
+        promptPackageId: saved.promptPackageId ?? input.promptPackage.promptPackageId,
+        generationRunId: saved.generationRunId ?? phase2Run.generationRunId,
+        providerId: saved.providerId ?? input.requestConfig.providerId,
+        modelName: saved.modelName ?? input.requestConfig.modelName,
+        targetModelFamily: saved.targetModelFamily ?? input.promptPackage.targetModelFamily,
+        chinesePrompt: saved.chinesePrompt ?? input.promptPackage.chinesePrompt,
+        modelFormats: saved.modelFormats ?? input.promptPackage.modelFormats,
+        skillIds: saved.skillIds ?? generationSkillIds,
+        lockedPromptFields: saved.lockedPromptFields ?? lockedPromptFieldKeys,
+        versionSource: saved.versionSource ?? 'model_generated',
+        editedFromPromptPackageId: saved.editedFromPromptPackageId ?? null,
+        editedPromptFields: saved.editedPromptFields ?? [],
+        editSummary: saved.editSummary ?? [],
+        qaStatus: saved.qaStatus ?? input.promptPackage.qaStatus,
+        qaReportId: saved.qaReportId ?? input.promptQaReport?.qaReportId ?? null,
+        qaSummary:
+          saved.qaSummary ??
+          input.promptQaReport?.checks.map((check) => ({
+            ruleCode: check.ruleCode,
+            title: check.title,
+            result: check.result,
+            severity: check.severity
+          })) ??
+          [],
+        deliveryStatus: saved.deliveryStatus ?? (input.promptPackage.qaStatus === 'passed' ? 'final' : 'draft'),
+        createdAt: saved.createdAt ?? new Date().toISOString()
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async function saveGeneratedPrompt(
     prompt: PromptPackage,
     generationRunId: string,
@@ -1131,7 +1315,22 @@ export function ShotLab(props: {
       setExportPreview(null);
       setExportFile(null);
       await governFinalPromptShotPackage(promptResponse.generationRunId);
-      if (savedGeneratedPromptId) {
+      const phase2SavedPrompt = await persistPhase2FinalPrompt({
+        promptPackage: nextPromptPackage,
+        sourceShotPackage: packageResponse.package,
+        promptResponse,
+        promptQaReport: nextPromptQaReport,
+        requestConfig,
+        inputSnapshotId,
+        generationParameters: promptRequest.parameters,
+        sourceGenerationRunId: promptResponse.generationRunId
+      });
+      if (phase2SavedPrompt) {
+        updateLatestRunId(phase2SavedPrompt.generationRunId);
+        props.onGeneratedPromptChange?.(phase2SavedPrompt.generatedPromptId);
+        props.onGeneratedPromptSaved?.(phase2SavedPrompt);
+        props.onHistoryStatusChange?.('已保存到 Phase 2 提示词链路');
+      } else if (savedGeneratedPromptId) {
         props.onGeneratedPromptChange?.(savedGeneratedPromptId);
         props.onHistoryStatusChange?.('已保存到历史记录');
       } else {
@@ -1240,7 +1439,22 @@ export function ShotLab(props: {
       setExportPreview(null);
       setExportFile(null);
       await governFinalPromptShotPackage(promptResponse.generationRunId);
-      if (savedGeneratedPromptId) {
+      const phase2SavedPrompt = await persistPhase2FinalPrompt({
+        promptPackage: nextPromptPackage,
+        sourceShotPackage: activeShotPackage,
+        promptResponse,
+        promptQaReport: nextPromptQaReport,
+        requestConfig,
+        inputSnapshotId,
+        generationParameters: promptRequest.parameters,
+        sourceGenerationRunId: promptResponse.generationRunId
+      });
+      if (phase2SavedPrompt) {
+        updateLatestRunId(phase2SavedPrompt.generationRunId);
+        props.onGeneratedPromptChange?.(phase2SavedPrompt.generatedPromptId);
+        props.onGeneratedPromptSaved?.(phase2SavedPrompt);
+        props.onHistoryStatusChange?.('已保存到 Phase 2 提示词链路');
+      } else if (savedGeneratedPromptId) {
         props.onGeneratedPromptChange?.(savedGeneratedPromptId);
         props.onHistoryStatusChange?.('已保存到历史记录');
       } else {

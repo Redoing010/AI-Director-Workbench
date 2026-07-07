@@ -1142,6 +1142,10 @@ describe('WorkspaceShell', () => {
       seedHint: 'snapshot:input_content_direct_final_only'
     });
     const generatePackageSpy = vi.fn();
+    const phase2ExecutionPackageSpy = vi.fn();
+    const phase2ModelPromptPackageSpy = vi.fn();
+    const phase2GenerationRunSpy = vi.fn();
+    const phase2GeneratedPromptSpy = vi.fn();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
       const body = init?.body ? JSON.parse(String(init.body)) : {};
@@ -1163,6 +1167,86 @@ describe('WorkspaceShell', () => {
 
         return new Response(
           JSON.stringify({ inputContentId: 'input_content_direct_final_only' }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
+      }
+
+      if (url === '/api/projects/project_demo/shots/shot_direct_final_only/execution-packages') {
+        phase2ExecutionPackageSpy(body);
+        expect(body.workspaceId).toBe('workspace_demo');
+        expect(body.sourceShot).toMatchObject({
+          shotId: 'shot_direct_final_only'
+        });
+        expect(body.directorIntelligence).toMatchObject({
+          directorAnalysis: '独立最终出口必须只根据当前镜头包输出完整提示词。'
+        });
+
+        return new Response(
+          JSON.stringify({
+            executionPackageId: 'execution_package_direct_final',
+            projectId: 'project_demo',
+            shotId: 'shot_direct_final_only',
+            ...body,
+            createdAt: '2026-07-07T00:00:00.000Z',
+            updatedAt: '2026-07-07T00:00:00.000Z'
+          }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
+      }
+
+      if (url === '/api/projects/project_demo/shots/shot_direct_final_only/model-prompt-packages') {
+        phase2ModelPromptPackageSpy(body);
+        expect(body.executionPackageId).toBe('execution_package_direct_final');
+        expect(body.modelName).toBe('gpt-5.4');
+        expect(body.promptFields.subject).toBe(apiPromptPackage.videoPromptFields.subject);
+        expect(body.finalPrompt).toContain('独立最终出口必须只根据当前镜头包输出完整提示词。');
+
+        return new Response(
+          JSON.stringify({
+            modelPromptPackageId: 'model_prompt_package_direct_final',
+            projectId: 'project_demo',
+            shotId: 'shot_direct_final_only',
+            ...body,
+            createdAt: '2026-07-07T00:00:00.000Z',
+            updatedAt: '2026-07-07T00:00:00.000Z'
+          }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
+      }
+
+      if (url === '/api/generation-runs' && init?.method === 'POST') {
+        phase2GenerationRunSpy(body);
+        expect(body.projectId).toBe('project_demo');
+        expect(body.targetType).toBe('shot');
+        expect(body.targetId).toBe('shot_direct_final_only');
+        expect(body.executionPackageId).toBe('execution_package_direct_final');
+        expect(body.modelPromptPackageId).toBe('model_prompt_package_direct_final');
+        expect(body.requestPayload.sourceGenerationRunId).toBe('run_direct_final_only');
+
+        return new Response(
+          JSON.stringify({
+            generationRunId: 'run_phase2_direct_final',
+            ...body
+          }),
+          { status: 201, headers: { 'content-type': 'application/json' } }
+        );
+      }
+
+      if (url === '/api/generated-prompts' && init?.method === 'POST') {
+        phase2GeneratedPromptSpy(body);
+        expect(body.projectId).toBe('project_demo');
+        expect(body.shotId).toBe('shot_direct_final_only');
+        expect(body.generationRunId).toBe('run_phase2_direct_final');
+        expect(body.modelPromptPackageId).toBe('model_prompt_package_direct_final');
+        expect(body.finalPrompt).toContain('独立最终出口必须只根据当前镜头包输出完整提示词。');
+
+        return new Response(
+          JSON.stringify({
+            generatedPromptId: 'generated_prompt_phase2_direct_final',
+            projectId: 'project_demo',
+            ...body,
+            createdAt: '2026-07-07T00:00:00.000Z'
+          }),
           { status: 201, headers: { 'content-type': 'application/json' } }
         );
       }
@@ -1217,8 +1301,12 @@ describe('WorkspaceShell', () => {
     const finalPromptRegion = screen.getByLabelText('最终完整提示词');
     await expectRegionTextAsync(finalPromptRegion, /独立最终出口必须只根据当前镜头包输出完整提示词/);
     expectRegionText(finalPromptRegion, /中近景从门框阴影后推到手指停顿处/);
-    expect(await screen.findByText('generated_prompt_direct_final_only')).toBeTruthy();
+    expect(await screen.findByText('generated_prompt_phase2_direct_final')).toBeTruthy();
     expect(generatePackageSpy).not.toHaveBeenCalled();
+    expect(phase2ExecutionPackageSpy).toHaveBeenCalledTimes(1);
+    expect(phase2ModelPromptPackageSpy).toHaveBeenCalledTimes(1);
+    expect(phase2GenerationRunSpy).toHaveBeenCalledTimes(1);
+    expect(phase2GeneratedPromptSpy).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/shots/shot_direct_final_only/final-prompt',
       expect.objectContaining({ method: 'POST' })
