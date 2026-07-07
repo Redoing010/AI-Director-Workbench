@@ -12,21 +12,23 @@ export function compilePromptPackageFromExecutionPackage(
   pkg: ShotExecutionPackage,
   options: CompilePromptPackageOptions = {}
 ): PromptPackage {
-  const shotContext: CompilePromptPackageOptions['shotContext'] = {};
+  const derivedShotContext: CompilePromptPackageOptions['shotContext'] = {};
 
   const primaryObjective = pkg.directorIntelligence.characterObjectives[0];
   if (primaryObjective?.externalizedAction) {
-    shotContext.primaryAction = primaryObjective.externalizedAction;
+    derivedShotContext.primaryAction = primaryObjective.externalizedAction;
   }
   if (primaryObjective?.characterId) {
-    shotContext.primarySubject = primaryObjective.characterId;
+    derivedShotContext.primarySubject = primaryObjective.characterId;
   }
   if (pkg.directorIntelligence.dramaticIntent.whyThisShot) {
-    shotContext.dramaticQuestion = pkg.directorIntelligence.dramaticIntent.whyThisShot;
+    derivedShotContext.dramaticQuestion = pkg.directorIntelligence.dramaticIntent.whyThisShot;
   }
   if (pkg.directorIntelligence.dramaticIntent.scenePurpose) {
-    shotContext.scriptExcerpt = pkg.directorIntelligence.dramaticIntent.scenePurpose;
+    derivedShotContext.scriptExcerpt = pkg.directorIntelligence.dramaticIntent.scenePurpose;
   }
+
+  const shotContext = { ...derivedShotContext, ...options.shotContext };
 
   return compilePromptPackage(toShotProductionPackage(pkg), {
     ...options,

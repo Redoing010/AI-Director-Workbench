@@ -12,8 +12,16 @@ export function compileModelPromptPackages(input: CompileModelPromptPackagesInpu
   const requestedFormats = input.requestedFormats ?? input.executionPackage.modelAdaptation.targetFormats;
 
   return requestedFormats.map((format) => {
-    const profile = findProfileForFormat(input.modelProfiles, format);
-    const warnings = profile ? capabilityWarnings(input.executionPackage, profile) : [`no model profile supports ${format}`];
+    const resolvedProfile = findProfileForFormat(input.modelProfiles, format);
+    const profile = resolvedProfile.profile;
+    const warnings = profile
+      ? [
+          ...capabilityWarnings(input.executionPackage, profile),
+          ...(resolvedProfile.usedGeneralFallback && format !== 'general'
+            ? [`${profile.modelProfileId} does not directly support ${format}; using general fallback profile`]
+            : [])
+        ]
+      : [`no model profile supports ${format}`];
 
     return {
       modelPromptPackageId: `model_prompt_${input.executionPackage.packageId}_${format}`,
@@ -49,12 +57,17 @@ export function compileModelPromptPackages(input: CompileModelPromptPackagesInpu
   });
 }
 
-function findProfileForFormat(profiles: DirectorModelProfile[], format: ModelPromptFormat): DirectorModelProfile | null {
-  return (
-    profiles.find((profile) => profile.supportedFormats.includes(format)) ??
-    profiles.find((profile) => profile.supportedFormats.includes('general')) ??
-    null
-  );
+function findProfileForFormat(
+  profiles: DirectorModelProfile[],
+  format: ModelPromptFormat
+): { profile: DirectorModelProfile | null; usedGeneralFallback: boolean } {
+  const exactMatch = profiles.find((profile) => profile.supportedFormats.includes(format));
+  if (exactMatch) {
+    return { profile: exactMatch, usedGeneralFallback: false };
+  }
+
+  const generalFallback = profiles.find((profile) => profile.supportedFormats.includes('general')) ?? null;
+  return { profile: generalFallback, usedGeneralFallback: generalFallback !== null };
 }
 
 function capabilityWarnings(pkg: ShotExecutionPackage, profile: DirectorModelProfile): string[] {

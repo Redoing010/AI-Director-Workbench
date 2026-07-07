@@ -45,7 +45,7 @@ export function findCameraConflictWarnings(pkg: ShotExecutionPackage): string[] 
     },
     {
       category: 'pan/tilt',
-      patterns: [/平移|横移|摇|摇拍|摇镜|摆|pan|tilt|俯|仰|俯视|仰视/i]
+      patterns: [/平移|横移|摇|摇拍|摇镜|摆|pan|tilt/i]
     },
     {
       category: 'track/follow',

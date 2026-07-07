@@ -16,6 +16,16 @@ describe('execution package PromptPackage adapter', () => {
     expect(promptPackage.modelFormats.map((format) => format.format)).toEqual(['general', 'kling', 'custom']);
   });
 
+  it('lets caller shotContext override execution-package defaults', () => {
+    const promptPackage = compilePromptPackageFromExecutionPackage(sampleShotExecutionPackage, {
+      shotContext: {
+        primaryAction: '调用方动作'
+      }
+    });
+
+    expect(promptPackage.videoPromptFields.action).toContain('调用方动作');
+  });
+
   it('preserves current PromptPackage QA behavior', () => {
     const promptPackage = compilePromptPackageFromExecutionPackage(sampleShotExecutionPackage);
 

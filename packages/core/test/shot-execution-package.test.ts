@@ -7,6 +7,7 @@ import {
   findMissingDirectorIntelligenceLayers,
   hasConcretePerformanceDirection,
   sampleShotExecutionPackage,
+  type ExecutionPackageShot,
   type Shot,
   type Project,
   type ShotExecutionPackage
@@ -241,8 +242,35 @@ describe('ShotExecutionPackage core model', () => {
     expect(pkg.executionPlan.aiVideoConstraints.constraints).toContain('不增加剧情');
   });
 
-  it('exports Shot as the execution-package public type', () => {
+  it('exports Shot as the legacy public type', () => {
     const shot: Shot = {
+      shotId: 'shot_legacy_001',
+      sceneId: 'scene_001',
+      beatId: 'beat_001',
+      orderIndex: 1,
+      shotLabel: '1A',
+      shotSize: 'MS',
+      shotAngle: 'eye_level',
+      movementType: 'dolly',
+      estimatedDurationSec: 8,
+      primarySubject: '角色',
+      primaryAction: '停在门前',
+      dramaticQuestion: '角色是否会开门？',
+      startEmotionalState: '克制',
+      endEmotionalState: '警觉',
+      screenDirection: 'left_to_right',
+      eyelineTarget: 'door',
+      axisStatus: 'clear',
+      continuityGroupId: null,
+      packageStatus: 'empty',
+      lockedFields: []
+    };
+
+    expect(shot.shotId).toBe('shot_legacy_001');
+  });
+
+  it('exports ExecutionPackageShot as the execution-package public type', () => {
+    const shot: ExecutionPackageShot = {
       id: 'shot_001',
       sceneId: 'scene_001',
       beatId: 'beat_001',
@@ -320,7 +348,7 @@ describe('ShotExecutionPackage fixtures and guards', () => {
     ).toEqual([]);
   });
 
-  it('does not count angle phrases as additional movement', () => {
+  it('does not count bare angle phrases as additional movement', () => {
     expect(
       findCameraConflictWarnings({
         ...sampleShotExecutionPackage,
@@ -328,7 +356,7 @@ describe('ShotExecutionPackage fixtures and guards', () => {
           ...sampleShotExecutionPackage.directorIntelligence,
           cameraStrategy: {
             ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
-            movementDecision: '低角度慢推'
+            movementDecision: '仰拍慢推'
           }
         }
       })

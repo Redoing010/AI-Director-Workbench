@@ -55,4 +55,21 @@ describe('ModelPromptPackage compiler', () => {
     expect(compiled?.unsupportedFeatureWarnings).toContain('profile_no_reference does not support motion control requested by camera strategy');
     expect(compiled?.negativePrompt).toBeNull();
   });
+
+  it('warns explicitly when falling back from a missing format to a general profile', () => {
+    const generalOnlyProfile = {
+      ...sampleDirectorModelProfiles[0]!,
+      modelProfileId: 'profile_general_only',
+      supportedFormats: ['general' as const]
+    };
+
+    const [compiled] = compileModelPromptPackages({
+      executionPackage: sampleShotExecutionPackage,
+      modelProfiles: [generalOnlyProfile],
+      requestedFormats: ['veo']
+    });
+
+    expect(compiled?.targetModelId).toBe('profile_general_only');
+    expect(compiled?.unsupportedFeatureWarnings).toContain('profile_general_only does not directly support veo; using general fallback profile');
+  });
 });
