@@ -3,8 +3,16 @@ import { sampleShotPackage } from '@aidir/core';
 import Fastify from 'fastify';
 import { ZodError } from 'zod';
 import { FileAnalysisResultRepository, MemoryAnalysisResultRepository } from './repositories/analysis-results';
-import { FileGeneratedPromptRepository, MemoryGeneratedPromptRepository } from './repositories/generated-prompts';
-import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './repositories/generation-runs';
+import {
+  FileGeneratedPromptRepository,
+  MemoryGeneratedPromptRepository,
+  PrismaGeneratedPromptRepository
+} from './repositories/generated-prompts';
+import {
+  FileGenerationRunRepository,
+  MemoryGenerationRunRepository,
+  PrismaGenerationRunRepository
+} from './repositories/generation-runs';
 import { FileInputContentRepository, MemoryInputContentRepository } from './repositories/input-contents';
 import { MemoryJobRepository } from './repositories/jobs';
 import {
@@ -60,6 +68,8 @@ export type ServerOptions = {
 
 export type Phase2PrismaRuntimeClient = ConstructorParameters<typeof PrismaShotExecutionPackageRepository>[0] &
   ConstructorParameters<typeof PrismaModelPromptPackageRepository>[0] &
+  ConstructorParameters<typeof PrismaGenerationRunRepository>[0] &
+  ConstructorParameters<typeof PrismaGeneratedPromptRepository>[0] &
   ConstructorParameters<typeof PrismaReviewResultRepository>[0] &
   ConstructorParameters<typeof PrismaSkillInvocationTraceRepository>[0];
 
@@ -71,11 +81,15 @@ export function createServer(options: ServerOptions = {}) {
     ? new FileAnalysisResultRepository(options.dataDir!)
     : new MemoryAnalysisResultRepository();
   const scriptRepo = useFileStore ? new FileScriptRepository(options.dataDir!) : new MemoryScriptRepository();
-  const generationRunRepo = useFileStore
-    ? new FileGenerationRunRepository(options.dataDir!)
+  const generationRunRepo = options.prisma
+    ? new PrismaGenerationRunRepository(options.prisma)
+    : useFileStore
+      ? new FileGenerationRunRepository(options.dataDir!)
     : new MemoryGenerationRunRepository();
-  const generatedPromptRepo = useFileStore
-    ? new FileGeneratedPromptRepository(options.dataDir!)
+  const generatedPromptRepo = options.prisma
+    ? new PrismaGeneratedPromptRepository(options.prisma)
+    : useFileStore
+      ? new FileGeneratedPromptRepository(options.dataDir!)
     : new MemoryGeneratedPromptRepository();
   const inputContentRepo = useFileStore
     ? new FileInputContentRepository(options.dataDir!)

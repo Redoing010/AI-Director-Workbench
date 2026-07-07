@@ -2,12 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { createServer } from '../src/server';
 
 type PrismaLikeRecord = Record<string, unknown>;
-type PrismaLikeStoreName = 'shotExecutionPackage' | 'modelPromptPackage' | 'reviewResult' | 'skillInvocationTrace';
+type PrismaLikeStoreName =
+  | 'shotExecutionPackage'
+  | 'modelPromptPackage'
+  | 'generationRun'
+  | 'generatedPrompt'
+  | 'reviewResult'
+  | 'skillInvocationTrace';
 
 function createPrismaLikePhase2Client() {
   const stores: Record<PrismaLikeStoreName, PrismaLikeRecord[]> = {
     shotExecutionPackage: [],
     modelPromptPackage: [],
+    generationRun: [],
+    generatedPrompt: [],
     reviewResult: [],
     skillInvocationTrace: []
   };
@@ -43,6 +51,17 @@ function createPrismaLikePhase2Client() {
       }
 
       return typeof input?.take === 'number' ? records.slice(0, input.take) : records;
+    },
+    async update(input: { where: { id: string }; data: PrismaLikeRecord }) {
+      const index = stores[name].findIndex((record) => record.id === input.where.id);
+
+      if (index === -1) {
+        throw new Error('record_not_found');
+      }
+
+      const updated = { ...stores[name][index], ...input.data };
+      stores[name][index] = updated;
+      return updated;
     }
   });
 
@@ -51,6 +70,8 @@ function createPrismaLikePhase2Client() {
     client: {
       shotExecutionPackage: table('shotExecutionPackage'),
       modelPromptPackage: table('modelPromptPackage'),
+      generationRun: table('generationRun'),
+      generatedPrompt: table('generatedPrompt'),
       reviewResult: table('reviewResult'),
       skillInvocationTrace: table('skillInvocationTrace')
     }
@@ -86,6 +107,90 @@ describe('Phase 2 Prisma runtime mode', () => {
       id: 'execution_package_1',
       projectId: 'project_001',
       shotId: 'shot_001'
+    });
+  });
+
+  it('uses Prisma repositories for generation run and generated prompt persistence when a Prisma client is supplied', async () => {
+    const { client, stores } = createPrismaLikePhase2Client();
+    const app = createServer({ prisma: client });
+
+    const runResponse = await app.inject({
+      method: 'POST',
+      url: '/api/generation-runs',
+      payload: {
+        workspaceId: 'workspace_001',
+        projectId: 'project_001',
+        targetType: 'shot',
+        targetId: 'shot_001',
+        taskType: 'final_prompt',
+        providerId: 'mock',
+        modelName: 'mock-director-v1',
+        promptTemplateId: 'template_prompt_package_v1',
+        inputSnapshotId: 'snapshot_001',
+        skillIds: ['skill_camera_axis'],
+        parameters: { temperature: 0.3 },
+        inputHash: 'input_hash_001',
+        outputHash: 'output_hash_001',
+        status: 'succeeded',
+        tokenInput: 120,
+        tokenOutput: 240,
+        estimatedCost: 0,
+        latencyMs: 30,
+        createdBy: 'user_001'
+      }
+    });
+
+    expect(runResponse.statusCode).toBe(201);
+    expect(runResponse.json()).toMatchObject({
+      generationRunId: 'run_1',
+      projectId: 'project_001',
+      targetType: 'shot',
+      targetId: 'shot_001'
+    });
+    expect(stores.generationRun).toHaveLength(1);
+    expect(stores.generationRun[0]).toMatchObject({
+      id: 'run_1',
+      projectId: 'project_001',
+      taskType: 'final_prompt'
+    });
+
+    const promptResponse = await app.inject({
+      method: 'POST',
+      url: '/api/projects/project_001/generated-prompts',
+      payload: {
+        workspaceId: 'workspace_001',
+        shotId: 'shot_001',
+        promptPackageId: 'prompt_package_001',
+        modelPromptPackageId: 'model_prompt_package_1',
+        generationRunId: 'run_1',
+        providerId: 'mock',
+        modelName: 'mock-director-v1',
+        targetModelFamily: 'text_to_video_prompt_package',
+        chinesePrompt: '【完整提示词｜shot_001】角色停在门口，先浅吸气再靠近门把手。',
+        modelFormats: [],
+        skillIds: ['skill_camera_axis'],
+        lockedPromptFields: [],
+        qaStatus: 'pending',
+        qaReportId: 'qa_prompt_001',
+        qaSummary: [],
+        createdBy: 'user_001'
+      }
+    });
+
+    expect(promptResponse.statusCode).toBe(201);
+    expect(promptResponse.json()).toMatchObject({
+      generatedPromptId: 'generated_prompt_1',
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      generationRunId: 'run_1',
+      modelPromptPackageId: 'model_prompt_package_1'
+    });
+    expect(stores.generatedPrompt).toHaveLength(1);
+    expect(stores.generatedPrompt[0]).toMatchObject({
+      id: 'generated_prompt_1',
+      projectId: 'project_001',
+      shotId: 'shot_001',
+      generationRunId: 'run_1'
     });
   });
 });
