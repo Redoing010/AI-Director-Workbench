@@ -1345,6 +1345,56 @@ button {
   color: var(--muted);
 }
 
+.shot-execution-package-panel {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr);
+  gap: 14px;
+  align-items: start;
+  border: 1px solid rgba(23, 105, 76, 0.22);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(251, 253, 252, 0.98), rgba(255, 255, 255, 0.96));
+  padding: 14px 16px;
+}
+
+.shot-execution-package-panel h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.shot-execution-package-panel p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.execution-package-ledger {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.execution-package-ledger div {
+  display: grid;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+
+.execution-package-ledger dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.execution-package-ledger dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
 .shot-final-prompt-outlet {
   max-width: 960px;
   margin: 0 auto 14px;

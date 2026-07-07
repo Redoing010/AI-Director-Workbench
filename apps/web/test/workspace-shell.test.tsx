@@ -42,7 +42,7 @@ describe('WorkspaceShell', () => {
     expect(screen.getByText('质量分 100')).toBeTruthy();
     expect(screen.getByText('升级建议')).toBeTruthy();
     expect(screen.getByText('优化版本')).toBeTruthy();
-    expect(screen.getByText('generation_run')).toBeTruthy();
+    expect(screen.getAllByText('generation_run').length).toBeGreaterThan(0);
     const governancePanel = screen.getByLabelText('镜头治理栏');
     expect(within(governancePanel).getByText('质量检查结果')).toBeTruthy();
     expect(within(governancePanel).getByText('提示词QA：passed')).toBeTruthy();
@@ -50,7 +50,16 @@ describe('WorkspaceShell', () => {
     expect(within(governancePanel).getByText(/输出格式：通用视频提示词、Runway 风格、Kling 风格/)).toBeTruthy();
     expect(within(governancePanel).getByText('模型配置：openai / gpt-5.4')).toBeTruthy();
     expect(within(governancePanel).getByText('Final video prompt fields are complete')).toBeTruthy();
+    expect(screen.getAllByText('镜头执行包').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('当前镜头主产物').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('模型提示词包').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('执行包溯源').length).toBeGreaterThan(0);
     expect(screen.getByText('最终提示词出口')).toBeTruthy();
+    const executionPackageHeading = screen.getAllByText('镜头执行包')[0]!;
+    const finalPromptHeading = screen.getByText('最终提示词出口');
+    expect(Boolean(executionPackageHeading.compareDocumentPosition(finalPromptHeading) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(
+      true
+    );
     expect(screen.getByRole('button', { name: '输出当前镜头完整提示词' })).toBeTruthy();
     expect(screen.getAllByText('最终完整提示词').length).toBeGreaterThan(0);
     expect(screen.getByText('复制提示词')).toBeTruthy();
@@ -3412,7 +3421,7 @@ describe('WorkspaceShell', () => {
     expect(within(finalPromptRegion).getByText('Final video prompt fields are complete')).toBeTruthy();
     expect(within(finalPromptRegion).getByText('Final video prompt fields are specific and executable')).toBeTruthy();
     expect(within(finalPromptRegion).getByText('Blender previz is executable')).toBeTruthy();
-    expect(screen.getByText('run_ui_prompt')).toBeTruthy();
+    expect(screen.getAllByText('run_ui_prompt').length).toBeGreaterThan(0);
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/shots/shot_001/generate-package',
       expect.objectContaining({ method: 'POST' })

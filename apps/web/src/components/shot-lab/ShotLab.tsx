@@ -580,6 +580,8 @@ export function ShotLab(props: {
   const [selectedFormat, setSelectedFormat] = useState<PromptModelFormat>(initialFormat);
   const [workflowStatus, setWorkflowStatus] = useState('已编译当前镜头最终提示词 · 待写入历史');
   const [latestRunId, setLatestRunId] = useState<string | null>(null);
+  const [latestExecutionPackageId, setLatestExecutionPackageId] = useState<string | null>(null);
+  const [latestModelPromptPackageId, setLatestModelPromptPackageId] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
@@ -767,6 +769,7 @@ export function ShotLab(props: {
           qaStatus: input.promptPackage.qaStatus
         }
       );
+      setLatestExecutionPackageId(executionPackage.executionPackageId);
 
       const modelPromptPackage = await apiPost<Phase2ModelPromptPackageResponse>(
         `/api/projects/${projectId}/shots/${input.promptPackage.shotId}/model-prompt-packages`,
@@ -782,6 +785,7 @@ export function ShotLab(props: {
           qaWarnings: qualityWarnings
         }
       );
+      setLatestModelPromptPackageId(modelPromptPackage.modelPromptPackageId);
 
       const phase2Run = await apiPost<Phase2GenerationRunResponse>('/api/generation-runs', {
         workspaceId,
@@ -1728,6 +1732,30 @@ export function ShotLab(props: {
         <p className="eyebrow">当前镜头</p>
         <h1>{shotTitle}</h1>
         <p>{shotSummary}</p>
+      </section>
+      <section className="shot-execution-package-panel" aria-label="镜头执行包">
+        <div>
+          <p className="eyebrow">当前镜头主产物</p>
+          <h2>镜头执行包</h2>
+          <p>
+            导演分析、表演调度、场面调度、摄影策略、光影轴线、连续性和 AI 可行性先收束为执行包；
+            最终提示词只从执行包下游编译。
+          </p>
+        </div>
+        <dl className="execution-package-ledger">
+          <div>
+            <dt>执行包溯源</dt>
+            <dd>{latestExecutionPackageId ?? '待生成'}</dd>
+          </div>
+          <div>
+            <dt>模型提示词包</dt>
+            <dd>{latestModelPromptPackageId ?? '待编译'}</dd>
+          </div>
+          <div>
+            <dt>generation_run</dt>
+            <dd>{latestRunId ?? '待记录'}</dd>
+          </div>
+        </dl>
       </section>
       <section className="shot-final-prompt-outlet" aria-label="当前镜头完整提示词出口">
         <div>

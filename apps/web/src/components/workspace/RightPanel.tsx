@@ -656,6 +656,15 @@ export function RightPanel(props: RightPanelProps) {
         </dl>
         <p>{`锁定提示词字段：${props.lockedPromptFieldLabels.length > 0 ? props.lockedPromptFieldLabels.join('、') : '未锁定'}`}</p>
       </section>
+      <section aria-label="执行包治理">
+        <h2>执行包溯源</h2>
+        <p>镜头执行包是当前镜头主产物；模型提示词包和最终提示词只作为下游交付。</p>
+        <dl>
+          <div><dt>当前镜头主产物</dt><dd>镜头执行包</dd></div>
+          <div><dt>模型提示词包</dt><dd>{props.latestFinalPromptPackage?.targetModelName ?? props.modelName}</dd></div>
+          <div><dt>generation_run</dt><dd>{props.latestRunId ?? '待记录'}</dd></div>
+        </dl>
+      </section>
       {props.projectMetadata ? (
         <section aria-label="当前项目上下文">
           <h2>当前项目</h2>

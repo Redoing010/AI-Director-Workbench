@@ -223,6 +223,83 @@ test('shows the Chinese director production workspace', async ({ page }) => {
       })
     });
   });
+  await page.route('**/api/projects/project_demo/shots/*/execution-packages', async (route) => {
+    const body = route.request().postDataJSON();
+    const shotId = body.sourceShot?.shotId ?? 'shot_001';
+
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        executionPackageId: `execution_package_${shotId}`,
+        workspaceId: body.workspaceId,
+        projectId: 'project_demo',
+        shotId,
+        sourceShot: body.sourceShot,
+        directorIntelligence: body.directorIntelligence,
+        executionNotes: body.executionNotes,
+        continuityNotes: body.continuityNotes,
+        qaStatus: body.qaStatus,
+        createdAt: '2026-07-07T00:00:00.000Z',
+        updatedAt: '2026-07-07T00:00:00.000Z'
+      })
+    });
+  });
+  await page.route('**/api/projects/project_demo/shots/*/model-prompt-packages', async (route) => {
+    const body = route.request().postDataJSON();
+    const shotId = route.request().url().includes('shot_002') ? 'shot_002' : 'shot_001';
+
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        modelPromptPackageId: `model_prompt_package_${shotId}`,
+        workspaceId: body.workspaceId,
+        projectId: 'project_demo',
+        shotId,
+        executionPackageId: body.executionPackageId,
+        modelName: body.modelName,
+        promptFields: body.promptFields,
+        finalPrompt: body.finalPrompt,
+        negativePrompt: body.negativePrompt,
+        modelNotes: body.modelNotes,
+        compilerVersion: body.compilerVersion,
+        qaWarnings: body.qaWarnings,
+        createdAt: '2026-07-07T00:00:00.000Z',
+        updatedAt: '2026-07-07T00:00:00.000Z'
+      })
+    });
+  });
+  await page.route('**/api/generation-runs', async (route) => {
+    const body = route.request().postDataJSON();
+    const generationRunId =
+      body.modelPromptPackageId === 'model_prompt_package_shot_002' ? 'run_e2e_phase2_shot_002' : 'run_e2e_phase2';
+
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        generationRunId,
+        ...body
+      })
+    });
+  });
+  await page.route('**/api/generated-prompts', async (route) => {
+    const body = route.request().postDataJSON();
+    const generatedPromptId =
+      body.modelPromptPackageId === 'model_prompt_package_shot_002'
+        ? 'generated_prompt_2'
+        : 'generated_prompt_1';
+
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        generatedPromptId,
+        ...body
+      })
+    });
+  });
   await page.route('**/api/shots/shot_001/prompt-package/export', async (route) => {
     const body = route.request().postDataJSON();
     expect(body.promptPackage.promptPackageId).toContain('prompt_shot_001');
@@ -675,6 +752,9 @@ test('shows the Chinese director production workspace', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText('run_e2e_prompt').first()).toBeVisible();
   await expect(page.getByLabel('镜头最终提示词交付').getByText(/交付ID：generated_prompt_\d+/)).toBeVisible();
+  await expect(page.getByLabel('镜头执行包').getByText('当前镜头主产物')).toBeVisible();
+  await expect(page.getByLabel('镜头执行包').getByText('execution_package_shot_001')).toBeVisible();
+  await expect(page.getByLabel('镜头执行包').getByText('model_prompt_package_shot_001')).toBeVisible();
   await page.getByRole('button', { name: '复制提示词' }).click();
   await expect(page.getByText('已复制')).toBeVisible();
   await page.getByRole('button', { name: '导出 Markdown' }).click();
