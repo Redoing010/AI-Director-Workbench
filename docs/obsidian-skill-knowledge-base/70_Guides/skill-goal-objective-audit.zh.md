@@ -14,14 +14,15 @@ status: goal_objective_audit_v1
 
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
-- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`
-- 等待人工决定：`REG-001`, `REG-009`
+- 缺少独立输出：`无`
+- 已关闭独立输出：`REG-010, REG-011, REG-012`
+- 等待人工决定：`REG-001, REG-009`
 
-## 预检已就绪但仍缺外部输入
+## 预检状态
 
-- `remaining_external_input_count = 5`
-- `obsidian_action_packs_ready_for_external_inputs = true` 表示 Obsidian 动作包、dispatch 哈希、capture 模板和人审来源完整性已经可校验。
-- 这不等于总目标完成；仍必须补齐独立 agent 输出和人工导演决策。
+- `remaining_external_input_count = 2`
+- `obsidian_action_packs_ready_for_external_inputs = false`
+- 这不等于总目标完成；仍必须补齐剩余人工导演决策并保持 installed skill patch gate。
 
 ## 条款摘要
 

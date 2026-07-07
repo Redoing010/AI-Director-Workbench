@@ -15,8 +15,10 @@ status: skill_release_bundle_v1
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
 - `installed_skill_patch_authorized = false`
-- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`
-- 等待人工决定：`REG-001`, `REG-009`
+- 剩余 gate 数：`2`
+- 缺少独立输出：`无`
+- 已关闭独立输出：`REG-010, REG-011, REG-012`
+- 等待人工决定：`REG-001, REG-009`
 
 ## 导入顺序
 
@@ -64,4 +66,4 @@ status: skill_release_bundle_v1
 - 门禁执行交接包入口是 [[50_Operations/skill-gate-execution-handoff.json|Gate Execution Handoff]] 和 [[70_Guides/skill-gate-execution-handoff.zh|门禁执行交接包]]；当前只能指导外部 capture / preview / recheck 顺序，不能写 ledger、results、canon、router 或 installed skills。
 - 门禁后最小 patch 计划入口是 [[50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan]] 和 [[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]；当前只能作为顺序参考，不能写 installed skills。
 - 所有来源事实继续回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。
-- 只有当 `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。
+- 只有当所有剩余 gate 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。

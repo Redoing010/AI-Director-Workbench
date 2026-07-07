@@ -7,7 +7,8 @@
   "gate_state": {
     "skill_patch_allowed": false,
     "installed_skill_patch_authorized": false,
-    "missing_independent_outputs": [
+    "missing_independent_outputs": [],
+    "closed_independent_outputs": [
       "REG-010",
       "REG-011",
       "REG-012"
@@ -18,26 +19,19 @@
     ],
     "blocked_by": [
       "skill_patch_allowed = False",
-      "REG-010",
-      "REG-011",
-      "REG-012",
       "REG-001",
       "REG-009"
     ]
   },
   "gate_preflight_state": {
-    "independent_dispatch_preflight_ready": true,
+    "independent_dispatch_preflight_ready": false,
     "human_decision_preflight_ready": true,
-    "obsidian_action_packs_ready_for_external_inputs": true,
+    "obsidian_action_packs_ready_for_external_inputs": false,
     "installed_skill_patch_still_blocked": true,
     "completion_claim_allowed": false,
-    "remaining_external_input_count": 5,
+    "remaining_external_input_count": 2,
     "remaining_external_inputs": {
-      "independent_agent_outputs": [
-        "REG-010",
-        "REG-011",
-        "REG-012"
-      ],
+      "independent_agent_outputs": [],
       "human_director_decisions": [
         "REG-001",
         "REG-009"
@@ -150,7 +144,7 @@
           "role": "minimal future patch scope"
         }
       ],
-      "remaining_gate": "Installed skill patches require REG-010, REG-011, REG-012, REG-001, REG-009, and skill_patch_allowed = True."
+      "remaining_gate": "Installed skill patches require REG-001, REG-009, skill_patch_allowed = True."
     },
     {
       "id": "REQ-003",

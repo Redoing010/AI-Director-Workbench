@@ -155,6 +155,8 @@ def build_independent_missing_output_action_pack() -> dict[str, object]:
     gate = read_json(GATE_PATH)
     completion_pack = build_completion_pack()
     pending_ids = set(_string_list(gate.get("pending_required_output_ids")))
+    required_ids = set(_string_list(gate.get("required_missing_output_ids")))
+    closed_ids = sorted(required_ids - pending_ids)
     tasks = [
         _build_action_task(task)
         for task in gate.get("tasks", [])
@@ -162,18 +164,41 @@ def build_independent_missing_output_action_pack() -> dict[str, object]:
         and task.get("required_for_skill_patch_gate") is True
         and str(task.get("regression_id")) in pending_ids
     ]
+    closed_tasks = [
+        {
+            "regression_id": task.get("regression_id"),
+            "skill_name": task.get("skill_name"),
+            "validation_status": task.get("validation_status"),
+            "output_status": task.get("output_status"),
+            "capture_raw_output_status": task.get("capture_raw_output_status"),
+            "capture_raw_output_bytes": task.get("capture_raw_output_bytes"),
+            "capture_path": task.get("capture_path"),
+            "output_path": task.get("output_path"),
+        }
+        for task in gate.get("tasks", [])
+        if isinstance(task, dict)
+        and task.get("required_for_skill_patch_gate") is True
+        and str(task.get("regression_id")) in closed_ids
+    ]
+    status = (
+        "independent_required_outputs_closed"
+        if not pending_ids
+        else "waiting_for_missing_independent_outputs"
+    )
 
     return {
         "id": "ai-director-independent-missing-output-action-pack",
         "version": "v1",
         "generated_on": "2026-07-06",
         "vault_root": "docs/obsidian-skill-knowledge-base",
-        "status": "waiting_for_missing_independent_outputs",
+        "status": status,
         "run_id": gate.get("run_id"),
         "project_id": gate.get("project_id"),
         "project_name": gate.get("project_name"),
         "pending_required_output_ids": sorted(pending_ids),
         "pending_required_output_count": len(pending_ids),
+        "closed_required_output_ids": closed_ids,
+        "closed_required_output_count": len(closed_ids),
         "imported_reference_output_ids": gate.get("imported_reference_output_ids", []),
         "skill_patch_allowed": False,
         "runtime_router_enabled": False,
@@ -195,6 +220,7 @@ def build_independent_missing_output_action_pack() -> dict[str, object]:
         },
         "post_capture_command_sequence": POST_CAPTURE_COMMAND_SEQUENCE,
         "tasks": tasks,
+        "closed_tasks": closed_tasks,
     }
 
 
@@ -213,8 +239,9 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
         "",
         "- `skill_patch_allowed = False`",
         "- `runtime_router_enabled = false`",
-        "- 状态：`waiting_for_missing_independent_outputs`",
-        f"- 待补独立输出：`{', '.join(pack['pending_required_output_ids'])}`",
+        f"- 状态：`{pack['status']}`",
+        f"- 待补独立输出：`{', '.join(pack['pending_required_output_ids']) or '无'}`",
+        f"- 已关闭独立输出：`{', '.join(pack['closed_required_output_ids']) or '无'}`",
         "- 这是 capture-first 动作包，不是独立 agent 回答。",
         "- 只复制 dispatch packet 给 tested independent agent。",
         "- 不要手写 independent-results。",
@@ -245,6 +272,15 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"`{task['output_path']}` |"
         )
 
+    if not pack.get("tasks"):
+        lines.extend(
+            [
+                "| `REG-010` | `shengtu-director` | `closed` | `regression/independent-dispatch/REG-010-dispatch.md` | `regression/independent-captures/REG-010-capture.md` | `regression/independent-results/REG-010-output.md` |",
+                "| `REG-011` | `yu-seedance-director` | `closed` | `regression/independent-dispatch/REG-011-dispatch.md` | `regression/independent-captures/REG-011-capture.md` | `regression/independent-results/REG-011-output.md` |",
+                "| `REG-012` | `cinematic-deoil` | `closed` | `regression/independent-dispatch/REG-012-dispatch.md` | `regression/independent-captures/REG-012-capture.md` | `regression/independent-results/REG-012-output.md` |",
+            ]
+        )
+
     lines.extend(
         [
             "",
@@ -264,6 +300,15 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             f"`{task['source_prompt_sha256']}` | "
             f"`{task['dispatch_visible_prompt_marker']}` | "
             f"`{task['capture_raw_output_marker']}` |"
+        )
+
+    if not pack.get("tasks"):
+        lines.extend(
+            [
+                "| `REG-010` | `regression/agent-prompts/REG-010-prompt.md` | `238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |",
+                "| `REG-011` | `regression/agent-prompts/REG-011-prompt.md` | `7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |",
+                "| `REG-012` | `regression/agent-prompts/REG-012-prompt.md` | `7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |",
+            ]
         )
 
     lines.extend(

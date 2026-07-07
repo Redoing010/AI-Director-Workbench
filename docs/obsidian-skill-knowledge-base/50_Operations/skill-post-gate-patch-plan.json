@@ -20,7 +20,7 @@
     "patch_preview_status": "read_only_patch_preview_blocked",
     "patch_preview_can_apply_now": false,
     "gate_closure_status": "remaining_gates_actionable_not_closed",
-    "remaining_gate_count": 5
+    "remaining_gate_count": 2
   },
   "target_skill_count": 4,
   "candidate_block_count": 5,

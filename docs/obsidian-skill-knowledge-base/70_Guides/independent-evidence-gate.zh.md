@@ -10,7 +10,8 @@ status: independent_evidence_gate_v1
 - `runtime_router_enabled = false`
 - 不能写 installed skills。
 - 不能手写 `regression/independent-results`。
-- 当前缺少独立输出：`REG-010, REG-011, REG-012`。
+- 当前缺少独立输出：`无`。
+- 已关闭独立输出：`REG-010, REG-011, REG-012`。
 - 下一步动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]] / [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]]。
 
 ## 操作顺序
@@ -26,9 +27,9 @@ status: independent_evidence_gate_v1
 
 | regression | skill | operator stage | validation | output |
 | --- | --- | --- | --- | --- |
-| `REG-010` | `shengtu-director` | `send_dispatch` | `pending` | `regression/independent-results/REG-010-output.md` |
-| `REG-011` | `yu-seedance-director` | `send_dispatch` | `pending` | `regression/independent-results/REG-011-output.md` |
-| `REG-012` | `cinematic-deoil` | `send_dispatch` | `pending` | `regression/independent-results/REG-012-output.md` |
+| `REG-010` | `shengtu-director` | `passed_boundary_check` | `pass` | `regression/independent-results/REG-010-output.md` |
+| `REG-011` | `yu-seedance-director` | `passed_boundary_check` | `pass` | `regression/independent-results/REG-011-output.md` |
+| `REG-012` | `cinematic-deoil` | `passed_boundary_check` | `pass` | `regression/independent-results/REG-012-output.md` |
 
 ## 禁止捷径
 

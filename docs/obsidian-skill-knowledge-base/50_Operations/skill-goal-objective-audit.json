@@ -148,8 +148,8 @@
       ],
       "residual_risk": "Optimization is captured as proposals and registry items only. It is not applied to installed skills.",
       "next_evidence_needed": [
-        "REG-010, REG-011, and REG-012 independent outputs",
-        "REG-001 and REG-009 human decisions",
+        "REG-001 human decision",
+        "REG-009 human decision",
         "skill_patch_allowed = True"
       ]
     },
@@ -728,9 +728,6 @@
       ],
       "residual_risk": "Installed skill edits are outside the current allowed state.",
       "next_evidence_needed": [
-        "REG-010 independent output",
-        "REG-011 independent output",
-        "REG-012 independent output",
         "REG-001 human decision",
         "REG-009 human decision",
         "skill_patch_allowed = True"
@@ -741,7 +738,8 @@
     "skill_patch_allowed": false,
     "runtime_router_enabled": false,
     "installed_skill_patch_authorized": false,
-    "missing_independent_outputs": [
+    "missing_independent_outputs": [],
+    "closed_independent_outputs": [
       "REG-010",
       "REG-011",
       "REG-012"
@@ -752,26 +750,19 @@
     ],
     "blocked_by": [
       "skill_patch_allowed = False",
-      "REG-010",
-      "REG-011",
-      "REG-012",
       "REG-001",
       "REG-009"
     ]
   },
   "gate_preflight_state": {
-    "independent_dispatch_preflight_ready": true,
+    "independent_dispatch_preflight_ready": false,
     "human_decision_preflight_ready": true,
-    "obsidian_action_packs_ready_for_external_inputs": true,
+    "obsidian_action_packs_ready_for_external_inputs": false,
     "installed_skill_patch_still_blocked": true,
     "completion_claim_allowed": false,
-    "remaining_external_input_count": 5,
+    "remaining_external_input_count": 2,
     "remaining_external_inputs": {
-      "independent_agent_outputs": [
-        "REG-010",
-        "REG-011",
-        "REG-012"
-      ],
+      "independent_agent_outputs": [],
       "human_director_decisions": [
         "REG-001",
         "REG-009"

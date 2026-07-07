@@ -75,8 +75,11 @@ def main() -> int:
     if registry.get("required_missing_output_count") != 3:
         failures.append("required_missing_output_count must equal 3")
 
-    if registry.get("pending_required_output_count") != 3:
-        failures.append("pending_required_output_count must equal 3")
+    pending_required = set(registry.get("pending_required_output_ids", []))
+    if not pending_required.issubset(REQUIRED_MISSING_OUTPUTS):
+        failures.append(f"unexpected pending required output ids: {sorted(pending_required)}")
+    if registry.get("pending_required_output_count") != len(pending_required):
+        failures.append("pending_required_output_count must equal pending_required_output_ids length")
 
     write_policy = registry.get("write_policy")
     if not isinstance(write_policy, dict):
@@ -125,6 +128,14 @@ def main() -> int:
             failures.append(f"{regression_id}: hidden_material_attached must be false")
         if task.get("capture_path") == task.get("output_path"):
             failures.append(f"{regression_id}: capture_path and output_path must differ")
+
+        if regression_id not in pending_required:
+            if task.get("output_status") != "imported":
+                failures.append(f"{regression_id}: closed output must be imported")
+            if task.get("validation_status") != "pass":
+                failures.append(f"{regression_id}: closed output must pass validation")
+            if task.get("capture_raw_output_status") != "ready":
+                failures.append(f"{regression_id}: closed capture must be ready")
 
         commands = set(task.get("required_validation_commands", []))
         for command in [

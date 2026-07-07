@@ -111,14 +111,19 @@ def main() -> int:
 
     independent_ids = set(_string_list(board.get("remaining_independent_output_ids")))
     human_ids = set(_string_list(board.get("remaining_human_decision_ids")))
-    if independent_ids != REQUIRED_INDEPENDENT_OUTPUTS:
+    if independent_ids:
         failures.append(f"remaining_independent_output_ids mismatch: {sorted(independent_ids)}")
     if human_ids != REQUIRED_HUMAN_DECISIONS:
         failures.append(f"remaining_human_decision_ids mismatch: {sorted(human_ids)}")
-    if board.get("remaining_gate_count") != 5:
-        failures.append("remaining_gate_count must equal 5")
-    if board.get("remaining_independent_output_count") != 3:
-        failures.append("remaining_independent_output_count must equal 3")
+    closed_independent_ids = set(_string_list(board.get("closed_independent_output_ids")))
+    if closed_independent_ids != REQUIRED_INDEPENDENT_OUTPUTS:
+        failures.append(f"closed_independent_output_ids mismatch: {sorted(closed_independent_ids)}")
+    if board.get("remaining_gate_count") != len(independent_ids) + len(human_ids):
+        failures.append("remaining_gate_count mismatch")
+    if board.get("remaining_independent_output_count") != len(independent_ids):
+        failures.append("remaining_independent_output_count mismatch")
+    if board.get("closed_independent_output_count") != len(closed_independent_ids):
+        failures.append("closed_independent_output_count mismatch")
     if board.get("remaining_human_decision_count") != 2:
         failures.append("remaining_human_decision_count must equal 2")
 
@@ -132,15 +137,16 @@ def main() -> int:
         independent_checks = {}
     if independent_checks.get("clip_boundary_present") is not True:
         failures.append("independent action pack clip_boundary_present must be true")
-    if independent_checks.get("dispatch_task_count") != 3:
-        failures.append("independent action pack dispatch_task_count must equal 3")
-    for field in [
-        "all_dispatch_packets_ready",
-        "all_source_prompt_sha256_match",
-        "all_capture_templates_ready",
-    ]:
-        if independent_checks.get(field) is not True:
-            failures.append(f"independent action pack readiness {field} must be true")
+    if independent_checks.get("dispatch_task_count") != len(independent_ids):
+        failures.append("independent action pack dispatch_task_count mismatch")
+    if independent_ids:
+        for field in [
+            "all_dispatch_packets_ready",
+            "all_source_prompt_sha256_match",
+            "all_capture_templates_ready",
+        ]:
+            if independent_checks.get(field) is not True:
+                failures.append(f"independent action pack readiness {field} must be true")
     leaks = " ".join(_string_list(independent_checks.get("forbidden_current_clip_leaks")))
     for marker in ["phone UI in S005", "S006 opened before accepted S005 observed_end_state"]:
         if marker not in leaks:
@@ -198,7 +204,7 @@ def main() -> int:
         if isinstance(phase, dict)
     }
     independent_phase = phases_by_id.get("capture_independent_outputs", {})
-    if set(_string_list(independent_phase.get("regression_ids"))) != REQUIRED_INDEPENDENT_OUTPUTS:
+    if set(_string_list(independent_phase.get("regression_ids"))) != independent_ids:
         failures.append("capture_independent_outputs regression_ids mismatch")
     if independent_phase.get("source_action_pack") != "50_Operations/independent-missing-output-action-pack.json":
         failures.append("capture_independent_outputs source_action_pack mismatch")
@@ -208,11 +214,19 @@ def main() -> int:
         board.get("source_task_summaries", {}).get("independent_missing_outputs", []),
         ensure_ascii=False,
     )
-    if "clip_boundary" not in independent_task_text:
-        failures.append("independent source task summaries must reference clip_boundary")
-    for marker in ["dispatch_packet_ready", "source_prompt_sha256", "capture_template_ready"]:
-        if marker not in independent_task_text:
-            failures.append(f"independent source task summaries must reference {marker}")
+    if independent_ids:
+        if "clip_boundary" not in independent_task_text:
+            failures.append("independent source task summaries must reference clip_boundary")
+        for marker in ["dispatch_packet_ready", "source_prompt_sha256", "capture_template_ready"]:
+            if marker not in independent_task_text:
+                failures.append(f"independent source task summaries must reference {marker}")
+    closed_task_text = json.dumps(
+        board.get("source_task_summaries", {}).get("independent_closed_outputs", []),
+        ensure_ascii=False,
+    )
+    for regression_id in sorted(REQUIRED_INDEPENDENT_OUTPUTS):
+        if regression_id not in closed_task_text:
+            failures.append(f"closed independent source task summaries missing {regression_id}")
 
     human_phase = phases_by_id.get("review_human_decisions", {})
     if set(_string_list(human_phase.get("regression_ids"))) != REQUIRED_HUMAN_DECISIONS:
@@ -266,7 +280,10 @@ def main() -> int:
             print("run: python3 scripts/generate_obsidian_skill_gate_closure_board.py --write")
         return 1
 
-    print("obsidian skill gate closure board ok: 5 remaining gates")
+    print(
+        "obsidian skill gate closure board ok: "
+        f"{board.get('remaining_gate_count')} remaining gates"
+    )
     return 0
 
 

@@ -16,6 +16,24 @@ def evidence(path: str, role: str, result: str) -> dict[str, str]:
     return {"path": path, "role": role, "result": result}
 
 
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
+def _next_gate_evidence(gate_state: dict[str, object]) -> list[str]:
+    missing_independent = [
+        f"{regression_id} independent output"
+        for regression_id in _string_list(gate_state.get("missing_independent_outputs"))
+    ]
+    pending_human = [
+        f"{regression_id} human decision"
+        for regression_id in _string_list(gate_state.get("pending_human_decisions"))
+    ]
+    return [*missing_independent, *pending_human, "skill_patch_allowed = True"]
+
+
 def objective_clause(
     *,
     clause_id: str,
@@ -39,7 +57,8 @@ def objective_clause(
     }
 
 
-def build_objective_clauses() -> list[dict[str, object]]:
+def build_objective_clauses(gate_state: dict[str, object]) -> list[dict[str, object]]:
+    next_gate_evidence = _next_gate_evidence(gate_state)
     return [
         objective_clause(
             clause_id="OBJ-001",
@@ -88,9 +107,7 @@ def build_objective_clauses() -> list[dict[str, object]]:
             ],
             residual_risk="Optimization is captured as proposals and registry items only. It is not applied to installed skills.",
             next_evidence_needed=[
-                "REG-010, REG-011, and REG-012 independent outputs",
-                "REG-001 and REG-009 human decisions",
-                "skill_patch_allowed = True",
+                *next_gate_evidence,
             ],
         ),
         objective_clause(
@@ -272,20 +289,31 @@ def build_objective_clauses() -> list[dict[str, object]]:
             ],
             residual_risk="Installed skill edits are outside the current allowed state.",
             next_evidence_needed=[
-                "REG-010 independent output",
-                "REG-011 independent output",
-                "REG-012 independent output",
-                "REG-001 human decision",
-                "REG-009 human decision",
-                "skill_patch_allowed = True",
+                *next_gate_evidence,
             ],
         ),
     ]
 
 
 def build_goal_objective_audit() -> dict[str, object]:
-    clauses = build_objective_clauses()
     readiness_audit = read_json(READINESS_AUDIT_PATH)
+    readiness_gate_state = readiness_audit.get("gate_state")
+    if not isinstance(readiness_gate_state, dict):
+        readiness_gate_state = {}
+    gate_state = {
+        "skill_patch_allowed": False,
+        "runtime_router_enabled": False,
+        "installed_skill_patch_authorized": False,
+        "missing_independent_outputs": _string_list(readiness_gate_state.get("missing_independent_outputs")),
+        "closed_independent_outputs": _string_list(readiness_gate_state.get("closed_independent_outputs")),
+        "pending_human_decisions": _string_list(readiness_gate_state.get("pending_human_decisions")),
+    }
+    gate_state["blocked_by"] = [
+        "skill_patch_allowed = False",
+        *_string_list(gate_state.get("missing_independent_outputs")),
+        *_string_list(gate_state.get("pending_human_decisions")),
+    ]
+    clauses = build_objective_clauses(gate_state)
     return {
         "id": "ai-director-skill-goal-objective-audit",
         "version": "v1",
@@ -297,21 +325,7 @@ def build_goal_objective_audit() -> dict[str, object]:
         "completion_claim_blocker": "OBJ-008 remains blocked by the installed-skill patch gate.",
         "clause_count": len(clauses),
         "objective_clauses": clauses,
-        "gate_state": {
-            "skill_patch_allowed": False,
-            "runtime_router_enabled": False,
-            "installed_skill_patch_authorized": False,
-            "missing_independent_outputs": ["REG-010", "REG-011", "REG-012"],
-            "pending_human_decisions": ["REG-001", "REG-009"],
-            "blocked_by": [
-                "skill_patch_allowed = False",
-                "REG-010",
-                "REG-011",
-                "REG-012",
-                "REG-001",
-                "REG-009",
-            ],
-        },
+        "gate_state": gate_state,
         "gate_preflight_state": readiness_audit.get("gate_preflight_state", {}),
         "audit_policy": {
             "treat_missing_evidence_as_incomplete": True,
@@ -325,6 +339,15 @@ def build_goal_objective_audit() -> dict[str, object]:
 def build_goal_objective_guide(audit: dict[str, object] | None = None) -> str:
     if audit is None:
         audit = build_goal_objective_audit()
+    gate_state = audit.get("gate_state")
+    if not isinstance(gate_state, dict):
+        gate_state = {}
+    missing_independent = _string_list(gate_state.get("missing_independent_outputs"))
+    closed_independent = _string_list(gate_state.get("closed_independent_outputs"))
+    pending_human = _string_list(gate_state.get("pending_human_decisions"))
+    preflight_state = audit.get("gate_preflight_state")
+    if not isinstance(preflight_state, dict):
+        preflight_state = {}
 
     lines = [
         "# Skill 目标审计",
@@ -343,14 +366,15 @@ def build_goal_objective_guide(audit: dict[str, object] | None = None) -> str:
         "",
         "- `skill_patch_allowed = False`",
         "- `runtime_router_enabled = false`",
-        "- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`",
-        "- 等待人工决定：`REG-001`, `REG-009`",
+        f"- 缺少独立输出：`{', '.join(missing_independent) or '无'}`",
+        f"- 已关闭独立输出：`{', '.join(closed_independent) or '无'}`",
+        f"- 等待人工决定：`{', '.join(pending_human) or '无'}`",
         "",
-        "## 预检已就绪但仍缺外部输入",
+        "## 预检状态",
         "",
-        f"- `remaining_external_input_count = {audit.get('gate_preflight_state', {}).get('remaining_external_input_count', '')}`",
-        "- `obsidian_action_packs_ready_for_external_inputs = true` 表示 Obsidian 动作包、dispatch 哈希、capture 模板和人审来源完整性已经可校验。",
-        "- 这不等于总目标完成；仍必须补齐独立 agent 输出和人工导演决策。",
+        f"- `remaining_external_input_count = {preflight_state.get('remaining_external_input_count', '')}`",
+        f"- `obsidian_action_packs_ready_for_external_inputs = {str(preflight_state.get('obsidian_action_packs_ready_for_external_inputs')).lower()}`",
+        "- 这不等于总目标完成；仍必须补齐剩余人工导演决策并保持 installed skill patch gate。",
         "",
         "## 条款摘要",
         "",

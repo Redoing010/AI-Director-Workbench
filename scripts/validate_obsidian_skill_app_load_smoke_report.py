@@ -10,9 +10,6 @@ REPORT_PATH = KB / "50_Operations" / "skill-app-load-smoke-report.json"
 
 REQUIRED_BLOCKERS = {
     "skill_patch_allowed = False",
-    "REG-010",
-    "REG-011",
-    "REG-012",
     "REG-001",
     "REG-009",
 }
@@ -77,10 +74,10 @@ def main() -> int:
 
     gate_counts = {
         "independent_evidence_gate_required_output_count": 3,
-        "independent_evidence_gate_pending_output_count": 3,
-        "independent_missing_output_action_count": 3,
+        "independent_evidence_gate_pending_output_count": 0,
+        "independent_missing_output_action_count": 0,
         "human_decision_action_count": 2,
-        "gate_closure_remaining_gate_count": 5,
+        "gate_closure_remaining_gate_count": 2,
         "gate_execution_handoff_phase_count": 5,
         "post_gate_patch_target_skill_count": 4,
         "post_gate_patch_candidate_block_count": 5,

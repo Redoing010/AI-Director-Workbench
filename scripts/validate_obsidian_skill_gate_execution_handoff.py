@@ -9,12 +9,10 @@ PACK_PATH = KB / "50_Operations" / "skill-gate-execution-handoff.json"
 GUIDE_PATH = KB / "70_Guides" / "skill-gate-execution-handoff.zh.md"
 
 REQUIRED_INDEPENDENT_OUTPUTS = {"REG-010", "REG-011", "REG-012"}
+REQUIRED_REMAINING_INDEPENDENT_OUTPUTS: set[str] = set()
 REQUIRED_HUMAN_DECISIONS = {"REG-001", "REG-009"}
 REQUIRED_BLOCKERS = {
     "skill_patch_allowed = False",
-    "REG-010",
-    "REG-011",
-    "REG-012",
     "REG-001",
     "REG-009",
 }
@@ -123,6 +121,14 @@ def main() -> int:
         failures.append("installed_skill_patch_authorized must remain false")
     if pack.get("read_only") is not True:
         failures.append("read_only must be true")
+    if pack.get("remaining_gate_count") != 2:
+        failures.append("remaining_gate_count must equal 2")
+    if set(_string_list(pack.get("remaining_independent_output_ids"))) != REQUIRED_REMAINING_INDEPENDENT_OUTPUTS:
+        failures.append("remaining_independent_output_ids mismatch")
+    if set(_string_list(pack.get("closed_independent_output_ids"))) != REQUIRED_INDEPENDENT_OUTPUTS:
+        failures.append("closed_independent_output_ids mismatch")
+    if set(_string_list(pack.get("remaining_human_decision_ids"))) != REQUIRED_HUMAN_DECISIONS:
+        failures.append("remaining_human_decision_ids mismatch")
 
     external_agent_authorization = pack.get("external_agent_authorization")
     if not isinstance(external_agent_authorization, dict):
@@ -163,7 +169,10 @@ def main() -> int:
     blockers = set(_string_list(gate_state.get("blockers")))
     for blocker in sorted(REQUIRED_BLOCKERS - blockers):
         failures.append(f"gate_state missing blocker: {blocker}")
-    if set(_string_list(gate_state.get("missing_independent_outputs"))) != REQUIRED_INDEPENDENT_OUTPUTS:
+    for closed_id in sorted(REQUIRED_INDEPENDENT_OUTPUTS):
+        if closed_id in blockers:
+            failures.append(f"gate_state must not keep closed independent output as blocker: {closed_id}")
+    if set(_string_list(gate_state.get("missing_independent_outputs"))) != REQUIRED_REMAINING_INDEPENDENT_OUTPUTS:
         failures.append("missing_independent_outputs mismatch")
     if set(_string_list(gate_state.get("pending_human_decisions"))) != REQUIRED_HUMAN_DECISIONS:
         failures.append("pending_human_decisions mismatch")
@@ -181,6 +190,12 @@ def main() -> int:
         independent_checks = {}
     if independent_checks.get("clip_boundary_present") is not True:
         failures.append("readiness snapshot clip_boundary_present must be true")
+    if independent_checks.get("dispatch_task_count") != 0:
+        failures.append("readiness snapshot dispatch_task_count must equal 0")
+    if independent_checks.get("all_dispatch_packets_ready") is not True:
+        failures.append("readiness snapshot all_dispatch_packets_ready must be true")
+    if independent_checks.get("all_capture_templates_ready") is not True:
+        failures.append("readiness snapshot all_capture_templates_ready must be true")
     for key, marker in [
         ("accepted_start", "S004"),
         ("current_clip", "S005"),
@@ -230,8 +245,10 @@ def main() -> int:
         if isinstance(phase, dict)
     }
     independent_phase = phases_by_id.get("capture_independent_outputs", {})
-    if set(_string_list(independent_phase.get("regression_ids"))) != REQUIRED_INDEPENDENT_OUTPUTS:
+    if set(_string_list(independent_phase.get("regression_ids"))) != REQUIRED_REMAINING_INDEPENDENT_OUTPUTS:
         failures.append("capture_independent_outputs regression_ids mismatch")
+    if independent_phase.get("operator_action") != "no_remaining_independent_outputs":
+        failures.append("capture_independent_outputs operator_action mismatch")
     human_phase = phases_by_id.get("prepare_human_decision_previews", {})
     if set(_string_list(human_phase.get("regression_ids"))) != REQUIRED_HUMAN_DECISIONS:
         failures.append("prepare_human_decision_previews regression_ids mismatch")
@@ -268,7 +285,7 @@ def main() -> int:
             print("run: python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --write")
         return 1
 
-    print("obsidian skill gate execution handoff ok: 5 remaining gates")
+    print("obsidian skill gate execution handoff ok: 2 remaining gates")
     return 0
 
 

@@ -15,7 +15,9 @@ status: gate_execution_handoff_v1
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
 - `installed_skill_patch_authorized = false`
-- 待补独立输出：`REG-010, REG-011, REG-012`
+- 剩余 gate 数：`2`
+- 待补独立输出：`无`
+- 已关闭独立输出：`REG-010, REG-011, REG-012`
 - 待人工决策：`REG-001, REG-009`
 
 ## 外部独立 agent 授权
@@ -46,11 +48,11 @@ status: gate_execution_handoff_v1
 
 | 顺序 | phase | REG | action |
 | --- | --- | --- | --- |
-| 1 | `inspect_current_gate_state` | `REG-010, REG-011, REG-012, REG-001, REG-009` | read_only_inspection |
-| 2 | `capture_independent_outputs` | `REG-010, REG-011, REG-012` | external_independent_agent_required |
+| 1 | `inspect_current_gate_state` | `REG-001, REG-009` | read_only_inspection |
+| 2 | `capture_independent_outputs` | `无` | no_remaining_independent_outputs |
 | 3 | `prepare_human_decision_previews` | `REG-001, REG-009` | human_director_review_required |
-| 4 | `regenerate_gate_audits` | `REG-010, REG-011, REG-012, REG-001, REG-009` | regenerate_read_only_obsidian_audits |
-| 5 | `inspect_post_gate_patch_plan` | `REG-010, REG-011, REG-012, REG-001, REG-009` | future_patch_plan_inspection_only |
+| 4 | `regenerate_gate_audits` | `REG-001, REG-009` | regenerate_read_only_obsidian_audits |
+| 5 | `inspect_post_gate_patch_plan` | `REG-001, REG-009` | future_patch_plan_inspection_only |
 
 ## 禁止捷径
 

@@ -193,6 +193,9 @@ def build_gate_closure_board() -> dict[str, object]:
         set(_string_list(independent_pack.get("pending_required_output_ids")))
         or set(_string_list(independent_gate.get("pending_required_output_ids")))
     )
+    closed_independent_ids = sorted(
+        set(_string_list(independent_gate.get("required_missing_output_ids"))) - set(independent_ids)
+    )
     human_ids = sorted(_string_list(human_pack.get("pending_human_decision_ids")))
 
     closure_sequence = [
@@ -299,6 +302,8 @@ def build_gate_closure_board() -> dict[str, object]:
         "remaining_gate_count": len(independent_ids) + len(human_ids),
         "remaining_independent_output_ids": independent_ids,
         "remaining_independent_output_count": len(independent_ids),
+        "closed_independent_output_ids": closed_independent_ids,
+        "closed_independent_output_count": len(closed_independent_ids),
         "remaining_human_decision_ids": human_ids,
         "remaining_human_decision_count": len(human_ids),
         "source_audits": {
@@ -325,6 +330,7 @@ def build_gate_closure_board() -> dict[str, object]:
         },
         "source_task_summaries": {
             "independent_missing_outputs": _task_summaries(independent_pack.get("tasks")),
+            "independent_closed_outputs": _task_summaries(independent_pack.get("closed_tasks")),
             "human_decisions": _task_summaries(human_pack.get("tasks")),
         },
         "closure_sequence": closure_sequence,
@@ -363,6 +369,7 @@ def build_guide(board: dict[str, object] | None = None) -> str:
         board = build_gate_closure_board()
 
     independent_ids = ", ".join(f"`{item}`" for item in board.get("remaining_independent_output_ids", []))
+    closed_independent_ids = ", ".join(f"`{item}`" for item in board.get("closed_independent_output_ids", []))
     human_ids = ", ".join(f"`{item}`" for item in board.get("remaining_human_decision_ids", []))
 
     lines = [
@@ -384,7 +391,8 @@ def build_guide(board: dict[str, object] | None = None) -> str:
         "- `skill_patch_allowed = False`",
         "- `runtime_router_enabled = false`",
         "- `installed_skill_patch_authorized = false`",
-        f"- 待补独立输出：{independent_ids}",
+        f"- 待补独立输出：{independent_ids or '`无`'}",
+        f"- 已关闭独立输出：{closed_independent_ids or '`无`'}",
         f"- 待人工决策：{human_ids}",
         "",
         "## 来源动作包",

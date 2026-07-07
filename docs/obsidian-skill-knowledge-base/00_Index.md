@@ -11,9 +11,11 @@ Build a reusable Obsidian knowledge base for four existing director/video skills
 The active workspace gate blocks direct skill patching:
 
 - `skill_patch_allowed = False`
-- missing independent outputs: `REG-010`, `REG-011`, `REG-012`
+- closed independent outputs: `REG-010`, `REG-011`, `REG-012`
+- missing independent outputs: none
 - pending human decisions: `REG-001`, `REG-009`
-- forbidden now: installed skill write, workspace skill write, canon write, raw independent output write
+- remaining gate count: `2`
+- forbidden now: installed skill write, workspace skill write, canon write, raw independent output write, decision ledger write without explicit confirmation, runtime router enablement
 
 Therefore this knowledge base is a safe evidence and planning layer, not a runtime behavior change.
 

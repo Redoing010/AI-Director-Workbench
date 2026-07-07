@@ -83,12 +83,12 @@ EXPECTED_ARTIFACT_PATHS = {
 
 EXPECTED_BLOCKERS = {
     "skill_patch_allowed = False",
-    "REG-010",
-    "REG-011",
-    "REG-012",
     "REG-001",
     "REG-009",
 }
+EXPECTED_CLOSED_INDEPENDENT_OUTPUTS = {"REG-010", "REG-011", "REG-012"}
+EXPECTED_REMAINING_INDEPENDENT_OUTPUTS: set[str] = set()
+EXPECTED_PENDING_HUMAN_DECISIONS = {"REG-001", "REG-009"}
 
 
 def main() -> int:
@@ -140,6 +140,17 @@ def main() -> int:
     }
     for blocker in sorted(EXPECTED_BLOCKERS - blockers):
         failures.append(f"release bundle missing blocker: {blocker}")
+    for closed_id in sorted(EXPECTED_CLOSED_INDEPENDENT_OUTPUTS):
+        if closed_id in set(str(item) for item in gate_state.get("blockers", [])):
+            failures.append(f"release bundle must not keep closed independent output as blocker: {closed_id}")
+    if gate_state.get("remaining_gate_count") != 2:
+        failures.append("release bundle remaining_gate_count must equal 2")
+    if set(str(item) for item in gate_state.get("missing_independent_outputs", [])) != EXPECTED_REMAINING_INDEPENDENT_OUTPUTS:
+        failures.append("release bundle missing_independent_outputs mismatch")
+    if set(str(item) for item in gate_state.get("closed_independent_outputs", [])) != EXPECTED_CLOSED_INDEPENDENT_OUTPUTS:
+        failures.append("release bundle closed_independent_outputs mismatch")
+    if set(str(item) for item in gate_state.get("pending_human_decisions", [])) != EXPECTED_PENDING_HUMAN_DECISIONS:
+        failures.append("release bundle pending_human_decisions mismatch")
 
     sections = bundle.get("release_sections")
     if not isinstance(sections, list) or not sections:
@@ -195,10 +206,10 @@ def main() -> int:
         "required_file_count": len(REQUIRED_FILES),
         "release_section_count": len(EXPECTED_SECTION_IDS),
         "independent_evidence_gate_required_output_count": 3,
-        "independent_evidence_gate_pending_output_count": 3,
-        "independent_missing_output_action_count": 3,
+        "independent_evidence_gate_pending_output_count": 0,
+        "independent_missing_output_action_count": 0,
         "human_decision_action_count": 2,
-        "gate_closure_remaining_gate_count": 5,
+        "gate_closure_remaining_gate_count": 2,
         "gate_execution_handoff_phase_count": 5,
         "post_gate_patch_target_skill_count": 4,
         "post_gate_patch_candidate_block_count": 5,

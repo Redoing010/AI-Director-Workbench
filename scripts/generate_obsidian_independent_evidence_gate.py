@@ -126,6 +126,13 @@ def build_independent_evidence_gate() -> dict[str, object]:
         )
     ]
 
+    pending_required_ids = [str(task["regression_id"]) for task in pending_required]
+    run_status = (
+        "independent_required_outputs_closed"
+        if not pending_required_ids
+        else manifest.get("status")
+    )
+
     return {
         "id": "ai-director-independent-evidence-gate",
         "version": "v1",
@@ -134,11 +141,11 @@ def build_independent_evidence_gate() -> dict[str, object]:
         "run_id": manifest.get("run_id"),
         "project_id": manifest.get("project_id"),
         "project_name": manifest.get("project_name"),
-        "run_status": manifest.get("status"),
+        "run_status": run_status,
         "operator_console_status": console.get("overall_status"),
         "required_missing_output_ids": sorted(REQUIRED_MISSING_OUTPUTS),
         "required_missing_output_count": len(REQUIRED_MISSING_OUTPUTS),
-        "pending_required_output_ids": [str(task["regression_id"]) for task in pending_required],
+        "pending_required_output_ids": pending_required_ids,
         "pending_required_output_count": len(pending_required),
         "imported_reference_output_ids": sorted(IMPORTED_REFERENCE_OUTPUTS),
         "runtime_router_enabled": False,
@@ -198,7 +205,8 @@ def build_guide(registry: dict[str, object] | None = None) -> str:
         "- `runtime_router_enabled = false`",
         "- 不能写 installed skills。",
         "- 不能手写 `regression/independent-results`。",
-        f"- 当前缺少独立输出：`{', '.join(registry['required_missing_output_ids'])}`。",
+        f"- 当前缺少独立输出：`{', '.join(registry['pending_required_output_ids']) or '无'}`。",
+        f"- 已关闭独立输出：`{', '.join(registry['required_missing_output_ids'])}`。",
         "- 下一步动作包：[[70_Guides/independent-missing-output-action-pack.zh|缺失独立输出动作包]] / [[50_Operations/independent-missing-output-action-pack.json|Independent Missing Output Action Pack]]。",
         "",
         "## 操作顺序",

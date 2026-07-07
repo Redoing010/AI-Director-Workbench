@@ -45,6 +45,37 @@ status: source_refresh_handoff_v1
 | 5 | `regenerate_source_evidence_layer` | `n/a` | regenerate_read_only_obsidian_source_artifacts |
 | 6 | `inspect_patch_gate_after_refresh` | `n/a` | read_only_gate_reinspection |
 
+## Full Refresh Checklist
+
+当前执行台账仍是 sampled-only：
+
+- latest ledger date: `2026-07-06`
+- refresh type: `sampled_refresh`
+- checked sources: `10`
+- checked lanes: `4`
+- `source_refresh_completed_all = false`
+
+完成 full refresh 之前，只能声明资料层有 source-dated coverage，不能声明 provider/API/model/price/upload/region、repo upstream、rights/legal clearance 或 installed skill patch 已经完成刷新。
+
+### 必须 live official refresh 的项目
+
+| 项目 | source ids | 完成证据 | 不能声明 |
+| --- | --- | --- | --- |
+| Seedance / provider execution surface | `bytedance-seedance-20-page`, `runway-model-list` | 官方页面或官方 docs 的 dated URL、当前观察到的 provider surface、source-gated execution note | active model ID、API payload、pricing、upload limits、region availability、provider policy |
+| GitHub workflow cache | `emily2040-seedance-20`, `evolink-blender-seedance-workflow` | fresh git fetch 后的 upstream URL、commit hash、local cache path、inventory check | repo cache 是官方平台合同，或未 fetch 就声明 upstream 最新 |
+| Rights / policy / license | `no-fakes-act-2025`, `usco-ai-*`, `creative-commons-licenses` | 官方来源 URL、checked date、not legal advice marker、项目级授权记录分离 | 法律意见、真实项目 clearance、肖像/声音/版权已授权 |
+| Stable craft references | `stable_craft_reference` lane 的 40 个 source | dated source URL、bibliography entry、Do Not Infer boundary；fetch 失败时记录 pending_live_refresh | 把电影学/表演/Blender/研究资料当 provider execution guarantee |
+| Source evidence rebuild | source bibliography/currentness/coverage/claim/traceability/search/manifest/release/snapshot | 对应 generate `--write` 后 validator 全部通过 | sampled refresh 被提升为 full refresh |
+| Patch gate reinspection | skill goal objective audit、gate execution handoff、post-gate patch plan | gate board 明确允许之后再进入安装态 patch | source refresh 单独解锁 installed skill patch 或 runtime router |
+
+### Full refresh 完成前的固定状态
+
+- `source_refresh_completed_all` 必须保持 `false`。
+- `skill_patch_allowed` 必须保持 `False`，除非 gate board 明确允许。
+- `runtime_router_enabled` 必须保持 `false`。
+- 外部 repo cache 只能作为 workflow evidence，不能作为官方 live refresh。
+- sampled source refresh 不能被标记为 full refresh。
+
 ## 禁止捷径
 
 - 不要从过期 cache 推断 provider fact。

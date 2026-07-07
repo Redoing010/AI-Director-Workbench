@@ -76,10 +76,8 @@ EXPECTED_BLOCKERS = {
     "skill_patch_allowed = False",
     "REG-001",
     "REG-009",
-    "REG-010",
-    "REG-011",
-    "REG-012",
 }
+EXPECTED_CLOSED_INDEPENDENT_OUTPUTS = {"REG-010", "REG-011", "REG-012"}
 
 
 def _string_list(value: object) -> list[str]:
@@ -134,28 +132,23 @@ def main() -> int:
     if not isinstance(preflight_state, dict):
         failures.append("gate_preflight_state must be an object")
         preflight_state = {}
-    for field in [
-        "independent_dispatch_preflight_ready",
-        "human_decision_preflight_ready",
-        "obsidian_action_packs_ready_for_external_inputs",
-    ]:
-        if preflight_state.get(field) is not True:
-            failures.append(f"gate_preflight_state.{field} must be true")
+    if preflight_state.get("independent_dispatch_preflight_ready") is not False:
+        failures.append("gate_preflight_state.independent_dispatch_preflight_ready must be false after independent outputs close")
+    if preflight_state.get("human_decision_preflight_ready") is not True:
+        failures.append("gate_preflight_state.human_decision_preflight_ready must be true")
+    if preflight_state.get("obsidian_action_packs_ready_for_external_inputs") is not False:
+        failures.append("gate_preflight_state.obsidian_action_packs_ready_for_external_inputs must be false until human apply authorization")
     if preflight_state.get("installed_skill_patch_still_blocked") is not True:
         failures.append("gate_preflight_state.installed_skill_patch_still_blocked must be true")
     if preflight_state.get("completion_claim_allowed") is not False:
         failures.append("gate_preflight_state.completion_claim_allowed must be false")
-    if preflight_state.get("remaining_external_input_count") != 5:
-        failures.append("gate_preflight_state.remaining_external_input_count must equal 5")
+    if preflight_state.get("remaining_external_input_count") != 2:
+        failures.append("gate_preflight_state.remaining_external_input_count must equal 2")
     remaining_external_inputs = preflight_state.get("remaining_external_inputs")
     if not isinstance(remaining_external_inputs, dict):
         failures.append("gate_preflight_state.remaining_external_inputs must be an object")
         remaining_external_inputs = {}
-    if set(_string_list(remaining_external_inputs.get("independent_agent_outputs"))) != {
-        "REG-010",
-        "REG-011",
-        "REG-012",
-    }:
+    if set(_string_list(remaining_external_inputs.get("independent_agent_outputs"))) != set():
         failures.append("gate_preflight_state independent_agent_outputs mismatch")
     if set(_string_list(remaining_external_inputs.get("human_director_decisions"))) != {
         "REG-001",
@@ -180,6 +173,9 @@ def main() -> int:
     }
     for blocker in sorted(EXPECTED_BLOCKERS - blockers):
         failures.append(f"missing goal gate blocker: {blocker}")
+    for closed_id in sorted(EXPECTED_CLOSED_INDEPENDENT_OUTPUTS):
+        if closed_id in blockers:
+            failures.append(f"closed independent output must not remain a goal gate blocker: {closed_id}")
 
     clauses = audit.get("objective_clauses")
     if not isinstance(clauses, list):
@@ -245,7 +241,7 @@ def main() -> int:
         "REG-012",
         "REG-001",
         "REG-009",
-        "预检已就绪",
+        "预检状态",
         "remaining_external_input_count",
         "表演翻译门禁",
         "Performance Translation Gate",

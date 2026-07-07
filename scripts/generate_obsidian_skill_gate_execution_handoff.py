@@ -112,7 +112,9 @@ def build_gate_execution_handoff() -> dict[str, object]:
     goal_audit = read_json(GOAL_AUDIT_PATH)
 
     independent_ids = _string_list(board.get("remaining_independent_output_ids"))
+    closed_independent_ids = _string_list(board.get("closed_independent_output_ids"))
     human_ids = _string_list(board.get("remaining_human_decision_ids"))
+    remaining_gate_count = board.get("remaining_gate_count")
     blockers = [
         "skill_patch_allowed = False",
         *independent_ids,
@@ -143,7 +145,10 @@ def build_gate_execution_handoff() -> dict[str, object]:
         _phase(
             phase_id="inspect_current_gate_state",
             title="Inspect current gate state before any external action.",
-            purpose="Confirm the Obsidian KB is read-only and the remaining blockers are still REG-010 REG-011 REG-012 REG-001 REG-009.",
+            purpose=(
+                "Confirm the Obsidian KB is read-only and the remaining blockers match "
+                f"the current gate board: {' '.join([*independent_ids, *human_ids]) or 'none'}."
+            ),
             regression_ids=[*independent_ids, *human_ids],
             source_paths=[
                 "50_Operations/skill-gate-closure-board.json",
@@ -157,7 +162,7 @@ def build_gate_execution_handoff() -> dict[str, object]:
                 "python3 scripts/validate_obsidian_skill_goal_objective_audit.py",
             ],
             completion_evidence=[
-                "remaining_gate_count is still 5 before external captures or human decisions",
+                f"remaining_gate_count is {remaining_gate_count}",
                 "completion_claim_allowed is false",
                 "skill_patch_allowed is false",
             ],
@@ -165,14 +170,21 @@ def build_gate_execution_handoff() -> dict[str, object]:
         _phase(
             phase_id="capture_independent_outputs",
             title="Capture missing independent outputs through capture-first workflow.",
-            purpose="Give a tested independent agent only the dispatch packet prompt, capture raw final output, then import through the importer.",
+            purpose=(
+                "If independent outputs remain, give a tested independent agent only the dispatch packet prompt, "
+                "capture raw final output, then import through the importer."
+            ),
             regression_ids=independent_ids,
             source_paths=[
                 "50_Operations/independent-missing-output-action-pack.json",
                 "70_Guides/independent-missing-output-action-pack.zh.md",
                 "50_Operations/independent-evidence-gate.json",
             ],
-            operator_action="external_independent_agent_required",
+            operator_action=(
+                "no_remaining_independent_outputs"
+                if not independent_ids
+                else "external_independent_agent_required"
+            ),
             validation_commands=[
                 "python3 scripts/validate_independent_captures.py",
                 "python3 scripts/import_independent_capture_outputs.py",
@@ -183,7 +195,11 @@ def build_gate_execution_handoff() -> dict[str, object]:
                 "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py",
             ],
             completion_evidence=[
-                "REG-010 REG-011 REG-012 capture files contain raw tested-agent final answers",
+                (
+                    "REG-010 REG-011 REG-012 are already imported and closed"
+                    if not independent_ids
+                    else "REG-010 REG-011 REG-012 capture files contain raw tested-agent final answers"
+                ),
                 "independent-results are produced only by import_independent_capture_outputs.py",
                 "independent evidence gate reports no pending required outputs",
             ],
@@ -282,6 +298,10 @@ def build_gate_execution_handoff() -> dict[str, object]:
         },
         "overall_goal_status": goal_audit.get("overall_goal_status"),
         "readiness_overall_status": readiness.get("overall_status"),
+        "remaining_gate_count": remaining_gate_count,
+        "remaining_independent_output_ids": independent_ids,
+        "closed_independent_output_ids": closed_independent_ids,
+        "remaining_human_decision_ids": human_ids,
         "gate_state": {
             "blockers": blockers,
             "missing_independent_outputs": independent_ids,
@@ -324,6 +344,7 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
     gate_state = pack.get("gate_state", {})
     independent_ids = _string_list(gate_state.get("missing_independent_outputs")) if isinstance(gate_state, dict) else []
     human_ids = _string_list(gate_state.get("pending_human_decisions")) if isinstance(gate_state, dict) else []
+    closed_independent_ids = _string_list(pack.get("closed_independent_output_ids"))
     readiness_snapshot = pack.get("closure_board_readiness_snapshot", {})
     if not isinstance(readiness_snapshot, dict):
         readiness_snapshot = {}
@@ -354,8 +375,10 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
         "- `skill_patch_allowed = False`",
         "- `runtime_router_enabled = false`",
         "- `installed_skill_patch_authorized = false`",
-        f"- 待补独立输出：`{', '.join(independent_ids)}`",
-        f"- 待人工决策：`{', '.join(human_ids)}`",
+        f"- 剩余 gate 数：`{pack.get('remaining_gate_count', '')}`",
+        f"- 待补独立输出：`{', '.join(independent_ids) or '无'}`",
+        f"- 已关闭独立输出：`{', '.join(closed_independent_ids) or '无'}`",
+        f"- 待人工决策：`{', '.join(human_ids) or '无'}`",
         "",
         "## 外部独立 agent 授权",
         "",
@@ -393,7 +416,7 @@ def build_guide(pack: dict[str, object] | None = None) -> str:
             "| "
             f"{index} | "
             f"`{phase['id']}` | "
-            f"`{', '.join(phase.get('regression_ids', []))}` | "
+            f"`{', '.join(phase.get('regression_ids', [])) or '无'}` | "
             f"{phase['operator_action']} |"
         )
 
@@ -453,7 +476,7 @@ def main() -> int:
                 print(failure)
             print("run: python3 scripts/generate_obsidian_skill_gate_execution_handoff.py --write")
             return 1
-        print("skill gate execution handoff ok: 5 remaining gates")
+        print(f"skill gate execution handoff ok: {generated.get('remaining_gate_count')} remaining gates")
         return 0
 
     print(normalized_json(generated), end="")

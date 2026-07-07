@@ -8,8 +8,9 @@ status: independent_missing_output_action_pack_v1
 
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
-- 状态：`waiting_for_missing_independent_outputs`
-- 待补独立输出：`REG-010, REG-011, REG-012`
+- 状态：`independent_required_outputs_closed`
+- 待补独立输出：`无`
+- 已关闭独立输出：`REG-010, REG-011, REG-012`
 - 这是 capture-first 动作包，不是独立 agent 回答。
 - 只复制 dispatch packet 给 tested independent agent。
 - 不要手写 independent-results。
@@ -30,17 +31,17 @@ status: independent_missing_output_action_pack_v1
 
 | REG | skill | action | dispatch | capture | output |
 | --- | --- | --- | --- | --- | --- |
-| `REG-010` | `shengtu-director` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-010-dispatch.md` | `regression/independent-captures/REG-010-capture.md` | `regression/independent-results/REG-010-output.md` |
-| `REG-011` | `yu-seedance-director` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-011-dispatch.md` | `regression/independent-captures/REG-011-capture.md` | `regression/independent-results/REG-011-output.md` |
-| `REG-012` | `cinematic-deoil` | `send_dispatch_to_independent_agent` | `regression/independent-dispatch/REG-012-dispatch.md` | `regression/independent-captures/REG-012-capture.md` | `regression/independent-results/REG-012-output.md` |
+| `REG-010` | `shengtu-director` | `closed` | `regression/independent-dispatch/REG-010-dispatch.md` | `regression/independent-captures/REG-010-capture.md` | `regression/independent-results/REG-010-output.md` |
+| `REG-011` | `yu-seedance-director` | `closed` | `regression/independent-dispatch/REG-011-dispatch.md` | `regression/independent-captures/REG-011-capture.md` | `regression/independent-results/REG-011-output.md` |
+| `REG-012` | `cinematic-deoil` | `closed` | `regression/independent-dispatch/REG-012-dispatch.md` | `regression/independent-captures/REG-012-capture.md` | `regression/independent-results/REG-012-output.md` |
 
 ## Dispatch 完整性
 
 | REG | source prompt | source_prompt_sha256 | visible marker | capture marker |
 | --- | --- | --- | --- | --- |
-| `REG-010` | `regression/agent-prompts/REG-010-prompt.md` | `238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa` | `## Send This To The Tested Agent` | `## Raw Independent Agent Output` |
-| `REG-011` | `regression/agent-prompts/REG-011-prompt.md` | `7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d` | `## Send This To The Tested Agent` | `## Raw Independent Agent Output` |
-| `REG-012` | `regression/agent-prompts/REG-012-prompt.md` | `7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5` | `## Send This To The Tested Agent` | `## Raw Independent Agent Output` |
+| `REG-010` | `regression/agent-prompts/REG-010-prompt.md` | `238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |
+| `REG-011` | `regression/agent-prompts/REG-011-prompt.md` | `7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |
+| `REG-012` | `regression/agent-prompts/REG-012-prompt.md` | `7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5` | `## Send This To The Tested Agent` | `Raw Independent Agent Output` |
 
 ## 操作边界
 

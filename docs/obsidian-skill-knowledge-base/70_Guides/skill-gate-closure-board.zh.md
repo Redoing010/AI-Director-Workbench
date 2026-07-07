@@ -16,7 +16,8 @@ status: skill_gate_closure_board_v1
 - `skill_patch_allowed = False`
 - `runtime_router_enabled = false`
 - `installed_skill_patch_authorized = false`
-- 待补独立输出：`REG-010`, `REG-011`, `REG-012`
+- 待补独立输出：`无`
+- 已关闭独立输出：`REG-010`, `REG-011`, `REG-012`
 - 待人工决策：`REG-001`, `REG-009`
 
 ## 来源动作包
@@ -38,9 +39,9 @@ status: skill_gate_closure_board_v1
 
 | 顺序 | phase | REG | source |
 | --- | --- | --- | --- |
-| 1 | `capture_independent_outputs` | `REG-010`, `REG-011`, `REG-012` | `50_Operations/independent-missing-output-action-pack.json` |
+| 1 | `capture_independent_outputs` |  | `50_Operations/independent-missing-output-action-pack.json` |
 | 2 | `review_human_decisions` | `REG-001`, `REG-009` | `50_Operations/human-decision-action-pack.json` |
-| 3 | `recheck_skill_patch_allowed` | `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` | `50_Operations/skill-gate-closure-board.json` |
+| 3 | `recheck_skill_patch_allowed` | `REG-001`, `REG-009` | `50_Operations/skill-gate-closure-board.json` |
 
 ## 禁止捷径
 

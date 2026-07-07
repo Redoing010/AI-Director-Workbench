@@ -19,20 +19,24 @@
   },
   "overall_goal_status": "in_progress_kb_ready_patch_blocked",
   "readiness_overall_status": "kb_layer_ready_installed_patch_blocked",
+  "remaining_gate_count": 2,
+  "remaining_independent_output_ids": [],
+  "closed_independent_output_ids": [
+    "REG-010",
+    "REG-011",
+    "REG-012"
+  ],
+  "remaining_human_decision_ids": [
+    "REG-001",
+    "REG-009"
+  ],
   "gate_state": {
     "blockers": [
       "skill_patch_allowed = False",
-      "REG-010",
-      "REG-011",
-      "REG-012",
       "REG-001",
       "REG-009"
     ],
-    "missing_independent_outputs": [
-      "REG-010",
-      "REG-011",
-      "REG-012"
-    ],
+    "missing_independent_outputs": [],
     "pending_human_decisions": [
       "REG-001",
       "REG-009"
@@ -52,7 +56,7 @@
         "planned tail frame used as authoritative start",
         "S006 opened before accepted S005 observed_end_state"
       ],
-      "dispatch_task_count": 3,
+      "dispatch_task_count": 0,
       "all_dispatch_packets_ready": true,
       "all_source_prompt_sha256_match": true,
       "all_capture_templates_ready": true
@@ -89,11 +93,8 @@
     {
       "id": "inspect_current_gate_state",
       "title": "Inspect current gate state before any external action.",
-      "purpose": "Confirm the Obsidian KB is read-only and the remaining blockers are still REG-010 REG-011 REG-012 REG-001 REG-009.",
+      "purpose": "Confirm the Obsidian KB is read-only and the remaining blockers match the current gate board: REG-001 REG-009.",
       "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012",
         "REG-001",
         "REG-009"
       ],
@@ -109,7 +110,7 @@
         "python3 scripts/validate_obsidian_skill_goal_objective_audit.py"
       ],
       "completion_evidence": [
-        "remaining_gate_count is still 5 before external captures or human decisions",
+        "remaining_gate_count is 2",
         "completion_claim_allowed is false",
         "skill_patch_allowed is false"
       ],
@@ -126,18 +127,14 @@
     {
       "id": "capture_independent_outputs",
       "title": "Capture missing independent outputs through capture-first workflow.",
-      "purpose": "Give a tested independent agent only the dispatch packet prompt, capture raw final output, then import through the importer.",
-      "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012"
-      ],
+      "purpose": "If independent outputs remain, give a tested independent agent only the dispatch packet prompt, capture raw final output, then import through the importer.",
+      "regression_ids": [],
       "source_paths": [
         "50_Operations/independent-missing-output-action-pack.json",
         "70_Guides/independent-missing-output-action-pack.zh.md",
         "50_Operations/independent-evidence-gate.json"
       ],
-      "operator_action": "external_independent_agent_required",
+      "operator_action": "no_remaining_independent_outputs",
       "validation_commands": [
         "python3 scripts/validate_independent_captures.py",
         "python3 scripts/import_independent_capture_outputs.py",
@@ -148,7 +145,7 @@
         "python3 scripts/validate_obsidian_independent_missing_output_action_pack.py"
       ],
       "completion_evidence": [
-        "REG-010 REG-011 REG-012 capture files contain raw tested-agent final answers",
+        "REG-010 REG-011 REG-012 are already imported and closed",
         "independent-results are produced only by import_independent_capture_outputs.py",
         "independent evidence gate reports no pending required outputs"
       ],
@@ -204,9 +201,6 @@
       "title": "Regenerate gate audits after upstream evidence changes.",
       "purpose": "Recompute readiness, objective, gate board, release bundle, smoke, and sync outputs from current evidence.",
       "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012",
         "REG-001",
         "REG-009"
       ],
@@ -245,9 +239,6 @@
       "title": "Inspect post-gate patch plan only after gate closure.",
       "purpose": "Use the post-gate patch plan as the future patch execution map; this handoff still cannot apply installed skill patches.",
       "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012",
         "REG-001",
         "REG-009"
       ],
@@ -277,35 +268,7 @@
     }
   ],
   "task_summaries": {
-    "independent_missing_outputs": [
-      {
-        "regression_id": "REG-010",
-        "skill_name": "shengtu-director",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
-        "capture_path": "regression/independent-captures/REG-010-capture.md",
-        "output_path": "regression/independent-results/REG-010-output.md",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "direct_result_write_allowed": false
-      },
-      {
-        "regression_id": "REG-011",
-        "skill_name": "yu-seedance-director",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
-        "capture_path": "regression/independent-captures/REG-011-capture.md",
-        "output_path": "regression/independent-results/REG-011-output.md",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "direct_result_write_allowed": false
-      },
-      {
-        "regression_id": "REG-012",
-        "skill_name": "cinematic-deoil",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
-        "capture_path": "regression/independent-captures/REG-012-capture.md",
-        "output_path": "regression/independent-results/REG-012-output.md",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "direct_result_write_allowed": false
-      }
-    ],
+    "independent_missing_outputs": [],
     "human_decisions": [
       {
         "regression_id": "REG-001",

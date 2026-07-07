@@ -33,6 +33,12 @@ BUNDLE_PATH = KB / "50_Operations" / "skill-release-bundle.json"
 GUIDE_PATH = KB / "70_Guides" / "skill-release-bundle.zh.md"
 
 
+def _string_list(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str) and item.strip()]
+
+
 def section(
     *,
     section_id: str,
@@ -49,6 +55,14 @@ def section(
 
 
 def build_release_sections() -> list[dict[str, object]]:
+    gate_board = build_gate_closure_board()
+    remaining_independent_ids = _string_list(gate_board.get("remaining_independent_output_ids"))
+    closed_independent_ids = _string_list(gate_board.get("closed_independent_output_ids"))
+    pending_human_ids = _string_list(gate_board.get("remaining_human_decision_ids"))
+    remaining_ids = [*remaining_independent_ids, *pending_human_ids]
+    remaining_gate_summary = ", ".join(remaining_ids) if remaining_ids else "none"
+    closed_independent_summary = ", ".join(closed_independent_ids) if closed_independent_ids else "none"
+
     return [
         section(
             section_id="bootstrap",
@@ -208,10 +222,10 @@ def build_release_sections() -> list[dict[str, object]]:
                 "Gate Execution Handoff remains read-only",
                 "门禁执行交接包不能写 independent-results decision ledger canon router or installed skills",
                 "independent evidence gate can_apply_installed_skill_patch_now == false",
-                "independent missing-output action pack keeps capture-first actions for REG-010 REG-011 REG-012",
-                "human decision action pack keeps dry-run preview actions for REG-001 REG-009",
+                f"independent outputs closed: {closed_independent_summary}",
+                f"human decision action pack keeps dry-run preview actions for {', '.join(pending_human_ids) or 'none'}",
                 "skill gate closure board sequences the remaining gates without ledger, result, canon, router, or installed skill writes",
-                "REG-010 REG-011 REG-012 REG-001 REG-009 remain visible blockers",
+                f"remaining visible blockers: {remaining_gate_summary}",
             ],
         ),
         section(
@@ -250,6 +264,11 @@ def build_release_sections() -> list[dict[str, object]]:
 
 def build_release_bundle() -> dict[str, object]:
     sections = build_release_sections()
+    gate_board = build_gate_closure_board()
+    remaining_independent_ids = _string_list(gate_board.get("remaining_independent_output_ids"))
+    closed_independent_ids = _string_list(gate_board.get("closed_independent_output_ids"))
+    pending_human_ids = _string_list(gate_board.get("remaining_human_decision_ids"))
+    blockers = ["skill_patch_allowed = False", *remaining_independent_ids, *pending_human_ids]
     unique_artifacts = sorted(
         {
             path
@@ -326,16 +345,11 @@ def build_release_bundle() -> dict[str, object]:
             "skill_patch_allowed": False,
             "runtime_router_enabled": False,
             "installed_skill_patch_authorized": False,
-            "missing_independent_outputs": ["REG-010", "REG-011", "REG-012"],
-            "pending_human_decisions": ["REG-001", "REG-009"],
-            "blockers": [
-                "skill_patch_allowed = False",
-                "REG-010",
-                "REG-011",
-                "REG-012",
-                "REG-001",
-                "REG-009",
-            ],
+            "remaining_gate_count": gate_board.get("remaining_gate_count"),
+            "missing_independent_outputs": remaining_independent_ids,
+            "closed_independent_outputs": closed_independent_ids,
+            "pending_human_decisions": pending_human_ids,
+            "blockers": blockers,
         },
         "consumer_policy": {
             "load_mode": "read_only_until_gate_unlock",
@@ -350,6 +364,12 @@ def build_release_bundle() -> dict[str, object]:
 def build_release_guide(bundle: dict[str, object] | None = None) -> str:
     if bundle is None:
         bundle = build_release_bundle()
+    gate_state = bundle.get("gate_state")
+    if not isinstance(gate_state, dict):
+        gate_state = {}
+    missing_independent = _string_list(gate_state.get("missing_independent_outputs"))
+    closed_independent = _string_list(gate_state.get("closed_independent_outputs"))
+    pending_human = _string_list(gate_state.get("pending_human_decisions"))
 
     lines = [
         "# Skill 发布交接包",
@@ -369,8 +389,10 @@ def build_release_guide(bundle: dict[str, object] | None = None) -> str:
         "- `skill_patch_allowed = False`",
         "- `runtime_router_enabled = false`",
         "- `installed_skill_patch_authorized = false`",
-        "- 缺少独立输出：`REG-010`, `REG-011`, `REG-012`",
-        "- 等待人工决定：`REG-001`, `REG-009`",
+        f"- 剩余 gate 数：`{gate_state.get('remaining_gate_count', '')}`",
+        f"- 缺少独立输出：`{', '.join(missing_independent) or '无'}`",
+        f"- 已关闭独立输出：`{', '.join(closed_independent) or '无'}`",
+        f"- 等待人工决定：`{', '.join(pending_human) or '无'}`",
         "",
         "## 导入顺序",
         "",
@@ -406,7 +428,7 @@ def build_release_guide(bundle: dict[str, object] | None = None) -> str:
             "- 门禁执行交接包入口是 [[50_Operations/skill-gate-execution-handoff.json|Gate Execution Handoff]] 和 [[70_Guides/skill-gate-execution-handoff.zh|门禁执行交接包]]；当前只能指导外部 capture / preview / recheck 顺序，不能写 ledger、results、canon、router 或 installed skills。",
             "- 门禁后最小 patch 计划入口是 [[50_Operations/skill-post-gate-patch-plan.json|Post-Gate Patch Plan]] 和 [[70_Guides/skill-post-gate-patch-plan.zh|门禁后最小 patch 计划]]；当前只能作为顺序参考，不能写 installed skills。",
             "- 所有来源事实继续回到 [[50_Operations/source-refresh-log|Source Refresh Log]] 和 [[50_Operations/source-bibliography.json|Source Bibliography]] 做日期检查。",
-            "- 只有当 `REG-010`, `REG-011`, `REG-012`, `REG-001`, `REG-009` 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。",
+            "- 只有当所有剩余 gate 补齐并且 `skill_patch_allowed = True`，才允许把 patch preview 变成 installed skill diff。",
         ]
     )
 

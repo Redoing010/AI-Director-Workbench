@@ -70,8 +70,11 @@ def main() -> int:
 
     if pack.get("id") != "ai-director-independent-missing-output-action-pack":
         failures.append("independent missing-output action pack id mismatch")
-    if pack.get("status") != "waiting_for_missing_independent_outputs":
-        failures.append("action pack status must remain waiting_for_missing_independent_outputs")
+    if pack.get("status") not in {
+        "waiting_for_missing_independent_outputs",
+        "independent_required_outputs_closed",
+    }:
+        failures.append("action pack status mismatch")
     if pack.get("skill_patch_allowed") is not False:
         failures.append("skill_patch_allowed must remain false")
     if pack.get("runtime_router_enabled") is not False:
@@ -96,10 +99,17 @@ def main() -> int:
             failures.append(f"clip_boundary.{key} must contain {marker}")
 
     pending_ids = set(_string_list(pack.get("pending_required_output_ids")))
-    for regression_id in sorted(REQUIRED_PENDING_OUTPUTS - pending_ids):
-        failures.append(f"missing pending output id: {regression_id}")
-    if pack.get("pending_required_output_count") != len(REQUIRED_PENDING_OUTPUTS):
-        failures.append("pending_required_output_count must equal 3")
+    closed_ids = set(_string_list(pack.get("closed_required_output_ids")))
+    if pending_ids | closed_ids != REQUIRED_PENDING_OUTPUTS:
+        failures.append(
+            "pending plus closed output ids must equal REG-010/011/012"
+        )
+    if pending_ids & closed_ids:
+        failures.append("pending and closed output ids must not overlap")
+    if pack.get("pending_required_output_count") != len(pending_ids):
+        failures.append("pending_required_output_count mismatch")
+    if pack.get("closed_required_output_count") != len(closed_ids):
+        failures.append("closed_required_output_count mismatch")
 
     tasks = pack.get("tasks")
     if not isinstance(tasks, list):
@@ -111,7 +121,7 @@ def main() -> int:
         for task in tasks
         if isinstance(task, dict)
     }
-    for regression_id in sorted(REQUIRED_PENDING_OUTPUTS):
+    for regression_id in sorted(pending_ids):
         task = tasks_by_id.get(regression_id)
         if not task:
             failures.append(f"missing action task: {regression_id}")
@@ -201,6 +211,27 @@ def main() -> int:
         for marker in ["no hidden rubrics", "no golden outputs", "no direct writes into independent-results"]:
             if marker not in forbidden_shortcuts:
                 failures.append(f"{regression_id}: missing forbidden shortcut marker {marker}")
+
+    if not pending_ids:
+        closed_tasks = pack.get("closed_tasks")
+        if not isinstance(closed_tasks, list):
+            failures.append("closed_tasks must be a list when no outputs are pending")
+            closed_tasks = []
+        closed_task_ids = {
+            str(task.get("regression_id"))
+            for task in closed_tasks
+            if isinstance(task, dict)
+        }
+        if closed_task_ids != REQUIRED_PENDING_OUTPUTS:
+            failures.append(f"closed_tasks ids mismatch: {sorted(closed_task_ids)}")
+        for task in closed_tasks:
+            if not isinstance(task, dict):
+                continue
+            regression_id = str(task.get("regression_id"))
+            if task.get("validation_status") != "pass":
+                failures.append(f"{regression_id}: closed task validation_status must be pass")
+            if task.get("output_status") != "imported":
+                failures.append(f"{regression_id}: closed task output_status must be imported")
 
     for marker in REQUIRED_GUIDE_MARKERS:
         if marker not in guide_text:

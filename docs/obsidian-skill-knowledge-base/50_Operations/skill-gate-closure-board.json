@@ -11,13 +11,15 @@
   "runtime_router_enabled": false,
   "installed_skill_patch_authorized": false,
   "can_apply_installed_skill_patch_now": false,
-  "remaining_gate_count": 5,
-  "remaining_independent_output_ids": [
+  "remaining_gate_count": 2,
+  "remaining_independent_output_ids": [],
+  "remaining_independent_output_count": 0,
+  "closed_independent_output_ids": [
     "REG-010",
     "REG-011",
     "REG-012"
   ],
-  "remaining_independent_output_count": 3,
+  "closed_independent_output_count": 3,
   "remaining_human_decision_ids": [
     "REG-001",
     "REG-009"
@@ -45,7 +47,7 @@
         "planned tail frame used as authoritative start",
         "S006 opened before accepted S005 observed_end_state"
       ],
-      "dispatch_task_count": 3,
+      "dispatch_task_count": 0,
       "all_dispatch_packets_ready": true,
       "all_source_prompt_sha256_match": true,
       "all_capture_templates_ready": true
@@ -69,65 +71,38 @@
   "gate_state": {
     "blockers": [
       "skill_patch_allowed = False",
-      "REG-010",
-      "REG-011",
-      "REG-012",
       "REG-001",
       "REG-009"
     ],
-    "missing_independent_outputs": [
-      "REG-010",
-      "REG-011",
-      "REG-012"
-    ],
+    "missing_independent_outputs": [],
     "pending_human_decisions": [
       "REG-001",
       "REG-009"
     ]
   },
   "source_task_summaries": {
-    "independent_missing_outputs": [
+    "independent_missing_outputs": [],
+    "independent_closed_outputs": [
       {
         "regression_id": "REG-010",
         "skill_name": "shengtu-director",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-010-dispatch.md",
-        "source_prompt_path": "regression/agent-prompts/REG-010-prompt.md",
-        "source_prompt_sha256": "238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa",
-        "source_prompt_sha256_matches": true,
-        "dispatch_packet_ready": true,
-        "capture_template_ready": true,
+        "next_operator_action": null,
         "capture_path": "regression/independent-captures/REG-010-capture.md",
-        "output_path": "regression/independent-results/REG-010-output.md",
-        "clip_boundary_ref": "clip_boundary"
+        "output_path": "regression/independent-results/REG-010-output.md"
       },
       {
         "regression_id": "REG-011",
         "skill_name": "yu-seedance-director",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-011-dispatch.md",
-        "source_prompt_path": "regression/agent-prompts/REG-011-prompt.md",
-        "source_prompt_sha256": "7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d",
-        "source_prompt_sha256_matches": true,
-        "dispatch_packet_ready": true,
-        "capture_template_ready": true,
+        "next_operator_action": null,
         "capture_path": "regression/independent-captures/REG-011-capture.md",
-        "output_path": "regression/independent-results/REG-011-output.md",
-        "clip_boundary_ref": "clip_boundary"
+        "output_path": "regression/independent-results/REG-011-output.md"
       },
       {
         "regression_id": "REG-012",
         "skill_name": "cinematic-deoil",
-        "next_operator_action": "send_dispatch_to_independent_agent",
-        "dispatch_packet_path": "regression/independent-dispatch/REG-012-dispatch.md",
-        "source_prompt_path": "regression/agent-prompts/REG-012-prompt.md",
-        "source_prompt_sha256": "7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5",
-        "source_prompt_sha256_matches": true,
-        "dispatch_packet_ready": true,
-        "capture_template_ready": true,
+        "next_operator_action": null,
         "capture_path": "regression/independent-captures/REG-012-capture.md",
-        "output_path": "regression/independent-results/REG-012-output.md",
-        "clip_boundary_ref": "clip_boundary"
+        "output_path": "regression/independent-results/REG-012-output.md"
       }
     ],
     "human_decisions": [
@@ -170,11 +145,7 @@
     {
       "id": "capture_independent_outputs",
       "title": "Capture missing independent outputs before skill patch evaluation.",
-      "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012"
-      ],
+      "regression_ids": [],
       "source_action_pack": "50_Operations/independent-missing-output-action-pack.json",
       "operator_contract": "Use the action pack to dispatch only tested-agent-visible prompts, paste raw tested-agent output into capture files, then import through the capture importer.",
       "completion_evidence": [
@@ -238,9 +209,6 @@
       "id": "recheck_skill_patch_allowed",
       "title": "Regenerate audits and recheck the patch gate after upstream evidence changes.",
       "regression_ids": [
-        "REG-010",
-        "REG-011",
-        "REG-012",
         "REG-001",
         "REG-009"
       ],

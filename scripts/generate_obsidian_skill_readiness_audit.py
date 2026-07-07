@@ -119,7 +119,17 @@ def requirement(
     return entry
 
 
-def build_requirements() -> list[dict[str, object]]:
+def _remaining_gate_text(preflight_state: dict[str, object]) -> str:
+    remaining = preflight_state.get("remaining_external_inputs")
+    if not isinstance(remaining, dict):
+        remaining = {}
+    independent_ids = _string_list(remaining.get("independent_agent_outputs"))
+    human_ids = _string_list(remaining.get("human_director_decisions"))
+    parts = [*independent_ids, *human_ids, "skill_patch_allowed = True"]
+    return "Installed skill patches require " + ", ".join(parts) + "."
+
+
+def build_requirements(preflight_state: dict[str, object]) -> list[dict[str, object]]:
     return [
         requirement(
             requirement_id="REQ-001",
@@ -155,7 +165,7 @@ def build_requirements() -> list[dict[str, object]]:
                 evidence("40_Patch_Queue/skill-patch-queue.md", "blocked patch queue"),
                 evidence("40_Patch_Queue/minimal-patch-scope-proposal.md", "minimal future patch scope"),
             ],
-            remaining_gate="Installed skill patches require REG-010, REG-011, REG-012, REG-001, REG-009, and skill_patch_allowed = True.",
+            remaining_gate=_remaining_gate_text(preflight_state),
         ),
         requirement(
             requirement_id="REQ-003",
@@ -278,7 +288,15 @@ def build_requirements() -> list[dict[str, object]]:
 
 
 def build_audit() -> dict[str, object]:
-    requirements = build_requirements()
+    preflight_state = build_gate_preflight_state()
+    remaining = preflight_state.get("remaining_external_inputs")
+    if not isinstance(remaining, dict):
+        remaining = {}
+    independent_ids = _string_list(remaining.get("independent_agent_outputs"))
+    human_ids = _string_list(remaining.get("human_director_decisions"))
+    independent_pack = read_json(INDEPENDENT_ACTION_PACK_PATH)
+    closed_independent_ids = _string_list(independent_pack.get("closed_required_output_ids"))
+    requirements = build_requirements(preflight_state)
     return {
         "id": "ai-director-skill-readiness-audit",
         "version": "v1",
@@ -288,18 +306,12 @@ def build_audit() -> dict[str, object]:
         "gate_state": {
             "skill_patch_allowed": False,
             "installed_skill_patch_authorized": False,
-            "missing_independent_outputs": ["REG-010", "REG-011", "REG-012"],
-            "pending_human_decisions": ["REG-001", "REG-009"],
-            "blocked_by": [
-                "skill_patch_allowed = False",
-                "REG-010",
-                "REG-011",
-                "REG-012",
-                "REG-001",
-                "REG-009",
-            ],
+            "missing_independent_outputs": independent_ids,
+            "closed_independent_outputs": closed_independent_ids,
+            "pending_human_decisions": human_ids,
+            "blocked_by": ["skill_patch_allowed = False", *independent_ids, *human_ids],
         },
-        "gate_preflight_state": build_gate_preflight_state(),
+        "gate_preflight_state": preflight_state,
         "requirement_count": len(requirements),
         "requirements": requirements,
         "operational_checks": [
