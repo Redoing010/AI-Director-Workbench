@@ -9,3 +9,21 @@ export * from './skill-search';
 export * from './project-shots';
 export * from './shot-package-governance';
 export * from './director-services';
+export * from './director-intelligence/types';
+export type {
+  Project,
+  Scene,
+  Beat,
+  ShotExecutionPackage,
+  PackageSourceRef,
+  ExecutionPlanSection,
+  ExecutionPlan,
+  PackageLock,
+  PackageQaSummary,
+  KnowledgeSource,
+  SkillRule,
+  SkillInvocationTrace,
+  Shot as ExecutionPackageShot
+} from './execution-package/types';
+export * from './model-adapters/types';
+export * from './review/types';
