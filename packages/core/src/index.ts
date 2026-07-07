@@ -9,7 +9,10 @@ export * from './skill-search';
 export * from './project-shots';
 export * from './shot-package-governance';
 export * from './director-services';
+export * from './execution-package/fixtures';
 export * from './director-intelligence/types';
+export * from './execution-package/guards';
+
 export type {
   Project,
   Scene,

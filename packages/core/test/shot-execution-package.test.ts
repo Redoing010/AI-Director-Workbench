@@ -3,6 +3,10 @@ import {
   directorIntelligenceLayerKeys,
   modelPromptFormats,
   reviewFailureReasons,
+  findCameraConflictWarnings,
+  findMissingDirectorIntelligenceLayers,
+  hasConcretePerformanceDirection,
+  sampleShotExecutionPackage,
   type Shot,
   type Project,
   type ShotExecutionPackage
@@ -257,5 +261,32 @@ describe('ShotExecutionPackage core model', () => {
     };
 
     expect(shot.id).toBe('shot_001');
+  });
+});
+
+describe('ShotExecutionPackage fixtures and guards', () => {
+  it('ships a sample package with no missing director layers', () => {
+    expect(findMissingDirectorIntelligenceLayers(sampleShotExecutionPackage)).toEqual([]);
+  });
+
+  it('requires concrete actor direction instead of plain emotion labels', () => {
+    expect(hasConcretePerformanceDirection(sampleShotExecutionPackage)).toBe(true);
+    expect(sampleShotExecutionPackage.directorIntelligence.performanceDirection[0]?.breath).toContain('浅吸');
+    expect(sampleShotExecutionPackage.directorIntelligence.performanceDirection[0]?.hands).toContain('门把手');
+  });
+
+  it('flags conflicting camera movement stacks', () => {
+    const warnings = findCameraConflictWarnings({
+      ...sampleShotExecutionPackage,
+      directorIntelligence: {
+        ...sampleShotExecutionPackage.directorIntelligence,
+        cameraStrategy: {
+          ...sampleShotExecutionPackage.directorIntelligence.cameraStrategy,
+          movementDecision: '快速推进 + 环绕 + 手持 + 变焦 + 低角度'
+        }
+      }
+    });
+
+    expect(warnings).toEqual(['camera movement stack contains more than one primary move']);
   });
 });
