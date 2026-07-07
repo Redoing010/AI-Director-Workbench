@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/work-order-execution-request-board.schema.json",
+  "title": "AI Video Work-order Execution Request Board",
+  "description": "Read-only queue of generated work orders that may receive a human-approved execution request. It never starts execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "queue_status",
+    "source_directory",
+    "summary",
+    "execution_candidates",
+    "request_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-work-order-execution-request-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "queue_status": {"enum": ["empty", "execution_request_ready", "blocked"]},
+    "source_directory": {"type": "string", "minLength": 1},
+    "summary": {"type": "object"},
+    "execution_candidates": {"type": "array"},
+    "request_policy": {"type": "object"}
+  }
+}

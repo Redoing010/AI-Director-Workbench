@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-evidence-scope-decision.schema.json",
+  "title": "Director Goal Evidence Scope Decision",
+  "description": "Human director scope decision request for promoting selected evidence-scope candidates into the manual protocol patch design stage without prompt, canon, or skill writes.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "decision_id",
+    "scope_board_id",
+    "selected_scope_candidate_ids",
+    "sample_fixture",
+    "dry_run",
+    "scope_review_outcome",
+    "decision_metadata",
+    "director_scope_judgement",
+    "source_scope_snapshot",
+    "scope_delta",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-scope-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "scope_board_id": {"type": "string", "minLength": 1},
+    "selected_scope_candidate_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "scope_review_outcome": {
+      "enum": [
+        "approve_first_tranche_for_manual_protocol_patch_design",
+        "approve_selected_scope_for_manual_protocol_patch_design",
+        "request_narrower_evidence_scope",
+        "defer_scope_until_more_project_review",
+        "reject_evidence_scope"
+      ]
+    },
+    "decision_metadata": {"type": "object"},
+    "director_scope_judgement": {"type": "object"},
+    "source_scope_snapshot": {"type": "object"},
+    "scope_delta": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": true
+}

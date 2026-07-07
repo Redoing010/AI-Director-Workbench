@@ -1,0 +1,960 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/shot-contract.schema.json",
+  "title": "AI Video Shot Contract",
+  "description": "Director-layer contract for one shot before asset planning or model execution. It locks dramatic purpose, visible change, film language, continuity, reference roles, and readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "shot_id",
+    "current_stage",
+    "dramatic_purpose",
+    "visible_change_required",
+    "story_context",
+    "subject_lock",
+    "space_lock",
+    "action_contract",
+    "camera_contract",
+    "composition_contract",
+    "light_contract",
+    "sound_contract",
+    "performance_contract",
+    "reference_roles",
+    "continuity_locks",
+    "avoid_items",
+    "execution_readiness"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_type": {
+      "$ref": "#/$defs/project_type"
+    },
+    "sequence_id": {
+      "type": "string",
+      "default": ""
+    },
+    "scene_id": {
+      "type": "string",
+      "default": ""
+    },
+    "shot_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "beat_id": {
+      "type": "string",
+      "default": ""
+    },
+    "current_stage": {
+      "type": "string",
+      "enum": [
+        "story",
+        "director_design",
+        "asset_planning",
+        "clip_compile",
+        "generation_review",
+        "retake",
+        "continuation"
+      ]
+    },
+    "dramatic_purpose": {
+      "$ref": "#/$defs/non_empty_string",
+      "description": "Why this shot exists in the story."
+    },
+    "visible_change_required": {
+      "$ref": "#/$defs/non_empty_string",
+      "description": "The change the audience must visibly perceive by the end of the shot."
+    },
+    "story_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "incoming_state",
+        "outgoing_state",
+        "emotional_turn",
+        "information_revealed",
+        "subtext"
+      ],
+      "properties": {
+        "incoming_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "outgoing_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "emotional_turn": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "information_revealed": {
+          "type": "string",
+          "default": ""
+        },
+        "subtext": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "subject_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_subject",
+        "identity_lock",
+        "wardrobe_lock",
+        "prop_locks",
+        "forbidden_subject_changes"
+      ],
+      "properties": {
+        "primary_subject": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "secondary_subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "identity_lock": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "wardrobe_lock": {
+          "type": "string",
+          "default": ""
+        },
+        "prop_locks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "forbidden_subject_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "space_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "geography",
+        "screen_direction",
+        "spatial_anchors",
+        "forbidden_space_changes"
+      ],
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "geography": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "screen_direction": {
+          "type": "string",
+          "default": ""
+        },
+        "spatial_anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "time_of_day": {
+          "type": "string",
+          "default": ""
+        },
+        "weather_or_atmosphere": {
+          "type": "string",
+          "default": ""
+        },
+        "forbidden_space_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "action_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "one_main_action",
+        "action_start_state",
+        "action_end_state",
+        "action_density",
+        "split_recommendation"
+      ],
+      "properties": {
+        "one_main_action": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "supporting_micro_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "maxItems": 5,
+          "default": []
+        },
+        "action_start_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "action_end_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "action_density": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "overloaded"
+          ]
+        },
+        "split_recommendation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "should_split",
+            "reason",
+            "suggested_clip_count"
+          ],
+          "properties": {
+            "should_split": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "default": ""
+            },
+            "suggested_clip_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            }
+          }
+        }
+      }
+    },
+    "camera_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_size",
+        "lens_intent",
+        "camera_height",
+        "camera_angle",
+        "movement",
+        "movement_reason",
+        "start_frame",
+        "end_frame"
+      ],
+      "properties": {
+        "shot_size": {
+          "$ref": "#/$defs/shot_size"
+        },
+        "lens_intent": {
+          "type": "string",
+          "description": "Lens choice or intent, such as 35mm spatial isolation or 50mm reaction/evidence."
+        },
+        "camera_height": {
+          "type": "string",
+          "enum": [
+            "ground",
+            "low",
+            "eye_level",
+            "slightly_high",
+            "high",
+            "overhead",
+            "variable"
+          ]
+        },
+        "camera_angle": {
+          "type": "string",
+          "enum": [
+            "frontal",
+            "three_quarter",
+            "profile",
+            "over_the_shoulder",
+            "pov",
+            "top_down",
+            "low_angle",
+            "high_angle",
+            "dutch",
+            "variable"
+          ]
+        },
+        "movement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "primary_movement_only",
+            "speed",
+            "stabilization"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "locked_static",
+                "slow_push_in",
+                "slow_pull_back",
+                "lateral_track",
+                "dolly",
+                "crane",
+                "tilt",
+                "pan",
+                "orbit",
+                "handheld",
+                "pov_handheld",
+                "whip",
+                "match_move",
+                "none"
+              ]
+            },
+            "primary_movement_only": {
+              "type": "boolean"
+            },
+            "speed": {
+              "type": "string",
+              "enum": [
+                "still",
+                "very_slow",
+                "slow",
+                "medium",
+                "fast",
+                "impulse"
+              ]
+            },
+            "stabilization": {
+              "type": "string",
+              "enum": [
+                "tripod",
+                "dolly_stable",
+                "crane_stable",
+                "controlled_handheld",
+                "subjective_handheld",
+                "model_safe"
+              ]
+            }
+          }
+        },
+        "movement_reason": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "start_frame": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "end_frame": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "composition_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_composition",
+        "subject_placement",
+        "depth_layers",
+        "negative_space_role",
+        "center_composition_policy"
+      ],
+      "properties": {
+        "primary_composition": {
+          "type": "string",
+          "enum": [
+            "rule_of_thirds",
+            "asymmetrical_balance",
+            "centered_by_reason",
+            "foreground_frame",
+            "deep_space",
+            "silhouette",
+            "reflection",
+            "pov_device",
+            "insert_evidence",
+            "other"
+          ]
+        },
+        "subject_placement": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "depth_layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "minItems": 1
+        },
+        "negative_space_role": {
+          "type": "string",
+          "default": ""
+        },
+        "horizon_or_axis": {
+          "type": "string",
+          "default": ""
+        },
+        "center_composition_policy": {
+          "type": "string",
+          "enum": [
+            "forbidden",
+            "allowed_only_if_motivated",
+            "required_with_reason"
+          ]
+        },
+        "center_composition_reason": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "light_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_source",
+        "source_motivation",
+        "direction",
+        "quality",
+        "contrast",
+        "skin_or_surface_finish",
+        "forbidden_light"
+      ],
+      "properties": {
+        "key_source": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "fill_source": {
+          "type": "string",
+          "default": ""
+        },
+        "practical_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "source_motivation": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "direction": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "hard",
+            "soft",
+            "diffused",
+            "overcast",
+            "firelit",
+            "screen_soft",
+            "mixed",
+            "other"
+          ]
+        },
+        "contrast": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "silhouette",
+            "controlled_high_contrast"
+          ]
+        },
+        "skin_or_surface_finish": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "forbidden_light": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "sound_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogue_policy",
+        "sync_sound",
+        "music_policy",
+        "ambient_policy",
+        "sound_transition"
+      ],
+      "properties": {
+        "dialogue_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "sync_dialogue",
+            "voiceover",
+            "subtitle_later",
+            "unclear"
+          ]
+        },
+        "sync_sound": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "music_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "source_music_only",
+            "score_later",
+            "score_allowed",
+            "unclear"
+          ]
+        },
+        "ambient_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "minimal_sync_only",
+            "natural_location_sound",
+            "stylized_later",
+            "unclear"
+          ]
+        },
+        "sound_transition": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "performance_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "emotion_state",
+        "performance_strategy",
+        "microbeats",
+        "gaze",
+        "breath",
+        "posture_or_weight",
+        "hands",
+        "forbidden_performance"
+      ],
+      "properties": {
+        "emotion_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "performance_strategy": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "microbeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "gaze": {
+          "type": "string",
+          "default": ""
+        },
+        "breath": {
+          "type": "string",
+          "default": ""
+        },
+        "posture_or_weight": {
+          "type": "string",
+          "default": ""
+        },
+        "hands": {
+          "type": "string",
+          "default": ""
+        },
+        "forbidden_performance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "reference_roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference_role"
+      },
+      "default": []
+    },
+    "continuity_locks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "wardrobe",
+        "props",
+        "geography",
+        "screen_direction",
+        "light",
+        "hand_object",
+        "ui_state",
+        "previous_end_state_ref"
+      ],
+      "properties": {
+        "identity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "wardrobe": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "geography": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "screen_direction": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "light": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "hand_object": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "ui_state": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "previous_end_state_ref": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "avoid_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      },
+      "default": []
+    },
+    "execution_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "missing_inputs",
+        "handoff_target",
+        "handoff_notes"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_ready_story_repair_needed",
+            "not_ready_asset_needed",
+            "not_ready_reference_roles_needed",
+            "ready_for_asset_planning",
+            "ready_for_clip_compile",
+            "needs_clip_split",
+            "ready_for_retake_analysis"
+          ]
+        },
+        "missing_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "handoff_target": {
+          "type": "string",
+          "enum": [
+            "cinematic-director",
+            "shengtu-director",
+            "yu-seedance-director",
+            "cinematic-deoil",
+            "human_review",
+            "none"
+          ]
+        },
+        "handoff_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "mythic_epic",
+        "evidence_chain_thriller",
+        "screenplay_storyboard_hybrid",
+        "short_fragment_storyboard",
+        "asset_system",
+        "other"
+      ]
+    },
+    "shot_size": {
+      "type": "string",
+      "enum": [
+        "extreme_wide",
+        "wide",
+        "full",
+        "medium_wide",
+        "medium",
+        "medium_close",
+        "close_up",
+        "extreme_close_up",
+        "insert",
+        "pov",
+        "over_the_shoulder",
+        "mixed"
+      ]
+    },
+    "reference_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref_id",
+        "asset_type",
+        "controls",
+        "must_not_control",
+        "transfer_notes",
+        "exclusion_notes"
+      ],
+      "properties": {
+        "ref_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "asset_type": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "wardrobe",
+            "prop",
+            "pose",
+            "action",
+            "space",
+            "ui_content",
+            "reflection_content",
+            "style_texture",
+            "first_frame",
+            "last_frame",
+            "lighting_map",
+            "other"
+          ]
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "minItems": 1
+        },
+        "must_not_control": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "transfer_notes": {
+          "type": "string",
+          "default": ""
+        },
+        "exclusion_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "project_id": "gesar-huoling",
+      "project_name": "格萨尔王",
+      "project_type": "mythic_epic",
+      "sequence_id": "trailer",
+      "scene_id": "soul_tree",
+      "shot_id": "shot-adala-tree-01",
+      "beat_id": "beat-force",
+      "current_stage": "director_design",
+      "dramatic_purpose": "让阿达拉毛从诱惑者转为主动破局者。",
+      "visible_change_required": "观众必须看见她完成发力，动作结果指向寄魂树被砍入。",
+      "story_context": {
+        "incoming_state": "魔域因果仍控制战局。",
+        "outgoing_state": "阿达拉毛主动切断魔域因果。",
+        "emotional_turn": "从冷静诱惑转为决绝发力。",
+        "information_revealed": "她不再服务鲁赞。",
+        "subtext": "切断树，就是切断她自己的旧身份。"
+      },
+      "subject_lock": {
+        "primary_subject": "阿达拉毛",
+        "secondary_subjects": [],
+        "identity_lock": "成年女性，冷峻、危险、带有魔域贵族气质。",
+        "wardrobe_lock": "深色皮袄与魔域饰件。",
+        "prop_locks": ["斧刃或利刃必须在手中"],
+        "forbidden_subject_changes": ["不出现鲁赞", "不改变为少女或老妇"]
+      },
+      "space_lock": {
+        "location": "魔域寄魂树前",
+        "geography": "树身在画面深处偏侧，阿达拉毛在前景三分线发力。",
+        "screen_direction": "动作从画面左前向右后推进。",
+        "spatial_anchors": ["寄魂树裂纹", "黑色岩地", "冷火微光"],
+        "time_of_day": "不明确，魔域低照度",
+        "weather_or_atmosphere": "微尘与冷雾",
+        "forbidden_space_changes": ["不变成普通森林", "不变成宫殿内景"]
+      },
+      "action_contract": {
+        "one_main_action": "阿达拉毛完成一次全身发力挥砍。",
+        "supporting_micro_actions": ["肩颈压低", "手腕收紧", "呼吸短促"],
+        "action_start_state": "刃口尚未砍入树身。",
+        "action_end_state": "刃口接近或砍入树身，准备进入下一 clip。",
+        "action_density": "medium",
+        "split_recommendation": {
+          "should_split": true,
+          "reason": "发力、砍入、崩裂应拆开，避免单 clip 过载。",
+          "suggested_clip_count": 3
+        }
+      },
+      "camera_contract": {
+        "shot_size": "medium_close",
+        "lens_intent": "50mm reaction/action compression",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "movement": {
+          "type": "slow_push_in",
+          "primary_movement_only": true,
+          "speed": "slow",
+          "stabilization": "dolly_stable"
+        },
+        "movement_reason": "用推进压缩她的决心，而不是用大奇观分散动作。",
+        "start_frame": "她侧身蓄力，树身在背景偏侧。",
+        "end_frame": "刃口进入画面主注意力，动作完成到砍入前后。"
+      },
+      "composition_contract": {
+        "primary_composition": "rule_of_thirds",
+        "subject_placement": "主体偏画面右侧三分线，树身占左后方深层空间。",
+        "depth_layers": ["前景手臂与刃", "中景阿达拉毛脸部", "后景寄魂树"],
+        "negative_space_role": "左后方留给树身压迫。",
+        "horizon_or_axis": "树干作为纵向轴线。",
+        "center_composition_policy": "forbidden",
+        "center_composition_reason": ""
+      },
+      "light_contract": {
+        "key_source": "寄魂树裂缝冷光与地面冷火反射",
+        "fill_source": "黑色岩地极弱反光",
+        "practical_sources": ["树裂光", "地面冷火"],
+        "source_motivation": "光来自被砍对象本身和魔域火源，不是漂浮美容光。",
+        "direction": "侧后冷光擦过脸部和刃口。",
+        "quality": "mixed",
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface_finish": "matte skin, no oily shine",
+        "forbidden_light": ["无源轮廓光", "油亮皮肤", "漂浮神光"]
+      },
+      "sound_contract": {
+        "dialogue_policy": "none",
+        "sync_sound": ["短促呼吸", "衣料摩擦", "刃口破风"],
+        "music_policy": "none",
+        "ambient_policy": "minimal_sync_only",
+        "sound_transition": "以刃口声切入下一 clip。"
+      },
+      "performance_contract": {
+        "emotion_state": "决绝、压住恐惧、主动切断旧身份。",
+        "performance_strategy": "不靠大喊，靠呼吸、肩颈、手腕和眼神发力。",
+        "microbeats": ["眼神锁住树身", "短吸气", "肩线压低", "手腕绷紧"],
+        "gaze": "眼神不看镜头，只盯寄魂树。",
+        "breath": "挥砍前一次短促吸气。",
+        "posture_or_weight": "重心前压。",
+        "hands": "双手握紧刃柄，手部不融化不多指。",
+        "forbidden_performance": ["夸张哭喊", "空泛邪魅笑", "看镜头摆拍"]
+      },
+      "reference_roles": [],
+      "continuity_locks": {
+        "identity": ["阿达拉毛身份不变"],
+        "wardrobe": ["深色皮袄连续"],
+        "props": ["刃具始终在手中"],
+        "geography": ["寄魂树位于后景偏侧"],
+        "screen_direction": ["动作方向从左前到右后"],
+        "light": ["冷光来自树裂和地火"],
+        "hand_object": ["双手握刃，不能多指"],
+        "ui_state": [],
+        "previous_end_state_ref": ""
+      },
+      "avoid_items": ["中心构图", "固定镜头", "鲁赞入镜", "无源神光", "油亮皮肤", "中文文字"],
+      "execution_readiness": {
+        "status": "needs_clip_split",
+        "missing_inputs": [],
+        "handoff_target": "yu-seedance-director",
+        "handoff_notes": "拆为发力、砍入、崩裂三个 clip 后再编译。"
+      }
+    }
+  ]
+}

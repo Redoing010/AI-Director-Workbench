@@ -1,0 +1,384 @@
+{
+  "schema_version": "ai-video-production-asset-package-v1",
+  "project_id": "gesar",
+  "project_name": "格萨尔王",
+  "project_type": "mythic_epic",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/格萨尔王",
+    "source_brief": "/Users/yu/Documents/格萨尔王/output/gesar-scene-production-upgrade-brief.md",
+    "source_mood_frame": "output/imagegen/scene-04",
+    "baseline_reference_pack": "/Users/yu/Documents/格萨尔王/output/ling-kingdom-production-pack-v2.md",
+    "active_scene": "scene-04 魔域之境 / 魔域宫殿与寄魂树"
+  },
+  "asset_intent": "把魔域 mood frame 升级为可支撑阿达斩树、鲁赞苏醒、魔域诱惑和终局对撞的生产资产包，而不是继续生成单张奇观气氛图。",
+  "asset_type": "scene_geography",
+  "scene_id": "scene-04-demon-realm-soul-tree",
+  "current_stage": "mood_frame_to_production_pack",
+  "production_gap": [
+    "现有 mood frame 只能控制氛围、材质倾向和世界观方向，不能直接控制场景地理、机位、动线或灯光。",
+    "寄魂树、深渊平台、根系路径、鲁赞苏醒位置、阿达行动路线和 VFX 延展边界还没有拆成生产图层。",
+    "如果直接把 mood frame 送入视频生成，会导致空间漂移、无源神光、根系形态随机和角色身份被场景图污染。"
+  ],
+  "fixed_signal": {
+    "identity": [
+      "此资产包不控制阿达拉毛、鲁赞或格萨尔的面部身份",
+      "角色身份必须由独立 character_dna 或 first_frame 控制"
+    ],
+    "world_rules": [
+      "魔域是神话史诗中的实体空间，不是游戏副本或抽象幻境",
+      "寄魂树是鲁赞生命绑定物，必须能被斧刃/剑刃物理接触和破坏",
+      "深渊、根系、石台、冷火和树裂光都要有可见物理来源"
+    ],
+    "wardrobe_or_material": [
+      "黑岩、湿冷石面、枯根、暗红树脂、旧铁祭器、烧蚀布幔",
+      "材质低反光，避免塑料、玻璃、游戏金属和油亮 AI 表面"
+    ],
+    "key_props": [
+      "寄魂树主干",
+      "可破坏根系",
+      "深渊平台",
+      "冷火盆",
+      "旧铁祭器",
+      "鲁赞苏醒石床或黑岩座"
+    ],
+    "space_geography": [
+      "中心为寄魂树和根系核心",
+      "阿达进入路线从前场侧翼进入，不直接中心站桩",
+      "深渊边界必须可读，平台有明确可站立区域和危险边缘",
+      "远处宫殿/黑岩结构只作为 VFX 延展，不接管实拍核心区"
+    ],
+    "lighting_logic": [
+      "主光来自寄魂树裂缝暗红冷光",
+      "辅光来自地面冷火和湿石反射",
+      "逆光只能来自可见裂隙、火盆或深渊反射",
+      "禁止无源神光、漂浮美容光和角色脸部油亮高光"
+    ],
+    "style_texture": [
+      "2.39:1 live-action production design reference",
+      "restrained mythic realism",
+      "低饱和黑岩、暗红树脂、冷青火光",
+      "可搭建核心区 + 可识别 VFX 延展区"
+    ]
+  },
+  "variable_pool": {
+    "pose": [
+      "可根据镜头需要放置小比例人物剪影或无脸 scale reference",
+      "阿达动作姿态不得由场景资产包控制"
+    ],
+    "expression": [
+      "场景包不控制人物表情"
+    ],
+    "crop": [
+      "2.39:1 master wide",
+      "top-down plan",
+      "section cutaway",
+      "material board",
+      "camera-lighting map"
+    ],
+    "camera": [
+      "主机位可从低位侧前方看寄魂树和深渊边界",
+      "备选机位可沿根系路径横移",
+      "俯视图只服务调度，不作为最终镜头构图"
+    ],
+    "action": [
+      "只展示可支持砍入、黑汁喷出、树身崩裂的空间条件",
+      "具体动作由 shot-contract 和 clip-contract 控制"
+    ],
+    "setting_variation": [
+      "魔域宫殿外缘可远近变化",
+      "根系密度可变化但主行动通道不可消失"
+    ],
+    "palette_variation": [
+      "暗红裂光可偏冷红或深血红",
+      "冷火可偏青绿或蓝灰，但必须来自可见火盆/裂隙"
+    ]
+  },
+  "risk_points": [
+    "mood frame 被误当 final production asset",
+    "场景图污染角色身份或服装",
+    "根系和平台空间每镜漂移",
+    "寄魂树没有可破坏结构",
+    "深渊边界不可读导致动作失重",
+    "无源神光或脸部油亮高光回潮",
+    "图像模型生成文字标签、符号、水印或游戏 UI"
+  ],
+  "production_asset_checklist": [
+    {
+      "asset_id": "demon-realm-production-master-wide",
+      "asset_type": "master_wide",
+      "purpose": "确认魔域实拍核心区、寄魂树位置、深渊边界、阿达进入路线和远景 VFX 延展区。",
+      "controls": [
+        "scene geography",
+        "foreground/midground/background anchors",
+        "scale reference",
+        "buildable set boundary",
+        "VFX extension boundary"
+      ],
+      "must_not_control": [
+        "character identity",
+        "hero action timing",
+        "exact final camera for every clip",
+        "facial expression",
+        "wardrobe design"
+      ],
+      "required_prompt_constraints": [
+        "2.39:1 horizontal production design sheet",
+        "live-action film set reference",
+        "one small human scale silhouette",
+        "clear entrance route",
+        "no text, no logo, no fantasy game CG"
+      ],
+      "acceptance_criteria": [
+        "寄魂树、深渊平台、根系路径和可搭建边界一眼可读",
+        "远景奇观不能压过实拍核心区",
+        "观众能判断阿达从哪里进、在哪里发力、树从哪里裂"
+      ]
+    },
+    {
+      "asset_id": "demon-platform-top-down-plan",
+      "asset_type": "top_down_plan",
+      "purpose": "用无文字俯视图锁定平台、根系、入口、危险边界、摄影机活动区和角色调度路线。",
+      "controls": [
+        "top-down space relation",
+        "entrance and exit route",
+        "camera access zone",
+        "root path",
+        "safe standing area"
+      ],
+      "must_not_control": [
+        "atmospheric beauty",
+        "character face",
+        "final lens choice",
+        "text labels",
+        "story outcome"
+      ],
+      "required_prompt_constraints": [
+        "top-down plan without labels",
+        "readable black rock platform",
+        "root network as physical paths",
+        "camera lanes visible through shape only",
+        "no typography"
+      ],
+      "acceptance_criteria": [
+        "至少有一条阿达进入路线、一条撤离路线和一块发力区域",
+        "深渊边缘与可站立区域不能混成一片",
+        "根系不能堵死机位和人物动作路线"
+      ]
+    },
+    {
+      "asset_id": "soul-host-tree-section-cutaway",
+      "asset_type": "elevation_or_section",
+      "purpose": "展示寄魂树主干、根系、内部裂缝光、黑汁储层、平台高度和鲁赞苏醒结构关系。",
+      "controls": [
+        "tree construction logic",
+        "cutaway structure",
+        "breakable layers",
+        "light source origin",
+        "abyss height relation"
+      ],
+      "must_not_control": [
+        "full scene composition",
+        "actor blocking",
+        "camera movement",
+        "skin finish",
+        "generated text labels"
+      ],
+      "required_prompt_constraints": [
+        "section cutaway production reference",
+        "no text labels",
+        "visible cracked inner core",
+        "dark red resin layers",
+        "practical break points"
+      ],
+      "acceptance_criteria": [
+        "能看出斧刃/剑刃砍入后为什么会喷黑汁",
+        "裂缝光来自树体内部，不是空中浮光",
+        "树体破坏路径能支持后续 C014B/C014C clip"
+      ]
+    },
+    {
+      "asset_id": "demon-material-prop-board",
+      "asset_type": "material_prop_board",
+      "purpose": "锁定魔域石材、根系、暗红树脂、旧铁祭器、冷火盆、湿石反射和可破坏道具材质。",
+      "controls": [
+        "material hierarchy",
+        "prop shape family",
+        "reflectance level",
+        "weathering",
+        "breakable prop logic"
+      ],
+      "must_not_control": [
+        "shot geography",
+        "actor identity",
+        "screen direction",
+        "final lighting ratio",
+        "exact story beat"
+      ],
+      "required_prompt_constraints": [
+        "production material board",
+        "isolated material and prop samples",
+        "no labels",
+        "matte wet stone and dark resin",
+        "low reflectance old iron"
+      ],
+      "acceptance_criteria": [
+        "材质反光来源可解释，不出现塑料或蜡像感",
+        "道具能被演员触碰或破坏",
+        "黑岩、根系、树脂和旧铁互相区分清楚"
+      ]
+    },
+    {
+      "asset_id": "demon-camera-lighting-map",
+      "asset_type": "camera_lighting_map",
+      "purpose": "锁定寄魂树裂缝光、地面冷火、湿石反射、机位区、轨道路线和 VFX 延展边界。",
+      "controls": [
+        "motivated light source",
+        "camera access zone",
+        "primary camera lane",
+        "shadow direction",
+        "VFX boundary"
+      ],
+      "must_not_control": [
+        "character face identity",
+        "final performance",
+        "all future shot composition",
+        "unmotivated rim light",
+        "music or sound design"
+      ],
+      "required_prompt_constraints": [
+        "camera lighting map without labels",
+        "visible practical cold fire sources",
+        "visible tree crack light source",
+        "clear camera lanes",
+        "no floating spotlight"
+      ],
+      "acceptance_criteria": [
+        "任意高光都能追溯到树裂、火盆或湿石反射",
+        "主机位和备选机位不穿过深渊危险区",
+        "后续 cinematic-deoil 可以据此判断光源是否成立"
+      ]
+    }
+  ],
+  "reference_roles": [
+    {
+      "ref_id": "scene-04-mood-frame",
+      "asset_type": "style_texture",
+      "controls": [
+        "overall demon-realm mood",
+        "black rock and root atmosphere",
+        "low-saturation mythic horror tone"
+      ],
+      "must_not_control": [
+        "final geography",
+        "camera lanes",
+        "character identity",
+        "action timing",
+        "light source placement"
+      ],
+      "transfer_notes": "只作为 mood frame / visual reference，必须经过生产图层拆分后才能进入视频执行。",
+      "exclusion_notes": "不得把原气氛图直接当作 Seedance I2V 全局参考。"
+    },
+    {
+      "ref_id": "adala-character-dna",
+      "asset_type": "identity",
+      "controls": [
+        "Adala face/body DNA",
+        "wardrobe continuity if needed"
+      ],
+      "must_not_control": [
+        "demon realm geography",
+        "tree structure",
+        "lighting map",
+        "platform scale"
+      ],
+      "transfer_notes": "只在 shot/clip 需要阿达出现时进入执行层。",
+      "exclusion_notes": "不允许角色参考反向污染场景生产包。"
+    },
+    {
+      "ref_id": "ling-kingdom-production-pack-v2",
+      "asset_type": "production_pattern",
+      "controls": [
+        "production pack layer order",
+        "master wide / top-down / elevation / material / lighting map standard"
+      ],
+      "must_not_control": [
+        "Gesar home-world architecture",
+        "warm morning palette",
+        "Ling kingdom cultural symbols",
+        "scene-04 material design"
+      ],
+      "transfer_notes": "只迁移生产化方法，不迁移岭国视觉内容。",
+      "exclusion_notes": "魔域不能变成岭国家园空间。"
+    },
+    {
+      "ref_id": "demon-camera-lighting-map",
+      "asset_type": "lighting_map",
+      "controls": [
+        "tree crack light source",
+        "cold fire placement",
+        "wet stone bounce",
+        "shadow direction"
+      ],
+      "must_not_control": [
+        "actor identity",
+        "skin gloss",
+        "complete final frame",
+        "story order"
+      ],
+      "transfer_notes": "交给 cinematic-deoil 做光源真实性和反光 QC。",
+      "exclusion_notes": "不能作为无源神光或美容光的借口。"
+    }
+  ],
+  "copy_ready_image_prompts": [
+    {
+      "asset_id": "demon-realm-production-master-wide",
+      "prompt": "2.39:1 horizontal production design sheet for a live-action mythic epic film set, demon realm soul-host tree chamber, realistic buildable black rock platform above a deep abyss, giant ancient root system growing through cracked stone, one small faceless human scale silhouette near the side entrance, clear foreground entrance route, midground soul-host tree core, background VFX extension of distant black palace walls, practical construction boundary visible, dark red inner tree crack light, cold fire bowls on the ground, wet stone bounce light, restrained cinematic lighting, readable foreground/midground/background, no text, no logo, no poster, no fantasy game CG",
+      "negative_prompt": "center-poster composition, floating architecture, unreadable space, glowing beauty light, oily skin, waxy CGI, plastic materials, game UI, labels, subtitles, logos, calligraphy, fantasy illustration overload"
+    },
+    {
+      "asset_id": "demon-platform-top-down-plan",
+      "prompt": "top-down production plan image without labels, demon realm black rock platform around a central soul-host tree, visible side entrance route, exit route, safe standing area, dangerous abyss edge, root paths as physical walkable and blocked zones, camera access lanes shown through floor shapes and clear gaps, practical cold fire positions, realistic set geography, no text, no typography, no symbols, no logo",
+      "negative_prompt": "diagram labels, readable words, decorative poster, impossible maze, floating paths, full fantasy map UI, game board, character portraits, crowded action scene"
+    },
+    {
+      "asset_id": "soul-host-tree-section-cutaway",
+      "prompt": "section cutaway production reference of a giant soul-host tree rooted into a black rock platform above an abyss, no text labels, visible cracked inner core, dark red resin chambers, practical break points for axe or blade impact, root layers under the stone, cold inner glow coming only from tree cracks, realistic material thickness, live-action set design reference, restrained mythic realism",
+      "negative_prompt": "annotation text, floating magic beam, clean plastic tree, sci-fi reactor, game prop, glossy wax surface, unreadable black mass, ornamental overload"
+    },
+    {
+      "asset_id": "demon-material-prop-board",
+      "prompt": "production material and prop board without labels for demon realm soul-host tree set, isolated samples of matte black rock, wet cold stone, dead root bark, dark red resin, old black iron ritual vessels, cold fire bowl, broken root fragments, charred cloth strips, low reflectance materials, realistic weathering, tactile surfaces, live-action film art department reference, no text, no logo",
+      "negative_prompt": "plastic shine, polished fantasy armor, bright gold palace, labels, typography, UI, watermarks, clean showroom lighting, waxy CGI materials"
+    },
+    {
+      "asset_id": "demon-camera-lighting-map",
+      "prompt": "camera and lighting production map without labels for demon realm soul-host tree chamber, visible primary camera lane along root path, backup low side camera zone, tree crack dark red light source, ground cold fire bowls, wet stone bounce areas, deep shadow direction, VFX extension boundary implied by set edge, readable live-action lighting geography, no floating spotlight, no text, no logo",
+      "negative_prompt": "unmotivated rim light, heavenly spotlight, labels, arrows with words, poster lighting, beauty glow, oily face highlight, overexposed magic beam, game interface"
+    }
+  ],
+  "continuity_locks": [
+    "mood frame is atmosphere only, not final geography",
+    "character identity references must stay separate from scene geography",
+    "scene-04 root/platform layout must support S014 C014A/C014B/C014C action split",
+    "all mythic light must have visible physical source",
+    "text, labels and symbols must be added in post-production if needed",
+    "real generated tail frames still override planned last frames during clip continuation"
+  ],
+  "handoff_to": [
+    "cinematic-director",
+    "yu-seedance-director",
+    "cinematic-deoil"
+  ],
+  "handoff_notes": {
+    "to_cinematic_director": "用此包确认 S014、鲁赞苏醒和终局对撞的空间方向、危险边界和镜头可行性。",
+    "to_yu_seedance_director": "只在当前 unresolved clip 需要时引用对应资产层，不允许 mood frame 全局接管 prompt。",
+    "to_cinematic_deoil": "用 camera_lighting_map 检查树裂光、冷火和湿石反射是否真实，禁止无源神光和油亮皮肤。"
+  },
+  "missing_assets": [
+    "阿达拉毛 character_dna / wardrobe_breakdown 独立卡",
+    "鲁赞苏醒 stone-bed 或黑岩座 prop_sheet",
+    "寄魂树可破坏 close-up hand_action_sheet",
+    "S014 C014A first_frame：阿达侧翼进入、斧刃/剑刃接近树干",
+    "S014 C014B/C014C observed_end_state 回传样例"
+  ]
+}

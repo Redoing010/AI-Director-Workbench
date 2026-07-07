@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/clip-state.schema.json",
+  "title": "AI Video Clip State",
+  "description": "Execution-layer state for one AI-video clip. It records model mode, prompt package, generation status, observed end state, acceptance, drift, and next-clip inheritance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "shot_id",
+    "clip_id",
+    "source_shot_contract",
+    "model_adapter",
+    "generation_mode",
+    "current_unresolved_clip_only",
+    "compiled_contract",
+    "input_assets",
+    "prompt_package",
+    "status",
+    "planned_state",
+    "observed_state",
+    "acceptance",
+    "continuity_drift",
+    "qc_summary",
+    "next_clip_inheritance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_type": {
+      "$ref": "#/$defs/project_type"
+    },
+    "sequence_id": {
+      "type": "string",
+      "default": ""
+    },
+    "scene_id": {
+      "type": "string",
+      "default": ""
+    },
+    "shot_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "clip_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "clip_index": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "source_shot_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_ref",
+        "shot_contract_id",
+        "shot_contract_path",
+        "locked_fields"
+      ],
+      "properties": {
+        "schema_ref": {
+          "type": "string",
+          "const": "schemas/shot-contract.schema.json"
+        },
+        "shot_contract_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "shot_contract_path": {
+          "type": "string",
+          "default": ""
+        },
+        "locked_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "model_adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_model",
+        "platform",
+        "adapter_skill",
+        "model_facts_verified"
+      ],
+      "properties": {
+        "target_model": {
+          "type": "string",
+          "enum": [
+            "seedance",
+            "sora",
+            "veo",
+            "runway",
+            "kling",
+            "luma",
+            "jimeng",
+            "other"
+          ]
+        },
+        "platform": {
+          "type": "string",
+          "default": ""
+        },
+        "adapter_skill": {
+          "type": "string",
+          "enum": [
+            "yu-seedance-director",
+            "cinematic-director",
+            "manual",
+            "other"
+          ]
+        },
+        "model_facts_verified": {
+          "type": "boolean",
+          "description": "False when model limits, price, API, upload limits, or model IDs were not verified in the current run."
+        },
+        "model_fact_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "generation_mode": {
+      "type": "string",
+      "enum": [
+        "T2V",
+        "I2V",
+        "V2V",
+        "R2V",
+        "first_last_frame",
+        "image_to_video_with_references",
+        "video_continuation",
+        "other"
+      ]
+    },
+    "current_unresolved_clip_only": {
+      "type": "boolean",
+      "const": true,
+      "description": "Execution should compile only the current unresolved clip, not future shots."
+    },
+    "compiled_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_duration_seconds",
+        "one_main_action",
+        "one_primary_camera_movement",
+        "clear_start_state",
+        "clear_end_state",
+        "hard_constraints",
+        "model_risk_notes"
+      ],
+      "properties": {
+        "clip_duration_seconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "one_main_action": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "one_primary_camera_movement": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "clear_start_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "clear_end_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "model_risk_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "input_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input_asset"
+      },
+      "default": []
+    },
+    "prompt_package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "positive_prompt",
+        "negative_prompt",
+        "reference_role_text",
+        "continuity_capsule",
+        "sound_text",
+        "postproduction_notes"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": [
+            "zh",
+            "en",
+            "mixed"
+          ]
+        },
+        "positive_prompt": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "reference_role_text": {
+          "type": "string",
+          "default": ""
+        },
+        "continuity_capsule": {
+          "type": "string",
+          "default": ""
+        },
+        "sound_text": {
+          "type": "string",
+          "default": ""
+        },
+        "postproduction_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "compiled",
+        "submitted",
+        "generated",
+        "accepted",
+        "rejected",
+        "retake_needed",
+        "continued",
+        "archived"
+      ]
+    },
+    "planned_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planned_start_frame",
+        "planned_end_frame",
+        "planned_end_state",
+        "planned_next_inheritance"
+      ],
+      "properties": {
+        "planned_start_frame": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "planned_end_frame": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "planned_end_state": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "planned_next_inheritance": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "observed_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "has_generation_result",
+        "result_uri",
+        "observed_start_state",
+        "observed_end_state",
+        "observed_end_frame_uri",
+        "observed_notes"
+      ],
+      "properties": {
+        "has_generation_result": {
+          "type": "boolean"
+        },
+        "result_uri": {
+          "type": "string",
+          "default": ""
+        },
+        "observed_start_state": {
+          "type": "string",
+          "default": ""
+        },
+        "observed_end_state": {
+          "type": "string",
+          "default": ""
+        },
+        "observed_end_frame_uri": {
+          "type": "string",
+          "default": ""
+        },
+        "observed_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted_as_canon",
+        "accepted_by",
+        "acceptance_notes",
+        "rejection_reason"
+      ],
+      "properties": {
+        "accepted_as_canon": {
+          "type": "boolean"
+        },
+        "accepted_by": {
+          "type": "string",
+          "enum": [
+            "user",
+            "agent",
+            "pending",
+            "none"
+          ]
+        },
+        "acceptance_notes": {
+          "type": "string",
+          "default": ""
+        },
+        "rejection_reason": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "continuity_drift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "wardrobe",
+        "props",
+        "space",
+        "screen_direction",
+        "action_endpoint",
+        "camera",
+        "light",
+        "ui_or_text",
+        "severity"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "wardrobe": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "props": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "space": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "screen_direction": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "action_endpoint": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "camera": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "light": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "ui_or_text": {
+          "$ref": "#/$defs/drift_value"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "minor",
+            "major",
+            "fatal",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "qc_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "failed_layers",
+        "photographic_realism",
+        "story_integrity",
+        "retake_needed",
+        "retake_verdict_ref"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "failed_layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failed_layer"
+          },
+          "default": []
+        },
+        "photographic_realism": {
+          "type": "string",
+          "default": ""
+        },
+        "story_integrity": {
+          "type": "string",
+          "default": ""
+        },
+        "retake_needed": {
+          "type": "boolean"
+        },
+        "retake_verdict_ref": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "next_clip_inheritance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inheritance_source",
+        "must_inherit",
+        "must_not_inherit",
+        "next_clip_start_state",
+        "notes"
+      ],
+      "properties": {
+        "inheritance_source": {
+          "type": "string",
+          "enum": [
+            "observed_end_state",
+            "planned_end_state",
+            "manual_override",
+            "none"
+          ]
+        },
+        "must_inherit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "must_not_inherit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "next_clip_start_state": {
+          "type": "string",
+          "default": ""
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "mythic_epic",
+        "evidence_chain_thriller",
+        "screenplay_storyboard_hybrid",
+        "short_fragment_storyboard",
+        "asset_system",
+        "other"
+      ]
+    },
+    "input_asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "asset_type",
+        "uri",
+        "role",
+        "controls",
+        "must_not_control"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "asset_type": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "wardrobe",
+            "prop",
+            "space",
+            "ui_content",
+            "first_frame",
+            "last_frame",
+            "style_reference",
+            "video_frame",
+            "lighting_map",
+            "other"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "default": ""
+        },
+        "role": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "must_not_control": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        }
+      }
+    },
+    "drift_value": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "minor_drift",
+        "major_drift",
+        "fatal_drift",
+        "not_applicable",
+        "unknown"
+      ]
+    },
+    "failed_layer": {
+      "type": "string",
+      "enum": [
+        "identity",
+        "hand_object",
+        "space",
+        "motion",
+        "camera",
+        "light",
+        "skin_texture",
+        "ui",
+        "text",
+        "story_leak",
+        "reference_pollution",
+        "action_overload",
+        "continuity",
+        "none",
+        "unknown"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "project_id": "gesar-huoling",
+      "project_name": "格萨尔王",
+      "project_type": "mythic_epic",
+      "sequence_id": "trailer",
+      "scene_id": "soul_tree",
+      "shot_id": "shot-adala-tree-01",
+      "clip_id": "clip-adala-tree-force-01",
+      "clip_index": 1,
+      "source_shot_contract": {
+        "schema_ref": "schemas/shot-contract.schema.json",
+        "shot_contract_id": "shot-adala-tree-01",
+        "shot_contract_path": "schemas/shot-contract.schema.json#examples/0",
+        "locked_fields": ["dramatic_purpose", "action_contract", "camera_contract", "light_contract"]
+      },
+      "model_adapter": {
+        "target_model": "seedance",
+        "platform": "local_workflow",
+        "adapter_skill": "yu-seedance-director",
+        "model_facts_verified": false,
+        "model_fact_notes": "Uses local workflow assumptions unless current platform limits are verified."
+      },
+      "generation_mode": "R2V",
+      "current_unresolved_clip_only": true,
+      "compiled_contract": {
+        "clip_duration_seconds": 5,
+        "one_main_action": "阿达拉毛完成一次全身发力挥砍。",
+        "one_primary_camera_movement": "低机位缓慢推进。",
+        "clear_start_state": "她侧身蓄力，刃口尚未砍入。",
+        "clear_end_state": "刃口砍入树身前后，准备进入崩裂 clip。",
+        "hard_constraints": ["不出现鲁赞", "不中心构图", "不固定镜头", "仅同期声"],
+        "model_risk_notes": ["手部与刃具容易融合", "树身崩裂不应提前发生"]
+      },
+      "input_assets": [],
+      "prompt_package": {
+        "language": "zh",
+        "positive_prompt": "阿达拉毛在魔域寄魂树前完成一次决绝发力挥砍，低机位缓慢推进，树裂冷光来自后景。",
+        "negative_prompt": "不要鲁赞，不要中心构图，不要固定镜头，不要油亮皮肤，不要无源神光，不要文字。",
+        "reference_role_text": "",
+        "continuity_capsule": "阿达拉毛身份、深色皮袄、刃具、寄魂树位置、冷光来源保持连续。",
+        "sound_text": "仅同期声：短促呼吸、衣料摩擦、刃口破风。",
+        "postproduction_notes": "片名和任何文字均后期添加。"
+      },
+      "status": "compiled",
+      "planned_state": {
+        "planned_start_frame": "阿达拉毛侧身蓄力。",
+        "planned_end_frame": "刃口砍入树身前后。",
+        "planned_end_state": "树身被砍入但尚未完整崩裂。",
+        "planned_next_inheritance": "下一 clip 从真实砍入位置和树裂状态开始。"
+      },
+      "observed_state": {
+        "has_generation_result": false,
+        "result_uri": "",
+        "observed_start_state": "",
+        "observed_end_state": "",
+        "observed_end_frame_uri": "",
+        "observed_notes": []
+      },
+      "acceptance": {
+        "accepted_as_canon": false,
+        "accepted_by": "pending",
+        "acceptance_notes": "",
+        "rejection_reason": ""
+      },
+      "continuity_drift": {
+        "identity": "unknown",
+        "wardrobe": "unknown",
+        "props": "unknown",
+        "space": "unknown",
+        "screen_direction": "unknown",
+        "action_endpoint": "unknown",
+        "camera": "unknown",
+        "light": "unknown",
+        "ui_or_text": "not_applicable",
+        "severity": "unknown"
+      },
+      "qc_summary": {
+        "passed": false,
+        "failed_layers": ["unknown"],
+        "photographic_realism": "",
+        "story_integrity": "",
+        "retake_needed": false,
+        "retake_verdict_ref": ""
+      },
+      "next_clip_inheritance": {
+        "inheritance_source": "observed_end_state",
+        "must_inherit": ["真实刃口位置", "真实树裂状态", "真实人物姿态"],
+        "must_not_inherit": ["计划尾帧中未生成的想象细节"],
+        "next_clip_start_state": "",
+        "notes": "生成结果出来前不得写死下一 clip 起点。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-operator-console.schema.json",
+  "title": "AI Video Independent Operator Console",
+  "description": "App-facing single-REG run console combining dispatch, handoff, capture submission, import, and review state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "workflow_policy",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-operator-console-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_board", "dispatch_bundle", "live_handoff", "capture_submission_sample", "capture_submission_preview"],
+      "properties": {
+        "run_board": {"$ref": "#/$defs/source_file"},
+        "dispatch_bundle": {"$ref": "#/$defs/source_file"},
+        "live_handoff": {"$ref": "#/$defs/source_file"},
+        "capture_submission_sample": {"$ref": "#/$defs/source_file"},
+        "capture_submission_preview": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_tasks",
+        "dispatch_ready_count",
+        "pending_agent_output_count",
+        "capture_ready_count",
+        "output_ready_count",
+        "send_dispatch_count",
+        "import_capture_count",
+        "review_output_count",
+        "pass_count",
+        "needs_review_count"
+      ],
+      "properties": {
+        "total_tasks": {"type": "integer", "minimum": 0},
+        "dispatch_ready_count": {"type": "integer", "minimum": 0},
+        "pending_agent_output_count": {"type": "integer", "minimum": 0},
+        "capture_ready_count": {"type": "integer", "minimum": 0},
+        "output_ready_count": {"type": "integer", "minimum": 0},
+        "send_dispatch_count": {"type": "integer", "minimum": 0},
+        "import_capture_count": {"type": "integer", "minimum": 0},
+        "review_output_count": {"type": "integer", "minimum": 0},
+        "pass_count": {"type": "integer", "minimum": 0},
+        "needs_review_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "workflow_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "send_rule",
+        "capture_rule",
+        "preview_rule",
+        "apply_rule",
+        "import_rule",
+        "forbidden_shortcuts"
+      ],
+      "properties": {
+        "send_rule": {"type": "string", "minLength": 1},
+        "capture_rule": {"type": "string", "minLength": 1},
+        "preview_rule": {"type": "string", "minLength": 1},
+        "apply_rule": {"type": "string", "minLength": 1},
+        "import_rule": {"type": "string", "minLength": 1},
+        "forbidden_shortcuts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/task"}
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regression_id",
+        "skill_name",
+        "expected_focus",
+        "operator_stage",
+        "status",
+        "dispatch",
+        "capture_submission",
+        "live_apply_requirements",
+        "ui_bindings",
+        "operator_steps"
+      ],
+      "properties": {
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "expected_focus": {"type": "string", "minLength": 1},
+        "operator_stage": {"type": "string", "minLength": 1},
+        "status": {"type": "object"},
+        "dispatch": {"type": "object"},
+        "capture_submission": {"type": "object"},
+        "live_apply_requirements": {"type": "object"},
+        "ui_bindings": {"type": "object"},
+        "operator_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

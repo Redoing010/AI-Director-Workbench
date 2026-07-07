@@ -1,0 +1,110 @@
+{
+  "schema_version": "ai-video-project-diagnosis-card-v1",
+  "project_id": "gesar-huoling",
+  "project_name": "格萨尔王",
+  "project_type": "mythic_epic",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/导演的建立",
+    "input_type": "project_memory",
+    "known_files": [
+      "docs/project-retrospective-matrix-v1.md",
+      "forward-tests/gesar-adala-tree/FT-001-shot-contract.s014-adala-tree.json",
+      "forward-tests/gesar-scene-production/FT-008-production-asset-package.demon-realm-soul-tree.json"
+    ],
+    "active_sequence_or_scene": "S014 阿达拉毛斩寄魂树与史诗预告片生产链"
+  },
+  "current_stage": "generation_review",
+  "primary_blocker": "reference_roles",
+  "secondary_blockers": [
+    "execution",
+    "qc",
+    "state_memory"
+  ],
+  "dramatic_objective": "把史诗奇观压回清楚因果：格萨尔缺席造成世界失衡，珠姆/白帐/霍尔/阿达拉毛分别承担家园、权力、威胁和破局。",
+  "visible_change_required": "每个镜头都必须让观众看见一个明确变化：威胁推进、人物决断、空间崩坏、动作结果或真实生成尾帧的状态变化。",
+  "must_not_break": [
+    "不把史诗感写成形容词堆叠",
+    "不让旧视频截帧污染角色身份、圣湖空间或现场光",
+    "复杂动作必须拆成可执行 clip",
+    "文本和 LOGO 交后期，不交给视频模型硬生成",
+    "续写只能继承 accepted observed_end_state"
+  ],
+  "project_specific_rules": [
+    "神话光必须有物理或叙事来源：云缝、火光、湖面、树裂、神弓或宫殿缝隙。",
+    "一条 clip 只保留一个主动作、一个主镜头运动和一个明确终点。",
+    "角色资产必须先锁身份、服装、年龄、姿态边界，再进入 Seedance 执行。"
+  ],
+  "diagnostic_findings": [
+    {
+      "problem_id": "GESAR-P01",
+      "layer": "film_language",
+      "finding": "史诗镜头容易回到中心构图和静态海报式神圣感。",
+      "risk": "观众只感到宏大，不知道这一镜推进了哪条因果线。",
+      "repair_direction": "先写 dramatic_purpose 和 visible_change_required，再决定横移、环绕、反切、俯拍或特写。",
+      "required_gate": "shot_existence_reason"
+    },
+    {
+      "problem_id": "GESAR-P02",
+      "layer": "reference_roles",
+      "finding": "旧视频截帧可能同时控制倒影内容、人物身份、空间和光源。",
+      "risk": "珠姆身份漂移、圣湖空间被替换、现场光变成旧帧光。",
+      "repair_direction": "旧帧只能控制湖面倒影内容层，身份/空间/光源由独立资产和合同锁定。",
+      "required_gate": "reference_transfer_exclusion"
+    },
+    {
+      "problem_id": "GESAR-P03",
+      "layer": "execution",
+      "finding": "阿达拉毛斩树类动作容易把发力、砍入、崩裂、反应塞进一条 5 秒 clip。",
+      "risk": "模型生成乱动，动作没有因果端点。",
+      "repair_direction": "拆成特写发力、刃入树身、树身崩裂三段，每段只保留一个动作结果。",
+      "required_gate": "one_main_action"
+    },
+    {
+      "problem_id": "GESAR-P04",
+      "layer": "qc",
+      "finding": "神话题材容易诱发无源神光、油亮皮肤和漂浮轮廓光。",
+      "risk": "画面变成 AI 蜡像和廉价奇观。",
+      "repair_direction": "所有高光、轮廓光和皮肤反射必须回到真实光源或可解释的仪式湿润。",
+      "required_gate": "photographic_realism_qc"
+    }
+  ],
+  "director_goal_mapping": [
+    {
+      "goal_id": "GESAR-G01",
+      "director_target": "史诗压缩不是堆奇观，而是用动作结果和空间代价表达命运。",
+      "why_it_matters": "它决定 cinematic-director 不能直接生成华丽镜头，必须先判断镜头存在理由。",
+      "skill_owner": "cinematic-director",
+      "acceptance_signal": "每个 shot contract 都有一条不可替代的 visible_change_required。"
+    },
+    {
+      "goal_id": "GESAR-G02",
+      "director_target": "角色、场景、道具、倒影、首尾帧参考各司其职。",
+      "why_it_matters": "它决定 shengtu-director 必须生产资产包，而不是漂亮单图。",
+      "skill_owner": "shengtu-director",
+      "acceptance_signal": "reference_roles 同时包含 controls 和 must_not_control。"
+    },
+    {
+      "goal_id": "GESAR-G03",
+      "director_target": "Seedance 只执行当前 unresolved clip，不提前污染下一镜。",
+      "why_it_matters": "它决定 yu-seedance-director 必须维护 clip-state 和 observed_end_state。",
+      "skill_owner": "yu-seedance-director",
+      "acceptance_signal": "next_clip_inheritance 使用真实 accepted observed_end_state。"
+    },
+    {
+      "goal_id": "GESAR-G04",
+      "director_target": "神话光也要可信。",
+      "why_it_matters": "它决定 cinematic-deoil 不只是去油，而是做摄影真实性门禁。",
+      "skill_owner": "cinematic-deoil",
+      "acceptance_signal": "light_contract 写明 motivated source，QC 能识别 floating glow。"
+    }
+  ],
+  "next_best_action": "继续把格萨尔作为史诗动作、参考职责、真实光源和 retake 闭环的回归样本；任何新镜头先生成 shot contract，再编译当前 clip。",
+  "required_skill_route": [
+    "cinematic-director",
+    "shengtu-director",
+    "yu-seedance-director",
+    "cinematic-deoil"
+  ],
+  "deliverable_now": "project diagnosis card + shot/asset/clip gate coverage",
+  "handoff_needed": "如果继续具体镜头，先选择当前 shot_id，并提供已接受尾帧或明确说明该镜从新状态开始。"
+}

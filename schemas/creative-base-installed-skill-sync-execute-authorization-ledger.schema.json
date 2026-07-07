@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-installed-skill-sync-execute-authorization-ledger.schema.json",
+  "title": "AI Video Creative Base Installed Skill Sync Execute Authorization Ledger",
+  "description": "Ledger of Creative Base installed skill sync execute authorization receipts recorded after apply authorization and before ready execute request generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ledger_id",
+    "source_apply_ledger_id",
+    "source_apply_ledger_path",
+    "overall_status",
+    "summary",
+    "authorization_receipts",
+    "write_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-installed-skill-sync-execute-authorization-ledger-v1"},
+    "ledger_id": {"type": "string", "minLength": 1},
+    "source_apply_ledger_id": {"type": "string", "minLength": 1},
+    "source_apply_ledger_path": {"type": "string", "minLength": 1},
+    "overall_status": {
+      "enum": [
+        "blocked_until_apply_authorization",
+        "awaiting_execute_authorization_receipt",
+        "execute_authorization_receipts_recorded"
+      ]
+    },
+    "summary": {"type": "object"},
+    "authorization_receipts": {"type": "array"},
+    "write_policy": {"type": "object"}
+  }
+}

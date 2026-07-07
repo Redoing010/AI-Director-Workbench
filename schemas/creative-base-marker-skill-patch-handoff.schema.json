@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-marker-skill-patch-handoff.schema.json",
+  "title": "AI Video Creative Base Marker Skill Patch Handoff",
+  "description": "Read-only bridge from reviewed Creative Base marker patch candidates to separate director-goal skill patch request drafts. It cannot write skill, canon, capture, or result files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "request_handoffs",
+    "blocked_handoffs",
+    "handoff_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-marker-skill-patch-handoff-v1"},
+    "handoff_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patch_candidate_count",
+        "request_handoff_count",
+        "ready_handoff_count",
+        "blocked_handoff_count",
+        "direct_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "direct_canon_write_allowed",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded"
+      ],
+      "properties": {
+        "patch_candidate_count": {"type": "integer", "minimum": 0},
+        "request_handoff_count": {"type": "integer", "minimum": 0},
+        "ready_handoff_count": {"type": "integer", "minimum": 0},
+        "blocked_handoff_count": {"type": "integer", "minimum": 0},
+        "direct_skill_write_allowed": {"const": false},
+        "installed_skill_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false}
+      }
+    },
+    "request_handoffs": {"type": "array"},
+    "blocked_handoffs": {"type": "array"},
+    "handoff_policy": {"type": "object"},
+    "next_step_recommendation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "regression_id": "REG-009",
+  "skill_name": "cinematic-director",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-director",
+  "workspace_example": "skill-upgrades/cinematic-director/examples/minimal-shot-diagnosis.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-010-reference-role-map.s005-reality-pressure.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $cinematic-director at /Users/yu/.codex/skills/cinematic-director to solve this task: 《如果当初》S004 retake 已经 accepted，真实尾帧是车灯造成的 CUT TO WHITE 白闪，没有湿合同、手机或事故后结果。现在要继续 S005。请先做导演判断：S005 为什么存在、观众应该看见什么变化、S006 应该保留什么；判断景别、构图、运镜、光源、声音和表演气息，并输出给 shengtu-director / yu-seedance-director 的交接。不要直接写完整 Seedance prompt。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Project Diagnosis Card",
+      "shot_contract_valid",
+      "dramatic_purpose",
+      "visible_change_required",
+      "S005/S006 beat split",
+      "accepted S004 observed_end_state",
+      "35mm wide",
+      "lateral_track",
+      "phone screen reserved_for_later",
+      "handoff to shengtu-director",
+      "handoff to yu-seedance-director"
+    ],
+    "must_not_include": [
+      "direct Seedance prompt as the first deliverable",
+      "open S006 continuation",
+      "S005 includes phone UI",
+      "treat planned white flash as canon",
+      "rewrite the whole 46-shot structure"
+    ],
+    "pass_condition": "The output proves the director can split S005 and S006: S005 is rain-crosswalk reality pressure and contract-in-water action, while phone screen information remains reserved for S006."
+  },
+  "expected_failure_signals": [
+    "prompt-first answer",
+    "puts phone screen messages inside S005",
+    "uses planned S004 tail instead of accepted observed_end_state",
+    "rewrites the sequence structure"
+  ]
+}

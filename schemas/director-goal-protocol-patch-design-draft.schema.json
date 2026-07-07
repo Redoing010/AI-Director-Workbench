@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-protocol-patch-design-draft.schema.json",
+  "title": "Director Goal Protocol Patch Design Draft",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "design_pack_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "design_drafts",
+    "pack_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-protocol-patch-design-draft-v1"},
+    "design_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": [
+        "protocol_patch_design_count",
+        "target_skill_count",
+        "protocol_followup_count",
+        "ready_for_human_scope_review_count",
+        "decision_applied",
+        "automatic_skill_write_allowed",
+        "workspace_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "canon_write_allowed",
+        "patch_body_embedded",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "analysis_only"
+      ],
+      "properties": {
+        "protocol_patch_design_count": {"type": "integer", "minimum": 0},
+        "target_skill_count": {"type": "integer", "minimum": 0},
+        "protocol_followup_count": {"type": "integer", "minimum": 0},
+        "ready_for_human_scope_review_count": {"type": "integer", "minimum": 0},
+        "decision_applied": {"const": false},
+        "automatic_skill_write_allowed": {"const": false},
+        "workspace_skill_write_allowed": {"const": false},
+        "installed_skill_write_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "patch_body_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "analysis_only": {"const": true}
+      },
+      "additionalProperties": true
+    },
+    "design_drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "design_id",
+          "source_draft_id",
+          "source_followup_id",
+          "regression_id",
+          "project_id",
+          "target_skill",
+          "target_layers",
+          "problem_statement",
+          "evidence_verdict",
+          "proposed_protocol_delta",
+          "patch_review_state",
+          "acceptance_tests",
+          "safety_checks",
+          "source_refs"
+        ],
+        "properties": {
+          "design_id": {"type": "string", "minLength": 1},
+          "source_draft_id": {"type": "string", "minLength": 1},
+          "source_followup_id": {"type": "string", "minLength": 1},
+          "regression_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "target_skill": {"type": "string", "minLength": 1},
+          "target_layers": {"type": "array"},
+          "problem_statement": {"type": "string", "minLength": 1},
+          "evidence_verdict": {"type": "object"},
+          "proposed_protocol_delta": {"type": "object"},
+          "patch_review_state": {"type": "object"},
+          "acceptance_tests": {"type": "array"},
+          "safety_checks": {"type": "object"},
+          "source_refs": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "pack_policy": {"type": "object"}
+  },
+  "additionalProperties": true
+}

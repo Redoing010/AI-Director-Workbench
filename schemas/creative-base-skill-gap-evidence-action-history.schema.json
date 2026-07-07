@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-skill-gap-evidence-action-history.schema.json",
+  "title": "AI Video Creative Base Skill Gap Evidence Action History",
+  "description": "Metadata-only history for Creative Base skill-gap evidence operator actions. It records receipts without storing dispatch text, raw outputs, result bodies, skill patches, or canon writes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "history_id",
+    "console_id",
+    "language",
+    "source_artifacts",
+    "summary",
+    "receipts",
+    "history_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-skill-gap-evidence-action-history-v1"},
+    "history_id": {"type": "string", "minLength": 1},
+    "console_id": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["creative_base_skill_gap_evidence_queue"],
+      "properties": {
+        "creative_base_skill_gap_evidence_queue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"type": "string", "minLength": 64, "maxLength": 64}
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_receipts",
+        "recorded_receipt_count",
+        "dispatch_sent_count",
+        "sample_fixture_count",
+        "dispatch_text_embedded",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed"
+      ],
+      "properties": {
+        "total_receipts": {"type": "integer", "minimum": 0},
+        "recorded_receipt_count": {"type": "integer", "minimum": 0},
+        "dispatch_sent_count": {"type": "integer", "minimum": 0},
+        "sample_fixture_count": {"type": "integer", "minimum": 0},
+        "dispatch_text_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false}
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "history_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records_metadata_only",
+        "capture_write_rule",
+        "result_write_rule",
+        "skill_patch_rule",
+        "canon_write_rule",
+        "forbidden_payloads"
+      ],
+      "properties": {
+        "records_metadata_only": {"const": true},
+        "capture_write_rule": {"type": "string", "minLength": 1},
+        "result_write_rule": {"type": "string", "minLength": 1},
+        "skill_patch_rule": {"type": "string", "minLength": 1},
+        "canon_write_rule": {"type": "string", "minLength": 1},
+        "forbidden_payloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

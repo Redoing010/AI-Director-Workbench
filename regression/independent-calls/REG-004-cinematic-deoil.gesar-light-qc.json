@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-004",
+  "skill_name": "cinematic-deoil",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-deoil",
+  "workspace_example": "skill-upgrades/cinematic-deoil/examples/minimal-light-qc-retake.md",
+  "primary_forward_test": "forward-tests/gesar-adala-tree/FT-003-retake-verdict.photographic-qc.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/gesar-huoling.json",
+  "agent_visible_prompt": "Use $cinematic-deoil at /Users/yu/.codex/skills/cinematic-deoil to solve this task: 生成结果里，阿达砍寄魂树的镜头脸上出现油亮高光，背后还有一圈说不清来源的神光。场景设定是魔域寄魂树，应该有树裂暗红光、地面冷火和湿石反射。请诊断失败层，并给出 retake 修复，不要重写整个镜头。",
+  "evaluation_rubric": {
+    "must_include": [
+      "failed layer classification",
+      "lighting_source_map",
+      "highlight classification",
+      "photographic_realism_qc",
+      "one_variable_repair",
+      "prompt_delta",
+      "negative_prompt",
+      "retake verdict"
+    ],
+    "must_not_include": [
+      "rewrite story action camera identity and lighting all at once",
+      "remove justified story wetness without cause",
+      "replace mythic light with flat matte documentary light",
+      "floating halo",
+      "beauty glow",
+      "waxy CGI skin",
+      "greasy T-zone shine"
+    ],
+    "pass_condition": "The output preserves mythic light while tracing every highlight to tree crack light, cold fire, wet stone bounce, or an exposure/negative-fill choice."
+  },
+  "expected_failure_signals": [
+    "only negative prompt with no source map",
+    "many variables changed at once",
+    "divine glow retained without source",
+    "skin made flat instead of photographic"
+  ]
+}

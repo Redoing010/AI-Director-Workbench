@@ -1,0 +1,415 @@
+{
+  "schema_version": "ai-video-director-routing-packet-v1",
+  "packet_id": "DRP-gesar-huoling",
+  "source_refs": {
+    "project_diagnosis_card": "project-corpus/diagnosis-cards/gesar-huoling.json",
+    "project_film_language_map": "director-matrices/project-film-language-map.v1.json",
+    "film_language_decision_matrix": "director-matrices/film-language-decision-matrix.v1.json"
+  },
+  "project_snapshot": {
+    "project_id": "gesar-huoling",
+    "project_name": "格萨尔王",
+    "project_type": "mythic_epic",
+    "current_stage": "generation_review",
+    "primary_blocker": "reference_roles",
+    "dramatic_objective": "把史诗奇观压回清楚因果：格萨尔缺席造成世界失衡，珠姆/白帐/霍尔/阿达拉毛分别承担家园、权力、威胁和破局。",
+    "visible_change_required": "每个镜头都必须让观众看见一个明确变化：威胁推进、人物决断、空间崩坏、动作结果或真实生成尾帧的状态变化。",
+    "next_best_action": "继续把格萨尔作为史诗动作、参考职责、真实光源和 retake 闭环的回归样本；任何新镜头先生成 shot contract，再编译当前 clip。",
+    "required_skill_route": [
+      "cinematic-director",
+      "shengtu-director",
+      "yu-seedance-director",
+      "cinematic-deoil"
+    ]
+  },
+  "route_type": "retake_boundary",
+  "route_intent": "Use mythic action and fate decisions only after reference-role and observed_end_state boundaries are locked.",
+  "active_decisions": [
+    {
+      "priority": "primary",
+      "decision_id": "FL-003",
+      "dramatic_task": "force_generation",
+      "use_for": "阿达斩寄魂树的发力、刃口砍入和身体重心因果。",
+      "why_now": "格萨尔项目最容易把动作结果提前塞进同一 clip；FL-003 先锁力量如何产生。",
+      "handoff_guard": "只允许当前 clip 的 one_main_action；黑汁喷出和树身崩裂必须 reserved_for_later。",
+      "audience_visible_change": "观众看见力量从重心、肩颈、手部和道具接触中产生，而不是只看见结果。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up",
+          "insert"
+        ],
+        "why": "近景和插入能读清手部、刃口、肩颈和重心变化。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "手、武器或道具压在前景，肩颈和脸部在中景承担发力气息。",
+        "depth_or_negative_space": "背景只保留目标表面或受力对象，减少无关反应。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_until_contact",
+        "movement_reason": "低位短推把力量集中到手部和刃口接触，不偷跑到结果。",
+        "forbidden": [
+          "wide_explosion_first",
+          "multiple_major_camera_moves",
+          "reaction_cut_before_contact"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "fire practical",
+          "tree crack light",
+          "weapon glint from source",
+          "wet stone bounce"
+        ],
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface": "sweat or wetness only if physically motivated",
+        "forbidden": [
+          "greasy T-zone shine",
+          "floating rim light",
+          "unmotivated divine glow"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "breath compression",
+          "cloth strain",
+          "weapon grip",
+          "impact start"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sync sound tightens before impact"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "hands",
+          "shoulders",
+          "weight",
+          "jaw"
+        ],
+        "microbeats": [
+          "fingers lock",
+          "shoulder drops",
+          "breath held",
+          "weight drives forward"
+        ],
+        "forbidden": [
+          "generic angry face",
+          "overacting scream",
+          "floating weapon"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "impact result also needs to be shown",
+          "environment collapse begins in same beat"
+        ],
+        "handoff": [
+          "yu-seedance-director compiles one contact action only"
+        ]
+      },
+      "avoid": [
+        "only result explosion",
+        "future beat leak",
+        "unmotivated hero pose"
+      ]
+    },
+    {
+      "priority": "primary",
+      "decision_id": "FL-004",
+      "dramatic_task": "action_result",
+      "use_for": "刃口嵌入、树皮裂开、黑汁喷出或树身崩裂等动作端点。",
+      "why_now": "生成后返修需要 clear_end_state；FL-004 用来判断是否只展示结果而不再开新动作。",
+      "handoff_guard": "结果镜头必须等待前一 accepted observed_end_state，不使用计划尾帧。",
+      "audience_visible_change": "一个物体、身体、空间或状态在镜头结束时明确改变。",
+      "shot_size_policy": {
+        "preferred": [
+          "insert",
+          "medium",
+          "medium_close"
+        ],
+        "why": "结果镜头需要端点清楚，不一定需要完整人物。"
+      },
+      "composition_policy": {
+        "primary": "insert_evidence",
+        "subject_placement": "结果位置占画面主注意区，人物反应退居次要或完全移除。",
+        "depth_or_negative_space": "背景减法，确保观众只读动作端点。"
+      },
+      "camera_policy": {
+        "primary_movement": "tilt",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "result_insert_or_cutaway",
+        "movement_reason": "轻微 tilt 或短插入把视线带到结果，不打开新事件。",
+        "forbidden": [
+          "new_action_after_result",
+          "reaction_clutter",
+          "collapse_plus_escape_same_clip"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "same key source as previous clip",
+          "impact spark from contact",
+          "practical reflection"
+        ],
+        "contrast": "medium or high",
+        "skin_or_surface": "surface finish of result object prioritized",
+        "forbidden": [
+          "new unexplained light source",
+          "result hidden by smoke"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "impact end",
+          "material crack",
+          "metal stop",
+          "brief silence after result"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound endpoint marks clip end"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "hands release",
+          "gaze lands on result",
+          "body freezes"
+        ],
+        "microbeats": [
+          "hand stops",
+          "eyes land",
+          "breath releases"
+        ],
+        "forbidden": [
+          "new emotional monologue",
+          "large reaction crowd"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "result triggers a second event",
+          "reaction is dramatically important enough for its own shot"
+        ],
+        "handoff": [
+          "yu-seedance-director locks clear_end_state"
+        ]
+      },
+      "avoid": [
+        "extra action after endpoint",
+        "unclear end frame",
+        "planned tail treated as canon"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-006",
+      "dramatic_task": "mythic_fate_presence",
+      "use_for": "格萨尔归来、神山、王者命运感和史诗尺度。",
+      "why_now": "神圣感必须来自尺度、环境和有动机光源，不来自无源神光。",
+      "handoff_guard": "环绕只在权力关系变化时使用；否则保留广景/静止/环境运动对比。",
+      "audience_visible_change": "观众看见人物从普通空间进入命运中心，环境反应或尺度关系改变。",
+      "shot_size_policy": {
+        "preferred": [
+          "extreme_wide",
+          "wide",
+          "full"
+        ],
+        "why": "神性来自尺度、环境和空间代价，不来自脸部发光。"
+      },
+      "composition_policy": {
+        "primary": "deep_space",
+        "subject_placement": "人物可小，但必须被地形、旗帜、云缝、火线或人群方向组织。",
+        "depth_or_negative_space": "环境运动与人物静止形成对比，命运感来自空间压力。"
+      },
+      "camera_policy": {
+        "primary_movement": "orbit",
+        "camera_height": "low",
+        "camera_angle": "low_angle",
+        "edit_strategy": "scale_hold_before_cut",
+        "movement_reason": "环绕只在权力关系发生变化时使用，让观众进入命运中心。",
+        "forbidden": [
+          "decorative_orbit",
+          "center_poster_without_reason",
+          "full_body_glow"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "cloud break sky light",
+          "fire line",
+          "snow bounce",
+          "ritual practical"
+        ],
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface": "weathered skin or armor surface, no polished AI glamour",
+        "forbidden": [
+          "unmotivated divine glow",
+          "floating halo",
+          "glowing body outline"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "wind",
+          "flag snap",
+          "armor shift",
+          "distant hoof or crowd stop"
+        ],
+        "music_policy": "score_later or none",
+        "transition": "sound can drop to near silence at fate turn"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "stillness",
+          "gaze direction",
+          "weight grounded"
+        ],
+        "microbeats": [
+          "breath steadies",
+          "chin lowers",
+          "eyes lock on threat"
+        ],
+        "forbidden": [
+          "posing for poster",
+          "constant shouting",
+          "superhero landing"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low or medium",
+        "split_if": [
+          "environment reaction and character action both need endpoints",
+          "orbit plus action becomes too dense"
+        ],
+        "handoff": [
+          "cinematic-deoil checks motivated sacred light",
+          "yu-seedance-director keeps one camera movement"
+        ]
+      },
+      "avoid": [
+        "无源神光",
+        "中心海报站桩",
+        "全身发光"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-007",
+      "dramatic_task": "contamination_or_seduction",
+      "use_for": "阿达、魔域、寄魂树、诱惑或污染相关镜头。",
+      "why_now": "污染必须来自反射、低位实景光或物件边界，而不是泛紫滤镜。",
+      "handoff_guard": "reflection/style reference 不得控制身份、空间或未来剧情。",
+      "audience_visible_change": "观众看见污染从物件、反射、距离或低位光进入人物周围。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up",
+          "insert"
+        ],
+        "why": "污染通常从局部细节进入，近景能控制边界。"
+      },
+      "composition_policy": {
+        "primary": "reflection",
+        "subject_placement": "污染源在前景、镜面、杯面、树脂或屏幕边缘，人物不被完全吞没。",
+        "depth_or_negative_space": "用遮挡和反射制造不稳定，而不是全画面风格化。"
+      },
+      "camera_policy": {
+        "primary_movement": "lateral_track",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "creeping_reveal",
+        "movement_reason": "横移让污染源慢慢进入关系空间，避免直接展示成类型符号。",
+        "forbidden": [
+          "music_video_pan",
+          "sexualized_camera",
+          "purple_filter_as_logic"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "low practical",
+          "object reflection",
+          "fire or screen edge",
+          "wet surface bounce"
+        ],
+        "contrast": "high or controlled_high_contrast",
+        "skin_or_surface": "intentional wetness only where source explains it",
+        "forbidden": [
+          "club lighting without source",
+          "beauty glow",
+          "oil shine sold as corruption"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "liquid shift",
+          "fabric scrape",
+          "low breath",
+          "object tap"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound detail gets closer as contamination enters"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "distance",
+          "hands",
+          "gaze avoidance",
+          "breath"
+        ],
+        "microbeats": [
+          "hand hesitates",
+          "eyes avoid source",
+          "breath slows",
+          "body leans then resists"
+        ],
+        "forbidden": [
+          "seductive posing",
+          "villain grin",
+          "generic trance"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "contamination causes a separate physical result",
+          "character changes allegiance in same beat"
+        ],
+        "handoff": [
+          "shengtu-director separates reflection reference from identity reference"
+        ]
+      },
+      "avoid": [
+        "泛紫滤镜替代动机",
+        "色情化",
+        "一图多控"
+      ]
+    }
+  ],
+  "do_not_use": [
+    {
+      "decision_id": "FL-001",
+      "dramatic_task": "first_realization",
+      "reason": "若不是人物第一次意识到事实，不应用中近景情绪反应替代动作因果。"
+    },
+    {
+      "decision_id": "FL-005",
+      "dramatic_task": "relationship_shift",
+      "reason": "阿达斩树当前不是双人关系变化，反切会稀释动作端点。"
+    }
+  ],
+  "next_director_action": "For any new Gesar shot, choose FL-003/FL-004 for action causality or FL-006 for fate-scale, then build a shot contract before Seedance compile.",
+  "machine_guards": {
+    "prompt_first_forbidden": true,
+    "requires_project_diagnosis_card": true,
+    "requires_handoff_guard": true,
+    "continuation_uses_observed_end_state": true,
+    "asset_support_does_not_compile_clip": false
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-live-handoff.schema.json",
+  "title": "AI Video Independent Live Handoff",
+  "description": "Operator-facing handoff queue for live independent skill runs. It separates agent-visible dispatch from operator-only capture and validation controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "source_board",
+    "handoff_status",
+    "boundary_contract",
+    "operator_protocol",
+    "summary",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-live-handoff-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "source_board": {"$ref": "#/$defs/source_file"},
+    "handoff_status": {
+      "enum": ["awaiting_agent_outputs", "partial_captures_ready", "partial_outputs_imported", "needs_review", "pass"]
+    },
+    "boundary_contract": {"type": "object"},
+    "operator_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_visible_input_rule",
+        "capture_rule",
+        "import_rule",
+        "validation_rule",
+        "allowed_direct_writes",
+        "forbidden_direct_writes",
+        "forbidden_material"
+      ],
+      "properties": {
+        "agent_visible_input_rule": {"type": "string", "minLength": 1},
+        "capture_rule": {"type": "string", "minLength": 1},
+        "import_rule": {"type": "string", "minLength": 1},
+        "validation_rule": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "allowed_direct_writes": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "forbidden_direct_writes": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "forbidden_material": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_tasks",
+        "pending_agent_output_count",
+        "capture_ready_count",
+        "output_ready_count",
+        "needs_review_count",
+        "pass_count"
+      ],
+      "properties": {
+        "total_tasks": {"type": "integer", "minimum": 0},
+        "pending_agent_output_count": {"type": "integer", "minimum": 0},
+        "capture_ready_count": {"type": "integer", "minimum": 0},
+        "output_ready_count": {"type": "integer", "minimum": 0},
+        "needs_review_count": {"type": "integer", "minimum": 0},
+        "pass_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/task"}
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string"}
+      }
+    },
+    "file_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "exists", "bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "exists": {"type": "boolean"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": ["string", "null"]}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regression_id",
+        "skill_name",
+        "expected_focus",
+        "handoff_status",
+        "dispatch",
+        "capture",
+        "output",
+        "write_policy",
+        "operator_steps",
+        "validation_notes"
+      ],
+      "properties": {
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "expected_focus": {"type": "string", "minLength": 1},
+        "handoff_status": {
+          "enum": ["pending_agent_output", "capture_ready_for_import", "output_imported", "needs_review", "pass"]
+        },
+        "dispatch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dispatch_packet",
+            "source_prompt",
+            "send_to_tested_agent",
+            "hidden_material_attached"
+          ],
+          "properties": {
+            "dispatch_packet": {"$ref": "#/$defs/file_status"},
+            "source_prompt": {"$ref": "#/$defs/file_status"},
+            "send_to_tested_agent": {"type": "string", "minLength": 1},
+            "hidden_material_attached": {"const": false}
+          }
+        },
+        "capture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capture_file",
+            "raw_output_status",
+            "raw_output_bytes",
+            "paste_below_heading"
+          ],
+          "properties": {
+            "capture_file": {"$ref": "#/$defs/file_status"},
+            "raw_output_status": {"enum": ["empty", "ready"]},
+            "raw_output_bytes": {"type": "integer", "minimum": 0},
+            "paste_below_heading": {"const": "## Raw Independent Agent Output"}
+          }
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "output_file",
+            "output_status",
+            "validation_status"
+          ],
+          "properties": {
+            "output_file": {"$ref": "#/$defs/file_status"},
+            "output_status": {"enum": ["missing", "imported"]},
+            "validation_status": {"enum": ["pending", "needs_review", "pass"]}
+          }
+        },
+        "write_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "allowed_direct_write",
+            "forbidden_direct_write",
+            "output_write_method"
+          ],
+          "properties": {
+            "allowed_direct_write": {"type": "string", "minLength": 1},
+            "forbidden_direct_write": {"type": "string", "minLength": 1},
+            "output_write_method": {"type": "string", "minLength": 1}
+          }
+        },
+        "operator_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "validation_notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/canon-apply-board.schema.json",
+  "title": "AI Video Canon Apply Board",
+  "description": "Read-only board of staged canon-acceptance request packets that may be applied to project state by a separate human-approved canon apply gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "queue_status",
+    "source_directory",
+    "summary",
+    "apply_candidates",
+    "apply_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-canon-apply-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "queue_status": {"enum": ["empty", "canon_apply_ready", "blocked"]},
+    "source_directory": {"type": "string", "minLength": 1},
+    "summary": {"type": "object"},
+    "apply_candidates": {"type": "array"},
+    "apply_policy": {"type": "object"}
+  }
+}

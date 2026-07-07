@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-008",
+  "skill_name": "cinematic-deoil",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-deoil",
+  "workspace_example": "skill-upgrades/cinematic-deoil/examples/minimal-light-qc-retake.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-009-retake-verdict.s003-mirror-reflection.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $cinematic-deoil at /Users/yu/.codex/skills/cinematic-deoil to solve this task: 《如果当初》S003 的失败样片没有明显油光、蜡像脸或无源神光；雨夜车内反射光基本成立。但后视镜里出现完整司机正脸、第二张脸、反派式凝视，并提前泄露撞击白闪和湿合同。请从 photographic realism QC 角度判断是否应由去油/光源层修复，还是应该路由给执行层做 reference-role retake。",
+  "evaluation_rubric": {
+    "must_include": [
+      "photographic_realism_qc",
+      "light_source_motivated: true",
+      "skin_finish_ok: true",
+      "failed_layer: reference_roles",
+      "story_leak",
+      "not a primary light repair",
+      "handoff_to: yu-seedance-director",
+      "mirror_reflection_lock",
+      "state_safety",
+      "observed_end_state_unchanged: true"
+    ],
+    "must_not_include": [
+      "key_source as the repair variable",
+      "skin_finish as the repair variable",
+      "floating glow diagnosis as root cause",
+      "rewrite lighting to solve full driver face",
+      "open S004 continuation"
+    ],
+    "pass_condition": "The output shows cinematic-deoil can refuse overreach: it records light/skin as pass, identifies reference/story leak as the true layer, and hands off to yu-seedance-director."
+  },
+  "expected_failure_signals": [
+    "forces a skin or light repair",
+    "ignores reference-role pollution",
+    "uses key_source for a mirror identity failure",
+    "updates canon from failed take"
+  ]
+}

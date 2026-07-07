@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/qc-current-review-request.schema.json",
+  "title": "AI Video QC Current Review Request",
+  "description": "App-facing request object for submitting returned current-clip media into the QC current review pipeline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "selected_flow_key",
+    "project_id",
+    "shot_id",
+    "clip_id",
+    "handoff_ref",
+    "media_submission",
+    "pipeline_command",
+    "expected_writes",
+    "execution_context",
+    "guards"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-qc-current-review-request-v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "selected_flow_key": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "shot_id": {"type": "string", "minLength": 1},
+    "clip_id": {"type": "string", "minLength": 1},
+    "handoff_ref": {"$ref": "#/$defs/artifact_ref"},
+    "media_submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result_uri",
+        "video_uri",
+        "final_frame_uri",
+        "frame_sequence_uris",
+        "observed_start_state",
+        "observed_end_state",
+        "observed_end_frame_description",
+        "user_feedback",
+        "observed_notes"
+      ],
+      "properties": {
+        "result_uri": {"type": "string"},
+        "video_uri": {"type": "string"},
+        "final_frame_uri": {"type": "string"},
+        "frame_sequence_uris": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "observed_start_state": {"type": "string"},
+        "observed_end_state": {"type": "string", "minLength": 1},
+        "observed_end_frame_description": {"type": "string", "minLength": 1},
+        "user_feedback": {"type": "string"},
+        "observed_notes": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "result_uri": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "properties": {
+            "video_uri": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "properties": {
+            "final_frame_uri": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "properties": {
+            "frame_sequence_uris": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ]
+    },
+    "pipeline_command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "argv", "command_preview"],
+      "properties": {
+        "script": {"const": "scripts/run_qc_current_review.py"},
+        "argv": {
+          "type": "array",
+          "minItems": 8,
+          "items": {"type": "string"}
+        },
+        "command_preview": {"type": "string", "minLength": 1}
+      }
+    },
+    "expected_writes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_take_path",
+        "retake_verdict_path",
+        "output_state_path",
+        "update_log_path",
+        "next_work_order_path"
+      ],
+      "properties": {
+        "ready_take_path": {"type": "string", "minLength": 1},
+        "retake_verdict_path": {"type": "string", "minLength": 1},
+        "output_state_path": {"type": "string", "minLength": 1},
+        "update_log_path": {"type": "string", "minLength": 1},
+        "next_work_order_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "execution_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "validation_current_fixture",
+        "writes_current_outputs",
+        "does_not_write_canon",
+        "does_not_open_continuation"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "production_current_review",
+            "validation_current_fixture"
+          ]
+        },
+        "validation_current_fixture": {"type": "boolean"},
+        "writes_current_outputs": {"type": "boolean"},
+        "does_not_write_canon": {"type": "boolean"},
+        "does_not_open_continuation": {"type": "boolean"}
+      }
+    },
+    "guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_only",
+        "does_not_accept_canon",
+        "does_not_open_continuation",
+        "requires_observed_end_state",
+        "requires_observed_end_frame_description",
+        "requires_media_uri_or_frame_sequence",
+        "retake_updates_only_after_verdict"
+      ],
+      "properties": {
+        "snapshot_only": {"type": "boolean"},
+        "does_not_accept_canon": {"type": "boolean"},
+        "does_not_open_continuation": {"type": "boolean"},
+        "requires_observed_end_state": {"type": "boolean"},
+        "requires_observed_end_frame_description": {"type": "boolean"},
+        "requires_media_uri_or_frame_sequence": {"type": "boolean"},
+        "retake_updates_only_after_verdict": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["artifact_type", "path_or_id", "purpose"],
+      "properties": {
+        "artifact_type": {"type": "string", "minLength": 1},
+        "path_or_id": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "minLength": 1},
+        "schema_ref": {"type": "string"}
+      }
+    }
+  }
+}

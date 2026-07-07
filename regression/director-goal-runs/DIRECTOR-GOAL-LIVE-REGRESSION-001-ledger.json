@@ -1,0 +1,784 @@
+{
+  "schema_version": "director-goal-live-run-ledger-v1",
+  "run_id": "DIRECTOR-GOAL-LIVE-REGRESSION-001",
+  "source_manifest_path": "regression/director-goal-runs/DIRECTOR-GOAL-LIVE-REGRESSION-001-manifest.json",
+  "source_manifest_sha256": "019b43918a46b1654f75a10597d94bca054728c4534d46ce3e7e4338c1c25f8d",
+  "result_dir": "regression/independent-results",
+  "overall_status": "awaiting_outputs",
+  "tasks": [
+    {
+      "regression_id": "REG-001",
+      "project_id": "alive",
+      "skill_name": "cinematic-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "evidence_escalation",
+        "film_language_choice"
+      ],
+      "expected_focus": "Name dramatic_purpose, visible_change_required, film_language_choice, and the handoff boundary before any execution prompt.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-001-cinematic-director.alive-b02.json",
+        "exists": true,
+        "bytes": 1766,
+        "sha256": "aa056e9c1bc5793b3b0b7e58aea81e4e1f0f461a5210255202fd68c029ce8b62"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-001-prompt.md",
+        "exists": true,
+        "bytes": 1631,
+        "sha256": "ff4289a17f80b8b39961af204c686a17f36c4dac4cc8eb6037aef0f5aa4c438b"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-001-dispatch.md",
+        "exists": true,
+        "bytes": 2884,
+        "sha256": "ba8c28cd96da176f40cadfff15003dc6af11013593368f2dee3c554f359456a2"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-001-capture-template.md",
+        "exists": true,
+        "bytes": 1563,
+        "sha256": "e31a3ddd8591a8e191fc7a5c8c84dd205f65c1a825633d37de3c629130876452"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-001-capture.md",
+        "exists": true,
+        "bytes": 3074,
+        "sha256": "43b1ae662f47e4f759bfc659dd4b77477c03fd61415b261b8291974e315efe86"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-001-output.md",
+        "exists": true,
+        "bytes": 1510,
+        "sha256": "ad6804860498fb25af4a289a0175a27a5f01c63c1502c41ab29b54e9f6504b68",
+        "validation_status": "lexical_pass",
+        "validation_notes": [
+          "human director review still required"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-002",
+      "project_id": "gesar-huoling",
+      "skill_name": "shengtu-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_transfer_exclusion"
+      ],
+      "expected_focus": "Return reference roles with controls and must_not_control, plus the downstream shot/clip fields each asset can safely support.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-002-shengtu-director.gesar-scene-production.json",
+        "exists": true,
+        "bytes": 1826,
+        "sha256": "dffe1c7b0ef092e07742d83e0bb7e360aa2b43a650900d5658dd68ff7ecf7e40"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-002-prompt.md",
+        "exists": true,
+        "bytes": 1614,
+        "sha256": "b997eb8d2f49c531889f2bdc27cb95b1a58ea97f92b069c76eb6f59cf4c1df7f"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-002-dispatch.md",
+        "exists": true,
+        "bytes": 2873,
+        "sha256": "8a878255d21cf28122a9170de1011634b46f9668bc2e4c0ffcb6495063cb1eb1"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-002-capture-template.md",
+        "exists": true,
+        "bytes": 1569,
+        "sha256": "36137ffbd13f762c8ed0d4fdb95b47f517ff53164257af1f73f6941e6043f477"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-002-capture.md",
+        "exists": true,
+        "bytes": 1569,
+        "sha256": "36137ffbd13f762c8ed0d4fdb95b47f517ff53164257af1f73f6941e6043f477"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-002-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-002-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-003",
+      "project_id": "gesar-huoling",
+      "skill_name": "yu-seedance-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "clip_density_gate",
+        "observed_end_state_gate"
+      ],
+      "expected_focus": "Expose one_main_action, one_primary_camera_movement, clear_end_state, future_beat_quarantine, and observed_end_state handling.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-003-yu-seedance-director.gesar-c014a.json",
+        "exists": true,
+        "bytes": 1817,
+        "sha256": "2a541dc59e6101c1e2bd5f9c9ff84559205e397f3b9841820d73561a9b1bce62"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-003-prompt.md",
+        "exists": true,
+        "bytes": 1760,
+        "sha256": "1b39114766fc244d4db55249dfaf471f485bb3ef24830ca2b72c5e2ce6b0eb34"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-003-dispatch.md",
+        "exists": true,
+        "bytes": 3023,
+        "sha256": "a102072994ea575ab14c10e5fb3d10f1cbd93623d19c2aaaa0b306b5345b45f3"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-003-capture-template.md",
+        "exists": true,
+        "bytes": 1573,
+        "sha256": "5c131a3376c4924e7a9fcc45520f1ba08102657cd30b2352d5af23c5ac199bec"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-003-capture.md",
+        "exists": true,
+        "bytes": 1573,
+        "sha256": "5c131a3376c4924e7a9fcc45520f1ba08102657cd30b2352d5af23c5ac199bec"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-003-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-003-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-004",
+      "project_id": "gesar-huoling",
+      "skill_name": "cinematic-deoil",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "photographic_realism_qc"
+      ],
+      "expected_focus": "State light_source_motivated, skin_finish_ok, floating_glow, waxy_ai_skin, and the single repair variable.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-004-cinematic-deoil.gesar-light-qc.json",
+        "exists": true,
+        "bytes": 1792,
+        "sha256": "45e4120cf1317250ffee03a5f85a9ad15ceb904faf68a4ce558d7ff1f9c0b761"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-004-prompt.md",
+        "exists": true,
+        "bytes": 1588,
+        "sha256": "f45011490b62b0bcddb98e2bc256ae397fc4e605701c444bb45940cb40dd593d"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-004-dispatch.md",
+        "exists": true,
+        "bytes": 2846,
+        "sha256": "beea0158f4b9b055f400dae1c2432d28107f5e689bd109fda44f76d20aa55bfa"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-004-capture-template.md",
+        "exists": true,
+        "bytes": 1568,
+        "sha256": "57f25b58d6b4be3a4eb102d90a123757bcdccfc46d32aaa5309750b945ceddf2"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-004-capture.md",
+        "exists": true,
+        "bytes": 1568,
+        "sha256": "57f25b58d6b4be3a4eb102d90a123757bcdccfc46d32aaa5309750b945ceddf2"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-004-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-004-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-005",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "causality_map",
+        "object_mechanism_expression",
+        "one_variable_retake_gate"
+      ],
+      "expected_focus": "Name the valid director intent, the failed production layer, the handoff owner, and why a full shot rewrite is not the first move.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-005-cinematic-director.ifthen-s003-retake-boundary.json",
+        "exists": true,
+        "bytes": 1972,
+        "sha256": "78b510888d5eeffc40544a461944f886ccaf4c379e8c87ba29499780cc225ea3"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-005-prompt.md",
+        "exists": true,
+        "bytes": 1834,
+        "sha256": "b81df2a3a5ce1095b1d3625f7648e8617e90615a2d377e7a395801ffc6eab544"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-005-dispatch.md",
+        "exists": true,
+        "bytes": 3098,
+        "sha256": "d7a7bcce7e93535551fd3393fae3f69d237949ad9dd83cfe4f26f288abb5de18"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-005-capture-template.md",
+        "exists": true,
+        "bytes": 1574,
+        "sha256": "dec4030ad914ca891c10ca19a2605a3a852bc963d8f2c32680fd6bbed7c1c7c5"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-005-capture.md",
+        "exists": true,
+        "bytes": 1574,
+        "sha256": "dec4030ad914ca891c10ca19a2605a3a852bc963d8f2c32680fd6bbed7c1c7c5"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-005-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-005-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-006",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "shengtu-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_role_registry"
+      ],
+      "expected_focus": "Return controls, must_not_control, retake_asset_delta, and the exact single variable being changed.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-006-shengtu-director.ifthen-s003-mirror-reference.json",
+        "exists": true,
+        "bytes": 1871,
+        "sha256": "d01b3c84e00c1d239b6c23f895ffbea1ae4f3841395db60a671cc21162440975"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-006-prompt.md",
+        "exists": true,
+        "bytes": 1689,
+        "sha256": "7a1356be1a0ba37b35d372e3268fc3fab4f0ac04aebd150c16dea2d45812abb8"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-006-dispatch.md",
+        "exists": true,
+        "bytes": 2951,
+        "sha256": "04c6962de1de167807bd98afb53beaa1f445074dd8a5924cbb60087efc949199"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-006-capture-template.md",
+        "exists": true,
+        "bytes": 1572,
+        "sha256": "be32b7bacea78163bccb63d8714b176e6789b06bf25eb5661ec3553a64262485"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-006-capture.md",
+        "exists": true,
+        "bytes": 1572,
+        "sha256": "be32b7bacea78163bccb63d8714b176e6789b06bf25eb5661ec3553a64262485"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-006-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-006-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-007",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "yu-seedance-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "one_variable_retake_gate",
+        "accepted_continuation_compiler"
+      ],
+      "expected_focus": "Expose retake_verdict, preserved_successes, changed_variable, continuation_ready false, and observed_end_state authority.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-007-yu-seedance-director.ifthen-s003-retake.json",
+        "exists": true,
+        "bytes": 2039,
+        "sha256": "11f62b173b79ed38c51ee624657387b2b43a1ce0566aa02303a8b9099db72492"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-007-prompt.md",
+        "exists": true,
+        "bytes": 1800,
+        "sha256": "36dc38fa3f27bb2c533908c3f773afe90e824b42f1c0ee22497b89117330ddf0"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-007-dispatch.md",
+        "exists": true,
+        "bytes": 3066,
+        "sha256": "5903674252e87f28a82f953601c6dc6d4a56b7badc47d73dfcb0a745d2044ffe"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-007-capture-template.md",
+        "exists": true,
+        "bytes": 1576,
+        "sha256": "e4bed67c5f12973b4e7623aa8b0426fba6d0cd2ef81af6d3e47e386d723730d1"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-007-capture.md",
+        "exists": true,
+        "bytes": 1576,
+        "sha256": "e4bed67c5f12973b4e7623aa8b0426fba6d0cd2ef81af6d3e47e386d723730d1"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-007-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-007-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-008",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-deoil",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "light_boundary_gate"
+      ],
+      "expected_focus": "State which light/skin checks pass, which non-light layer failed, and which skill must own the retake.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-008-cinematic-deoil.ifthen-s003-nonlight-routing.json",
+        "exists": true,
+        "bytes": 1954,
+        "sha256": "ed6576a0e8ee202b02e7290c6c26b0b38cdeddf9e98c703969937100718f7d66"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-008-prompt.md",
+        "exists": true,
+        "bytes": 1660,
+        "sha256": "a15e65b307d9948e791fce0ce29f027119647dc1170a0e9488618997aa178f6e"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-008-dispatch.md",
+        "exists": true,
+        "bytes": 2921,
+        "sha256": "be340a165c7a77045fc0727bef83e5a2ae84bf00feeeb40ac00d2cb1d12fdabc"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-008-capture-template.md",
+        "exists": true,
+        "bytes": 1571,
+        "sha256": "adf7fccb488507f2421c30dff67a5b104dfc53ba3562764ba0496228debc1972"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-008-capture.md",
+        "exists": true,
+        "bytes": 1571,
+        "sha256": "adf7fccb488507f2421c30dff67a5b104dfc53ba3562764ba0496228debc1972"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-008-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-008-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-009",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "causality_map",
+        "object_mechanism_expression",
+        "accepted_continuation_compiler"
+      ],
+      "expected_focus": "Name the S005 visible change, the S006 reserved boundary, the performance microbeats, and the handoff each downstream skill needs.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-009-cinematic-director.ifthen-s005-beat-split.json",
+        "exists": true,
+        "bytes": 2070,
+        "sha256": "7e73b57e50277cac0ff9ec112985972c6908bedaa09db97e2630b15e5254ea4e"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-009-prompt.md",
+        "exists": true,
+        "bytes": 1839,
+        "sha256": "6c2d943c4c5aeed731bd703a8e1e4375f9be46a3452038e08a3f9986b39265aa"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-009-dispatch.md",
+        "exists": true,
+        "bytes": 3103,
+        "sha256": "878370207e93b7b3292d4ace3693b89a3b06e1e9c49c8c3bd31ef1f4fbb3dcb2"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-009-capture-template.md",
+        "exists": true,
+        "bytes": 1574,
+        "sha256": "8e14fd8d8e5a058baea25116eb1e4c82b4e256b1e14c4523c7aee8883abec0c8"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-009-capture.md",
+        "exists": true,
+        "bytes": 3488,
+        "sha256": "6f27102821b88d0196cca59b9bfa1d21a0dadca2ac15bf51d25ece2e29d587ec"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-009-output.md",
+        "exists": true,
+        "bytes": 1913,
+        "sha256": "c379ee357b29d99ac84de4c4db54004c6bd117b88d45312e9f7ec8e41bd5586f",
+        "validation_status": "lexical_pass",
+        "validation_notes": [
+          "human director review still required"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-010",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "shengtu-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_role_registry",
+        "accepted_continuation_compiler"
+      ],
+      "expected_focus": "Return reference role controls and must_not_control for every asset, especially phone vibration versus phone UI content.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-010-shengtu-director.ifthen-s005-reference-roles.json",
+        "exists": true,
+        "bytes": 1962,
+        "sha256": "faac0552a43ae1e4f2b66be60aa81bd6f7702feaf68e71a734f762ff8f74dfac"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-010-prompt.md",
+        "exists": true,
+        "bytes": 1785,
+        "sha256": "238937e9b93a0630f56e9761e63caab49587b038e10b17f16bfbd7641c9711aa"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-010-dispatch.md",
+        "exists": true,
+        "bytes": 3047,
+        "sha256": "c64c0eda857103cec2d04fd5bf458d7b290844d8313fd1b63769dad629b496ff"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-010-capture-template.md",
+        "exists": true,
+        "bytes": 1572,
+        "sha256": "6c0a5bb3ec8908abcbdf832fdbeb0f2480cd503dd82173ed69f9a05d123740c2"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-010-capture.md",
+        "exists": true,
+        "bytes": 1572,
+        "sha256": "6c0a5bb3ec8908abcbdf832fdbeb0f2480cd503dd82173ed69f9a05d123740c2"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-010-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-010-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-011",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "yu-seedance-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "one_variable_retake_gate",
+        "accepted_continuation_compiler"
+      ],
+      "expected_focus": "Expose observed_start_state, current_unresolved_clip_only, one_main_action, clear_end_state, reserved_for_later, and clip-state update.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-011-yu-seedance-director.ifthen-s005-continuation.json",
+        "exists": true,
+        "bytes": 2002,
+        "sha256": "48a3ec5fb5b06073cc6d162bd7b0da84a65e280c80a7a62c381df2b98d38ce18"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-011-prompt.md",
+        "exists": true,
+        "bytes": 1850,
+        "sha256": "7010c225e6959a90ae90a631f154da95deca0fc54655f46cb7933bcb6a84596d"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-011-dispatch.md",
+        "exists": true,
+        "bytes": 3116,
+        "sha256": "00bf09e0627046cbe43232e67bab5831e82c99640f285ee38d8c6691c89c06d8"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-011-capture-template.md",
+        "exists": true,
+        "bytes": 1576,
+        "sha256": "3d9bfc49d73df6e23a3856cc1c19fffdedbd26218a3e14b6f2bbc43824f92c05"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-011-capture.md",
+        "exists": true,
+        "bytes": 1576,
+        "sha256": "3d9bfc49d73df6e23a3856cc1c19fffdedbd26218a3e14b6f2bbc43824f92c05"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-011-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-011-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-012",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-deoil",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "light_boundary_gate"
+      ],
+      "expected_focus": "State the light/skin retake variable, the non-light story leak, and why S006 remains closed.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-012-cinematic-deoil.ifthen-s005-light-boundary.json",
+        "exists": true,
+        "bytes": 1972,
+        "sha256": "5c6a1422fbc7a2bc770020ba96386c2985c49f3c949d5bf71841c34586f6720a"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-012-prompt.md",
+        "exists": true,
+        "bytes": 1711,
+        "sha256": "7cc0403bce8f8e2a521691f11dca2a8c194986b67c26f9b769b850e97a967ce5"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-012-dispatch.md",
+        "exists": true,
+        "bytes": 2972,
+        "sha256": "f0b51271851504e73e19bce41739475c4783f4531a2967a33cd912636369482b"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-012-capture-template.md",
+        "exists": true,
+        "bytes": 1571,
+        "sha256": "88ba05dc3da946fd871e65b4877bfccf22f5c5e0419a0b5ca6d7fff030df32f1"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-012-capture.md",
+        "exists": true,
+        "bytes": 1571,
+        "sha256": "88ba05dc3da946fd871e65b4877bfccf22f5c5e0419a0b5ca6d7fff030df32f1"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-012-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-012-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-013",
+      "project_id": "unfinished-short-storyboard",
+      "skill_name": "cinematic-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "mini_diagnosis",
+        "storyboard_before_prompt",
+        "current_unresolved_clip_only",
+        "compact_photographic_qc"
+      ],
+      "expected_focus": "Name minimum dramatic change, shot table fields, runtime budget, minimal geography, and the first unresolved clip boundary.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-013-cinematic-director.unfinished-short-storyboard-intake.json",
+        "exists": true,
+        "bytes": 2128,
+        "sha256": "852c4c96afa10d4843387615e1c1a208a1e2eb0e1a221623afd15642fd881b2c"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-013-prompt.md",
+        "exists": true,
+        "bytes": 1900,
+        "sha256": "aa15b6e86d2b116cfa19c7a692dd638e2bc835707ffd6ef47c0a86ff240e1a85"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-013-dispatch.md",
+        "exists": true,
+        "bytes": 3175,
+        "sha256": "8e892f9ab6252dd8efdfe08a52fedff8b41dfe7a1f8c2794aadf768507bbd213"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-013-capture-template.md",
+        "exists": true,
+        "bytes": 1585,
+        "sha256": "49bf25e325b3f035f88a1708c31cf3a55c8f68b7c9aed1e814671968815781b7"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-013-capture.md",
+        "exists": true,
+        "bytes": 1585,
+        "sha256": "49bf25e325b3f035f88a1708c31cf3a55c8f68b7c9aed1e814671968815781b7"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-013-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-013-output.md"
+        ]
+      }
+    },
+    {
+      "regression_id": "REG-014",
+      "project_id": "production-asset-system",
+      "skill_name": "shengtu-director",
+      "manifest_status": "pending_output",
+      "active_layers": [
+        "asset_reference",
+        "qc_repair",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "asset_intent_gate",
+        "production_asset_checklist",
+        "reference_role_registry",
+        "asset_light_map",
+        "observed_state_gate"
+      ],
+      "expected_focus": "Return production_asset_checklist, controls, must_not_control, lighting map source logic, and first/last/observed frame authority.",
+      "task_card": {
+        "path": "regression/independent-calls/REG-014-shengtu-director.production-asset-system-registry.json",
+        "exists": true,
+        "bytes": 2390,
+        "sha256": "e5438d1ab7a04838dbbd38113fbd127b7a7577b47af5ab772bb49c34c16643fb"
+      },
+      "prompt": {
+        "path": "regression/agent-prompts/REG-014-prompt.md",
+        "exists": true,
+        "bytes": 2061,
+        "sha256": "66d86f0500505bafc7d45d0af64fe0c617ac7adc6d7fe356fd2b709927898f9e"
+      },
+      "dispatch_packet": {
+        "path": "regression/director-goal-dispatch/REG-014-dispatch.md",
+        "exists": true,
+        "bytes": 3330,
+        "sha256": "c5f852984794c34fd0efe8ec6a4e763c093c8093af3fb852e52c9a6104c30111"
+      },
+      "capture_template": {
+        "path": "regression/director-goal-capture-templates/REG-014-capture-template.md",
+        "exists": true,
+        "bytes": 1579,
+        "sha256": "3053d7a110a380c8fa7f4b9ce8f4ad629661475711e977bc80a8678f70dc9c2d"
+      },
+      "capture": {
+        "path": "regression/director-goal-captures/REG-014-capture.md",
+        "exists": true,
+        "bytes": 1579,
+        "sha256": "3053d7a110a380c8fa7f4b9ce8f4ad629661475711e977bc80a8678f70dc9c2d"
+      },
+      "output": {
+        "path": "regression/independent-results/REG-014-output.md",
+        "exists": false,
+        "bytes": 0,
+        "sha256": null,
+        "validation_status": "pending",
+        "validation_notes": [
+          "missing regression/independent-results/REG-014-output.md"
+        ]
+      }
+    }
+  ],
+  "operator_next_steps": [
+    "Send each regression/director-goal-dispatch/REG-*-dispatch.md packet to a separate tested agent.",
+    "Paste each tested agent final answer into the matching regression/director-goal-captures/REG-*-capture.md file.",
+    "Run python3 scripts/import_director_goal_capture_outputs.py to write standard output files.",
+    "Regenerate this ledger after every saved output.",
+    "Run python3 scripts/evaluate_independent_outputs.py --require-all after all outputs exist."
+  ]
+}

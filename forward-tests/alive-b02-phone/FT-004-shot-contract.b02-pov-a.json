@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "alive",
+  "project_name": "ALIVE",
+  "project_type": "evidence_chain_thriller",
+  "sequence_id": "B02",
+  "scene_id": "bedroom_phone_evidence",
+  "shot_id": "B02-POV-A",
+  "beat_id": "B02",
+  "current_stage": "director_design",
+  "dramatic_purpose": "让观众代替林辰完成第一处现实证据确认：微信系统否认苏婉存在。",
+  "visible_change_required": "观众必须看见手机从正常锁屏进入微信搜索，最终停在“未找到联系人”，并通过手指停顿和呼吸变浅感到林辰的理性开始失效。",
+  "story_context": {
+    "incoming_state": "林辰刚醒来，还在用普通生活逻辑确认苏婉是否存在。",
+    "outgoing_state": "微信联系人搜索失败，第一层生活数据库否认苏婉。",
+    "emotional_turn": "从刚醒的迟疑转为压住慌乱的第一次确认失败。",
+    "information_revealed": "苏婉不在微信联系人和搜索结果里。",
+    "subtext": "他不是在看手机，而是在要求现实给出一个普通答案。"
+  },
+  "subject_lock": {
+    "primary_subject": "林辰的手与手机",
+    "secondary_subjects": [
+      "林辰的浅色睡衣袖口",
+      "冷白卧室边缘"
+    ],
+    "identity_lock": "26岁中国男性林辰，完整脸不入镜，只通过手、袖口、呼吸和手机操作存在。",
+    "wardrobe_lock": "浅色睡衣袖口，冷白卧室晨起状态。",
+    "prop_locks": [
+      "棕色透明壳 iPhone",
+      "竖屏手机",
+      "屏幕朝向林辰而不是正对观众"
+    ],
+    "forbidden_subject_changes": [
+      "不出现苏婉",
+      "不出现林辰完整反打脸",
+      "不把手机变成全屏 UI",
+      "不出现额外手指或第二只陌生手"
+    ]
+  },
+  "space_lock": {
+    "location": "冷白卧室床边",
+    "geography": "手机位于林辰视线下方，画面边缘可见床单、袖口或膝盖，右侧窗光进入卧室。",
+    "screen_direction": "手机保持竖屏，拇指从屏幕下方向上滑动和点击，画面不离开第一人称视线。",
+    "spatial_anchors": [
+      "冷白床单边缘",
+      "浅色睡衣袖口",
+      "棕色透明手机壳",
+      "右侧窗光",
+      "手机屏幕边框"
+    ],
+    "time_of_day": "清晨",
+    "weather_or_atmosphere": "室内冷白低饱和，安静，空气干净",
+    "forbidden_space_changes": [
+      "不变成屏幕录制",
+      "不变成赛博朋克空间",
+      "不变成黑客界面",
+      "不切到客观反打"
+    ]
+  },
+  "action_contract": {
+    "one_main_action": "林辰以第一人称连续完成一次微信联系人求证。",
+    "supporting_micro_actions": [
+      "拇指停在锁屏底部",
+      "向上轻扫解锁",
+      "点击微信",
+      "点击搜索框",
+      "结果出现后手指停住"
+    ],
+    "action_start_state": "手机锁屏在林辰手中，锁屏显示正常时间和壁纸。",
+    "action_end_state": "微信搜索结果页显示未找到联系人，林辰拇指停住，触屏声停止。",
+    "action_density": "high",
+    "split_recommendation": {
+      "should_split": false,
+      "reason": "虽然包含多个 UI 状态，但戏剧上是一个连续求证动作；前提是使用关键 UI 素材锚定，禁止模型自由生成中文。",
+      "suggested_clip_count": 1
+    }
+  },
+  "camera_contract": {
+    "shot_size": "pov",
+    "lens_intent": "35-50mm physical phone viewing distance, keeps phone, hand, sleeve, and bed edge in the same real space",
+    "camera_height": "eye_level",
+    "camera_angle": "pov",
+    "movement": {
+      "type": "pov_handheld",
+      "primary_movement_only": true,
+      "speed": "very_slow",
+      "stabilization": "subjective_handheld"
+    },
+    "movement_reason": "轻微呼吸浮动让手机仍然是被人拿着的物理道具，而不是屏幕录制。",
+    "start_frame": "首帧就是林辰视线中的手机锁屏，手机在手中，四周有袖口和床单边缘。",
+    "end_frame": "手机停在微信未找到联系人页，手指不动，画面仍保留手机外缘和卧室边缘。"
+  },
+  "composition_contract": {
+    "primary_composition": "pov_device",
+    "subject_placement": "竖屏手机占画面高度约70%-85%，居中略偏下，四周保留手指、袖口和床单。",
+    "depth_layers": [
+      "前景拇指和手机边框",
+      "中景手机屏幕 UI",
+      "后景床单、袖口和冷白卧室边缘"
+    ],
+    "negative_space_role": "手机周围少量暗部和床单证明这不是全屏 UI，也让停顿有呼吸空间。",
+    "horizon_or_axis": "手机竖直边框作为画面稳定轴。",
+    "center_composition_policy": "allowed_only_if_motivated",
+    "center_composition_reason": "手机可接近中心，但必须保留物理边框、手和卧室空间，以避免屏幕录制感。"
+  },
+  "light_contract": {
+    "key_source": "画面右侧冷白晨窗光",
+    "fill_source": "手机屏幕弱冷光，只照亮手指和袖口边缘",
+    "practical_sources": [
+      "右侧窗光",
+      "手机屏幕"
+    ],
+    "source_motivation": "窗光是空间主光，手机屏幕只是弱补光，不能变成照亮整张脸的假主光。",
+    "direction": "窗光从画面右侧进入，手机光由屏幕向手指和袖口低强度反射。",
+    "quality": "screen_soft",
+    "contrast": "medium",
+    "skin_or_surface_finish": "natural hand skin texture, no waxy AI skin, no greasy highlights, screen not overexposed",
+    "forbidden_light": [
+      "霓虹蓝紫强光",
+      "黑客界面光",
+      "手机屏幕过曝",
+      "漂浮脸部补光",
+      "油亮手部皮肤"
+    ]
+  },
+  "sound_contract": {
+    "dialogue_policy": "none",
+    "sync_sound": [
+      "解锁轻响",
+      "手指触屏声",
+      "极浅呼吸",
+      "衣料轻微摩擦"
+    ],
+    "music_policy": "none",
+    "ambient_policy": "minimal_sync_only",
+    "sound_transition": "未找到联系人出现后触屏声停止半秒，只留下浅呼吸。"
+  },
+  "performance_contract": {
+    "emotion_state": "理性压住慌乱，第一次事实确认失败。",
+    "performance_strategy": "不切反应脸，用手指停顿、呼吸变浅和操作节奏减速表达。",
+    "microbeats": [
+      "拇指停在锁屏底部",
+      "解锁动作正常",
+      "点击微信略快",
+      "结果出现后拇指悬停",
+      "呼吸变浅"
+    ],
+    "gaze": "观众即林辰视线，始终看手机。",
+    "breath": "结果页出现后呼吸变浅，触屏声停止。",
+    "posture_or_weight": "身体不入镜，只通过手机轻微下压和手部稳定体现紧张。",
+    "hands": "一只手持手机，拇指操作，手指数量稳定，不遮挡关键文字。",
+    "forbidden_performance": [
+      "大哭大喊",
+      "客观反打脸",
+      "夸张 GoPro 晃动",
+      "恐怖跳闪"
+    ]
+  },
+  "reference_roles": [
+    {
+      "ref_id": "lockscreen-01",
+      "asset_type": "ui_content",
+      "controls": [
+        "锁屏内容",
+        "时间和壁纸"
+      ],
+      "must_not_control": [
+        "整幅画面构图",
+        "手机外观",
+        "手部姿势",
+        "卧室光影"
+      ],
+      "transfer_notes": "只作为手机屏幕内部锁屏 UI。",
+      "exclusion_notes": "禁止变成全屏画面或屏幕录制。"
+    },
+    {
+      "ref_id": "wechat-no-result",
+      "asset_type": "ui_content",
+      "controls": [
+        "微信搜索无结果页",
+        "未找到联系人文字"
+      ],
+      "must_not_control": [
+        "镜头角度",
+        "手机实体边框",
+        "林辰手指",
+        "卧室空间"
+      ],
+      "transfer_notes": "只控制尾帧屏幕内部 UI 状态。",
+      "exclusion_notes": "禁止让 UI 脱离手机屏幕成为 PPT。"
+    }
+  ],
+  "continuity_locks": {
+    "identity": [
+      "林辰只以手、袖口、呼吸存在"
+    ],
+    "wardrobe": [
+      "浅色睡衣袖口"
+    ],
+    "props": [
+      "棕色透明壳 iPhone",
+      "竖屏手机"
+    ],
+    "geography": [
+      "冷白卧室床边",
+      "手机外缘可见床单和袖口"
+    ],
+    "screen_direction": [
+      "手机屏幕朝向林辰视线",
+      "拇指从下方操作"
+    ],
+    "light": [
+      "右侧窗光为主光",
+      "手机屏幕为弱补"
+    ],
+    "hand_object": [
+      "手指不遮挡未找到联系人文字",
+      "手机边框不变形"
+    ],
+    "ui_state": [
+      "锁屏 -> 主页 -> 微信列表 -> 微信搜索无结果"
+    ],
+    "previous_end_state_ref": ""
+  },
+  "avoid_items": [
+    "全屏 UI",
+    "PPT 页面切换",
+    "屏幕录制感",
+    "客观反打脸",
+    "苏婉头像",
+    "聊天记录",
+    "乱码中文",
+    "错误人名",
+    "错误时间",
+    "手指畸形",
+    "屏幕过曝",
+    "赛博朋克",
+    "黑客界面"
+  ],
+  "execution_readiness": {
+    "status": "ready_for_clip_compile",
+    "missing_inputs": [
+      "如要精确中文 UI，需提供锁屏、主页、微信列表和微信无结果页作为关键帧或屏幕内容参考"
+    ],
+    "handoff_target": "yu-seedance-director",
+    "handoff_notes": "编译时必须把 UI references 标注为 screen-content-only；禁止全屏 UI。"
+  }
+}

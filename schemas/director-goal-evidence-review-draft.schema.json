@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-evidence-review-draft.schema.json",
+  "title": "Director Goal Evidence Review Draft",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "draft_pack_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "drafts",
+    "pack_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-review-draft-v1"},
+    "draft_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": [
+        "draft_count",
+        "question_count",
+        "yes_count",
+        "partial_count",
+        "no_count",
+        "recommended_promote_count",
+        "protocol_followup_required_count",
+        "decision_applied",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "analysis_only"
+      ],
+      "properties": {
+        "draft_count": {"type": "integer", "minimum": 0},
+        "question_count": {"type": "integer", "minimum": 0},
+        "yes_count": {"type": "integer", "minimum": 0},
+        "partial_count": {"type": "integer", "minimum": 0},
+        "no_count": {"type": "integer", "minimum": 0},
+        "recommended_promote_count": {"type": "integer", "minimum": 0},
+        "protocol_followup_required_count": {"type": "integer", "minimum": 0},
+        "decision_applied": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "analysis_only": {"const": true}
+      },
+      "additionalProperties": true
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "draft_id",
+          "regression_id",
+          "project_id",
+          "skill_name",
+          "review_stage",
+          "recommended_review_outcome",
+          "recommendation_confidence",
+          "director_verdict_summary",
+          "question_assessments",
+          "protocol_followups",
+          "decision_request_patch",
+          "blocked_until",
+          "safety_checks",
+          "source_refs"
+        ],
+        "properties": {
+          "draft_id": {"type": "string", "minLength": 1},
+          "regression_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "skill_name": {"type": "string", "minLength": 1},
+          "review_stage": {"type": "string", "minLength": 1},
+          "recommended_review_outcome": {"type": "string", "minLength": 1},
+          "recommendation_confidence": {"type": "string", "minLength": 1},
+          "director_verdict_summary": {"type": "string", "minLength": 1},
+          "question_assessments": {"type": "array"},
+          "protocol_followups": {"type": "array"},
+          "decision_request_patch": {"type": "object"},
+          "blocked_until": {"type": "array"},
+          "safety_checks": {"type": "object"},
+          "source_refs": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "pack_policy": {"type": "object"}
+  },
+  "additionalProperties": true
+}

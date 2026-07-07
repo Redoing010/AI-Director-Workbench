@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/canon-apply.schema.json",
+  "title": "AI Video Canon Apply Request",
+  "description": "Human authorization to apply one staged canon-acceptance request packet into project canon state. This is the first gate allowed to write accepted_clips and observed_end_state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "canon_apply_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "take_id",
+    "shot_id",
+    "clip_id",
+    "canon_acceptance_request_id",
+    "canon_acceptance_request_path",
+    "source_state_path",
+    "take_path",
+    "acceptance_verdict_path",
+    "canon_apply_status",
+    "sample_fixture",
+    "dry_run",
+    "request_metadata",
+    "apply_outcome",
+    "output_state_path",
+    "update_log_path",
+    "continuation_work_order_path",
+    "canon_acceptance_request_packet_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-canon-apply-v1"},
+    "canon_apply_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "take_id": {"type": "string", "minLength": 1},
+    "shot_id": {"type": "string"},
+    "clip_id": {"type": "string", "minLength": 1},
+    "canon_acceptance_request_id": {"type": "string", "minLength": 1},
+    "canon_acceptance_request_path": {"type": "string", "minLength": 1},
+    "source_state_path": {"type": "string", "minLength": 1},
+    "take_path": {"type": "string", "minLength": 1},
+    "acceptance_verdict_path": {"type": "string", "minLength": 1},
+    "canon_apply_status": {
+      "enum": [
+        "ready_for_canon_apply",
+        "blocked_until_canon_acceptance_request",
+        "blocked_invalid_request_packet",
+        "blocked_missing_source_state",
+        "blocked_missing_take",
+        "blocked_missing_acceptance_verdict",
+        "blocked_validation_fixture",
+        "blocked_output_exists",
+        "blocked_already_accepted"
+      ]
+    },
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "request_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "request_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "request_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "apply_outcome": {
+      "enum": [
+        "apply_canon_state_update",
+        "blocked_until_canon_acceptance_request",
+        "blocked_invalid_request_packet",
+        "blocked_missing_source_state",
+        "blocked_missing_take",
+        "blocked_missing_acceptance_verdict",
+        "blocked_validation_fixture",
+        "blocked_output_exists",
+        "blocked_already_accepted"
+      ]
+    },
+    "output_state_path": {"type": "string", "minLength": 1},
+    "update_log_path": {"type": "string", "minLength": 1},
+    "continuation_work_order_path": {"type": "string"},
+    "canon_acceptance_request_packet_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

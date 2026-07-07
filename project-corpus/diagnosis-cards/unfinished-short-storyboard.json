@@ -1,0 +1,111 @@
+{
+    "schema_version": "ai-video-project-diagnosis-card-v1",
+    "project_id": "unfinished-short-storyboard",
+    "project_name": "\u672a\u5b8c\u6210\u77ed\u5206\u955c\u9879\u76ee",
+    "project_type": "short_fragment_storyboard",
+    "source_context": {
+        "workspace": "/Users/yu/Documents/\u5bfc\u6f14\u7684\u5efa\u7acb",
+        "input_type": "storyboard",
+        "known_files": [
+            "docs/project-retrospective-matrix-v1.md",
+            "docs/core-requirements-and-targets.md"
+        ],
+        "active_sequence_or_scene": "\u7528\u6237\u7ed9\u5b9a\u77ed\u7247\u6bb5\u3001\u955c\u5934\u987a\u5e8f\u6216\u672a\u5b8c\u6210\u5206\u955c"
+    },
+    "current_stage": "intake",
+    "primary_blocker": "film_language",
+    "secondary_blockers": [
+        "continuity",
+        "runtime",
+        "assets",
+        "qc"
+    ],
+    "dramatic_objective": "\u628a\u672a\u5b8c\u6210\u7247\u6bb5\u4ece\u7c97\u7565\u955c\u5934\u987a\u5e8f\u63a8\u8fdb\u6210\u53ef\u62cd\u3001\u53ef\u751f\u6210\u3001\u53ef\u8fd4\u4fee\u7684\u5bfc\u6f14\u5206\u955c\u8def\u5f84\u3002",
+    "visible_change_required": "\u89c2\u4f17\u5fc5\u987b\u80fd\u770b\u89c1\u6bcf\u4e2a\u955c\u5934\u627f\u62c5\u7684\u52a8\u4f5c\u7aef\u70b9\u3001\u4fe1\u606f\u53d8\u5316\u6216\u60c5\u7eea\u8f6c\u6298\uff0c\u800c\u4e0d\u662f\u53ea\u770b\u5230\u4e00\u4e32\u6f02\u4eae\u753b\u9762\u3002",
+    "must_not_break": [
+        "\u9ed8\u8ba4\u4fdd\u7559\u7528\u6237\u7ed9\u5b9a\u955c\u5934\u987a\u5e8f\uff0c\u9664\u975e\u8fde\u7eed\u6027\u660e\u663e\u4e0d\u6210\u7acb",
+        "\u4e0d\u8df3\u8fc7\u5206\u955c\u8868\u76f4\u63a5\u5199\u751f\u6210\u63d0\u793a\u8bcd",
+        "\u6bcf\u955c\u5fc5\u987b\u6709\u666f\u522b\u3001\u6784\u56fe\u3001\u8fd0\u955c\u3001\u52a8\u4f5c\u7aef\u70b9\u3001\u58f0\u97f3\u548c\u65f6\u957f",
+        "\u77ed\u9879\u76ee\u4e5f\u5fc5\u987b\u6709\u6700\u5c0f geography \u548c\u9053\u5177\u8fde\u7eed\u6027"
+    ],
+    "project_specific_rules": [
+        "\u77ed\u5206\u955c\u5165\u53e3\u5148\u751f\u6210 mini diagnosis\u3002",
+        "\u77ed\u5206\u955c\u4e5f\u5fc5\u987b\u5efa\u7acb minimum geography\uff1a\u5165\u53e3\u3001\u51fa\u53e3\u3001\u4e3b\u4f53\u8fd0\u52a8\u65b9\u5411\u3001\u5173\u952e\u9053\u5177\u4f4d\u7f6e\u548c\u58f0\u97f3\u6765\u6e90\u3002",
+        "\u5982\u679c\u7d20\u6750\u4e0d\u8db3\uff0c\u5148\u7ed9\u4fdd\u5b88\u5047\u8bbe\u548c\u7f3a\u53e3\u6e05\u5355\uff0c\u4e0d\u76f4\u63a5\u7f16\u9020\u5b8c\u6574\u4e16\u754c\u89c2\u3002",
+        "\u5f53\u955c\u5934\u987a\u5e8f\u6709\u6548\u65f6\uff0c\u53ea\u505a\u5bfc\u6f14\u589e\u5f3a\uff0c\u4e0d\u91cd\u6392\u7528\u6237\u7ed3\u6784\u3002",
+        "\u5373\u4f7f\u662f\u8f7b\u91cf\u77ed\u5206\u955c\uff0c\u4e5f\u5fc5\u987b\u907f\u514d\u65e0\u6e90\u7535\u5f71\u5149\u3001\u6f02\u6d6e\u8f6e\u5ed3\u5149\u3001\u6cb9\u4eae\u76ae\u80a4\u548c\u8721\u50cf\u8d28\u611f\u3002"
+    ],
+    "diagnostic_findings": [
+        {
+            "problem_id": "SHORT-P01",
+            "layer": "film_language",
+            "finding": "\u77ed\u7247\u6bb5\u5e38\u88ab\u8bef\u5224\u4e3a\u53ef\u4ee5\u76f4\u63a5\u5199\u89c6\u9891\u63d0\u793a\u8bcd\u3002",
+            "risk": "\u7f3a\u5c11\u955c\u5934\u5b58\u5728\u7406\u7531\u548c\u666f\u522b/\u6784\u56fe/\u8fd0\u955c\uff0c\u751f\u6210\u7ed3\u679c\u6ca1\u6709\u53d9\u4e8b\u65b9\u5411\u3002",
+            "repair_direction": "\u5148\u8f93\u51fa mini diagnosis \u548c storyboard table\uff0c\u518d\u8fdb\u5165 clip plan\u3002",
+            "required_gate": "storyboard_before_prompt"
+        },
+        {
+            "problem_id": "SHORT-P02",
+            "layer": "continuity",
+            "finding": "\u77ed\u5206\u955c\u4e5f\u4f1a\u51fa\u73b0\u8def\u7ebf\u3001\u773c\u7ebf\u3001\u9053\u5177\u548c\u7a7a\u95f4\u8f74\u7ebf\u6f02\u79fb\u3002",
+            "risk": "\u5355\u6761 prompt \u770b\u4f3c\u6210\u7acb\uff0c\u526a\u8d77\u6765\u5374\u65e0\u6cd5\u8fde\u7eed\u3002",
+            "repair_direction": "\u5efa\u7acb\u6700\u5c0f geography\uff1a\u5165\u53e3\u3001\u51fa\u53e3\u3001\u4e3b\u4f53\u8fd0\u52a8\u65b9\u5411\u3001\u5173\u952e\u9053\u5177\u4f4d\u7f6e\u548c\u58f0\u97f3\u6765\u6e90\u3002",
+            "required_gate": "minimum_geography"
+        },
+        {
+            "problem_id": "SHORT-P03",
+            "layer": "runtime",
+            "finding": "\u955c\u5934\u957f\u5ea6\u51ed\u611f\u89c9\uff0c\u52a8\u4f5c\u5bc6\u5ea6\u548c\u603b\u65f6\u957f\u4e0d\u53d7\u63a7\u3002",
+            "risk": "\u77ed\u7247\u6bb5\u8282\u594f\u5ffd\u5feb\u5ffd\u6162\uff0c\u6a21\u578b clip \u8fc7\u8f7d\u3002",
+            "repair_direction": "\u6bcf\u955c\u7ed9\u79d2\u6570\u3001\u52a8\u4f5c\u5bc6\u5ea6\u548c\u662f\u5426\u62c6 clip \u7684\u5224\u65ad\u3002",
+            "required_gate": "runtime_budget"
+        },
+        {
+            "problem_id": "SHORT-P04",
+            "layer": "assets",
+            "finding": "\u8f7b\u91cf\u9879\u76ee\u5bb9\u6613\u6ca1\u6709\u89d2\u8272\u3001\u9053\u5177\u6216\u573a\u666f\u9501\u3002",
+            "risk": "\u591a\u6b21\u751f\u6210\u65f6\u4eba\u7269\u548c\u7a7a\u95f4\u6bcf\u955c\u91cd\u7f6e\u3002",
+            "repair_direction": "\u53ea\u505a\u6700\u5c0f\u8d44\u4ea7\u5361\uff1a\u4e3b\u4f53\u8eab\u4efd\u3001\u5173\u952e\u9053\u5177\u3001\u573a\u666f\u8f74\u7ebf\u3001\u9996\u5c3e\u72b6\u6001\u3002",
+            "required_gate": "minimum_asset_lock"
+        }
+    ],
+    "director_goal_mapping": [
+        {
+            "goal_id": "SHORT-G01",
+            "director_target": "\u8ba9\u77ed\u9879\u76ee\u4e5f\u5148\u7ecf\u8fc7\u5bfc\u6f14\u8bca\u65ad\u3002",
+            "why_it_matters": "cinematic-director \u8981\u9632\u6b62\u628a\u7247\u6bb5\u8bef\u9001\u5230\u6267\u884c\u5c42\u3002",
+            "skill_owner": "cinematic-director",
+            "acceptance_signal": "\u8f93\u51fa\u5305\u542b project_type\u3001primary_blocker\u3001dramatic_objective \u548c visible_change_required\u3002"
+        },
+        {
+            "goal_id": "SHORT-G02",
+            "director_target": "\u53ea\u751f\u4ea7\u5fc5\u8981\u8d44\u4ea7\uff0c\u4e0d\u628a\u8f7b\u91cf\u9879\u76ee\u62d6\u6210\u5927\u5de5\u7a0b\u3002",
+            "why_it_matters": "shengtu-director \u9700\u8981\u533a\u5206 minimum asset lock \u548c\u5b8c\u6574 production package\u3002",
+            "skill_owner": "shengtu-director",
+            "acceptance_signal": "\u8d44\u4ea7\u6e05\u5355\u53ea\u8986\u76d6\u8eab\u4efd\u3001\u9053\u5177\u3001\u7a7a\u95f4\u8f74\u7ebf\u548c\u9996\u5c3e\u5e27\u3002"
+        },
+        {
+            "goal_id": "SHORT-G03",
+            "director_target": "\u4ece storyboard table \u8fc7\u6e21\u5230\u5f53\u524d clip contract\u3002",
+            "why_it_matters": "yu-seedance-director \u53ea\u80fd\u7f16\u8bd1\u5df2\u7a33\u5b9a\u7684\u5f53\u524d\u955c\u5934\u3002",
+            "skill_owner": "yu-seedance-director",
+            "acceptance_signal": "clip contract \u6709 one_main_action\u3001clear_end_state \u548c current_unresolved_clip_only\u3002"
+        },
+        {
+            "goal_id": "SHORT-G04",
+            "director_target": "\u77ed\u5206\u955c\u4e5f\u8981\u6709\u8f7b\u91cf\u6444\u5f71\u771f\u5b9e\u611f\u68c0\u67e5\u3002",
+            "why_it_matters": "cinematic-deoil \u9632\u6b62\u77ed\u9879\u76ee\u9ed8\u8ba4\u5e26\u5165\u65e0\u6e90\u5149\u3001\u6f02\u6d6e\u8f6e\u5ed3\u5149\u3001\u6cb9\u4eae\u76ae\u80a4\u6216\u8721\u50cf\u8d28\u611f\u3002",
+            "skill_owner": "cinematic-deoil",
+            "acceptance_signal": "QC notes \u80fd\u8bf4\u660e\u4e3b\u5149\u6765\u6e90\u3001\u53cd\u5149\u6765\u6e90\u548c\u662f\u5426\u9700\u8981 compact_photographic_qc\u3002"
+        }
+    ],
+    "next_best_action": "\u5bf9\u672a\u5b8c\u6210\u5206\u955c\u5148\u751f\u6210 mini Project Diagnosis Card \u548c storyboard table\uff1b\u53ea\u6709\u955c\u5934\u5b57\u6bb5\u7a33\u5b9a\u540e\uff0c\u624d\u4ea4\u7ed9 Seedance \u7f16\u8bd1\u3002",
+    "required_skill_route": [
+        "cinematic-director",
+        "shengtu-director",
+        "yu-seedance-director",
+        "cinematic-deoil"
+    ],
+    "deliverable_now": "mini diagnosis + storyboard table requirements",
+    "handoff_needed": "\u9700\u8981\u7528\u6237\u6307\u5b9a\u5f53\u524d\u672a\u5b8c\u6210\u5206\u955c\u7684\u6587\u672c\u3001\u955c\u5934\u987a\u5e8f\u6216\u5df2\u6709\u7d20\u6750\u6587\u4ef6\u3002"
+}

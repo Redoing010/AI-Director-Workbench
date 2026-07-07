@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/production-asset-package.schema.json",
+  "title": "AI Video Production Asset Package",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "asset_intent",
+    "asset_type",
+    "scene_id",
+    "current_stage",
+    "production_gap",
+    "fixed_signal",
+    "variable_pool",
+    "risk_points",
+    "production_asset_checklist",
+    "reference_roles",
+    "continuity_locks",
+    "handoff_to",
+    "missing_assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-production-asset-package-v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string"
+    },
+    "source_context": {
+      "type": "object"
+    },
+    "asset_intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": [
+        "character_dna",
+        "wardrobe_breakdown",
+        "expression_spectrum",
+        "hand_action_sheet",
+        "prop_sheet",
+        "scene_geography",
+        "camera_lighting_map",
+        "ui_content_reference",
+        "first_frame",
+        "last_frame",
+        "style_texture",
+        "production_pack"
+      ]
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "production_gap": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fixed_signal": {
+      "type": "object",
+      "required": [
+        "identity",
+        "world_rules",
+        "wardrobe_or_material",
+        "key_props",
+        "space_geography",
+        "lighting_logic",
+        "style_texture"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/string_list"
+        },
+        "world_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "wardrobe_or_material": {
+          "$ref": "#/$defs/string_list"
+        },
+        "key_props": {
+          "$ref": "#/$defs/string_list"
+        },
+        "space_geography": {
+          "$ref": "#/$defs/string_list"
+        },
+        "lighting_logic": {
+          "$ref": "#/$defs/string_list"
+        },
+        "style_texture": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "variable_pool": {
+      "type": "object",
+      "required": [
+        "pose",
+        "expression",
+        "crop",
+        "camera",
+        "action",
+        "setting_variation",
+        "palette_variation"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "pose": {
+          "$ref": "#/$defs/string_list"
+        },
+        "expression": {
+          "$ref": "#/$defs/string_list"
+        },
+        "crop": {
+          "$ref": "#/$defs/string_list"
+        },
+        "camera": {
+          "$ref": "#/$defs/string_list"
+        },
+        "action": {
+          "$ref": "#/$defs/string_list"
+        },
+        "setting_variation": {
+          "$ref": "#/$defs/string_list"
+        },
+        "palette_variation": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "risk_points": {
+      "$ref": "#/$defs/string_list"
+    },
+    "production_asset_checklist": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/production_asset_item"
+      }
+    },
+    "reference_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reference_role"
+      }
+    },
+    "copy_ready_image_prompts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/image_prompt"
+      }
+    },
+    "continuity_locks": {
+      "$ref": "#/$defs/string_list"
+    },
+    "handoff_to": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "handoff_notes": {
+      "type": "object"
+    },
+    "missing_assets": {
+      "$ref": "#/$defs/string_list"
+    }
+  },
+  "$defs": {
+    "string_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "production_asset_item": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "asset_id",
+        "asset_type",
+        "purpose",
+        "controls",
+        "must_not_control",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_type": {
+          "type": "string",
+          "enum": [
+            "master_wide",
+            "top_down_plan",
+            "elevation_or_section",
+            "section_cutaway",
+            "front_elevation",
+            "identity_master",
+            "full_body_hero",
+            "half_body_portrait",
+            "front_face_closeup",
+            "side_face_closeup",
+            "three_quarter_face",
+            "three_view_body",
+            "expression_spectrum",
+            "hand_action_sheet",
+            "wardrobe_breakdown",
+            "prop_contact_sheet",
+            "material_prop_board",
+            "material_color_board",
+            "silhouette_scale_card",
+            "video_continuity_card",
+            "camera_lighting_map",
+            "first_frame",
+            "last_frame",
+            "style_texture",
+            "other"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controls": {
+          "$ref": "#/$defs/string_list"
+        },
+        "must_not_control": {
+          "$ref": "#/$defs/string_list"
+        },
+        "required_prompt_constraints": {
+          "$ref": "#/$defs/string_list"
+        },
+        "acceptance_criteria": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "reference_role": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "ref_id",
+        "asset_type",
+        "controls",
+        "must_not_control"
+      ],
+      "properties": {
+        "ref_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controls": {
+          "$ref": "#/$defs/string_list"
+        },
+        "must_not_control": {
+          "$ref": "#/$defs/string_list"
+        },
+        "transfer_notes": {
+          "type": "string"
+        },
+        "exclusion_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "image_prompt": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "asset_id",
+        "prompt",
+        "negative_prompt"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negative_prompt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

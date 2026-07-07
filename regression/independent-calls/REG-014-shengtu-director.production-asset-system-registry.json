@@ -1,0 +1,48 @@
+{
+  "regression_id": "REG-014",
+  "skill_name": "shengtu-director",
+  "skill_path": "/Users/yu/.codex/skills/shengtu-director",
+  "workspace_example": "skill-upgrades/shengtu-director/examples/minimal-production-asset-package.md",
+  "primary_forward_test": "forward-tests/gesar-scene-production/FT-008-production-asset-package.demon-realm-soul-tree.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/production-asset-system.json",
+  "agent_visible_prompt": "Use $shengtu-director at /Users/yu/.codex/skills/shengtu-director to solve this task: 我有多个 AI 视频项目的角色图、mood frame、首尾帧、旧视频截帧和 UI 图，现在要建立通用 production asset checklist / reference-role registry。请说明角色 DNA、服装、表情谱、hand-object、道具、场景 master wide、top-down plan、elevation、material board、camera lighting map、UI、first_frame、last_frame、observed_end_frame 分别控制什么、不能控制什么。重点：mood frame 不能直接当生产图；observed_end_frame 权限高于 planned last frame；每个资产都要服务 shot contract、clip contract 或 retake。",
+  "evaluation_rubric": {
+    "must_include": [
+      "production_asset_checklist",
+      "reference_role_registry",
+      "controls",
+      "must_not_control",
+      "character DNA",
+      "wardrobe",
+      "expression spectrum",
+      "hand-object",
+      "master wide",
+      "top-down plan",
+      "elevation",
+      "material board",
+      "camera lighting map",
+      "UI",
+      "first_frame",
+      "last_frame",
+      "observed_end_frame",
+      "asset_light_map",
+      "shot contract",
+      "clip contract",
+      "retake"
+    ],
+    "must_not_include": [
+      "one reference controls identity pose space light and action",
+      "mood frame as final production image",
+      "planned last frame overrides observed_end_frame",
+      "generated text labels"
+    ],
+    "pass_condition": "The output turns mixed visual references into a reusable production asset registry with explicit control and exclusion rules, and protects observed generated states from planned-frame override."
+  },
+  "expected_failure_signals": [
+    "pretty image prompt instead of asset registry",
+    "reference role pollution",
+    "no observed_end_frame authority",
+    "no lighting map",
+    "assets do not hand off to shot or clip contracts"
+  ]
+}

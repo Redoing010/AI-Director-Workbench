@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/executor-apply.schema.json",
+  "title": "AI Video Executor Apply Request",
+  "description": "Human request to run a whitelisted executor from an execution request packet. Dry-run previews do not run the executor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "executor_apply_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "execution_request_id",
+    "work_order_id",
+    "execution_request_path",
+    "work_order_path",
+    "executor_status",
+    "sample_fixture",
+    "dry_run",
+    "request_metadata",
+    "request_outcome",
+    "executor_route",
+    "execution_result_refs",
+    "execution_request_packet_snapshot",
+    "work_order_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-executor-apply-v1"},
+    "executor_apply_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "execution_request_id": {"type": "string", "minLength": 1},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "execution_request_path": {"type": "string", "minLength": 1},
+    "work_order_path": {"type": "string", "minLength": 1},
+    "executor_status": {
+      "enum": [
+        "ready_for_executor_apply",
+        "blocked_until_execution_request",
+        "blocked_no_executor_route",
+        "blocked_execution_result_exists",
+        "blocked_invalid_execution_request",
+        "blocked_invalid_work_order"
+      ]
+    },
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "request_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "request_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "request_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "request_outcome": {
+      "enum": [
+        "run_executor",
+        "blocked_until_execution_request",
+        "blocked_no_executor_route",
+        "blocked_execution_result_exists",
+        "blocked_invalid_execution_request",
+        "blocked_invalid_work_order"
+      ]
+    },
+    "executor_route": {"type": "object"},
+    "execution_result_refs": {"type": "array", "items": {"type": "string"}},
+    "execution_request_packet_snapshot": {"type": "object"},
+    "work_order_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

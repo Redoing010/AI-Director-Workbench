@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-board.schema.json",
+  "title": "AI Video Independent Director Review Board",
+  "description": "Internal director-review queue for live independent skill outputs. It routes imported outputs into human director review without embedding raw agent answers or dispatch text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "board_status",
+    "source_artifacts",
+    "summary",
+    "review_queue",
+    "review_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "board_status": {
+      "enum": [
+        "awaiting_agent_outputs",
+        "awaiting_capture_import",
+        "awaiting_human_director_review",
+        "awaiting_repair_review",
+        "mixed_operator_state"
+      ]
+    },
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_board",
+        "operator_event_log",
+        "operator_action_journal",
+        "operator_action_history",
+        "regression_tasks"
+      ],
+      "properties": {
+        "run_board": {"$ref": "#/$defs/source_file"},
+        "operator_event_log": {"$ref": "#/$defs/source_file"},
+        "operator_action_journal": {"$ref": "#/$defs/source_file"},
+        "operator_action_history": {"$ref": "#/$defs/source_file"},
+        "regression_tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source_file"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_reviews",
+        "awaiting_agent_output_count",
+        "awaiting_capture_import_count",
+        "ready_for_human_review_count",
+        "boundary_pass_review_count",
+        "repair_review_count",
+        "dispatch_recorded_count",
+        "review_recorded_count",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded",
+        "agent_visible"
+      ],
+      "properties": {
+        "total_reviews": {"type": "integer", "minimum": 0},
+        "awaiting_agent_output_count": {"type": "integer", "minimum": 0},
+        "awaiting_capture_import_count": {"type": "integer", "minimum": 0},
+        "ready_for_human_review_count": {"type": "integer", "minimum": 0},
+        "boundary_pass_review_count": {"type": "integer", "minimum": 0},
+        "repair_review_count": {"type": "integer", "minimum": 0},
+        "dispatch_recorded_count": {"type": "integer", "minimum": 0},
+        "review_recorded_count": {"type": "integer", "minimum": 0},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "agent_visible": {"const": false}
+      }
+    },
+    "review_queue": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/review_item"}
+    },
+    "review_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "internal_operator_only",
+        "do_not_send_to_tested_agent",
+        "lexical_gate_is_not_acceptance",
+        "human_director_review_required",
+        "raw_output_storage_rule",
+        "result_storage_rule",
+        "canon_update_rule"
+      ],
+      "properties": {
+        "internal_operator_only": {"const": true},
+        "do_not_send_to_tested_agent": {"const": true},
+        "lexical_gate_is_not_acceptance": {"const": true},
+        "human_director_review_required": {"const": true},
+        "raw_output_storage_rule": {"type": "string", "minLength": 1},
+        "result_storage_rule": {"type": "string", "minLength": 1},
+        "canon_update_rule": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "review_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_id",
+        "sequence",
+        "regression_id",
+        "skill_name",
+        "review_stage",
+        "review_status",
+        "expected_focus",
+        "project_diagnosis_card",
+        "review_input_refs",
+        "operator_history",
+        "director_review_contract",
+        "safety_checks"
+      ],
+      "properties": {
+        "review_id": {"type": "string", "minLength": 1},
+        "sequence": {"type": "integer", "minimum": 1},
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "review_stage": {
+          "enum": [
+            "awaiting_agent_output",
+            "awaiting_capture_import",
+            "ready_for_director_review",
+            "boundary_pass_director_review",
+            "repair_review_required"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "blocked_until_agent_output",
+            "blocked_until_import",
+            "ready",
+            "ready_boundary_pass",
+            "ready_repair"
+          ]
+        },
+        "expected_focus": {"type": "string", "minLength": 1},
+        "project_diagnosis_card": {"type": "string", "minLength": 1},
+        "review_input_refs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capture_path",
+            "output_path",
+            "operator_event_id",
+            "operator_action_id",
+            "regression_task_path"
+          ],
+          "properties": {
+            "capture_path": {"type": "string", "minLength": 1},
+            "output_path": {"type": "string", "minLength": 1},
+            "operator_event_id": {"type": "string", "minLength": 1},
+            "operator_action_id": {"type": "string", "minLength": 1},
+            "regression_task_path": {"type": "string", "minLength": 1}
+          }
+        },
+        "operator_history": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "matching_receipt_count",
+            "dispatch_recorded",
+            "capture_import_recorded",
+            "review_recorded",
+            "latest_receipt_id"
+          ],
+          "properties": {
+            "matching_receipt_count": {"type": "integer", "minimum": 0},
+            "dispatch_recorded": {"type": "boolean"},
+            "capture_import_recorded": {"type": "boolean"},
+            "review_recorded": {"type": "boolean"},
+            "latest_receipt_id": {"type": "string"}
+          }
+        },
+        "director_review_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "review_question",
+            "production_axes",
+            "positive_review_markers",
+            "negative_review_markers",
+            "pass_condition",
+            "promotion_rule",
+            "repair_route",
+            "next_allowed_actions"
+          ],
+          "properties": {
+            "review_question": {"type": "string", "minLength": 1},
+            "production_axes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "positive_review_markers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "negative_review_markers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "pass_condition": {"type": "string", "minLength": 1},
+            "promotion_rule": {"type": "string", "minLength": 1},
+            "repair_route": {"type": "string", "minLength": 1},
+            "next_allowed_actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "safety_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raw_output_not_embedded",
+            "dispatch_text_not_embedded",
+            "result_text_not_embedded",
+            "hidden_material_not_sent_to_agent",
+            "output_read_only_for_review",
+            "canon_update_forbidden_from_review_board",
+            "lexical_gate_is_not_acceptance"
+          ],
+          "properties": {
+            "raw_output_not_embedded": {"const": true},
+            "dispatch_text_not_embedded": {"const": true},
+            "result_text_not_embedded": {"const": true},
+            "hidden_material_not_sent_to_agent": {"const": true},
+            "output_read_only_for_review": {"const": true},
+            "canon_update_forbidden_from_review_board": {"const": true},
+            "lexical_gate_is_not_acceptance": {"const": true}
+          }
+        }
+      }
+    }
+  }
+}

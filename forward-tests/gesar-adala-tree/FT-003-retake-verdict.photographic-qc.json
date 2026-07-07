@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "gesar-huoling-trailer",
+  "project_name": "格萨尔王之霍岭大战",
+  "project_type": "mythic_epic",
+  "sequence_id": "trailer",
+  "scene_id": "demon_realm_soul_tree",
+  "shot_id": "S014",
+  "clip_id": "C014A",
+  "retake_id": "C014A-preflight-light-qc",
+  "source_clip_state": {
+    "schema_ref": "schemas/clip-state.schema.json",
+    "clip_state_id": "C014A",
+    "clip_state_path": "forward-tests/gesar-adala-tree/FT-002-clip-state.c014a-adala-force.json",
+    "observed_end_state_used": false
+  },
+  "review_input": {
+    "input_type": "text_notes",
+    "result_uri": "",
+    "frames_or_notes": [
+      "Pre-generation QC on old S014 wording: 魔域冷绿侧光 + 树身暗红裂光 may invite unmotivated fantasy glow if not grounded."
+    ],
+    "user_feedback": "需要真实光源，不要假神光和油亮皮肤。"
+  },
+  "overall_verdict": "retake_one_variable",
+  "failed_layers": [
+    "light",
+    "skin_texture"
+  ],
+  "diagnosis": {
+    "root_cause": "旧提示中的魔域冷绿侧光没有足够说明来源，容易被模型生成漂浮轮廓光或美容神光。",
+    "severity": "major",
+    "story_integrity": {
+      "status": "pass",
+      "evidence": "阿达斩树的戏剧目的成立。",
+      "repair_hint": ""
+    },
+    "identity": {
+      "status": "pass",
+      "evidence": "身份由 [AdalaFilmStill] 单独锁定。",
+      "repair_hint": ""
+    },
+    "reference_roles": {
+      "status": "pass",
+      "evidence": "阿达身份参考和寄魂树空间参考已分离。",
+      "repair_hint": ""
+    },
+    "action_endpoint": {
+      "status": "pass",
+      "evidence": "C014A 只到刃口砍入，崩裂留给后续 clip。",
+      "repair_hint": ""
+    },
+    "hand_object": {
+      "status": "unknown",
+      "evidence": "无生成结果，无法判断手部。",
+      "repair_hint": "生成后检查双手握柄和手指数量。"
+    },
+    "space": {
+      "status": "pass",
+      "evidence": "魔域深渊、寄魂树、根系和岩地锚点明确。",
+      "repair_hint": ""
+    },
+    "camera": {
+      "status": "pass",
+      "evidence": "低机位三分之四侧面缓慢推进，只有一个主运动。",
+      "repair_hint": ""
+    },
+    "motion": {
+      "status": "pass",
+      "evidence": "只保留一次挥砍。",
+      "repair_hint": ""
+    },
+    "light": {
+      "status": "fail",
+      "evidence": "旧语汇的冷绿侧光没有明确来源。",
+      "repair_hint": "把 key_source 改为寄魂树裂缝冷红暗光与地面冷火反射。"
+    },
+    "skin_texture": {
+      "status": "minor_issue",
+      "evidence": "神话场景容易生成油亮脸和蜡像脸。",
+      "repair_hint": "加入 satin-matte skin, visible pores, no greasy T-zone。"
+    },
+    "ui_or_text": {
+      "status": "not_applicable",
+      "evidence": "",
+      "repair_hint": ""
+    },
+    "duration_or_density": {
+      "status": "pass",
+      "evidence": "动作过载已通过拆分处理。",
+      "repair_hint": ""
+    },
+    "state_memory": {
+      "status": "pass",
+      "evidence": "clip-state 明确 observed_end_state 为空，下一 clip 必须等待真实尾帧。",
+      "repair_hint": ""
+    }
+  },
+  "preserve_items": [
+    "阿达拉毛斩树的戏剧任务",
+    "低机位缓慢推进",
+    "一次全身发力挥砍",
+    "参考图职责分离",
+    "仅同期声"
+  ],
+  "one_variable_repair": {
+    "target_layer": "light",
+    "variable_name": "key_source",
+    "old_value": "魔域冷绿侧光",
+    "new_value": "寄魂树裂缝冷红暗光与地面冷火反射",
+    "reason": "把抽象魔域光改成画面内物理/故事来源，减少漂浮神光和美容光。",
+    "expected_effect": "脸部高光只来自树裂和地火，皮肤保持真实质感，魔域感仍成立。"
+  },
+  "do_not_change": [
+    "dramatic_purpose",
+    "one_main_action",
+    "camera_movement",
+    "subject_identity",
+    "space_geography",
+    "reference_roles"
+  ],
+  "prompt_delta": {
+    "positive_delta": "光源来自寄魂树裂缝冷红暗光与地面冷火反射，侧后光擦过刃口和脸颊，正面保留阴影；satin-matte skin, visible pores, controlled cheekbone highlight only from tree crack light。",
+    "negative_delta": "禁止无源神光、漂浮轮廓光、均匀美容光、油亮皮肤、塑料皮肤、过曝脸部。",
+    "remove_phrases": [
+      "魔域冷绿侧光"
+    ],
+    "compression_notes": "只修 key_source 和皮肤高光约束，不改动作、镜头、故事。"
+  },
+  "asset_delta": {
+    "asset_change_needed": false,
+    "asset_to_replace": [],
+    "asset_to_add": [],
+    "asset_role_change": ""
+  },
+  "photographic_realism_qc": {
+    "light_source_motivated": true,
+    "skin_finish_ok": true,
+    "face_readable": true,
+    "unmotivated_rim_light": false,
+    "floating_glow": false,
+    "waxy_ai_skin": false,
+    "repair_note": "Preflight repair grounds fantasy light in tree crack and ground fire sources."
+  },
+  "acceptance_gate": {
+    "must_pass_before_accept": [
+      "光源来自树裂或地火",
+      "阿达脸部不过曝",
+      "皮肤无油亮 T 区",
+      "刃口和手部接触清楚",
+      "树身不提前完整崩裂"
+    ],
+    "minimum_success_definition": "观众看见阿达真实发力砍入寄魂树，光源可信、脸部可读、动作端点清楚。",
+    "post_fix_allowed": false,
+    "human_review_needed": true
+  },
+  "next_action": {
+    "action_type": "retake_same_prompt_with_delta",
+    "handoff_target": "yu-seedance-director",
+    "update_clip_state": true,
+    "create_new_shot_contract": false,
+    "notes": "把 prompt_delta 合并进 C014A Seedance prompt 后生成；生成后回填 observed_end_state。"
+  }
+}

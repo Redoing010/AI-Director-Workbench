@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-workbench.schema.json",
+  "title": "AI Video Independent Director Review Workbench",
+  "description": "Read-only app-facing workbench compiled from the director review board and ledger. It tells a human director what can be reviewed, which outcomes are allowed, and which actions remain blocked without embedding raw output, dispatch text, result text, or canon mutations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "workbench_status",
+    "source_artifacts",
+    "summary",
+    "items",
+    "workbench_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-workbench-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "workbench_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["director_review_board", "director_review_ledger"],
+      "properties": {
+        "director_review_board": {"$ref": "#/$defs/source_file"},
+        "director_review_ledger": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_items",
+        "blocked_item_count",
+        "decision_ready_count",
+        "decision_recorded_count",
+        "awaiting_agent_output_count",
+        "awaiting_capture_import_count",
+        "repair_review_count",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "direct_canon_write_allowed"
+      ],
+      "properties": {
+        "total_items": {"type": "integer", "minimum": 0},
+        "blocked_item_count": {"type": "integer", "minimum": 0},
+        "decision_ready_count": {"type": "integer", "minimum": 0},
+        "decision_recorded_count": {"type": "integer", "minimum": 0},
+        "awaiting_agent_output_count": {"type": "integer", "minimum": 0},
+        "awaiting_capture_import_count": {"type": "integer", "minimum": 0},
+        "repair_review_count": {"type": "integer", "minimum": 0},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false}
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/workbench_item"}
+    },
+    "workbench_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_only_app_projection",
+        "decision_submit_endpoint",
+        "live_decision_requires_imported_output",
+        "sample_decisions_remain_dry_run",
+        "canon_update_rule",
+        "forbidden_payloads"
+      ],
+      "properties": {
+        "read_only_app_projection": {"const": true},
+        "decision_submit_endpoint": {"type": "string", "minLength": 1},
+        "live_decision_requires_imported_output": {"const": true},
+        "sample_decisions_remain_dry_run": {"const": true},
+        "canon_update_rule": {"type": "string", "minLength": 1},
+        "forbidden_payloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "workbench_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_id",
+        "sequence",
+        "regression_id",
+        "skill_name",
+        "review_stage",
+        "review_status",
+        "item_status",
+        "decision_status",
+        "expected_focus",
+        "review_question",
+        "production_axes",
+        "positive_review_markers",
+        "negative_review_markers",
+        "allowed_outcomes",
+        "blocked_outcomes",
+        "primary_operator_action",
+        "required_before_live_decision",
+        "decision_controls",
+        "evidence_refs",
+        "safety_checks"
+      ],
+      "properties": {
+        "review_id": {"type": "string", "minLength": 1},
+        "sequence": {"type": "integer", "minimum": 1},
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "review_stage": {"type": "string", "minLength": 1},
+        "review_status": {"type": "string", "minLength": 1},
+        "item_status": {"type": "string", "minLength": 1},
+        "decision_status": {"type": "string", "minLength": 1},
+        "expected_focus": {"type": "string", "minLength": 1},
+        "review_question": {"type": "string", "minLength": 1},
+        "production_axes": {"type": "array", "items": {"type": "string"}},
+        "positive_review_markers": {"type": "array", "items": {"type": "string"}},
+        "negative_review_markers": {"type": "array", "items": {"type": "string"}},
+        "allowed_outcomes": {"type": "array", "items": {"type": "string"}},
+        "blocked_outcomes": {"type": "array", "items": {"type": "string"}},
+        "primary_operator_action": {"type": "string", "minLength": 1},
+        "required_before_live_decision": {"type": "array", "items": {"type": "string"}},
+        "decision_controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "can_submit_live_decision",
+            "dry_run_required",
+            "sample_fixture_allowed",
+            "submit_endpoint",
+            "recommended_outcome",
+            "decision_request_seed"
+          ],
+          "properties": {
+            "can_submit_live_decision": {"type": "boolean"},
+            "dry_run_required": {"type": "boolean"},
+            "sample_fixture_allowed": {"type": "boolean"},
+            "submit_endpoint": {"type": "string", "minLength": 1},
+            "recommended_outcome": {"type": "string", "minLength": 1},
+            "decision_request_seed": {"type": "object"}
+          }
+        },
+        "evidence_refs": {"type": "object"},
+        "safety_checks": {"type": "object"}
+      }
+    }
+  }
+}

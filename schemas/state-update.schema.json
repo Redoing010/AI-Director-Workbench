@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/state-update.schema.json",
+  "title": "AI Video State Update",
+  "description": "Auditable state update record for snapshot-only project-state changes. It records source state, allowed mutation scope, output snapshot, and safety checks.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "update_id",
+    "project_id",
+    "source_state",
+    "update_type",
+    "proposed_by",
+    "apply_mode",
+    "changes",
+    "output_state_path",
+    "safety_checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-state-update-v1"
+    },
+    "update_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "source_state": {
+      "type": "object",
+      "required": [
+        "schema_ref",
+        "state_path"
+      ],
+      "properties": {
+        "schema_ref": {
+          "const": "schemas/project-state.schema.json"
+        },
+        "state_path": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "update_type": {
+      "enum": [
+        "reference_registry_patch",
+        "global_locks_patch",
+        "work_order_execution_patch",
+        "retake_verdict_patch",
+        "canon_patch",
+        "next_action_patch",
+        "phase_gate_patch"
+      ]
+    },
+    "proposed_by": {
+      "enum": [
+        "app-prototype",
+        "agent-runtime",
+        "manual"
+      ]
+    },
+    "apply_mode": {
+      "enum": [
+        "snapshot_only",
+        "source_overwrite"
+      ]
+    },
+    "changes": {
+      "type": "object",
+      "required": [
+        "allowed_paths",
+        "changed_asset_ids",
+        "untouched_paths"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "allowed_paths": {
+          "$ref": "#/$defs/string_list"
+        },
+        "changed_asset_ids": {
+          "$ref": "#/$defs/string_list_or_empty"
+        },
+        "untouched_paths": {
+          "$ref": "#/$defs/string_list"
+        },
+        "reference_registry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference_asset"
+          }
+        },
+        "global_locks": {
+          "$ref": "#/$defs/global_locks"
+        }
+      }
+    },
+    "output_state_path": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "safety_checks": {
+      "type": "object",
+      "required": [
+        "canon_unchanged",
+        "observed_end_state_unchanged",
+        "source_state_not_overwritten"
+      ],
+      "properties": {
+        "canon_unchanged": {
+          "type": "boolean"
+        },
+        "observed_end_state_unchanged": {
+          "type": "boolean"
+        },
+        "active_work_unchanged": {
+          "type": "boolean"
+        },
+        "active_work_updated": {
+          "type": "boolean"
+        },
+        "next_action_unchanged": {
+          "type": "boolean"
+        },
+        "next_action_updated": {
+          "type": "boolean"
+        },
+        "phase_gates_updated": {
+          "type": "boolean"
+        },
+        "reference_registry_unchanged": {
+          "type": "boolean"
+        },
+        "source_state_not_overwritten": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "string_list_or_empty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reference_asset": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "asset_type",
+        "status",
+        "controls",
+        "must_not_control"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "asset_type": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "status": {
+          "enum": [
+            "needed",
+            "draft",
+            "approved",
+            "rejected",
+            "missing"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "controls": {
+          "$ref": "#/$defs/string_list"
+        },
+        "must_not_control": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "global_locks": {
+      "type": "object",
+      "required": [
+        "story_rules",
+        "visual_rules",
+        "reference_rules",
+        "sound_rules",
+        "state_rules"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "story_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "visual_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "reference_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "sound_rules": {
+          "$ref": "#/$defs/string_list"
+        },
+        "state_rules": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  }
+}

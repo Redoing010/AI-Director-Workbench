@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "alive",
+  "project_name": "ALIVE",
+  "project_type": "evidence_chain_thriller",
+  "sequence_id": "B02",
+  "scene_id": "bedroom_phone_evidence",
+  "shot_id": "B02-POV-A",
+  "clip_id": "B02-POV-A-take-01",
+  "retake_id": "B02-POV-A-retake-01",
+  "source_clip_state": {
+    "schema_ref": "schemas/clip-state.schema.json",
+    "clip_state_id": "B02-POV-A-take-01",
+    "clip_state_path": "forward-tests/alive-b02-phone/FT-005-source-clip-state.generated-ui-failure.json",
+    "observed_end_state_used": true
+  },
+  "review_input": {
+    "input_type": "text_notes",
+    "result_uri": "",
+    "frames_or_notes": [
+      "生成结果像全屏 UI 或 PPT 页面切换；手机实体、手指、袖口和卧室边缘消失。"
+    ],
+    "user_feedback": "不是男主拿着手机，而是直接出现参考图片的 PPT 一样的画面切换。"
+  },
+  "overall_verdict": "retake_one_variable",
+  "failed_layers": [
+    "reference_roles",
+    "hand_object",
+    "ui"
+  ],
+  "diagnosis": {
+    "root_cause": "UI 参考图没有被限制为 screen-content-only，导致它控制了整幅画面构图。",
+    "severity": "fatal",
+    "story_integrity": {
+      "status": "minor_issue",
+      "evidence": "微信否认苏婉的信息仍存在，但观众没有经历林辰的物理操作。",
+      "repair_hint": "保留证据信息，重建手持手机的物理观看方式。"
+    },
+    "identity": {
+      "status": "not_applicable",
+      "evidence": "完整人物不入镜。",
+      "repair_hint": ""
+    },
+    "reference_roles": {
+      "status": "fail",
+      "evidence": "UI 图控制了全屏画面。",
+      "repair_hint": "把 UI reference 改成 screen-content-only。"
+    },
+    "action_endpoint": {
+      "status": "fail",
+      "evidence": "没有手指点击和停顿，结果页不是操作结果。",
+      "repair_hint": "恢复拇指操作到结果页停顿。"
+    },
+    "hand_object": {
+      "status": "fail",
+      "evidence": "手机实体和手指消失。",
+      "repair_hint": "手机必须始终在手中，屏幕朝向角色。"
+    },
+    "space": {
+      "status": "fail",
+      "evidence": "卧室边缘消失。",
+      "repair_hint": "保留床单、袖口和冷白卧室边缘。"
+    },
+    "camera": {
+      "status": "fail",
+      "evidence": "像屏幕录制，不是第一人称主观手机近景。",
+      "repair_hint": "改为 POV over-phone framing。"
+    },
+    "motion": {
+      "status": "minor_issue",
+      "evidence": "页面切换像 PPT，没有真实触发动作。",
+      "repair_hint": "UI 状态变化必须由拇指动作触发。"
+    },
+    "light": {
+      "status": "unknown",
+      "evidence": "全屏 UI 使空间光源不可判断。",
+      "repair_hint": "恢复右侧窗光和手机弱补。"
+    },
+    "skin_texture": {
+      "status": "not_applicable",
+      "evidence": "",
+      "repair_hint": ""
+    },
+    "ui_or_text": {
+      "status": "fail",
+      "evidence": "UI 脱离实体屏幕成为全屏 PPT。",
+      "repair_hint": "UI only inside physical phone screen."
+    },
+    "duration_or_density": {
+      "status": "pass",
+      "evidence": "主要失败不是时长，而是参考职责。",
+      "repair_hint": ""
+    },
+    "state_memory": {
+      "status": "pass",
+      "evidence": "该 take 未 accepted，不得进入下一 clip。",
+      "repair_hint": ""
+    }
+  },
+  "preserve_items": [
+    "微信无结果证据信息",
+    "B02-POV-A 的第一处否认功能",
+    "冷白卧室现实基调",
+    "无配乐，仅触屏声和呼吸"
+  ],
+  "one_variable_repair": {
+    "target_layer": "reference_roles",
+    "variable_name": "UI reference role",
+    "old_value": "UI reference controls whole frame",
+    "new_value": "UI reference controls only phone screen content inside a visible physical phone",
+    "reason": "当前失败由 UI 参考图污染整幅画面引发。",
+    "expected_effect": "画面恢复为林辰手持手机的第一人称拍摄，UI 只在手机屏幕内部变化。"
+  },
+  "do_not_change": [
+    "证据顺序",
+    "第一人称视角",
+    "冷白卧室",
+    "无配乐",
+    "苏婉不出现"
+  ],
+  "prompt_delta": {
+    "positive_delta": "手机实体必须始终可见，棕色透明壳 iPhone 在林辰手中，四周保留手指、袖口和床单边缘；UI 参考图只作为手机屏幕内部内容，由拇指点击和轻扫触发变化。",
+    "negative_delta": "禁止全屏 UI，禁止 PPT 页面切换，禁止屏幕录制感，禁止 UI 图控制整幅画面构图，禁止手机边框消失。",
+    "remove_phrases": [
+      "直接展示 UI 参考图",
+      "全屏显示微信页面",
+      "页面切换"
+    ],
+    "compression_notes": "只改 UI reference role，不重写证据链和镜头设计。"
+  },
+  "asset_delta": {
+    "asset_change_needed": false,
+    "asset_to_replace": [],
+    "asset_to_add": [],
+    "asset_role_change": "所有 UI 参考统一标记为 screen-content-only。"
+  },
+  "photographic_realism_qc": {
+    "light_source_motivated": true,
+    "skin_finish_ok": true,
+    "face_readable": true,
+    "unmotivated_rim_light": false,
+    "floating_glow": false,
+    "waxy_ai_skin": false,
+    "repair_note": "本轮主要不是去油问题；恢复物理手机后再检查屏幕过曝。"
+  },
+  "acceptance_gate": {
+    "must_pass_before_accept": [
+      "手机实体存在",
+      "手指操作可见",
+      "UI 只在屏幕内",
+      "微信无结果页清楚",
+      "卧室边缘仍可见"
+    ],
+    "minimum_success_definition": "观众看到林辰在真实手机上完成微信求证，结果页在屏幕内部出现，手指停住承担情绪。",
+    "post_fix_allowed": false,
+    "human_review_needed": true
+  },
+  "next_action": {
+    "action_type": "retake_same_prompt_with_delta",
+    "handoff_target": "yu-seedance-director",
+    "update_clip_state": true,
+    "create_new_shot_contract": false,
+    "notes": "将 UI references 全部改成 screen-content-only 后重抽；该失败 take 不能作为 canon。"
+  }
+}

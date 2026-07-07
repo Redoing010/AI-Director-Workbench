@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-minimal-skill-patch-design.schema.json",
+  "title": "AI Video Creative Base Minimal Skill Patch Design",
+  "description": "Read-only minimal patch design plan generated after a human director scope decision approves manual patch design. It never writes skill files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "design_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "design_items",
+    "blocked_scope_decisions",
+    "design_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-minimal-skill-patch-design-v1"},
+    "design_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved_scope_decision_count",
+        "design_item_count",
+        "blocked_scope_decision_count",
+        "manual_patch_design_ready_count",
+        "automatic_skill_write_allowed",
+        "direct_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "direct_canon_write_allowed",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded"
+      ],
+      "properties": {
+        "approved_scope_decision_count": {"type": "integer", "minimum": 0},
+        "design_item_count": {"type": "integer", "minimum": 0},
+        "blocked_scope_decision_count": {"type": "integer", "minimum": 0},
+        "manual_patch_design_ready_count": {"type": "integer", "minimum": 0},
+        "automatic_skill_write_allowed": {"const": false},
+        "direct_skill_write_allowed": {"const": false},
+        "installed_skill_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false}
+      }
+    },
+    "design_items": {"type": "array"},
+    "blocked_scope_decisions": {"type": "array"},
+    "design_policy": {"type": "object"},
+    "next_step_recommendation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-review-briefs.schema.json",
+  "title": "AI Video Director Goal Review Briefs",
+  "description": "Human director review preparation briefs generated only for director-goal regression items with imported output ready for review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brief_pack_id",
+    "created_on",
+    "language",
+    "run_id",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "briefs",
+    "pack_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-review-briefs-v1"},
+    "brief_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "run_id": {"type": "string", "minLength": 1},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_review_items",
+        "review_ready_count",
+        "brief_count",
+        "pending_output_count",
+        "decision_applied",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "golden_output_embedded"
+      ],
+      "properties": {
+        "total_review_items": {"type": "integer", "minimum": 0},
+        "review_ready_count": {"type": "integer", "minimum": 0},
+        "brief_count": {"type": "integer", "minimum": 0},
+        "pending_output_count": {"type": "integer", "minimum": 0},
+        "decision_applied": {"type": "boolean"},
+        "skill_patch_allowed": {"type": "boolean"},
+        "canon_write_allowed": {"type": "boolean"},
+        "raw_output_embedded": {"type": "boolean"},
+        "result_text_embedded": {"type": "boolean"},
+        "dispatch_text_embedded": {"type": "boolean"},
+        "golden_output_embedded": {"type": "boolean"}
+      }
+    },
+    "briefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brief_id",
+          "review_id",
+          "regression_id",
+          "project_id",
+          "skill_name",
+          "active_layers",
+          "review_stage",
+          "review_axes",
+          "evidence_refs",
+          "detected_evidence",
+          "director_read",
+          "manual_review_questions",
+          "recommended_decision_options",
+          "safety_checks"
+        ],
+        "properties": {
+          "brief_id": {"type": "string", "minLength": 1},
+          "review_id": {"type": "string", "minLength": 1},
+          "regression_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "skill_name": {"type": "string", "minLength": 1},
+          "active_layers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "review_stage": {"type": "string", "minLength": 1},
+          "review_axes": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "evidence_refs": {"type": "object"},
+          "detected_evidence": {"type": "object"},
+          "director_read": {"type": "object"},
+          "manual_review_questions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "recommended_decision_options": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "safety_checks": {"type": "object"}
+        }
+      }
+    },
+    "pack_policy": {"type": "object"}
+  }
+}

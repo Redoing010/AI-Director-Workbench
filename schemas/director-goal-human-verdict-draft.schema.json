@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-human-verdict-draft.schema.json",
+  "title": "Director Goal Human Verdict Draft",
+  "description": "Read-only human director verdict draft derived from decision cards, evidence briefs, and evidence review drafts. It chooses draft outcomes for review but cannot apply ledger decisions, patch skills, write canon, or generate prompts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "draft_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "verdicts",
+    "downstream_plan",
+    "draft_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-human-verdict-draft-v1"},
+    "draft_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict_count",
+        "matching_recommendation_count",
+        "override_count",
+        "selected_promote_count",
+        "selected_record_skill_gap_count",
+        "selected_revise_protocol_count",
+        "selected_reject_count",
+        "selected_keep_pending_count",
+        "request_generation_ready_count",
+        "human_confirmation_required",
+        "decision_applied",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "prompt_generation_allowed",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded"
+      ],
+      "properties": {
+        "verdict_count": {"type": "integer", "minimum": 0},
+        "matching_recommendation_count": {"type": "integer", "minimum": 0},
+        "override_count": {"type": "integer", "minimum": 0},
+        "selected_promote_count": {"type": "integer", "minimum": 0},
+        "selected_record_skill_gap_count": {"type": "integer", "minimum": 0},
+        "selected_revise_protocol_count": {"type": "integer", "minimum": 0},
+        "selected_reject_count": {"type": "integer", "minimum": 0},
+        "selected_keep_pending_count": {"type": "integer", "minimum": 0},
+        "request_generation_ready_count": {"type": "integer", "minimum": 0},
+        "human_confirmation_required": {"const": true},
+        "decision_applied": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "prompt_generation_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false}
+      }
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "verdict_id",
+          "regression_id",
+          "project_id",
+          "skill_name",
+          "selected_outcome",
+          "recommended_outcome",
+          "selected_matches_recommendation",
+          "director_verdict",
+          "request_plan",
+          "write_policy",
+          "safety_checks"
+        ],
+        "properties": {
+          "verdict_id": {"type": "string", "minLength": 1},
+          "regression_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "skill_name": {"type": "string", "minLength": 1},
+          "selected_outcome": {"type": "string", "minLength": 1},
+          "recommended_outcome": {"type": "string", "minLength": 1},
+          "selected_matches_recommendation": {"type": "boolean"},
+          "director_verdict": {"type": "object"},
+          "request_plan": {"type": "object"},
+          "write_policy": {"type": "object"},
+          "safety_checks": {"type": "object"}
+        }
+      }
+    },
+    "downstream_plan": {"type": "object"},
+    "draft_policy": {"type": "object"}
+  }
+}

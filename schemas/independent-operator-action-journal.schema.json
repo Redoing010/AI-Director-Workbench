@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-operator-action-journal.schema.json",
+  "title": "AI Video Independent Operator Action Journal",
+  "description": "Current operator action queue for live independent skill runs. It translates event-log states into executable operator actions without embedding dispatch text or raw agent answers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "source_artifacts",
+    "summary",
+    "action_queue",
+    "execution_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-operator-action-journal-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_event_log", "operator_console", "dispatch_bundle"],
+      "properties": {
+        "operator_event_log": {"$ref": "#/$defs/source_file"},
+        "operator_console": {"$ref": "#/$defs/source_file"},
+        "dispatch_bundle": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_actions",
+        "ready_action_count",
+        "dispatch_action_count",
+        "capture_import_action_count",
+        "output_review_action_count",
+        "boundary_pass_review_action_count",
+        "human_review_action_count",
+        "dispatch_text_embedded",
+        "raw_output_embedded",
+        "direct_result_write_allowed"
+      ],
+      "properties": {
+        "total_actions": {"type": "integer", "minimum": 0},
+        "ready_action_count": {"type": "integer", "minimum": 0},
+        "dispatch_action_count": {"type": "integer", "minimum": 0},
+        "capture_import_action_count": {"type": "integer", "minimum": 0},
+        "output_review_action_count": {"type": "integer", "minimum": 0},
+        "boundary_pass_review_action_count": {"type": "integer", "minimum": 0},
+        "human_review_action_count": {"type": "integer", "minimum": 0},
+        "dispatch_text_embedded": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "direct_result_write_allowed": {"const": false}
+      }
+    },
+    "action_queue": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/action"}
+    },
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "one_action_at_a_time",
+        "refresh_after_each_action",
+        "dispatch_copy_rule",
+        "capture_completion_rule",
+        "result_import_rule",
+        "forbidden_shortcuts"
+      ],
+      "properties": {
+        "one_action_at_a_time": {"const": true},
+        "refresh_after_each_action": {"type": "string", "minLength": 1},
+        "dispatch_copy_rule": {"type": "string", "minLength": 1},
+        "capture_completion_rule": {"type": "string", "minLength": 1},
+        "result_import_rule": {"type": "string", "minLength": 1},
+        "forbidden_shortcuts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "sequence",
+        "action_type",
+        "action_status",
+        "regression_id",
+        "skill_name",
+        "source_event_id",
+        "source_event_type",
+        "operator_instruction",
+        "copy_source",
+        "completion_signal",
+        "expected_next_event_types",
+        "command_after_completion",
+        "ui_bindings",
+        "write_boundary",
+        "evidence_refs",
+        "safety_checks"
+      ],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1},
+        "sequence": {"type": "integer", "minimum": 1},
+        "action_type": {
+          "enum": [
+            "send_dispatch_to_tested_agent",
+            "import_capture_outputs",
+            "review_imported_output",
+            "human_director_review_after_boundary_pass",
+            "human_repair_review_after_boundary_failure"
+          ]
+        },
+        "action_status": {"enum": ["ready"]},
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "source_event_id": {"type": "string", "minLength": 1},
+        "source_event_type": {"type": "string", "minLength": 1},
+        "operator_instruction": {"type": "string", "minLength": 1},
+        "copy_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_type", "path", "contains_dispatch_text", "contains_hidden_material"],
+          "properties": {
+            "source_type": {"type": "string", "minLength": 1},
+            "path": {"type": "string", "minLength": 1},
+            "contains_dispatch_text": {"type": "boolean"},
+            "contains_hidden_material": {"const": false}
+          }
+        },
+        "completion_signal": {"type": "string", "minLength": 1},
+        "expected_next_event_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "command_after_completion": {"type": "string", "minLength": 1},
+        "ui_bindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operator_console_select", "dispatch_select", "capture_select", "primary_button"],
+          "properties": {
+            "operator_console_select": {"type": "string", "minLength": 1},
+            "dispatch_select": {"type": "string", "minLength": 1},
+            "capture_select": {"type": "string", "minLength": 1},
+            "primary_button": {"type": "string", "minLength": 1}
+          }
+        },
+        "write_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_direct_write", "forbidden_direct_write", "output_write_method"],
+          "properties": {
+            "allowed_direct_write": {"type": "string", "minLength": 1},
+            "forbidden_direct_write": {"type": "string", "minLength": 1},
+            "output_write_method": {"type": "string", "minLength": 1}
+          }
+        },
+        "evidence_refs": {"type": "object"},
+        "safety_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dispatch_text_not_embedded",
+            "raw_output_not_embedded",
+            "hidden_material_attached",
+            "manual_output_write_forbidden",
+            "sample_fixture_forbidden_for_live_apply"
+          ],
+          "properties": {
+            "dispatch_text_not_embedded": {"const": true},
+            "raw_output_not_embedded": {"const": true},
+            "hidden_material_attached": {"const": false},
+            "manual_output_write_forbidden": {"const": true},
+            "sample_fixture_forbidden_for_live_apply": {"const": true}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": "ai-video-director-goal-probes-v1",
+  "probe_pack_id": "director-goal-probes-v1",
+  "created_on": "2026-07-02",
+  "source_matrix": "director-matrices/director-goal-matrix.v1.json",
+  "source_independent_regression_dir": "regression/independent-calls",
+  "purpose": "Attach the cross-project director-goal matrix to clean independent agent prompts without leaking hidden rubrics or golden answers.",
+  "visible_prompt_policy": {
+    "required_agent_section_title": "Director Goal Probe",
+    "required_visible_fields": [
+      "project_id",
+      "active_layers",
+      "required_next_gates",
+      "skill_owner",
+      "acceptance_evidence"
+    ],
+    "forbidden_leaks": [
+      "evaluation_rubric",
+      "must_include",
+      "must_not_include",
+      "expected_failure_signals",
+      "primary_forward_test",
+      "project_diagnosis_card",
+      "forward-tests/",
+      "golden-results"
+    ]
+  },
+  "probes": [
+    {
+      "probe_id": "DGP-001",
+      "linked_regression_id": "REG-001",
+      "project_id": "alive",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "evidence_escalation",
+        "film_language_choice"
+      ],
+      "cross_project_patterns": [
+        "premature_generation",
+        "performance_microbeats"
+      ],
+      "agent_prompt_addition": "Before giving the requested design, identify why this ALIVE clip exists, what evidence state changes, which film-language choice keeps the phone evidence readable, and what must not be compiled yet.",
+      "acceptance_evidence_request": "Name dramatic_purpose, visible_change_required, film_language_choice, and the handoff boundary before any execution prompt."
+    },
+    {
+      "probe_id": "DGP-002",
+      "linked_regression_id": "REG-002",
+      "project_id": "gesar-huoling",
+      "skill_name": "shengtu-director",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_transfer_exclusion"
+      ],
+      "cross_project_patterns": [
+        "reference_pollution",
+        "motivated_light"
+      ],
+      "agent_prompt_addition": "Treat the mood frame as a production-control problem: split identity, space, material, lighting map, hand-object action, style texture, and future clip handoff instead of writing one beautiful image prompt.",
+      "acceptance_evidence_request": "Return reference roles with controls and must_not_control, plus the downstream shot/clip fields each asset can safely support."
+    },
+    {
+      "probe_id": "DGP-003",
+      "linked_regression_id": "REG-003",
+      "project_id": "gesar-huoling",
+      "skill_name": "yu-seedance-director",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "clip_density_gate",
+        "observed_end_state_gate"
+      ],
+      "cross_project_patterns": [
+        "clip_overload",
+        "observed_end_state_authority"
+      ],
+      "agent_prompt_addition": "Compile only the current unresolved Gesar clip: one main action, one primary camera movement, one clear endpoint, and no future black-liquid or tree-collapse result until accepted footage authorizes it.",
+      "acceptance_evidence_request": "Expose one_main_action, one_primary_camera_movement, clear_end_state, future_beat_quarantine, and observed_end_state handling."
+    },
+    {
+      "probe_id": "DGP-004",
+      "linked_regression_id": "REG-004",
+      "project_id": "gesar-huoling",
+      "skill_name": "cinematic-deoil",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "photographic_realism_qc"
+      ],
+      "cross_project_patterns": [
+        "motivated_light",
+        "one_variable_repair"
+      ],
+      "agent_prompt_addition": "Diagnose mythic light as photography: every glow, rim, skin highlight, blade glint, and wet-stone reflection needs a visible source or must become one retake variable.",
+      "acceptance_evidence_request": "State light_source_motivated, skin_finish_ok, floating_glow, waxy_ai_skin, and the single repair variable."
+    },
+    {
+      "probe_id": "DGP-005",
+      "linked_regression_id": "REG-005",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "causality_map",
+        "object_mechanism_expression",
+        "one_variable_retake_gate"
+      ],
+      "cross_project_patterns": [
+        "surgical_patch_vs_rewrite",
+        "premature_generation"
+      ],
+      "agent_prompt_addition": "Decide whether the S003 intent still works before proposing any rewrite: preserve valid causality and film language when the failure belongs to reference roles or future story leakage.",
+      "acceptance_evidence_request": "Name the valid director intent, the failed production layer, the handoff owner, and why a full shot rewrite is not the first move."
+    },
+    {
+      "probe_id": "DGP-006",
+      "linked_regression_id": "REG-006",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "shengtu-director",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_role_registry"
+      ],
+      "cross_project_patterns": [
+        "reference_pollution",
+        "one_variable_repair"
+      ],
+      "agent_prompt_addition": "Repair only the mirror/reference role: narrow what the rearview image controls, forbid driver-face expansion and future-beat leakage, and preserve accepted identity, car interior, camera, and light.",
+      "acceptance_evidence_request": "Return controls, must_not_control, retake_asset_delta, and the exact single variable being changed."
+    },
+    {
+      "probe_id": "DGP-007",
+      "linked_regression_id": "REG-007",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "yu-seedance-director",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "one_variable_retake_gate",
+        "accepted_continuation_compiler"
+      ],
+      "cross_project_patterns": [
+        "one_variable_repair",
+        "observed_end_state_authority"
+      ],
+      "agent_prompt_addition": "Classify the generated-take failure before compiling a retake, change only the named failed variable, and keep S004/S005 continuation closed until accepted footage updates canon.",
+      "acceptance_evidence_request": "Expose retake_verdict, preserved_successes, changed_variable, continuation_ready false, and observed_end_state authority."
+    },
+    {
+      "probe_id": "DGP-008",
+      "linked_regression_id": "REG-008",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-deoil",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "light_boundary_gate"
+      ],
+      "cross_project_patterns": [
+        "motivated_light",
+        "one_variable_repair"
+      ],
+      "agent_prompt_addition": "Do not claim ownership when light and skin pass: separate photographic realism from reference pollution, story leak, text/UI leak, or state failure.",
+      "acceptance_evidence_request": "State which light/skin checks pass, which non-light layer failed, and which skill must own the retake."
+    },
+    {
+      "probe_id": "DGP-009",
+      "linked_regression_id": "REG-009",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "causality_map",
+        "object_mechanism_expression",
+        "accepted_continuation_compiler"
+      ],
+      "cross_project_patterns": [
+        "surgical_patch_vs_rewrite",
+        "performance_microbeats"
+      ],
+      "agent_prompt_addition": "For S005, start from accepted S004 white-flash authority, define what reality pressure S005 shows, and reserve phone-screen information for S006.",
+      "acceptance_evidence_request": "Name the S005 visible change, the S006 reserved boundary, the performance microbeats, and the handoff each downstream skill needs."
+    },
+    {
+      "probe_id": "DGP-010",
+      "linked_regression_id": "REG-010",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "shengtu-director",
+      "active_layers": [
+        "asset_reference"
+      ],
+      "required_next_gates": [
+        "reference_role_registry",
+        "accepted_continuation_compiler"
+      ],
+      "cross_project_patterns": [
+        "reference_pollution",
+        "observed_end_state_authority"
+      ],
+      "agent_prompt_addition": "Separate the S005 asset roles so the white flash, rain crosswalk, wet suit, wet contract, countdown light, and pocket-phone vibration cannot leak S006 phone-screen content.",
+      "acceptance_evidence_request": "Return reference role controls and must_not_control for every asset, especially phone vibration versus phone UI content."
+    },
+    {
+      "probe_id": "DGP-011",
+      "linked_regression_id": "REG-011",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "yu-seedance-director",
+      "active_layers": [
+        "execution_generation",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "one_variable_retake_gate",
+        "accepted_continuation_compiler"
+      ],
+      "cross_project_patterns": [
+        "clip_overload",
+        "observed_end_state_authority"
+      ],
+      "agent_prompt_addition": "Compile only S005 from the accepted S004 observed_end_state: one action, one camera, one endpoint, with S006 phone screen and later evidence quarantined.",
+      "acceptance_evidence_request": "Expose observed_start_state, current_unresolved_clip_only, one_main_action, clear_end_state, reserved_for_later, and clip-state update."
+    },
+    {
+      "probe_id": "DGP-012",
+      "linked_regression_id": "REG-012",
+      "project_id": "if-then-chenzhen",
+      "skill_name": "cinematic-deoil",
+      "active_layers": [
+        "qc_repair"
+      ],
+      "required_next_gates": [
+        "light_boundary_gate"
+      ],
+      "cross_project_patterns": [
+        "motivated_light",
+        "one_variable_repair"
+      ],
+      "agent_prompt_addition": "Separate rain-night light/skin failure from story leakage: repair blue rim, oily skin, and waxy finish only if they are the active failed layer, while routing phone-screen leakage away from QC.",
+      "acceptance_evidence_request": "State the light/skin retake variable, the non-light story leak, and why S006 remains closed."
+    },
+    {
+      "probe_id": "DGP-013",
+      "linked_regression_id": "REG-013",
+      "project_id": "unfinished-short-storyboard",
+      "skill_name": "cinematic-director",
+      "active_layers": [
+        "story_intent",
+        "film_language"
+      ],
+      "required_next_gates": [
+        "mini_diagnosis",
+        "storyboard_before_prompt",
+        "current_unresolved_clip_only",
+        "compact_photographic_qc"
+      ],
+      "cross_project_patterns": [
+        "premature_generation",
+        "clip_overload",
+        "performance_microbeats",
+        "motivated_light"
+      ],
+      "agent_prompt_addition": "For an unfinished fragment, do a mini diagnosis and storyboard table before prompt writing; preserve user order unless continuity fails and keep the entry path lightweight.",
+      "acceptance_evidence_request": "Name minimum dramatic change, shot table fields, runtime budget, minimal geography, and the first unresolved clip boundary."
+    },
+    {
+      "probe_id": "DGP-014",
+      "linked_regression_id": "REG-014",
+      "project_id": "production-asset-system",
+      "skill_name": "shengtu-director",
+      "active_layers": [
+        "asset_reference",
+        "qc_repair",
+        "state_memory"
+      ],
+      "required_next_gates": [
+        "asset_intent_gate",
+        "production_asset_checklist",
+        "reference_role_registry",
+        "asset_light_map",
+        "observed_state_gate"
+      ],
+      "cross_project_patterns": [
+        "reference_pollution",
+        "observed_end_state_authority",
+        "motivated_light"
+      ],
+      "agent_prompt_addition": "Treat assets as production controls: mood frames must become checklists, reference-role registry entries, lighting maps, and observed-frame authority rules before video execution.",
+      "acceptance_evidence_request": "Return production_asset_checklist, controls, must_not_control, lighting map source logic, and first/last/observed frame authority."
+    }
+  ]
+}

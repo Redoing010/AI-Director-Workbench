@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "gesar-huoling-trailer",
+  "project_name": "格萨尔王之霍岭大战",
+  "project_type": "mythic_epic",
+  "sequence_id": "trailer",
+  "scene_id": "demon_realm_soul_tree",
+  "shot_id": "S014",
+  "beat_id": "B05",
+  "current_stage": "director_design",
+  "dramatic_purpose": "让阿达拉毛从诱惑者转为主动破局者，用她亲手斩向寄魂树证明她开始切断魔域因果。",
+  "visible_change_required": "观众必须先看见她的决绝发力，再看见刃口砍入寄魂树，最后理解树身崩裂会触发鲁赞反应。",
+  "story_context": {
+    "incoming_state": "格萨尔归来后战局开始反转，但魔域寄魂树仍是鲁赞力量根系。",
+    "outgoing_state": "阿达拉毛主动攻击寄魂树，魔域因果第一次被内部人物切断。",
+    "emotional_turn": "从暧昧危险的诱惑者转为承担代价的破局者。",
+    "information_revealed": "阿达拉毛不是纯反派，她能主动破坏鲁赞的力量来源。",
+    "subtext": "砍树不是动作奇观，而是她切开自己旧身份的一刀。"
+  },
+  "subject_lock": {
+    "primary_subject": "阿达拉毛",
+    "secondary_subjects": [],
+    "identity_lock": "24-28岁魔域王女，冷艳危险、黑紫藏地战袍、旧银绿松石饰件，保持真人电影帧质感。",
+    "wardrobe_lock": "黑紫战袍、旧银、绿松石、黑曜石质感，不转为普通游戏盔甲。",
+    "prop_locks": [
+      "双手握住剑柄或斧柄",
+      "刃口必须清楚指向寄魂树主干"
+    ],
+    "forbidden_subject_changes": [
+      "不出现鲁赞",
+      "不出现格萨尔",
+      "不把阿达拉毛变成普通怪物或少女",
+      "不换成雪林场景身份"
+    ]
+  },
+  "space_lock": {
+    "location": "魔域深渊寄魂树前",
+    "geography": "寄魂树主干位于画面左后方或中后方，阿达拉毛位于前景偏右三分线，黑色岩地和根系形成斜向动线。",
+    "screen_direction": "阿达拉毛从画面右前方向左后方寄魂树发力。",
+    "spatial_anchors": [
+      "寄魂树主干",
+      "黑色根系",
+      "深渊岩地",
+      "树身暗红裂缝",
+      "地面冷火"
+    ],
+    "time_of_day": "魔域低照度，无自然日夜",
+    "weather_or_atmosphere": "冷雾、黑尘、低亮度空气颗粒",
+    "forbidden_space_changes": [
+      "不变成普通森林",
+      "不变成雪林",
+      "不变成宫殿室内",
+      "不出现现代舞台灯"
+    ]
+  },
+  "action_contract": {
+    "one_main_action": "阿达拉毛完成一次全身发力挥砍，刃口进入寄魂树主干。",
+    "supporting_micro_actions": [
+      "眼神锁住树身",
+      "短促吸气",
+      "肩线压低",
+      "双手握紧刃柄",
+      "重心前压"
+    ],
+    "action_start_state": "阿达拉毛站在寄魂树前侧身蓄力，刃口尚未接触树身。",
+    "action_end_state": "刃口砍入树身，树皮裂开并出现黑色汁液开端，完整崩裂留给下一 clip。",
+    "action_density": "overloaded",
+    "split_recommendation": {
+      "should_split": true,
+      "reason": "原 S014 同时包含发力、砍入、黑汁喷出、树身崩裂；对 Seedance 来说动作结果过多，应拆成发力/砍入/崩裂三段。",
+      "suggested_clip_count": 3
+    }
+  },
+  "camera_contract": {
+    "shot_size": "medium_close",
+    "lens_intent": "50mm medium close compression, prioritizes body effort and blade contact over wide spectacle",
+    "camera_height": "low",
+    "camera_angle": "three_quarter",
+    "movement": {
+      "type": "slow_push_in",
+      "primary_movement_only": true,
+      "speed": "slow",
+      "stabilization": "dolly_stable"
+    },
+    "movement_reason": "缓慢推进把观众压进她的决心和手部发力，不让魔域奇观抢走动作因果。",
+    "start_frame": "低机位三分之四侧面，阿达拉毛偏右前景蓄力，寄魂树主干压在左后方。",
+    "end_frame": "刃口进入树身附近成为注意力中心，阿达拉毛脸部仍可读，树身裂缝刚被打开。"
+  },
+  "composition_contract": {
+    "primary_composition": "rule_of_thirds",
+    "subject_placement": "阿达拉毛位于右侧三分线，寄魂树主干占左后方纵向轴线。",
+    "depth_layers": [
+      "前景刃柄和双手",
+      "中景阿达拉毛脸部和肩颈",
+      "后景寄魂树主干与根系"
+    ],
+    "negative_space_role": "左后方负空间留给寄魂树压迫感和下一 clip 崩裂方向。",
+    "horizon_or_axis": "寄魂树主干为纵向轴线，根系为斜向引导线。",
+    "center_composition_policy": "forbidden",
+    "center_composition_reason": ""
+  },
+  "light_contract": {
+    "key_source": "寄魂树裂缝冷红暗光与地面冷火反射",
+    "fill_source": "黑色岩地极弱反光",
+    "practical_sources": [
+      "树身裂缝",
+      "地面冷火",
+      "刃口反射"
+    ],
+    "source_motivation": "光必须来自寄魂树和魔域地火，不允许无源神光或美容轮廓光。",
+    "direction": "侧后冷红暗光擦过刃口和阿达拉毛脸颊，正面保留阴影。",
+    "quality": "mixed",
+    "contrast": "controlled_high_contrast",
+    "skin_or_surface_finish": "satin-matte skin, visible pores, no greasy T-zone, controlled cheekbone highlight only from tree crack light",
+    "forbidden_light": [
+      "无源轮廓光",
+      "漂浮神光",
+      "油亮皮肤",
+      "均匀美容光",
+      "过曝脸部"
+    ]
+  },
+  "sound_contract": {
+    "dialogue_policy": "none",
+    "sync_sound": [
+      "短促吸气",
+      "衣料和饰件摩擦",
+      "刃口破风",
+      "树皮被切开的低闷声"
+    ],
+    "music_policy": "none",
+    "ambient_policy": "minimal_sync_only",
+    "sound_transition": "以刃口切入树身的闷响衔接下一 clip 的树身崩裂。"
+  },
+  "performance_contract": {
+    "emotion_state": "决绝、压住恐惧、主动承担代价。",
+    "performance_strategy": "不靠喊叫和邪魅笑，靠眼神、短吸气、肩颈下压、重心前移和手腕绷紧表达。",
+    "microbeats": [
+      "眼神锁住树身",
+      "短促吸气",
+      "肩线压低",
+      "双手收紧",
+      "重心前压"
+    ],
+    "gaze": "眼神只看寄魂树，不看镜头。",
+    "breath": "挥砍前一口短促吸气，砍入时呼气被压住。",
+    "posture_or_weight": "身体从侧身蓄力转为前压，腰胯和肩线参与动作。",
+    "hands": "双手握住刃柄，手指数量稳定，刃柄与掌心接触清楚。",
+    "forbidden_performance": [
+      "夸张哭喊",
+      "空泛邪魅笑",
+      "摆拍看镜头",
+      "舞蹈式挥手"
+    ]
+  },
+  "reference_roles": [
+    {
+      "ref_id": "[AdalaFilmStill]",
+      "asset_type": "identity",
+      "controls": [
+        "阿达拉毛身份",
+        "黑紫战袍",
+        "旧银绿松石饰件",
+        "真人电影帧质感"
+      ],
+      "must_not_control": [
+        "雪林地点",
+        "魔域空间",
+        "最终构图",
+        "寄魂树造型",
+        "光源方向"
+      ],
+      "transfer_notes": "只把阿达的身份、服装和电影质感迁移到魔域深渊。",
+      "exclusion_notes": "禁止把雪林背景、雪光、姿势和画面色调迁移到本镜。"
+    },
+    {
+      "ref_id": "[LuzanLock]",
+      "asset_type": "space",
+      "controls": [
+        "寄魂树根系",
+        "黑色汁液",
+        "魔域深渊质感"
+      ],
+      "must_not_control": [
+        "鲁赞入镜",
+        "阿达身份",
+        "人物表情",
+        "镜头运动"
+      ],
+      "transfer_notes": "只控制寄魂树和魔域根系环境。",
+      "exclusion_notes": "本 clip 不出现鲁赞本体。"
+    }
+  ],
+  "continuity_locks": {
+    "identity": [
+      "阿达拉毛保持同一成年女性身份和黑紫战袍"
+    ],
+    "wardrobe": [
+      "旧银绿松石和黑紫衣领不漂移"
+    ],
+    "props": [
+      "刃具始终在双手中",
+      "刃口朝向寄魂树主干"
+    ],
+    "geography": [
+      "寄魂树位于左后方或中后方",
+      "黑色根系连接树身和地面"
+    ],
+    "screen_direction": [
+      "动作方向从右前到左后"
+    ],
+    "light": [
+      "主光来自树身裂缝和地面冷火"
+    ],
+    "hand_object": [
+      "双手握柄，不多指，不融化"
+    ],
+    "ui_state": [],
+    "previous_end_state_ref": ""
+  },
+  "avoid_items": [
+    "鲁赞入镜",
+    "格萨尔入镜",
+    "中心构图",
+    "固定海报镜头",
+    "无源神光",
+    "油亮皮肤",
+    "树身完整崩裂提前完成",
+    "中文文字",
+    "logo",
+    "字幕"
+  ],
+  "execution_readiness": {
+    "status": "needs_clip_split",
+    "missing_inputs": [],
+    "handoff_target": "yu-seedance-director",
+    "handoff_notes": "先编译 C014A 发力砍入；C014B 再处理黑汁喷出；C014C 再处理树身崩裂。"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/generated-work-order-promotion.schema.json",
+  "title": "AI Video Generated Work-order Promotion Request",
+  "description": "Human promotion request that can write one generated work order from a reviewed dispatch packet. It never starts execution and never writes canon or state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "promotion_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "work_order_id",
+    "dispatch_id",
+    "dispatch_packet_path",
+    "target_generated_work_order_path",
+    "promotion_status",
+    "sample_fixture",
+    "dry_run",
+    "promotion_metadata",
+    "promotion_outcome",
+    "dispatch_packet_snapshot",
+    "work_order_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-generated-work-order-promotion-v1"},
+    "promotion_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "dispatch_id": {"type": "string", "minLength": 1},
+    "dispatch_packet_path": {"type": "string", "minLength": 1},
+    "target_generated_work_order_path": {"type": "string", "minLength": 1},
+    "promotion_status": {"enum": ["ready_for_promotion", "blocked_generated_work_order_exists", "blocked_until_dispatch_packet"]},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "promotion_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "promotion_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "promotion_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "promotion_outcome": {"enum": ["promote_generated_work_order", "blocked_until_dispatch_packet"]},
+    "dispatch_packet_snapshot": {"type": "object"},
+    "work_order_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

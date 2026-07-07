@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/work-order-execution-request.schema.json",
+  "title": "AI Video Work-order Execution Request",
+  "description": "Human request that can stage one generated work order for later execution. It does not run an executor and does not write canon or state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "execution_request_id",
+    "run_id",
+    "project_id",
+    "project_name",
+    "work_order_id",
+    "work_order_path",
+    "execution_status",
+    "sample_fixture",
+    "dry_run",
+    "request_metadata",
+    "request_outcome",
+    "target_execution_request_path",
+    "work_order_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-work-order-execution-request-v1"},
+    "execution_request_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "work_order_path": {"type": "string", "minLength": 1},
+    "execution_status": {
+      "enum": [
+        "ready_for_execution_request",
+        "blocked_execution_request_exists",
+        "blocked_execution_result_exists",
+        "blocked_missing_routing_ref",
+        "blocked_invalid_work_order",
+        "blocked_until_generated_work_order"
+      ]
+    },
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "request_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "request_time", "notes"],
+      "properties": {
+        "operator_id": {"type": "string", "minLength": 1},
+        "request_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "request_outcome": {"enum": ["write_execution_request", "blocked_until_generated_work_order"]},
+    "target_execution_request_path": {"type": "string", "minLength": 1},
+    "work_order_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

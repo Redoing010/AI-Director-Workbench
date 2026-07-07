@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-decision.schema.json",
+  "title": "AI Video Independent Director Review Decision",
+  "description": "Human director review decision for an imported independent skill output. It records judgement metadata only and never stores raw agent output, dispatch text, result text, or project-canon updates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "run_id",
+    "project_id",
+    "review_id",
+    "regression_id",
+    "skill_name",
+    "sample_fixture",
+    "dry_run",
+    "review_metadata",
+    "review_outcome",
+    "decision_summary",
+    "failed_layers",
+    "promotion_targets",
+    "repair_instruction",
+    "review_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "review_id": {"type": "string", "minLength": 1},
+    "regression_id": {"type": "string", "minLength": 1},
+    "skill_name": {"type": "string", "minLength": 1},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "review_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_id", "review_time", "notes"],
+      "properties": {
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "review_time": {"type": "string", "minLength": 1},
+        "notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "review_outcome": {
+      "enum": [
+        "blocked_until_agent_output",
+        "blocked_until_import",
+        "promote_as_evidence",
+        "needs_one_variable_repair",
+        "reject_as_unusable",
+        "keep_pending"
+      ]
+    },
+    "decision_summary": {"type": "string"},
+    "failed_layers": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "promotion_targets": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "repair_instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_layer", "next_skill_route", "one_variable_change", "do_not_change"],
+      "properties": {
+        "target_layer": {"type": "string"},
+        "next_skill_route": {"type": "string"},
+        "one_variable_change": {"type": "string"},
+        "do_not_change": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "review_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_stage",
+        "review_status",
+        "expected_focus",
+        "project_diagnosis_card",
+        "capture_path",
+        "output_path",
+        "production_axes",
+        "positive_review_markers",
+        "negative_review_markers",
+        "pass_condition",
+        "promotion_rule"
+      ],
+      "properties": {
+        "review_stage": {"type": "string", "minLength": 1},
+        "review_status": {"type": "string", "minLength": 1},
+        "expected_focus": {"type": "string", "minLength": 1},
+        "project_diagnosis_card": {"type": "string", "minLength": 1},
+        "capture_path": {"type": "string", "minLength": 1},
+        "output_path": {"type": "string", "minLength": 1},
+        "production_axes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "positive_review_markers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "negative_review_markers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "pass_condition": {"type": "string", "minLength": 1},
+        "promotion_rule": {"type": "string", "minLength": 1}
+      }
+    },
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger_write_path",
+        "forbidden_capture_write",
+        "forbidden_result_write",
+        "forbidden_canon_write",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage"
+      ],
+      "properties": {
+        "ledger_write_path": {"type": "string", "minLength": 1},
+        "forbidden_capture_write": {"type": "string", "minLength": 1},
+        "forbidden_result_write": {"type": "string", "minLength": 1},
+        "forbidden_canon_write": {"type": "string", "minLength": 1},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true}
+      }
+    },
+    "forbidden_material": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

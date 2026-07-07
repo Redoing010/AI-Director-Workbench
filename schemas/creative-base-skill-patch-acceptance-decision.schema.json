@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-skill-patch-acceptance-decision.schema.json",
+  "title": "AI Video Creative Base Skill Patch Acceptance Decision",
+  "description": "Human acceptance decision for a Creative Base skill patch acceptance item. It records acceptance or repair/rejection only; it cannot write or sync skill files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "acceptance_board_id",
+    "acceptance_item_id",
+    "sample_fixture",
+    "dry_run",
+    "skill_name",
+    "marker",
+    "acceptance_outcome",
+    "decision_metadata",
+    "human_acceptance_judgement",
+    "source_acceptance_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-skill-patch-acceptance-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "acceptance_board_id": {"type": "string", "minLength": 1},
+    "acceptance_item_id": {"type": "string", "minLength": 1},
+    "source_diff_review_item_id": {"type": "string"},
+    "source_work_order_id": {"type": "string"},
+    "source_design_item_id": {"type": "string"},
+    "source_diff_submission_id": {"type": "string"},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "skill_name": {"type": "string"},
+    "marker": {"type": "string"},
+    "marker_group": {"type": "string"},
+    "acceptance_outcome": {
+      "enum": [
+        "blocked_until_acceptance_item",
+        "accept_manual_skill_patch_for_separate_installed_sync_gate",
+        "request_diff_repair_before_acceptance",
+        "reject_patch_scope_and_return_to_scope_review"
+      ]
+    },
+    "decision_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_id", "review_time", "notes"],
+      "properties": {
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "review_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "human_acceptance_judgement": {"type": "object"},
+    "source_acceptance_snapshot": {"type": "object"},
+    "write_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger_write_path",
+        "forbidden_skill_write",
+        "forbidden_installed_skill_write",
+        "forbidden_canon_write",
+        "forbidden_capture_write",
+        "forbidden_result_write",
+        "no_dispatch_text_storage",
+        "no_raw_output_storage",
+        "no_result_text_storage",
+        "no_raw_diff_text_storage",
+        "no_patch_body_storage",
+        "no_direct_skill_patch",
+        "no_installed_skill_sync",
+        "no_direct_canon_write"
+      ],
+      "properties": {
+        "ledger_write_path": {"type": "string", "minLength": 1},
+        "forbidden_skill_write": {"type": "string", "minLength": 1},
+        "forbidden_installed_skill_write": {"type": "string", "minLength": 1},
+        "forbidden_canon_write": {"type": "string", "minLength": 1},
+        "forbidden_capture_write": {"type": "string", "minLength": 1},
+        "forbidden_result_write": {"type": "string", "minLength": 1},
+        "no_dispatch_text_storage": {"const": true},
+        "no_raw_output_storage": {"const": true},
+        "no_result_text_storage": {"const": true},
+        "no_raw_diff_text_storage": {"const": true},
+        "no_patch_body_storage": {"const": true},
+        "no_direct_skill_patch": {"const": true},
+        "no_installed_skill_sync": {"const": true},
+        "no_direct_canon_write": {"const": true}
+      }
+    },
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

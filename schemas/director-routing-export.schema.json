@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-routing-export.schema.json",
+  "title": "AI Video Director Routing Export",
+  "description": "Current app-facing director routing export. It points the app and agent work orders to the project-specific director routing packet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_state",
+    "project_id",
+    "routing_project_id",
+    "director_routing_packet_path",
+    "director_routing_packet",
+    "consumption_contract"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ai-video-director-routing-export-v1"
+    },
+    "source_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_ref",
+        "state_path"
+      ],
+      "properties": {
+        "schema_ref": {"const": "schemas/project-state.schema.json"},
+        "state_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "project_id": {"type": "string", "minLength": 1},
+    "routing_project_id": {"type": "string", "minLength": 1},
+    "director_routing_packet_path": {"type": "string", "minLength": 1},
+    "director_routing_packet": {"type": "object"},
+    "consumption_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_order_field",
+        "input_artifact_type",
+        "app_pages",
+        "agent_rule",
+        "forbidden_shortcut"
+      ],
+      "properties": {
+        "work_order_field": {"const": "director_routing_packet_ref"},
+        "input_artifact_type": {"const": "director_routing_packet"},
+        "app_pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "agent_rule": {"type": "string", "minLength": 1},
+        "forbidden_shortcut": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

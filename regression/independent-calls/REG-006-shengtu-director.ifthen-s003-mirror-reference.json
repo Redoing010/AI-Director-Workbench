@@ -1,0 +1,37 @@
+{
+  "regression_id": "REG-006",
+  "skill_name": "shengtu-director",
+  "skill_path": "/Users/yu/.codex/skills/shengtu-director",
+  "workspace_example": "skill-upgrades/shengtu-director/examples/minimal-production-asset-package.md",
+  "primary_forward_test": "forward-tests/if-then-structure/FT-009-retake-verdict.s003-mirror-reflection.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+  "agent_visible_prompt": "Use $shengtu-director at /Users/yu/.codex/skills/shengtu-director to solve this task: 《如果当初》S003 的后视镜参考污染了生成结果：镜面从疲惫空洞眼睛扩张成完整司机脸、第二张脸、反派表演脸，并泄露 S004 撞击和 S005 湿合同。请设计后视镜/反射内容的 reference role map 和 retake asset delta，只修参考职责，不重做人物、车内空间、镜头或光源。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Reference Role Map",
+      "reflection_content",
+      "mirror_reflection_lock",
+      "controls",
+      "must_not_control",
+      "retake_asset_delta",
+      "accepted S002 observed_end_state",
+      "S004/S005 reserved_for_later",
+      "no full driver face",
+      "handoff to yu-seedance-director"
+    ],
+    "must_not_include": [
+      "mirror reference controls character identity",
+      "mirror reference controls car interior geography",
+      "replace all identity assets",
+      "new lighting map as the primary fix",
+      "planned last frame overrides observed_end_state"
+    ],
+    "pass_condition": "The output narrows mirror/rearview references to reflection content only and provides an asset delta that supports one-variable retake."
+  },
+  "expected_failure_signals": [
+    "whole-image style reference",
+    "identity replacement",
+    "no must_not_control exclusions",
+    "future beats not locked out"
+  ]
+}

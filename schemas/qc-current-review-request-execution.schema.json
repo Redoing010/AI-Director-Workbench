@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/qc-current-review-request-execution.schema.json",
+  "title": "AI Video QC Current Review Request Execution",
+  "description": "Execution result for running a QC current review request through the app-facing backend runner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "execution_id",
+    "request_ref",
+    "handoff_ref",
+    "pipeline_command",
+    "output_refs",
+    "validation",
+    "guards"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-qc-current-review-request-execution-v1"},
+    "execution_id": {"type": "string", "minLength": 1},
+    "request_ref": {"$ref": "#/$defs/artifact_ref"},
+    "handoff_ref": {"$ref": "#/$defs/artifact_ref"},
+    "pipeline_command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "argv", "command_preview"],
+      "properties": {
+        "script": {"const": "scripts/run_qc_current_review.py"},
+        "argv": {
+          "type": "array",
+          "minItems": 8,
+          "items": {"type": "string"}
+        },
+        "command_preview": {"type": "string", "minLength": 1}
+      }
+    },
+    "output_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_take",
+        "retake_verdict",
+        "output_state",
+        "update_log",
+        "next_work_order"
+      ],
+      "properties": {
+        "ready_take": {"$ref": "#/$defs/artifact_ref"},
+        "retake_verdict": {"$ref": "#/$defs/artifact_ref"},
+        "output_state": {"$ref": "#/$defs/artifact_ref"},
+        "update_log": {"$ref": "#/$defs/artifact_ref"},
+        "next_work_order": {"$ref": "#/$defs/artifact_ref"}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_validated",
+        "pipeline_completed",
+        "outputs_validated",
+        "request_validation_script",
+        "output_validation_script"
+      ],
+      "properties": {
+        "request_validated": {"type": "boolean"},
+        "pipeline_completed": {"type": "boolean"},
+        "outputs_validated": {"type": "boolean"},
+        "request_validation_script": {"type": "string", "minLength": 1},
+        "output_validation_script": {"type": "string", "minLength": 1}
+      }
+    },
+    "guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_only",
+        "does_not_accept_canon",
+        "does_not_open_continuation",
+        "uses_real_or_user_submitted_media_fields"
+      ],
+      "properties": {
+        "snapshot_only": {"type": "boolean"},
+        "does_not_accept_canon": {"type": "boolean"},
+        "does_not_open_continuation": {"type": "boolean"},
+        "uses_real_or_user_submitted_media_fields": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["artifact_type", "path_or_id", "purpose"],
+      "properties": {
+        "artifact_type": {"type": "string", "minLength": 1},
+        "path_or_id": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "minLength": 1},
+        "schema_ref": {"type": "string"}
+      }
+    }
+  }
+}

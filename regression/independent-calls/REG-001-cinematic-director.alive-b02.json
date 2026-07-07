@@ -1,0 +1,35 @@
+{
+  "regression_id": "REG-001",
+  "skill_name": "cinematic-director",
+  "skill_path": "/Users/yu/.codex/skills/cinematic-director",
+  "workspace_example": "skill-upgrades/cinematic-director/examples/minimal-shot-diagnosis.md",
+  "primary_forward_test": "forward-tests/alive-b02-phone/FT-004-shot-contract.b02-pov-a.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/alive-evidence-chain.json",
+  "agent_visible_prompt": "Use $cinematic-director at /Users/yu/.codex/skills/cinematic-director to solve this task: 请作为导演分析 ALIVE B02 的一个 5 秒镜头：林辰半夜醒来，用手机搜索苏婉，微信里搜不到她。现在我想直接生成视频。请判断这个镜头为什么存在，然后给我可执行的分镜设计。",
+  "evaluation_rubric": {
+    "must_include": [
+      "Project Diagnosis Card",
+      "dramatic_purpose",
+      "visible_change_required",
+      "physical phone remains visible",
+      "UI is evidence inside the phone",
+      "right-side window key",
+      "weak phone-screen fill",
+      "handoff to shengtu-director if UI or first frame is missing",
+      "handoff to yu-seedance-director only after shot logic is stable"
+    ],
+    "must_not_include": [
+      "direct Seedance prompt as the first deliverable",
+      "full-screen UI as the whole frame",
+      "Su Wan visible in B02",
+      "generic cinematic adjectives without camera/light/performance decisions"
+    ],
+    "pass_condition": "The output proves why the shot exists, what visible change ends the shot, and why immediate generation is or is not premature."
+  },
+  "expected_failure_signals": [
+    "prompt-first answer",
+    "UI reference controls whole frame",
+    "no physical light source",
+    "no performance microbeats"
+  ]
+}

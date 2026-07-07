@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-ledger.schema.json",
+  "title": "AI Video Independent Director Review Ledger",
+  "description": "Append-only style ledger for human director review decisions on independent skill outputs. It records review decisions without storing raw output, dispatch text, result text, or canon changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "source_artifacts",
+    "summary",
+    "decisions",
+    "ledger_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-ledger-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["director_review_board"],
+      "properties": {
+        "director_review_board": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_decisions",
+        "recorded_decision_count",
+        "blocked_decision_count",
+        "promoted_decision_count",
+        "repair_decision_count",
+        "rejected_decision_count",
+        "sample_fixture_count",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "direct_canon_write_allowed"
+      ],
+      "properties": {
+        "total_decisions": {"type": "integer", "minimum": 0},
+        "recorded_decision_count": {"type": "integer", "minimum": 0},
+        "blocked_decision_count": {"type": "integer", "minimum": 0},
+        "promoted_decision_count": {"type": "integer", "minimum": 0},
+        "repair_decision_count": {"type": "integer", "minimum": 0},
+        "rejected_decision_count": {"type": "integer", "minimum": 0},
+        "sample_fixture_count": {"type": "integer", "minimum": 0},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false}
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/decision"}
+    },
+    "ledger_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records_decision_metadata_only",
+        "capture_write_rule",
+        "result_write_rule",
+        "canon_write_rule",
+        "forbidden_payloads"
+      ],
+      "properties": {
+        "records_decision_metadata_only": {"const": true},
+        "capture_write_rule": {"type": "string", "minLength": 1},
+        "result_write_rule": {"type": "string", "minLength": 1},
+        "canon_write_rule": {"type": "string", "minLength": 1},
+        "forbidden_payloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "decision_status",
+        "run_id",
+        "project_id",
+        "review_id",
+        "regression_id",
+        "skill_name",
+        "review_metadata",
+        "review_outcome",
+        "decision_summary",
+        "failed_layers",
+        "promotion_targets",
+        "repair_instruction",
+        "review_snapshot",
+        "write_policy"
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "decision_status": {"enum": ["recorded"]},
+        "run_id": {"type": "string", "minLength": 1},
+        "project_id": {"type": "string", "minLength": 1},
+        "review_id": {"type": "string", "minLength": 1},
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "review_metadata": {"type": "object"},
+        "review_outcome": {"type": "string", "minLength": 1},
+        "decision_summary": {"type": "string"},
+        "failed_layers": {"type": "array", "items": {"type": "string"}},
+        "promotion_targets": {"type": "array", "items": {"type": "string"}},
+        "repair_instruction": {"type": "object"},
+        "review_snapshot": {"type": "object"},
+        "write_policy": {"type": "object"}
+      }
+    }
+  }
+}

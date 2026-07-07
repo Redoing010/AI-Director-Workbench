@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-evidence-decision-pack.schema.json",
+  "title": "Director Goal Evidence Decision Pack",
+  "description": "Human director decision pack for imported director-goal evidence. It prepares decisions but cannot apply them, patch skills, write canon, or embed raw outputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_pack_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "decision_cards",
+    "outcome_lanes",
+    "decision_option_matrix",
+    "skill_decision_summary",
+    "next_review_actions",
+    "pack_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-evidence-decision-pack-v1"},
+    "decision_pack_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready_decision_count",
+        "record_skill_gap_recommendation_count",
+        "promote_recommendation_count",
+        "protocol_followup_count",
+        "existing_recorded_decision_count",
+        "pending_human_decision_count",
+        "target_skill_count",
+        "target_project_count",
+        "decision_applied",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "prompt_generation_allowed",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "human_director_required"
+      ],
+      "properties": {
+        "ready_decision_count": {"type": "integer", "minimum": 0},
+        "record_skill_gap_recommendation_count": {"type": "integer", "minimum": 0},
+        "promote_recommendation_count": {"type": "integer", "minimum": 0},
+        "protocol_followup_count": {"type": "integer", "minimum": 0},
+        "existing_recorded_decision_count": {"type": "integer", "minimum": 0},
+        "pending_human_decision_count": {"type": "integer", "minimum": 0},
+        "target_skill_count": {"type": "integer", "minimum": 0},
+        "target_project_count": {"type": "integer", "minimum": 0},
+        "decision_applied": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false},
+        "prompt_generation_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "human_director_required": {"const": true}
+      }
+    },
+    "decision_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "decision_card_id",
+          "regression_id",
+          "project_id",
+          "skill_name",
+          "recommended_outcome",
+          "recommendation_confidence",
+          "director_verdict_summary",
+          "decision_state",
+          "decision_rationale",
+          "unlock_if_recorded",
+          "still_blocked_until",
+          "source_refs",
+          "safety_checks"
+        ],
+        "properties": {
+          "decision_card_id": {"type": "string", "minLength": 1},
+          "regression_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "skill_name": {"type": "string", "minLength": 1},
+          "recommended_outcome": {"type": "string", "minLength": 1},
+          "recommendation_confidence": {"type": "string", "minLength": 1},
+          "director_verdict_summary": {"type": "string", "minLength": 1},
+          "decision_state": {"type": "object"},
+          "decision_rationale": {"type": "object"},
+          "unlock_if_recorded": {"type": "array"},
+          "still_blocked_until": {"type": "array"},
+          "source_refs": {"type": "object"},
+          "safety_checks": {"type": "object"}
+        }
+      }
+    },
+    "outcome_lanes": {"type": "array"},
+    "decision_option_matrix": {"type": "array"},
+    "skill_decision_summary": {"type": "array"},
+    "next_review_actions": {"type": "array"},
+    "pack_policy": {"type": "object"}
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/creative-base-marker-patch-plan.schema.json",
+  "title": "AI Video Creative Base Marker Patch Plan",
+  "description": "Read-only minimal patch planning artifact for Creative Base marker gaps after human director review decisions. It can prepare a separate patch request but cannot write skill, canon, capture, or result files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "patch_candidates",
+    "blocked_decisions",
+    "plan_policy",
+    "next_step_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-creative-base-marker-patch-plan-v1"},
+    "plan_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_marker_review_items",
+        "total_decisions",
+        "patch_candidate_count",
+        "ready_for_patch_request_count",
+        "needs_scope_review_count",
+        "blocked_decision_count",
+        "direct_skill_write_allowed",
+        "installed_skill_write_allowed",
+        "direct_canon_write_allowed",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "raw_output_embedded",
+        "dispatch_text_embedded",
+        "result_text_embedded"
+      ],
+      "properties": {
+        "total_marker_review_items": {"type": "integer", "minimum": 0},
+        "total_decisions": {"type": "integer", "minimum": 0},
+        "patch_candidate_count": {"type": "integer", "minimum": 0},
+        "ready_for_patch_request_count": {"type": "integer", "minimum": 0},
+        "needs_scope_review_count": {"type": "integer", "minimum": 0},
+        "blocked_decision_count": {"type": "integer", "minimum": 0},
+        "direct_skill_write_allowed": {"const": false},
+        "installed_skill_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "raw_output_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "result_text_embedded": {"const": false}
+      }
+    },
+    "patch_candidates": {"type": "array"},
+    "blocked_decisions": {"type": "array"},
+    "plan_policy": {"type": "object"},
+    "next_step_recommendation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

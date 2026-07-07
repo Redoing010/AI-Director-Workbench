@@ -1,0 +1,419 @@
+{
+  "schema_version": "ai-video-director-routing-packet-v1",
+  "packet_id": "DRP-if-then-chenzhen",
+  "source_refs": {
+    "project_diagnosis_card": "project-corpus/diagnosis-cards/if-then-chenzhen.json",
+    "project_film_language_map": "director-matrices/project-film-language-map.v1.json",
+    "film_language_decision_matrix": "director-matrices/film-language-decision-matrix.v1.json"
+  },
+  "project_snapshot": {
+    "project_id": "if-then-chenzhen",
+    "project_name": "如果当初·沉痕",
+    "project_type": "screenplay_storyboard_hybrid",
+    "current_stage": "retake",
+    "primary_blocker": "reference_roles",
+    "dramatic_objective": "把“如果当初”从平行人生展示改成一个人停止把责任外包给命运的电影结构。",
+    "visible_change_required": "观众必须看见硬币、黑车、合同、倒计时、后视镜等物件如何一步步把陈默推向不再抛硬币的行为。",
+    "next_best_action": "继续用 S003 retake 链验证 reference-role 污染、one-variable repair 和真实尾帧继承；结构层只在用户要求改剧本时回到 cinematic-director。",
+    "required_skill_route": [
+      "yu-seedance-director",
+      "cinematic-director",
+      "shengtu-director",
+      "cinematic-deoil"
+    ]
+  },
+  "route_type": "retake_boundary",
+  "route_intent": "Preserve the screenplay-storyboard structure while routing S003 mirror failure to reference-role retake, not shot rewrite.",
+  "active_decisions": [
+    {
+      "priority": "primary",
+      "decision_id": "FL-009",
+      "dramatic_task": "responsibility_decision_object",
+      "use_for": "硬币、方向盘、合同、倒计时等物件承担责任主题。",
+      "why_now": "《如果当初》的哲学必须落在手和物件动作上，不是主题台词。",
+      "handoff_guard": "If story layer is reopened, keep surgical patch and runtime audit; do not rewrite 46-shot structure.",
+      "audience_visible_change": "观众看见人物不再把选择交给机制：手停住、物件被攥住、动作没有被执行。",
+      "shot_size_policy": {
+        "preferred": [
+          "insert",
+          "close_up",
+          "medium_close"
+        ],
+        "why": "物件机制需要手、道具和脸部边缘共同承担主题。"
+      },
+      "composition_policy": {
+        "primary": "insert_evidence",
+        "subject_placement": "硬币、合同、方向盘或药盒在前景，人物脸部可只保留局部。",
+        "depth_or_negative_space": "负空间让未选择的路径存在，但不变成解释台词。"
+      },
+      "camera_policy": {
+        "primary_movement": "locked_static",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "object_motif_repeat",
+        "movement_reason": "静止让动作是否发生成为重点，避免把主题拍成宣言。",
+        "forbidden": [
+          "victory_push_in",
+          "speech_close_up_first",
+          "new_symbol_without_setup"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "rain street reflection",
+          "dashboard light",
+          "kitchen practical",
+          "hospital practical"
+        ],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "object texture and hand pressure readable",
+        "forbidden": [
+          "heroic glow",
+          "glossy success ad light"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "coin scrape",
+          "hand tighten",
+          "paper shift",
+          "rain on glass",
+          "breath release"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "silence replaces theme explanation"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "hands",
+          "breath",
+          "weight",
+          "gaze off object"
+        ],
+        "microbeats": [
+          "thumb stops coin",
+          "fingers close",
+          "breath releases",
+          "eyes do not seek permission"
+        ],
+        "forbidden": [
+          "theme monologue",
+          "triumphant smile",
+          "easy victory pose"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "decision triggers a new external event",
+          "object action and dialogue both carry climax"
+        ],
+        "handoff": [
+          "cinematic-director keeps surgical patch and runtime audit before execution"
+        ]
+      },
+      "avoid": [
+        "哲学台词化",
+        "结尾变爽点",
+        "不签等于胜利宣言"
+      ]
+    },
+    {
+      "priority": "primary",
+      "decision_id": "FL-001",
+      "dramatic_task": "first_realization",
+      "use_for": "陈默第一次意识到黑车机制、后视镜眼睛或选择后果。",
+      "why_now": "S003 的后视镜应是意识压力，而不是新角色展示。",
+      "handoff_guard": "Mirror reflection can show tired eyes only; full driver face, second face and villain acting stay forbidden.",
+      "audience_visible_change": "观众看见人物从尚未承认到被迫承认：眼神停住、呼吸变浅、手部动作中断。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up"
+        ],
+        "why": "脸和上半身足够近，可以读到眼神、呼吸和肩颈，但仍保留道具或空间压力。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "主体偏三分线，给被否认的对象或证据留出负空间。",
+        "depth_or_negative_space": "负空间承担缺席感，前景道具或屏幕证据保持可读。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_or_single_reaction",
+        "movement_reason": "慢推只放大意识变化，不制造外部事件。",
+        "forbidden": [
+          "whip",
+          "orbit_without_power_change",
+          "random_zoom",
+          "multi_camera_motion"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "window key",
+          "practical lamp",
+          "weak screen fill"
+        ],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "matte skin with readable eyes, no cosmetic shine",
+        "forbidden": [
+          "unmotivated flash",
+          "beauty glow",
+          "floating halo"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "breath catch",
+          "cloth shift",
+          "phone tap stop",
+          "room tone drop"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound narrows after evidence lands"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "gaze",
+          "breath",
+          "hands",
+          "shoulders"
+        ],
+        "microbeats": [
+          "short blink",
+          "finger stops before next tap",
+          "shallow inhale",
+          "shoulder line tightens"
+        ],
+        "forbidden": [
+          "crying collapse",
+          "villain stare",
+          "explanatory line"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "UI state change plus large physical action both need to happen",
+          "the realization also triggers a location change"
+        ],
+        "handoff": [
+          "cinematic-director locks shot contract",
+          "yu-seedance-director compiles only after evidence state is stable"
+        ]
+      },
+      "avoid": [
+        "generic cinematic adjectives",
+        "full-screen UI takeover",
+        "music-driven emotion"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-005",
+      "dramatic_task": "relationship_shift",
+      "use_for": "陈默与不同人生痕迹、家人、投资人或旧自我的关系变化。",
+      "why_now": "关系变化应靠眼线、距离、物件和负空间，而不是台词解释。",
+      "handoff_guard": "Use only when both sides of the relationship are present and the scene is not a pure object decision.",
+      "audience_visible_change": "观众看见两人之间的距离、眼线、遮挡或负空间发生变化。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium",
+          "medium_close",
+          "over_the_shoulder"
+        ],
+        "why": "中景和过肩能同时保留人物关系和空间距离。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "一方占据主动空间，另一方被门框、桌面、玻璃或负空间压住。",
+        "depth_or_negative_space": "负空间显示关系断裂，前景遮挡显示信息隔阂。"
+      },
+      "camera_policy": {
+        "primary_movement": "locked_static",
+        "camera_height": "eye_level",
+        "camera_angle": "over_the_shoulder",
+        "edit_strategy": "reverse_cut_or_eyeline_match",
+        "movement_reason": "关系变化常靠反切、眼线和距离，而不是炫技运动。",
+        "forbidden": [
+          "unmotivated_orbit",
+          "random_push_on_both_faces",
+          "axis_flip"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "window key",
+          "table practical",
+          "street light through glass"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "natural skin and readable eye line",
+        "forbidden": [
+          "romance glow without source",
+          "beauty face flattening"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "room tone",
+          "cup or object contact",
+          "line ending breath",
+          "silence between replies"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "silence can replace explanatory dialogue"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "gaze",
+          "distance",
+          "hands",
+          "posture"
+        ],
+        "microbeats": [
+          "look away",
+          "hand withdraws",
+          "weight shifts back",
+          "reply delayed"
+        ],
+        "forbidden": [
+          "theme speech",
+          "melodrama",
+          "exaggerated confrontation"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "both characters need separate emotional turns",
+          "a prop action changes the relationship"
+        ],
+        "handoff": [
+          "cinematic-director may keep as shot/reverse-shot before execution"
+        ]
+      },
+      "avoid": [
+        "unmotivated orbit",
+        "decorative close-ups",
+        "dialogue explaining subtext"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-010",
+      "dramatic_task": "threshold_crossing",
+      "use_for": "黑车、后视镜、车门、合同空间和现实层级阈值。",
+      "why_now": "层级边界要通过门、镜、雨夜车内声音和空间反馈建立。",
+      "handoff_guard": "No portal glow; no S004 collision continuation from failed S003.",
+      "audience_visible_change": "观众看见人物跨过边界后，现实规则、服务流程或空间反馈发生微妙变化。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_wide",
+          "medium",
+          "over_the_shoulder"
+        ],
+        "why": "阈值镜头要同时看见人物、边界和边界后的空间反馈。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "门框、玻璃、车窗或屏幕边缘作为前景框住人物。",
+        "depth_or_negative_space": "边界前后各保留一层空间，让规则变化可见。"
+      },
+      "camera_policy": {
+        "primary_movement": "dolly",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "cross_threshold_then_hold",
+        "movement_reason": "跟随跨越边界后停住，让异常由空间反馈显现。",
+        "forbidden": [
+          "teleport_cut",
+          "horror_jump_scare",
+          "abstract_transition_without_anchor"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "street practical",
+          "interior window key",
+          "glass reflection",
+          "dashboard light"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "glass reflections motivated and not face-replacing",
+        "forbidden": [
+          "portal glow",
+          "unmotivated color wash",
+          "reflection controls identity"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "door bell",
+          "step across threshold",
+          "street tone muffles",
+          "service-system beep"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound changes at exact threshold crossing"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "pace",
+          "head turn",
+          "pause",
+          "hand on door or phone"
+        ],
+        "microbeats": [
+          "step slows",
+          "eyes scan normal space",
+          "hand remains on handle",
+          "breath pauses after crossing"
+        ],
+        "forbidden": [
+          "explaining the rule change",
+          "instant panic",
+          "looking at camera"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "crossing and evidence reveal both need clarity",
+          "new character interaction starts after threshold"
+        ],
+        "handoff": [
+          "shengtu-director if geography or glass reference is missing"
+        ]
+      },
+      "avoid": [
+        "传送门光效",
+        "空间突然替换",
+        "玻璃参考污染人物身份"
+      ]
+    }
+  ],
+  "do_not_use": [
+    {
+      "decision_id": "FL-006",
+      "dramatic_task": "mythic_fate_presence",
+      "reason": "《如果当初》的哲学重量不是神话史诗尺度，不能用王者归来式环绕替代物件机制。"
+    },
+    {
+      "decision_id": "FL-003",
+      "dramatic_task": "force_generation",
+      "reason": "S003 后视镜失败不是身体发力问题，不能用动作发力逻辑修参考污染。"
+    }
+  ],
+  "next_director_action": "For S003, preserve the valid rack-focus shot and route mirror_reflection_lock to yu-seedance-director; for story patch, use FL-009 to keep responsibility embodied in object action.",
+  "machine_guards": {
+    "prompt_first_forbidden": true,
+    "requires_project_diagnosis_card": true,
+    "requires_handoff_guard": true,
+    "continuation_uses_observed_end_state": true,
+    "asset_support_does_not_compile_clip": false
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-analysis-review-workbench.schema.json",
+  "title": "AI Video Director Goal Analysis Review Workbench",
+  "description": "Human director review workbench for project-level analysis briefs. It lets the user accept, deepen, reframe, defer, or reject analysis before any generation, dispatch, skill patch, or canon write is allowed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workbench_id",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "items",
+    "workbench_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-analysis-review-workbench-v1"},
+    "workbench_id": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_items",
+        "review_ready_count",
+        "pending_decision_count",
+        "project_count",
+        "prompt_generation_allowed",
+        "live_dispatch_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed"
+      ],
+      "properties": {
+        "total_items": {"type": "integer", "minimum": 0},
+        "review_ready_count": {"type": "integer", "minimum": 0},
+        "pending_decision_count": {"type": "integer", "minimum": 0},
+        "project_count": {"type": "integer", "minimum": 0},
+        "prompt_generation_allowed": {"const": false},
+        "live_dispatch_allowed": {"const": false},
+        "skill_patch_allowed": {"const": false},
+        "canon_write_allowed": {"const": false}
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "review_id",
+          "brief_id",
+          "project_id",
+          "project_name",
+          "review_stage",
+          "item_status",
+          "review_question",
+          "decision_options",
+          "analysis_axes",
+          "required_answers",
+          "safety_checks"
+        ],
+        "properties": {
+          "review_id": {"type": "string", "minLength": 1},
+          "brief_id": {"type": "string", "minLength": 1},
+          "project_id": {"type": "string", "minLength": 1},
+          "project_name": {"type": "string", "minLength": 1},
+          "review_stage": {"type": "string", "minLength": 1},
+          "item_status": {"type": "string", "minLength": 1},
+          "review_question": {"type": "string", "minLength": 1},
+          "decision_options": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "analysis_axes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "required_answers": {"type": "array", "minItems": 1},
+          "safety_checks": {"type": "object"}
+        }
+      }
+    },
+    "workbench_policy": {"type": "object"}
+  }
+}

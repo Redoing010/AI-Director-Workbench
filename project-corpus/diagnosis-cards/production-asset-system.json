@@ -1,0 +1,102 @@
+{
+  "schema_version": "ai-video-project-diagnosis-card-v1",
+  "project_id": "production-asset-system",
+  "project_name": "AI 视频生产资产系统",
+  "project_type": "asset_system",
+  "source_context": {
+    "workspace": "/Users/yu/Documents/导演的建立",
+    "input_type": "reference_asset",
+    "known_files": [
+      "docs/project-retrospective-matrix-v1.md",
+      "forward-tests/gesar-scene-production/FT-008-production-asset-package.demon-realm-soul-tree.json"
+    ],
+    "active_sequence_or_scene": "角色、场景、道具、UI、首尾帧和 reference-role 管理"
+  },
+  "current_stage": "asset_planning",
+  "primary_blocker": "assets",
+  "secondary_blockers": [
+    "reference_roles",
+    "continuity",
+    "qc"
+  ],
+  "dramatic_objective": "把参考图从漂亮素材升级为可生产、可继承、可排除污染的资产控制系统。",
+  "visible_change_required": "每张资产图都必须说明控制什么、不能控制什么，以及它如何服务后续 shot contract、clip contract 或 retake。",
+  "must_not_break": [
+    "mood frame 不能直接当生产图",
+    "一张参考图不能同时控制身份、姿势、空间、光影、风格和动作",
+    "角色 DNA 不控制镜头构图",
+    "场景 master wide 不控制每镜景别",
+    "首尾帧必须让位于真实 accepted observed_end_state"
+  ],
+  "project_specific_rules": [
+    "角色资产至少区分 identity、wardrobe、expression、body pose、hand-object。",
+    "场景资产至少区分 master wide、top-down plan、elevation、material board、camera lighting map。",
+    "每个 reference role 同时写 controls 和 must_not_control。"
+  ],
+  "diagnostic_findings": [
+    {
+      "problem_id": "ASSET-P01",
+      "layer": "assets",
+      "finding": "漂亮 mood frame 被误当生产控制图。",
+      "risk": "模型继承了气氛，却失去空间、路线、光源和材质约束。",
+      "repair_direction": "把 mood frame 升级为 master wide、top-down、elevation、material、camera lighting map。",
+      "required_gate": "production_asset_checklist"
+    },
+    {
+      "problem_id": "ASSET-P02",
+      "layer": "reference_roles",
+      "finding": "参考图一图多控，导致身份、光影、姿势和空间互相污染。",
+      "risk": "生成结果每次都像在重启项目，连续性无法维持。",
+      "repair_direction": "为每张参考图写 transfer / exclusion，并按资产职责注册。",
+      "required_gate": "reference_role_registry"
+    },
+    {
+      "problem_id": "ASSET-P03",
+      "layer": "continuity",
+      "finding": "角色三视图和道具设定无法直接支持动作镜头。",
+      "risk": "手部、道具接触和动作端点在视频生成中漂移。",
+      "repair_direction": "补 hand-object 操作图、表情谱、动作谱和首尾帧候选。",
+      "required_gate": "action_asset_support"
+    },
+    {
+      "problem_id": "ASSET-P04",
+      "layer": "qc",
+      "finding": "资产图如果没有真实光源规则，会把假光源带进每个镜头。",
+      "risk": "后续视频统一出现油亮皮肤、漂浮轮廓光或蜡像感。",
+      "repair_direction": "在资产包内绑定 camera_lighting_map 和 photographic realism constraints。",
+      "required_gate": "asset_light_map"
+    }
+  ],
+  "director_goal_mapping": [
+    {
+      "goal_id": "ASSET-G01",
+      "director_target": "资产是生产控制件，不是单张漂亮图。",
+      "why_it_matters": "shengtu-director 必须成为资产系统设计器。",
+      "skill_owner": "shengtu-director",
+      "acceptance_signal": "production_asset_checklist 覆盖角色、道具、场景、UI、光源和首尾帧。"
+    },
+    {
+      "goal_id": "ASSET-G02",
+      "director_target": "资产必须服务镜头合同和生成状态。",
+      "why_it_matters": "cinematic-director 和 yu-seedance-director 要共享同一套 reference registry。",
+      "skill_owner": "cinematic-director",
+      "acceptance_signal": "shot contract 能引用资产职责而不被资产反向污染。"
+    },
+    {
+      "goal_id": "ASSET-G03",
+      "director_target": "资产层提前防止光源和皮肤问题。",
+      "why_it_matters": "cinematic-deoil 的 QC 规则应该前置到资产生产。",
+      "skill_owner": "cinematic-deoil",
+      "acceptance_signal": "每个 lighting map 有 motivated source、negative fill 和反光来源说明。"
+    }
+  ],
+  "next_best_action": "把每个项目的角色、道具、场景、UI 和首尾帧先登记成 reference-role registry，再决定是否进入具体 clip 编译。",
+  "required_skill_route": [
+    "shengtu-director",
+    "cinematic-director",
+    "yu-seedance-director",
+    "cinematic-deoil"
+  ],
+  "deliverable_now": "production asset diagnosis card + reference-role gate",
+  "handoff_needed": "继续资产生产时，需要明确当前资产服务的是身份锁、空间 geography、动作参考、风格参考、首帧还是尾帧。"
+}

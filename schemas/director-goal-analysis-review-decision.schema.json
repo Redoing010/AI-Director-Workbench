@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-analysis-review-decision.schema.json",
+  "title": "AI Video Director Goal Analysis Review Decision",
+  "description": "Human decision request for project-level analysis briefs. A decision can mark analysis as useful input for the director goal, request deeper project review, reframe the problem, defer source refresh, or reject the brief, while keeping all execution writes blocked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "review_id",
+    "brief_id",
+    "project_id",
+    "sample_fixture",
+    "dry_run",
+    "review_metadata",
+    "review_outcome",
+    "decision_summary",
+    "analysis_decision",
+    "review_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-analysis-review-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "review_id": {"type": "string", "minLength": 1},
+    "brief_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "review_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_id", "review_time", "notes"],
+      "properties": {
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "review_time": {"type": "string", "minLength": 1},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "review_outcome": {
+      "enum": [
+        "accept_as_director_goal_input",
+        "needs_project_deep_dive",
+        "needs_problem_reframe",
+        "defer_until_source_refresh",
+        "reject_as_not_relevant"
+      ]
+    },
+    "decision_summary": {"type": "string"},
+    "analysis_decision": {"type": "object"},
+    "review_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

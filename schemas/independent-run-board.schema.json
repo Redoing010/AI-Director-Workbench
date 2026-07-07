@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-run-board.schema.json",
+  "title": "AI Video Independent Run Board",
+  "description": "App-facing board for independent skill regression runs. It exposes status, paths, hashes, and operator next actions without exposing hidden evaluator material or raw agent answers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "source_manifest",
+    "source_ledger",
+    "overall_status",
+    "boundary_contract",
+    "summary",
+    "tasks",
+    "operator_next_actions",
+    "app_contract"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-run-board-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "source_manifest": {"$ref": "#/$defs/source_file"},
+    "source_ledger": {"$ref": "#/$defs/source_file"},
+    "overall_status": {
+      "enum": ["awaiting_outputs", "partial_outputs", "needs_review", "pass"]
+    },
+    "boundary_contract": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_tasks",
+        "dispatch_ready_count",
+        "capture_ready_count",
+        "output_ready_count",
+        "pending_output_count",
+        "needs_review_count",
+        "pass_count"
+      ],
+      "properties": {
+        "total_tasks": {"type": "integer", "minimum": 0},
+        "dispatch_ready_count": {"type": "integer", "minimum": 0},
+        "capture_ready_count": {"type": "integer", "minimum": 0},
+        "output_ready_count": {"type": "integer", "minimum": 0},
+        "pending_output_count": {"type": "integer", "minimum": 0},
+        "needs_review_count": {"type": "integer", "minimum": 0},
+        "pass_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/task"}
+    },
+    "operator_next_actions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "app_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_candidate",
+        "visible_in_app",
+        "read_only_fields",
+        "write_targets",
+        "forbidden_shortcuts"
+      ],
+      "properties": {
+        "page_candidate": {"type": "string", "minLength": 1},
+        "visible_in_app": {"type": "boolean"},
+        "read_only_fields": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "write_targets": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "forbidden_shortcuts": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string"}
+      }
+    },
+    "file_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "exists", "bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "exists": {"type": "boolean"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": ["string", "null"]}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regression_id",
+        "skill_name",
+        "expected_focus",
+        "status",
+        "paths",
+        "files",
+        "validation_notes",
+        "next_operator_action"
+      ],
+      "properties": {
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "expected_focus": {"type": "string", "minLength": 1},
+        "status": {
+          "enum": ["pending_output", "needs_review", "pass"]
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dispatch_packet_path",
+            "capture_path",
+            "output_path"
+          ],
+          "properties": {
+            "dispatch_packet_path": {"type": "string", "minLength": 1},
+            "capture_path": {"type": "string", "minLength": 1},
+            "output_path": {"type": "string", "minLength": 1}
+          }
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prompt",
+            "dispatch_packet",
+            "capture_template",
+            "capture",
+            "output"
+          ],
+          "properties": {
+            "prompt": {"$ref": "#/$defs/file_status"},
+            "dispatch_packet": {"$ref": "#/$defs/file_status"},
+            "capture_template": {"$ref": "#/$defs/file_status"},
+            "capture": {"$ref": "#/$defs/file_status"},
+            "output": {"$ref": "#/$defs/file_status"}
+          }
+        },
+        "validation_notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "next_operator_action": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

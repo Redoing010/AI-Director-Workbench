@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu.local/schemas/director-goal-protocol-patch-scope-decision.schema.json",
+  "title": "Director Goal Protocol Patch Scope Decision",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "decision_id",
+    "design_pack_id",
+    "design_id",
+    "source_draft_id",
+    "source_followup_id",
+    "sample_fixture",
+    "dry_run",
+    "target_skill",
+    "scope_review_outcome",
+    "decision_metadata",
+    "director_scope_judgement",
+    "source_design_snapshot",
+    "write_policy",
+    "forbidden_material"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-protocol-patch-scope-decision-v1"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "design_pack_id": {"type": "string", "minLength": 1},
+    "design_id": {"type": "string", "minLength": 1},
+    "source_draft_id": {"type": "string", "minLength": 1},
+    "source_followup_id": {"type": "string", "minLength": 1},
+    "sample_fixture": {"type": "boolean"},
+    "dry_run": {"type": "boolean"},
+    "target_skill": {"type": "string"},
+    "target_layers": {"type": "array"},
+    "scope_review_outcome": {
+      "enum": [
+        "blocked_until_protocol_patch_design",
+        "approve_for_manual_protocol_patch_design",
+        "request_narrower_protocol_scope",
+        "block_until_more_evidence",
+        "reject_protocol_patch_design"
+      ]
+    },
+    "decision_metadata": {"type": "object"},
+    "director_scope_judgement": {"type": "object"},
+    "source_design_snapshot": {"type": "object"},
+    "write_policy": {"type": "object"},
+    "forbidden_material": {"type": "array"}
+  },
+  "additionalProperties": true
+}

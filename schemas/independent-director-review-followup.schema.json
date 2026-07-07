@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/independent-director-review-followup.schema.json",
+  "title": "AI Video Independent Director Review Follow-up Queue",
+  "description": "Read-only follow-up queue derived from recorded human director review decisions. It turns ledger decisions into next production actions without writing capture files, independent result files, project canon, or state snapshots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_name",
+    "queue_status",
+    "source_artifacts",
+    "summary",
+    "followups",
+    "queue_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-independent-director-review-followup-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string"},
+    "queue_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["director_review_ledger", "director_review_workbench"],
+      "properties": {
+        "director_review_ledger": {"$ref": "#/$defs/source_file"},
+        "director_review_workbench": {"$ref": "#/$defs/source_file"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_followups",
+        "promotion_followup_count",
+        "repair_followup_count",
+        "reject_followup_count",
+        "pending_followup_count",
+        "blocked_followup_count",
+        "raw_output_embedded",
+        "result_text_embedded",
+        "dispatch_text_embedded",
+        "direct_capture_write_allowed",
+        "direct_result_write_allowed",
+        "direct_canon_write_allowed",
+        "direct_state_write_allowed"
+      ],
+      "properties": {
+        "total_followups": {"type": "integer", "minimum": 0},
+        "promotion_followup_count": {"type": "integer", "minimum": 0},
+        "repair_followup_count": {"type": "integer", "minimum": 0},
+        "reject_followup_count": {"type": "integer", "minimum": 0},
+        "pending_followup_count": {"type": "integer", "minimum": 0},
+        "blocked_followup_count": {"type": "integer", "minimum": 0},
+        "raw_output_embedded": {"const": false},
+        "result_text_embedded": {"const": false},
+        "dispatch_text_embedded": {"const": false},
+        "direct_capture_write_allowed": {"const": false},
+        "direct_result_write_allowed": {"const": false},
+        "direct_canon_write_allowed": {"const": false},
+        "direct_state_write_allowed": {"const": false}
+      }
+    },
+    "followups": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/followup"}
+    },
+    "queue_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_only_queue",
+        "derived_from_ledger_only",
+        "requires_separate_work_order_before_canon",
+        "one_variable_repair_only",
+        "forbidden_payloads"
+      ],
+      "properties": {
+        "read_only_queue": {"const": true},
+        "derived_from_ledger_only": {"const": true},
+        "requires_separate_work_order_before_canon": {"const": true},
+        "one_variable_repair_only": {"const": true},
+        "forbidden_payloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "followup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "followup_id",
+        "decision_id",
+        "review_id",
+        "regression_id",
+        "skill_name",
+        "review_outcome",
+        "followup_type",
+        "followup_status",
+        "primary_action",
+        "recommended_skill_route",
+        "source_decision_summary",
+        "failed_layers",
+        "promotion_targets",
+        "repair_instruction",
+        "required_before_execution",
+        "output_contract",
+        "safety_checks"
+      ],
+      "properties": {
+        "followup_id": {"type": "string", "minLength": 1},
+        "decision_id": {"type": "string", "minLength": 1},
+        "review_id": {"type": "string", "minLength": 1},
+        "regression_id": {"type": "string", "minLength": 1},
+        "skill_name": {"type": "string", "minLength": 1},
+        "review_outcome": {"type": "string", "minLength": 1},
+        "followup_type": {"type": "string", "minLength": 1},
+        "followup_status": {"type": "string", "minLength": 1},
+        "primary_action": {"type": "string", "minLength": 1},
+        "recommended_skill_route": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "source_decision_summary": {"type": "string"},
+        "failed_layers": {"type": "array", "items": {"type": "string"}},
+        "promotion_targets": {"type": "array", "items": {"type": "string"}},
+        "repair_instruction": {"type": "object"},
+        "required_before_execution": {"type": "array", "items": {"type": "string"}},
+        "output_contract": {"type": "object"},
+        "safety_checks": {"type": "object"}
+      }
+    }
+  }
+}

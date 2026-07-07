@@ -1,0 +1,416 @@
+{
+  "schema_version": "ai-video-director-routing-packet-v1",
+  "packet_id": "DRP-unfinished-short-storyboard",
+  "source_refs": {
+    "project_diagnosis_card": "project-corpus/diagnosis-cards/unfinished-short-storyboard.json",
+    "project_film_language_map": "director-matrices/project-film-language-map.v1.json",
+    "film_language_decision_matrix": "director-matrices/film-language-decision-matrix.v1.json"
+  },
+  "project_snapshot": {
+    "project_id": "unfinished-short-storyboard",
+    "project_name": "未完成短分镜项目",
+    "project_type": "short_fragment_storyboard",
+    "current_stage": "intake",
+    "primary_blocker": "film_language",
+    "dramatic_objective": "把未完成片段从粗略镜头顺序推进成可拍、可生成、可返修的导演分镜路径。",
+    "visible_change_required": "观众必须能看见每个镜头承担的动作端点、信息变化或情绪转折，而不是只看到一串漂亮画面。",
+    "next_best_action": "对未完成分镜先生成 mini Project Diagnosis Card 和 storyboard table；只有镜头字段稳定后，才交给 Seedance 编译。",
+    "required_skill_route": [
+      "cinematic-director",
+      "shengtu-director",
+      "yu-seedance-director",
+      "cinematic-deoil"
+    ]
+  },
+  "route_type": "director_decision",
+  "route_intent": "Turn unfinished fragments into a minimal diagnosis, storyboard table, and clip path without premature generation.",
+  "active_decisions": [
+    {
+      "priority": "primary",
+      "decision_id": "FL-002",
+      "dramatic_task": "spatial_orientation",
+      "use_for": "先建立入口、出口、人物路线、道具位置和声音来源。",
+      "why_now": "短分镜最容易因为缺最小 geography 而剪不起来。",
+      "handoff_guard": "Do not compile until screen direction, key prop and start/end state are clear.",
+      "audience_visible_change": "观众从不知道空间规则，到能判断人物将从哪里来、去哪里、危险来自哪边。",
+      "shot_size_policy": {
+        "preferred": [
+          "wide",
+          "extreme_wide",
+          "medium_wide"
+        ],
+        "why": "广景和中远景能建立轴线、前中后景和可行动空间。"
+      },
+      "composition_policy": {
+        "primary": "deep_space",
+        "subject_placement": "主体放在可行动路线的一端，危险或目标放在相反方向。",
+        "depth_or_negative_space": "前景建立遮挡，中景给行动路线，后景标记目标或威胁。"
+      },
+      "camera_policy": {
+        "primary_movement": "lateral_track",
+        "camera_height": "slightly_high",
+        "camera_angle": "high_angle",
+        "edit_strategy": "single_geography_setup_before_detail",
+        "movement_reason": "横移或略高角度让空间关系展开，不靠台词解释地理。",
+        "forbidden": [
+          "face_only_close_up",
+          "axis_flip",
+          "decorative_orbit"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "sky light",
+          "window key",
+          "fire practical",
+          "street practical"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "surface detail prioritized over face glamour",
+        "forbidden": [
+          "light with no visible source",
+          "day-night drift"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "footsteps by direction",
+          "wind or room tone by distance",
+          "offscreen threat from correct side"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound can lead from the direction of next action"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "body orientation",
+          "walking line",
+          "head turn"
+        ],
+        "microbeats": [
+          "pause at threshold",
+          "look toward target",
+          "weight shifts before moving"
+        ],
+        "forbidden": [
+          "front-facing posing",
+          "unmotivated stillness"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "geography reveal and action result both need emphasis",
+          "crowd motion overwhelms the route"
+        ],
+        "handoff": [
+          "shengtu-director if top_down_plan or master_wide is missing"
+        ]
+      },
+      "avoid": [
+        "only face close-up",
+        "unclear screen direction",
+        "random background scale"
+      ]
+    },
+    {
+      "priority": "primary",
+      "decision_id": "FL-001",
+      "dramatic_task": "first_realization",
+      "use_for": "短片段里的人物意识转折或第一反应。",
+      "why_now": "未完成分镜常需要先锁情绪变化，而不是直接生成画面。",
+      "handoff_guard": "Use only when the visible change is emotional realization, not a physical action endpoint.",
+      "audience_visible_change": "观众看见人物从尚未承认到被迫承认：眼神停住、呼吸变浅、手部动作中断。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up"
+        ],
+        "why": "脸和上半身足够近，可以读到眼神、呼吸和肩颈，但仍保留道具或空间压力。"
+      },
+      "composition_policy": {
+        "primary": "asymmetrical_balance",
+        "subject_placement": "主体偏三分线，给被否认的对象或证据留出负空间。",
+        "depth_or_negative_space": "负空间承担缺席感，前景道具或屏幕证据保持可读。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_or_single_reaction",
+        "movement_reason": "慢推只放大意识变化，不制造外部事件。",
+        "forbidden": [
+          "whip",
+          "orbit_without_power_change",
+          "random_zoom",
+          "multi_camera_motion"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "window key",
+          "practical lamp",
+          "weak screen fill"
+        ],
+        "contrast": "medium or controlled_high_contrast",
+        "skin_or_surface": "matte skin with readable eyes, no cosmetic shine",
+        "forbidden": [
+          "unmotivated flash",
+          "beauty glow",
+          "floating halo"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "breath catch",
+          "cloth shift",
+          "phone tap stop",
+          "room tone drop"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound narrows after evidence lands"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "gaze",
+          "breath",
+          "hands",
+          "shoulders"
+        ],
+        "microbeats": [
+          "short blink",
+          "finger stops before next tap",
+          "shallow inhale",
+          "shoulder line tightens"
+        ],
+        "forbidden": [
+          "crying collapse",
+          "villain stare",
+          "explanatory line"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "low",
+        "split_if": [
+          "UI state change plus large physical action both need to happen",
+          "the realization also triggers a location change"
+        ],
+        "handoff": [
+          "cinematic-director locks shot contract",
+          "yu-seedance-director compiles only after evidence state is stable"
+        ]
+      },
+      "avoid": [
+        "generic cinematic adjectives",
+        "full-screen UI takeover",
+        "music-driven emotion"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-003",
+      "dramatic_task": "force_generation",
+      "use_for": "短动作片段里需要证明发力来源的镜头。",
+      "why_now": "如果用户给的是动作顺序，先分清发力与结果。",
+      "handoff_guard": "Split before execution if the result also needs its own clear endpoint.",
+      "audience_visible_change": "观众看见力量从重心、肩颈、手部和道具接触中产生，而不是只看见结果。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_close",
+          "close_up",
+          "insert"
+        ],
+        "why": "近景和插入能读清手部、刃口、肩颈和重心变化。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "手、武器或道具压在前景，肩颈和脸部在中景承担发力气息。",
+        "depth_or_negative_space": "背景只保留目标表面或受力对象，减少无关反应。"
+      },
+      "camera_policy": {
+        "primary_movement": "slow_push_in",
+        "camera_height": "low",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "hold_until_contact",
+        "movement_reason": "低位短推把力量集中到手部和刃口接触，不偷跑到结果。",
+        "forbidden": [
+          "wide_explosion_first",
+          "multiple_major_camera_moves",
+          "reaction_cut_before_contact"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "fire practical",
+          "tree crack light",
+          "weapon glint from source",
+          "wet stone bounce"
+        ],
+        "contrast": "controlled_high_contrast",
+        "skin_or_surface": "sweat or wetness only if physically motivated",
+        "forbidden": [
+          "greasy T-zone shine",
+          "floating rim light",
+          "unmotivated divine glow"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "breath compression",
+          "cloth strain",
+          "weapon grip",
+          "impact start"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sync sound tightens before impact"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "hands",
+          "shoulders",
+          "weight",
+          "jaw"
+        ],
+        "microbeats": [
+          "fingers lock",
+          "shoulder drops",
+          "breath held",
+          "weight drives forward"
+        ],
+        "forbidden": [
+          "generic angry face",
+          "overacting scream",
+          "floating weapon"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "impact result also needs to be shown",
+          "environment collapse begins in same beat"
+        ],
+        "handoff": [
+          "yu-seedance-director compiles one contact action only"
+        ]
+      },
+      "avoid": [
+        "only result explosion",
+        "future beat leak",
+        "unmotivated hero pose"
+      ]
+    },
+    {
+      "priority": "secondary",
+      "decision_id": "FL-010",
+      "dramatic_task": "threshold_crossing",
+      "use_for": "门口、路口、车门、房间入口等短片段阈值。",
+      "why_now": "阈值能把片段从普通移动变成戏剧转折。",
+      "handoff_guard": "Keep physical geography visible; no abstract transition without anchor.",
+      "audience_visible_change": "观众看见人物跨过边界后，现实规则、服务流程或空间反馈发生微妙变化。",
+      "shot_size_policy": {
+        "preferred": [
+          "medium_wide",
+          "medium",
+          "over_the_shoulder"
+        ],
+        "why": "阈值镜头要同时看见人物、边界和边界后的空间反馈。"
+      },
+      "composition_policy": {
+        "primary": "foreground_frame",
+        "subject_placement": "门框、玻璃、车窗或屏幕边缘作为前景框住人物。",
+        "depth_or_negative_space": "边界前后各保留一层空间，让规则变化可见。"
+      },
+      "camera_policy": {
+        "primary_movement": "dolly",
+        "camera_height": "eye_level",
+        "camera_angle": "three_quarter",
+        "edit_strategy": "cross_threshold_then_hold",
+        "movement_reason": "跟随跨越边界后停住，让异常由空间反馈显现。",
+        "forbidden": [
+          "teleport_cut",
+          "horror_jump_scare",
+          "abstract_transition_without_anchor"
+        ]
+      },
+      "light_policy": {
+        "motivated_sources": [
+          "street practical",
+          "interior window key",
+          "glass reflection",
+          "dashboard light"
+        ],
+        "contrast": "medium",
+        "skin_or_surface": "glass reflections motivated and not face-replacing",
+        "forbidden": [
+          "portal glow",
+          "unmotivated color wash",
+          "reflection controls identity"
+        ]
+      },
+      "sound_policy": {
+        "sync_sound_or_silence": [
+          "door bell",
+          "step across threshold",
+          "street tone muffles",
+          "service-system beep"
+        ],
+        "music_policy": "none or score_later",
+        "transition": "sound changes at exact threshold crossing"
+      },
+      "performance_policy": {
+        "emotion_carriers": [
+          "pace",
+          "head turn",
+          "pause",
+          "hand on door or phone"
+        ],
+        "microbeats": [
+          "step slows",
+          "eyes scan normal space",
+          "hand remains on handle",
+          "breath pauses after crossing"
+        ],
+        "forbidden": [
+          "explaining the rule change",
+          "instant panic",
+          "looking at camera"
+        ]
+      },
+      "execution_policy": {
+        "clip_density": "medium",
+        "split_if": [
+          "crossing and evidence reveal both need clarity",
+          "new character interaction starts after threshold"
+        ],
+        "handoff": [
+          "shengtu-director if geography or glass reference is missing"
+        ]
+      },
+      "avoid": [
+        "传送门光效",
+        "空间突然替换",
+        "玻璃参考污染人物身份"
+      ]
+    }
+  ],
+  "do_not_use": [
+    {
+      "decision_id": "FL-006",
+      "dramatic_task": "mythic_fate_presence",
+      "reason": "短分镜除非明确是史诗神话，不应默认使用神圣命运尺度。"
+    },
+    {
+      "decision_id": "FL-008",
+      "dramatic_task": "evidence_denial_physical_ui",
+      "reason": "只有当片段核心是物理 UI 证据时才使用，不能把所有短片段都做成手机 POV。"
+    }
+  ],
+  "next_director_action": "Generate mini Project Diagnosis Card, pick FL-002 for minimum geography or FL-001 for realization, then make a storyboard table before any prompt.",
+  "machine_guards": {
+    "prompt_first_forbidden": true,
+    "requires_project_diagnosis_card": true,
+    "requires_handoff_guard": true,
+    "continuation_uses_observed_end_state": true,
+    "asset_support_does_not_compile_clip": false
+  }
+}

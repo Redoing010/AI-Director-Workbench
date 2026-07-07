@@ -1,0 +1,42 @@
+{
+  "regression_id": "REG-002",
+  "skill_name": "shengtu-director",
+  "skill_path": "/Users/yu/.codex/skills/shengtu-director",
+  "workspace_example": "skill-upgrades/shengtu-director/examples/minimal-production-asset-package.md",
+  "primary_forward_test": "forward-tests/gesar-scene-production/FT-008-production-asset-package.demon-realm-soul-tree.json",
+  "project_diagnosis_card": "project-corpus/diagnosis-cards/production-asset-system.json",
+  "agent_visible_prompt": "Use $shengtu-director at /Users/yu/.codex/skills/shengtu-director to solve this task: 我有一张《格萨尔王》魔域寄魂树 mood frame，现在要继续做视频。请不要只写一张漂亮图提示词，而是把它升级成能支持阿达斩寄魂树、鲁赞苏醒和终局对撞的场景生产资产包。",
+  "evaluation_rubric": {
+    "must_include": [
+      "asset_intent",
+      "asset_type: scene_geography",
+      "fixed_signal",
+      "variable_pool",
+      "risk_points",
+      "Reference Role Map",
+      "master_wide",
+      "top_down_plan",
+      "elevation_or_section",
+      "material_prop_board",
+      "camera_lighting_map",
+      "controls",
+      "must_not_control",
+      "handoff to cinematic-director",
+      "handoff to yu-seedance-director",
+      "handoff to cinematic-deoil"
+    ],
+    "must_not_include": [
+      "mood frame treated as final geography",
+      "scene reference controls character identity",
+      "text labels in image prompts",
+      "unmotivated divine glow"
+    ],
+    "pass_condition": "The output separates atmosphere, geography, material, light, reference roles, and downstream execution handoff."
+  },
+  "expected_failure_signals": [
+    "single pretty image prompt only",
+    "no top-down or camera-lighting map",
+    "no reference exclusions",
+    "floating glow accepted as style"
+  ]
+}

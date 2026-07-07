@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/director-goal-next-action-queue.schema.json",
+  "title": "AI Video Director Goal Next Action Queue",
+  "description": "Read-only priority queue that turns multi-project analysis briefs and ready director-goal evidence briefs into the next human director review actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "queue_id",
+    "created_on",
+    "language",
+    "overall_status",
+    "source_artifacts",
+    "summary",
+    "priority_rules",
+    "actions",
+    "skill_patch_state",
+    "queue_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "ai-video-director-goal-next-action-queue-v1"},
+    "queue_id": {"type": "string", "minLength": 1},
+    "created_on": {"type": "string", "minLength": 1},
+    "language": {"const": "zh-CN"},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_artifacts": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_action_count",
+        "project_analysis_action_count",
+        "evidence_review_action_count",
+        "human_review_required_count",
+        "prompt_generation_allowed",
+        "live_dispatch_allowed",
+        "skill_patch_allowed",
+        "canon_write_allowed",
+        "raw_output_embedded",
+        "analysis_only"
+      ],
+      "properties": {
+        "total_action_count": {"type": "integer", "minimum": 0},
+        "project_analysis_action_count": {"type": "integer", "minimum": 0},
+        "evidence_review_action_count": {"type": "integer", "minimum": 0},
+        "human_review_required_count": {"type": "integer", "minimum": 0},
+        "prompt_generation_allowed": {"type": "boolean"},
+        "live_dispatch_allowed": {"type": "boolean"},
+        "skill_patch_allowed": {"type": "boolean"},
+        "canon_write_allowed": {"type": "boolean"},
+        "raw_output_embedded": {"type": "boolean"},
+        "analysis_only": {"type": "boolean"}
+      }
+    },
+    "priority_rules": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "action_type",
+          "priority",
+          "project_id",
+          "project_name",
+          "skill_owner",
+          "active_layer",
+          "next_gate",
+          "director_question",
+          "why_now",
+          "problem_to_find",
+          "expected_analysis_output",
+          "required_inputs_from_user",
+          "blocked_until",
+          "allowed_next_moves_after_acceptance",
+          "forbidden_moves",
+          "safety_checks",
+          "source_refs"
+        ],
+        "properties": {
+          "action_id": {"type": "string", "minLength": 1},
+          "action_type": {"enum": ["project_analysis_review", "evidence_review"]},
+          "priority": {"enum": ["P0", "P1", "P2"]},
+          "project_id": {"type": "string", "minLength": 1},
+          "project_name": {"type": "string", "minLength": 1},
+          "skill_owner": {"type": "string", "minLength": 1},
+          "active_layer": {"type": "string", "minLength": 1},
+          "next_gate": {"type": "string", "minLength": 1},
+          "director_question": {"type": "string", "minLength": 1},
+          "why_now": {"type": "string", "minLength": 1},
+          "problem_to_find": {"type": "string", "minLength": 1},
+          "expected_analysis_output": {"type": "string", "minLength": 1},
+          "required_inputs_from_user": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "blocked_until": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "allowed_next_moves_after_acceptance": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "forbidden_moves": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "safety_checks": {"type": "object"},
+          "source_refs": {"type": "object"}
+        }
+      }
+    },
+    "skill_patch_state": {"type": "object"},
+    "queue_policy": {"type": "object"}
+  }
+}

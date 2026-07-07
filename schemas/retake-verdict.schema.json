@@ -1,0 +1,649 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-os/schemas/retake-verdict.schema.json",
+  "title": "AI Video Retake Verdict",
+  "description": "QC and repair-layer contract for an AI-video generation result. It identifies failed layers, preserves what worked, changes one primary variable, and decides whether to retake, split, rewrite, or accept.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "shot_id",
+    "clip_id",
+    "source_clip_state",
+    "review_input",
+    "overall_verdict",
+    "failed_layers",
+    "diagnosis",
+    "preserve_items",
+    "one_variable_repair",
+    "do_not_change",
+    "prompt_delta",
+    "asset_delta",
+    "photographic_realism_qc",
+    "acceptance_gate",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_name": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "project_type": {
+      "$ref": "#/$defs/project_type"
+    },
+    "sequence_id": {
+      "type": "string",
+      "default": ""
+    },
+    "scene_id": {
+      "type": "string",
+      "default": ""
+    },
+    "shot_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "clip_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "retake_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "source_clip_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_ref",
+        "clip_state_id",
+        "clip_state_path",
+        "observed_end_state_used"
+      ],
+      "properties": {
+        "schema_ref": {
+          "type": "string",
+          "const": "schemas/clip-state.schema.json"
+        },
+        "clip_state_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "clip_state_path": {
+          "type": "string",
+          "default": ""
+        },
+        "observed_end_state_used": {
+          "type": "boolean"
+        }
+      }
+    },
+    "review_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_type",
+        "result_uri",
+        "frames_or_notes",
+        "user_feedback"
+      ],
+      "properties": {
+        "input_type": {
+          "type": "string",
+          "enum": [
+            "video",
+            "screenshot",
+            "frame_sequence",
+            "text_notes",
+            "mixed"
+          ]
+        },
+        "result_uri": {
+          "type": "string",
+          "default": ""
+        },
+        "frames_or_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "user_feedback": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "overall_verdict": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "accept_with_post_fix",
+        "retake_same_contract",
+        "retake_one_variable",
+        "change_asset_then_retake",
+        "split_clip",
+        "rewrite_shot_contract",
+        "reject_result"
+      ]
+    },
+    "failed_layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/failed_layer"
+      },
+      "minItems": 1
+    },
+    "diagnosis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_cause",
+        "severity",
+        "story_integrity",
+        "identity",
+        "reference_roles",
+        "action_endpoint",
+        "hand_object",
+        "space",
+        "camera",
+        "motion",
+        "light",
+        "skin_texture",
+        "ui_or_text",
+        "duration_or_density",
+        "state_memory"
+      ],
+      "properties": {
+        "root_cause": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "minor",
+            "major",
+            "fatal"
+          ]
+        },
+        "story_integrity": {
+          "$ref": "#/$defs/check_result"
+        },
+        "identity": {
+          "$ref": "#/$defs/check_result"
+        },
+        "reference_roles": {
+          "$ref": "#/$defs/check_result"
+        },
+        "action_endpoint": {
+          "$ref": "#/$defs/check_result"
+        },
+        "hand_object": {
+          "$ref": "#/$defs/check_result"
+        },
+        "space": {
+          "$ref": "#/$defs/check_result"
+        },
+        "camera": {
+          "$ref": "#/$defs/check_result"
+        },
+        "motion": {
+          "$ref": "#/$defs/check_result"
+        },
+        "light": {
+          "$ref": "#/$defs/check_result"
+        },
+        "skin_texture": {
+          "$ref": "#/$defs/check_result"
+        },
+        "ui_or_text": {
+          "$ref": "#/$defs/check_result"
+        },
+        "duration_or_density": {
+          "$ref": "#/$defs/check_result"
+        },
+        "state_memory": {
+          "$ref": "#/$defs/check_result"
+        }
+      }
+    },
+    "preserve_items": {
+      "type": "array",
+      "description": "What worked and must be preserved in the retake.",
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      },
+      "default": []
+    },
+    "one_variable_repair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_layer",
+        "variable_name",
+        "old_value",
+        "new_value",
+        "reason",
+        "expected_effect"
+      ],
+      "properties": {
+        "target_layer": {
+          "$ref": "#/$defs/failed_layer"
+        },
+        "variable_name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "old_value": {
+          "type": "string",
+          "default": ""
+        },
+        "new_value": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reason": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "expected_effect": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "do_not_change": {
+      "type": "array",
+      "description": "Locked parts that must not be rewritten during retake.",
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      },
+      "default": []
+    },
+    "prompt_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive_delta",
+        "negative_delta",
+        "remove_phrases",
+        "compression_notes"
+      ],
+      "properties": {
+        "positive_delta": {
+          "type": "string",
+          "default": ""
+        },
+        "negative_delta": {
+          "type": "string",
+          "default": ""
+        },
+        "remove_phrases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "compression_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "asset_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_change_needed",
+        "asset_to_replace",
+        "asset_to_add",
+        "asset_role_change"
+      ],
+      "properties": {
+        "asset_change_needed": {
+          "type": "boolean"
+        },
+        "asset_to_replace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "asset_to_add": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "asset_role_change": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "photographic_realism_qc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "light_source_motivated",
+        "skin_finish_ok",
+        "face_readable",
+        "unmotivated_rim_light",
+        "floating_glow",
+        "waxy_ai_skin",
+        "repair_note"
+      ],
+      "properties": {
+        "light_source_motivated": {
+          "type": "boolean"
+        },
+        "skin_finish_ok": {
+          "type": "boolean"
+        },
+        "face_readable": {
+          "type": "boolean"
+        },
+        "unmotivated_rim_light": {
+          "type": "boolean"
+        },
+        "floating_glow": {
+          "type": "boolean"
+        },
+        "waxy_ai_skin": {
+          "type": "boolean"
+        },
+        "repair_note": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "acceptance_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "must_pass_before_accept",
+        "minimum_success_definition",
+        "post_fix_allowed",
+        "human_review_needed"
+      ],
+      "properties": {
+        "must_pass_before_accept": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          },
+          "default": []
+        },
+        "minimum_success_definition": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "post_fix_allowed": {
+          "type": "boolean"
+        },
+        "human_review_needed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "next_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_type",
+        "handoff_target",
+        "update_clip_state",
+        "create_new_shot_contract",
+        "notes"
+      ],
+      "properties": {
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "accept_and_update_state",
+            "retake_same_prompt_with_delta",
+            "retake_after_asset_change",
+            "split_into_new_clips",
+            "rewrite_shot_contract",
+            "manual_post_fix",
+            "ask_user_for_missing_input"
+          ]
+        },
+        "handoff_target": {
+          "type": "string",
+          "enum": [
+            "yu-seedance-director",
+            "cinematic-deoil",
+            "shengtu-director",
+            "cinematic-director",
+            "human_review",
+            "none"
+          ]
+        },
+        "update_clip_state": {
+          "type": "boolean"
+        },
+        "create_new_shot_contract": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "mythic_epic",
+        "evidence_chain_thriller",
+        "screenplay_storyboard_hybrid",
+        "short_fragment_storyboard",
+        "asset_system",
+        "other"
+      ]
+    },
+    "failed_layer": {
+      "type": "string",
+      "enum": [
+        "story_integrity",
+        "identity",
+        "reference_roles",
+        "hand_object",
+        "space",
+        "motion",
+        "camera",
+        "light",
+        "skin_texture",
+        "ui",
+        "text",
+        "story_leak",
+        "action_overload",
+        "duration",
+        "state_memory",
+        "none",
+        "unknown"
+      ]
+    },
+    "check_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence",
+        "repair_hint"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "minor_issue",
+            "fail",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "default": ""
+        },
+        "repair_hint": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "project_id": "alive",
+      "project_name": "ALIVE",
+      "project_type": "evidence_chain_thriller",
+      "sequence_id": "B02",
+      "scene_id": "bedroom_phone",
+      "shot_id": "B02-phone-proof",
+      "clip_id": "B02-phone-proof-clip-01",
+      "retake_id": "B02-phone-proof-retake-01",
+      "source_clip_state": {
+        "schema_ref": "schemas/clip-state.schema.json",
+        "clip_state_id": "B02-phone-proof-clip-01",
+        "clip_state_path": "",
+        "observed_end_state_used": true
+      },
+      "review_input": {
+        "input_type": "text_notes",
+        "result_uri": "",
+        "frames_or_notes": ["生成结果像全屏 PPT 页面切换，手机实体和手指动作消失。"],
+        "user_feedback": "不是男主拿着手机，而是直接出现参考图片的 PPT 一样的画面切换。"
+      },
+      "overall_verdict": "retake_one_variable",
+      "failed_layers": ["ui", "hand_object", "reference_roles"],
+      "diagnosis": {
+        "root_cause": "UI 参考图控制了整个画面构图，而不是只控制手机屏幕内部内容。",
+        "severity": "major",
+        "story_integrity": {
+          "status": "pass",
+          "evidence": "证据链方向仍正确。",
+          "repair_hint": ""
+        },
+        "identity": {
+          "status": "pass",
+          "evidence": "人物身份没有被用户指出漂移。",
+          "repair_hint": ""
+        },
+        "reference_roles": {
+          "status": "fail",
+          "evidence": "UI 图污染了整个画面。",
+          "repair_hint": "把 UI 图限制为 screen-content-only。"
+        },
+        "action_endpoint": {
+          "status": "minor_issue",
+          "evidence": "手指动作缺失，证据切换没有物理操作支撑。",
+          "repair_hint": "补充拇指点击和停顿。"
+        },
+        "hand_object": {
+          "status": "fail",
+          "evidence": "手机实体消失。",
+          "repair_hint": "强制手机在手中，屏幕朝向角色。"
+        },
+        "space": {
+          "status": "unknown",
+          "evidence": "",
+          "repair_hint": ""
+        },
+        "camera": {
+          "status": "minor_issue",
+          "evidence": "像屏幕录制，而不是第一人称看手机。",
+          "repair_hint": "改成 POV over-phone framing。"
+        },
+        "motion": {
+          "status": "minor_issue",
+          "evidence": "页面跳切像 PPT。",
+          "repair_hint": "保留手指触发后的 UI 状态变化。"
+        },
+        "light": {
+          "status": "unknown",
+          "evidence": "",
+          "repair_hint": ""
+        },
+        "skin_texture": {
+          "status": "not_applicable",
+          "evidence": "",
+          "repair_hint": ""
+        },
+        "ui_or_text": {
+          "status": "fail",
+          "evidence": "UI 脱离实体手机。",
+          "repair_hint": "UI only inside physical phone screen."
+        },
+        "duration_or_density": {
+          "status": "pass",
+          "evidence": "问题不是时长，而是参考职责。",
+          "repair_hint": ""
+        },
+        "state_memory": {
+          "status": "unknown",
+          "evidence": "",
+          "repair_hint": ""
+        }
+      },
+      "preserve_items": ["卧室缺席证据链", "微信/通讯录/相册顺序", "第一人称查看逻辑"],
+      "one_variable_repair": {
+        "target_layer": "reference_roles",
+        "variable_name": "UI reference role",
+        "old_value": "UI reference controls whole frame",
+        "new_value": "UI reference controls only phone screen content, never composition, camera, room, hand, or lighting",
+        "reason": "当前失败由参考职责污染引发。",
+        "expected_effect": "画面恢复为男主手持手机的物理拍摄，UI 只在屏幕内变化。"
+      },
+      "do_not_change": ["证据顺序", "卧室空间", "男主第一人称查看", "右侧窗光主光"],
+      "prompt_delta": {
+        "positive_delta": "手机实体必须始终在男主手中，屏幕朝向角色，UI 内容只显示在屏幕内部，由拇指点击触发变化。",
+        "negative_delta": "禁止全屏 UI，禁止 PPT 页面切换，禁止屏幕录制感，禁止产品展示构图。",
+        "remove_phrases": ["参考 UI 图整体画面", "全屏展示手机页面"],
+        "compression_notes": "只改 UI reference role，不重写故事节拍。"
+      },
+      "asset_delta": {
+        "asset_change_needed": false,
+        "asset_to_replace": [],
+        "asset_to_add": [],
+        "asset_role_change": "将 UI 图标记为 screen-content-only。"
+      },
+      "photographic_realism_qc": {
+        "light_source_motivated": true,
+        "skin_finish_ok": true,
+        "face_readable": true,
+        "unmotivated_rim_light": false,
+        "floating_glow": false,
+        "waxy_ai_skin": false,
+        "repair_note": "本轮主要不是去油问题。"
+      },
+      "acceptance_gate": {
+        "must_pass_before_accept": ["手机实体存在", "手指动作可见", "UI 不脱离屏幕", "页面顺序正确"],
+        "minimum_success_definition": "观众看见男主用手操作真实手机，微信/通讯录/相册证据在屏幕内依次失效。",
+        "post_fix_allowed": false,
+        "human_review_needed": true
+      },
+      "next_action": {
+        "action_type": "retake_same_prompt_with_delta",
+        "handoff_target": "yu-seedance-director",
+        "update_clip_state": true,
+        "create_new_shot_contract": false,
+        "notes": "更新 clip-state 的 failed_layers 和 prompt delta 后重抽。"
+      }
+    }
+  ]
+}
