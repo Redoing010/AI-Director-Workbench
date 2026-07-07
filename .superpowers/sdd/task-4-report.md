@@ -62,3 +62,37 @@ tsc -p tsconfig.json
 
 ## Concerns
 - No open functional concerns.
+
+## Additional fix: constrain execution adapter default target formats (2026-07-07)
+
+### RED command and failing output (adapter no-options path)
+Command:
+```bash
+PATH=/Users/yu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH pnpm test packages/core/test/execution-package-adapter.test.ts
+```
+
+Relevant output:
+```text
+ FAIL  packages/core/test/execution-package-adapter.test.ts (3 tests | 2 failed)
+ expected [ 'general', 'runway', 'kling', ... 'custom' ] to deeply equal [ 'general', 'runway', 'kling', 'custom' ]
+- Received included: 'pika', 'sora', 'midjourney_video'
+```
+
+### GREEN command and passing output (after adapter helper fix)
+Command:
+```bash
+PATH=/Users/yu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH pnpm test packages/core/test/execution-package-adapter.test.ts packages/core/test/prompt-package.test.ts packages/core/test/exporters.test.ts
+```
+
+Output:
+```text
+Test Files  3 passed (3)
+Tests  23 passed (23)
+```
+
+Implemented helper in `packages/core/src/execution-package/prompt-package-adapter.ts`:
+- `resolveDefaultTargetFormats(pkg)` maps `pkg.modelAdaptation.targetFormats` to `PromptModelFormat` surface.
+- legacy-only formats (`seedance`, `veo`) are excluded.
+- duplicates are removed and order follows first occurrence in source package.
+- fallback to `['general', 'custom']` remains for empty compatible source formats.
+- `options.targetFormats` still passes through untouched when explicitly provided.

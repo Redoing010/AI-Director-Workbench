@@ -19,8 +19,22 @@ describe('execution package PromptPackage adapter', () => {
   it('preserves current PromptPackage QA behavior', () => {
     const promptPackage = compilePromptPackageFromExecutionPackage(sampleShotExecutionPackage);
 
+    expect(promptPackage.modelFormats.map((format) => format.format)).toEqual(['general', 'runway', 'kling', 'custom']);
+    expect(promptPackage.modelFormats.map((format) => format.format)).not.toContain('pika');
+    expect(promptPackage.modelFormats.map((format) => format.format)).not.toContain('sora');
+    expect(promptPackage.modelFormats.map((format) => format.format)).not.toContain('midjourney_video');
+
     expect(promptPackage.forbiddenElements).toContain('禁止额外剧情信息');
     expect(promptPackage.actorConstraints.join(' ')).toContain('表演');
     expect(promptPackage.adapterVersion).toBe('shot-execution-package-v1');
+  });
+
+  it('falls back to compatible formats when options are omitted', () => {
+    const promptPackage = compilePromptPackageFromExecutionPackage(sampleShotExecutionPackage);
+    const formats = promptPackage.modelFormats.map((format) => format.format);
+
+    expect(formats).toEqual(['general', 'runway', 'kling', 'custom']);
+    expect(formats).not.toContain('seedance');
+    expect(formats).not.toContain('veo');
   });
 });

@@ -1,4 +1,10 @@
-import { compilePromptPackage, type CompilePromptPackageOptions, type PromptPackage } from '../prompt-package';
+import {
+  compilePromptPackage,
+  type CompilePromptPackageOptions,
+  type PromptModelFormat,
+  type PromptPackage
+} from '../prompt-package';
+import type { ModelPromptFormat } from '../model-adapters/types';
 import type { ShotProductionPackage } from '../schemas';
 import type { ShotExecutionPackage } from './types';
 
@@ -25,8 +31,39 @@ export function compilePromptPackageFromExecutionPackage(
   return compilePromptPackage(toShotProductionPackage(pkg), {
     ...options,
     adapterVersion: options.adapterVersion ?? 'shot-execution-package-v1',
+    targetFormats: options.targetFormats ?? resolveDefaultTargetFormats(pkg),
     shotContext
   });
+}
+
+function resolveDefaultTargetFormats(pkg: ShotExecutionPackage): PromptModelFormat[] {
+  const resolved: PromptModelFormat[] = [];
+  const seen = new Set<PromptModelFormat>();
+
+  for (const format of pkg.modelAdaptation.targetFormats) {
+    const mapped = mapExecutionModelFormatToPromptFormat(format);
+    if (!mapped || seen.has(mapped)) {
+      continue;
+    }
+    seen.add(mapped);
+    resolved.push(mapped);
+  }
+
+  return resolved.length ? resolved : ['general', 'custom'];
+}
+
+function mapExecutionModelFormatToPromptFormat(format: ModelPromptFormat): PromptModelFormat | null {
+  switch (format) {
+    case 'general':
+    case 'runway':
+    case 'kling':
+    case 'custom':
+      return format;
+    case 'seedance':
+    case 'veo':
+    default:
+      return null;
+  }
 }
 
 function toShotProductionPackage(pkg: ShotExecutionPackage): ShotProductionPackage {
