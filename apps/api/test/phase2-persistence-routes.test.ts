@@ -33,6 +33,7 @@ describe('phase 2 persistence routes', () => {
       qaStatus: 'pending',
       continuityNotes: ['保持左到右银幕方向']
     });
+    expect(created.json().createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
 
     const listed = await app.inject({
       method: 'GET',

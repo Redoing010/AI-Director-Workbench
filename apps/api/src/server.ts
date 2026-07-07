@@ -7,16 +7,25 @@ import { FileGeneratedPromptRepository, MemoryGeneratedPromptRepository } from '
 import { FileGenerationRunRepository, MemoryGenerationRunRepository } from './repositories/generation-runs';
 import { FileInputContentRepository, MemoryInputContentRepository } from './repositories/input-contents';
 import { MemoryJobRepository } from './repositories/jobs';
-import { MemoryModelPromptPackageRepository } from './repositories/model-prompt-packages';
+import {
+  MemoryModelPromptPackageRepository,
+  PrismaModelPromptPackageRepository
+} from './repositories/model-prompt-packages';
 import { MemoryModelProfileRepository } from './repositories/model-profiles';
 import { FileProjectRepository, MemoryProjectRepository } from './repositories/projects';
 import { MemoryPromptTemplateRepository } from './repositories/prompt-templates';
-import { MemoryReviewResultRepository } from './repositories/review-results';
+import { MemoryReviewResultRepository, PrismaReviewResultRepository } from './repositories/review-results';
 import { FileScriptRepository, MemoryScriptRepository } from './repositories/scripts';
-import { MemoryShotExecutionPackageRepository } from './repositories/shot-execution-packages';
+import {
+  MemoryShotExecutionPackageRepository,
+  PrismaShotExecutionPackageRepository
+} from './repositories/shot-execution-packages';
 import { FileShotPackageRepository, MemoryShotPackageRepository } from './repositories/shot-packages';
 import { FileSkillRepository, MemorySkillRepository } from './repositories/skills';
-import { MemorySkillInvocationTraceRepository } from './repositories/skill-invocation-traces';
+import {
+  MemorySkillInvocationTraceRepository,
+  PrismaSkillInvocationTraceRepository
+} from './repositories/skill-invocation-traces';
 import { FileUserPreferenceRepository, MemoryUserPreferenceRepository } from './repositories/user-preferences';
 import { FileVersionRepository, MemoryVersionRepository } from './repositories/versions';
 import { exportRoutes } from './routes/export';
@@ -43,7 +52,13 @@ import { analysisResultRoutes } from './routes/analysis-results';
 export type ServerOptions = {
   useMemoryStore?: boolean;
   dataDir?: string;
+  prisma?: Phase2PrismaRuntimeClient;
 };
+
+export type Phase2PrismaRuntimeClient = ConstructorParameters<typeof PrismaShotExecutionPackageRepository>[0] &
+  ConstructorParameters<typeof PrismaModelPromptPackageRepository>[0] &
+  ConstructorParameters<typeof PrismaReviewResultRepository>[0] &
+  ConstructorParameters<typeof PrismaSkillInvocationTraceRepository>[0];
 
 export function createServer(options: ServerOptions = {}) {
   const app = Fastify({ logger: false });
@@ -64,15 +79,23 @@ export function createServer(options: ServerOptions = {}) {
     : new MemoryInputContentRepository();
   const jobRepo = new MemoryJobRepository();
   const modelProfileRepo = new MemoryModelProfileRepository();
-  const modelPromptPackageRepo = new MemoryModelPromptPackageRepository();
+  const modelPromptPackageRepo = options.prisma
+    ? new PrismaModelPromptPackageRepository(options.prisma)
+    : new MemoryModelPromptPackageRepository();
   const promptTemplateRepo = new MemoryPromptTemplateRepository();
-  const reviewResultRepo = new MemoryReviewResultRepository();
-  const shotExecutionPackageRepo = new MemoryShotExecutionPackageRepository();
+  const reviewResultRepo = options.prisma
+    ? new PrismaReviewResultRepository(options.prisma)
+    : new MemoryReviewResultRepository();
+  const shotExecutionPackageRepo = options.prisma
+    ? new PrismaShotExecutionPackageRepository(options.prisma)
+    : new MemoryShotExecutionPackageRepository();
   const shotPackageRepo = useFileStore
     ? new FileShotPackageRepository(options.dataDir!)
     : new MemoryShotPackageRepository();
   const skillRepo = useFileStore ? new FileSkillRepository(options.dataDir!) : new MemorySkillRepository();
-  const skillInvocationTraceRepo = new MemorySkillInvocationTraceRepository();
+  const skillInvocationTraceRepo = options.prisma
+    ? new PrismaSkillInvocationTraceRepository(options.prisma)
+    : new MemorySkillInvocationTraceRepository();
   const userPreferenceRepo = useFileStore
     ? new FileUserPreferenceRepository(options.dataDir!)
     : new MemoryUserPreferenceRepository();
