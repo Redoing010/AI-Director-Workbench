@@ -34,12 +34,12 @@
 ## Current Baseline
 
 - Branch: `codex/skill`.
-- Current clean baseline commit at plan creation: `49e08aa55 docs: record cleanup quarantine execution`.
+- Current clean baseline after provenance/runtime review fixes: `6199a10ed fix(workbench): unify final prompt provenance chain`.
 - Core `ShotExecutionPackage`, `ModelPromptPackage`, `ReviewResult`, and `SkillInvocationTrace` types already exist.
 - API Phase 2 persistence routes already exist under `apps/api/src/routes/phase2-persistence.ts`.
-- Web `ShotLab` already creates Phase 2 records during final prompt generation, but the user-facing center still presents the old prompt package path too strongly.
-- `apps/api/src/server.ts` still defaults Phase 2 runtime repositories to memory repositories even when the older stores can use file stores.
-- Core model capability warnings are currently English strings; Chinese-first warning behavior is not yet enforced by tests.
+- Web `ShotLab` consumes server-owned `executionPackage`, `modelPromptPackage`, and `generatedPrompt` from `/api/shots/:shotId/final-prompt` and skips duplicate client-side Phase 2 writes when the server chain is present.
+- `apps/api/src/runtime.ts` keeps partial Prisma runtime disabled by default. `DATABASE_URL` alone is not enough; `AIDIR_ENABLE_PRISMA_RUNTIME=true` is required, and RDS acceptance remains blocked until Project, Shot, GenerationRun, GeneratedPrompt, and Phase 2 repositories are verified against the same database.
+- Core model capability warnings are Chinese-first and covered by tests.
 
 ## File Structure
 
@@ -47,9 +47,11 @@
 - Modify `packages/core/src/model-adapters/types.ts`: add the `PromptLanguage` type and optional language field on compile/profile inputs if needed.
 - Modify `packages/core/test/model-prompt-package.test.ts`: assert Chinese warnings and stable English machine fields.
 - Create `packages/core/test/chinese-runtime-contract.test.ts`: contract test that generated human-facing output is Chinese-first while object keys remain English.
-- Modify `apps/api/src/server.ts`: select Prisma Phase 2 repositories when a Prisma client is supplied, while retaining memory fallback for tests and demos.
+- Modify `apps/api/src/server.ts`: select Prisma Phase 2 repositories only when a Prisma client is explicitly supplied, while retaining memory fallback for tests and demos.
+- Modify `apps/api/src/runtime.ts`: require `AIDIR_ENABLE_PRISMA_RUNTIME=true` plus `DATABASE_URL` before passing a Prisma client to `createServer`.
 - Modify `apps/api/test/phase2-persistence-routes.test.ts`: keep memory route coverage and add Chinese error/status coverage where relevant.
 - Create `apps/api/test/phase2-prisma-runtime-mode.test.ts`: prove `createServer({ prisma })` wires Phase 2 repositories to Prisma-like clients.
+- Create `apps/api/test/runtime.test.ts`: prove `DATABASE_URL` does not enable partial Prisma runtime by itself.
 - Modify `apps/web/src/lib/i18n.ts`: add Chinese labels for execution package, model prompt package, review result, provenance, locked fields, and model fallback states.
 - Modify `apps/web/src/components/shot-lab/ShotLab.tsx`: make execution package state visible as the primary shot artifact and keep generated prompt as an output section.
 - Modify `apps/web/src/components/workspace/RightPanel.tsx`: show current execution package, model prompt package, `generation_run`, QA, and review state in Chinese.
@@ -251,18 +253,27 @@ git commit -m "feat(core): enforce Chinese execution package compiler output"
 
 ---
 
-## Task 2: Phase 2 Prisma Runtime Wiring
+## Task 2: Phase 2 Prisma Runtime Wiring With Explicit Startup Guard
 
 **Files:**
 - Modify: `apps/api/src/server.ts`
+- Create: `apps/api/src/runtime.ts`
 - Create: `apps/api/test/phase2-prisma-runtime-mode.test.ts`
+- Create: `apps/api/test/runtime.test.ts`
 - Modify: `apps/api/test/phase2-persistence-routes.test.ts`
+- Modify: `.env.example`
+- Modify: `docs/deployment/aliyun-mvp.md`
+- Modify: `docs/development/local-mvp.md`
 
 **Interfaces:**
 - Produces: `ServerOptions.prisma?: Phase2PrismaRuntimeClient`.
+- Produces: `shouldUsePrismaRuntime(env: RuntimeEnv): boolean`.
+- Produces: `createRuntimeServerOptions(env, createPrismaClient): { options: ServerOptions; prisma: RuntimePrismaClient | null }`.
 - Consumes: existing `PrismaShotExecutionPackageRepository`, `PrismaModelPromptPackageRepository`, `PrismaReviewResultRepository`, and `PrismaSkillInvocationTraceRepository`.
 - Keeps: `createServer({ useMemoryStore: true })` behavior unchanged.
 - Keeps: file store behavior for older MVP objects unchanged.
+- Keeps: `DATABASE_URL` safe to configure for migration/schema verification without automatically enabling partial Prisma runtime.
+- Requires: `AIDIR_ENABLE_PRISMA_RUNTIME=true` before API startup passes a Prisma client into `createServer`.
 
 - [ ] **Step 1: Write failing Prisma runtime wiring test**
 
@@ -363,7 +374,92 @@ pnpm test apps/api/test/phase2-prisma-runtime-mode.test.ts
 
 Expected before implementation: TypeScript or runtime failure because `ServerOptions` does not accept `prisma`.
 
-- [ ] **Step 3: Add Prisma runtime option**
+- [ ] **Step 3: Add explicit startup guard tests**
+
+Create `apps/api/test/runtime.test.ts`:
+
+```ts
+import { describe, expect, it, vi } from 'vitest';
+import { createRuntimeServerOptions, shouldUsePrismaRuntime } from '../src/runtime';
+
+describe('API runtime server options', () => {
+  it('keeps partial Prisma runtime disabled when only DATABASE_URL is configured', () => {
+    const createPrisma = vi.fn();
+
+    const runtime = createRuntimeServerOptions(
+      {
+        DATABASE_URL: 'postgresql://user:pass@localhost:5432/aidir',
+        AIDIR_DATA_DIR: '/var/lib/aidir'
+      },
+      createPrisma
+    );
+
+    expect(createPrisma).not.toHaveBeenCalled();
+    expect(runtime.prisma).toBeNull();
+    expect(runtime.options).toEqual({ dataDir: '/var/lib/aidir' });
+  });
+
+  it('passes a Prisma client to createServer only when Phase 2 Prisma runtime is explicitly enabled', () => {
+    const prisma = { $disconnect: vi.fn() };
+    const createPrisma = vi.fn(() => prisma);
+
+    const runtime = createRuntimeServerOptions(
+      {
+        DATABASE_URL: 'postgresql://user:pass@localhost:5432/aidir',
+        AIDIR_DATA_DIR: '/var/lib/aidir',
+        AIDIR_ENABLE_PRISMA_RUNTIME: 'true'
+      },
+      createPrisma
+    );
+
+    expect(createPrisma).toHaveBeenCalledTimes(1);
+    expect(runtime.prisma).toBe(prisma);
+    expect(runtime.options).toMatchObject({
+      dataDir: '/var/lib/aidir',
+      prisma
+    });
+  });
+
+  it('keeps Phase 2 Prisma runtime disabled without DATABASE_URL even if explicitly requested', () => {
+    const createPrisma = vi.fn();
+
+    const runtime = createRuntimeServerOptions(
+      { AIDIR_DATA_DIR: '/var/lib/aidir', AIDIR_ENABLE_PRISMA_RUNTIME: 'true' },
+      createPrisma
+    );
+
+    expect(createPrisma).not.toHaveBeenCalled();
+    expect(runtime.prisma).toBeNull();
+    expect(runtime.options).toEqual({ dataDir: '/var/lib/aidir' });
+  });
+
+  it('allows deployment smoke tests to disable Prisma runtime explicitly', () => {
+    const createPrisma = vi.fn();
+
+    const runtime = createRuntimeServerOptions(
+      {
+        DATABASE_URL: 'postgresql://user:pass@localhost:5432/aidir',
+        AIDIR_ENABLE_PRISMA_RUNTIME: 'true',
+        AIDIR_DISABLE_PRISMA_RUNTIME: 'true'
+      },
+      createPrisma
+    );
+
+    expect(
+      shouldUsePrismaRuntime({
+        DATABASE_URL: 'postgresql://db',
+        AIDIR_ENABLE_PRISMA_RUNTIME: 'true',
+        AIDIR_DISABLE_PRISMA_RUNTIME: 'true'
+      })
+    ).toBe(false);
+    expect(createPrisma).not.toHaveBeenCalled();
+    expect(runtime.prisma).toBeNull();
+    expect(runtime.options).toEqual({});
+  });
+});
+```
+
+- [ ] **Step 4: Add Prisma repository option and startup runtime guard**
 
 Modify `apps/api/src/server.ts` imports:
 
@@ -422,7 +518,72 @@ const skillInvocationTraceRepo = options.prisma
   : new MemorySkillInvocationTraceRepository();
 ```
 
-- [ ] **Step 4: Preserve memory route behavior**
+Create `apps/api/src/runtime.ts`:
+
+```ts
+import { createDb } from './db';
+import type { ServerOptions } from './server';
+
+export type RuntimeEnv = Record<string, string | undefined>;
+
+type RuntimePrismaClient = NonNullable<ServerOptions['prisma']> & {
+  $disconnect?: () => Promise<void> | void;
+};
+
+export type RuntimeServerOptions = {
+  options: ServerOptions;
+  prisma: RuntimePrismaClient | null;
+};
+
+export function shouldUsePrismaRuntime(env: RuntimeEnv): boolean {
+  return (
+    Boolean(env.DATABASE_URL?.trim()) &&
+    env.AIDIR_ENABLE_PRISMA_RUNTIME?.toLowerCase() === 'true' &&
+    env.AIDIR_DISABLE_PRISMA_RUNTIME?.toLowerCase() !== 'true'
+  );
+}
+
+export function createRuntimeServerOptions(
+  env: RuntimeEnv = process.env,
+  createPrismaClient: () => unknown = createDb
+): RuntimeServerOptions {
+  const options: ServerOptions = {};
+
+  if (env.AIDIR_DATA_DIR) {
+    options.dataDir = env.AIDIR_DATA_DIR;
+  }
+
+  if (!shouldUsePrismaRuntime(env)) {
+    return { options, prisma: null };
+  }
+
+  const prisma = createPrismaClient() as RuntimePrismaClient;
+  options.prisma = prisma;
+
+  return { options, prisma };
+}
+```
+
+Modify `apps/api/src/index.ts`:
+
+```ts
+import { createServer } from './server';
+import { createRuntimeServerOptions } from './runtime';
+
+const port = Number(process.env.API_PORT ?? 4000);
+const runtime = createRuntimeServerOptions(process.env);
+const app = createServer(runtime.options);
+
+if (runtime.prisma?.$disconnect) {
+  app.addHook('onClose', async () => {
+    await runtime.prisma?.$disconnect?.();
+  });
+}
+
+await app.listen({ port, host: '0.0.0.0' });
+```
+
+- [ ] **Step 5: Preserve memory route behavior**
 
 Append this assertion to `apps/api/test/phase2-persistence-routes.test.ts` in the first execution package test:
 
@@ -432,24 +593,39 @@ expect(created.json().createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
 
 This proves the old memory path still returns runtime timestamps.
 
-- [ ] **Step 5: Verify API Phase 2 runtime**
+- [ ] **Step 6: Verify API Phase 2 runtime**
 
 Run:
 
 ```bash
-pnpm test apps/api/test/phase2-prisma-runtime-mode.test.ts apps/api/test/phase2-persistence-routes.test.ts apps/api/test/prisma-schema.test.ts
+pnpm test apps/api/test/runtime.test.ts apps/api/test/phase2-prisma-runtime-mode.test.ts apps/api/test/phase2-persistence-routes.test.ts apps/api/test/prisma-schema.test.ts
 pnpm --filter @aidir/api typecheck
 pnpm --filter @aidir/api build
 ```
 
 Expected after implementation: all commands pass.
 
-- [ ] **Step 6: Commit Task 2**
+- [ ] **Step 7: Document the explicit Prisma runtime switch**
+
+Add these variables to `.env.example`:
+
+```bash
+AIDIR_ENABLE_PRISMA_RUNTIME="false"
+AIDIR_DISABLE_PRISMA_RUNTIME="false"
+```
+
+Add this note to `docs/deployment/aliyun-mvp.md` and `docs/development/local-mvp.md`:
+
+```md
+`DATABASE_URL` is required for Prisma migration and RDS verification, but the API does not enable partial Prisma runtime automatically. Keep `AIDIR_ENABLE_PRISMA_RUNTIME=false` until Project, Shot, GenerationRun, GeneratedPrompt, and Phase 2 package repositories are verified against the same database. This prevents a mixed file-store/Prisma runtime from creating foreign-key gaps in RDS.
+```
+
+- [ ] **Step 8: Commit Task 2**
 
 Run:
 
 ```bash
-git add apps/api/src/server.ts apps/api/test/phase2-prisma-runtime-mode.test.ts apps/api/test/phase2-persistence-routes.test.ts
+git add .env.example apps/api/src/index.ts apps/api/src/runtime.ts apps/api/src/server.ts apps/api/test/runtime.test.ts apps/api/test/phase2-prisma-runtime-mode.test.ts apps/api/test/phase2-persistence-routes.test.ts docs/deployment/aliyun-mvp.md docs/development/local-mvp.md
 git commit -m "feat(api): wire phase 2 repositories to Prisma runtime mode"
 ```
 
@@ -891,11 +1067,18 @@ This checklist verifies AI Director Workbench as a Chinese-first director execut
 
 ## Environment Variables
 
-- DATABASE_URL
-- NODE_ENV=production
-- AIDIR_PROVIDER_MODE=mock
-- OPENAI_API_KEY optional
-- DEEPSEEK_API_KEY optional
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@RDS_HOST:5432/aidir?schema=public"
+NODE_ENV="production"
+API_PORT="4000"
+AIDIR_DATA_DIR="/var/lib/aidir"
+AIDIR_ENABLE_PRISMA_RUNTIME="false"
+AIDIR_DISABLE_PRISMA_RUNTIME="false"
+MODEL_PROVIDER_DEFAULT="mock"
+AIDIR_LLM_LIVE_MODE="false"
+OPENAI_API_KEY=""
+DEEPSEEK_API_KEY=""
+```
 
 ## Clean Boot
 
@@ -924,6 +1107,8 @@ Pass criteria:
 
 - migration completes against PostgreSQL-compatible database.
 - `ShotExecutionPackage`, `ModelPromptPackage`, `GenerationRun`, `GeneratedPrompt`, `ReviewResult`, and `SkillInvocationTrace` tables exist.
+- default MVP runtime keeps `AIDIR_ENABLE_PRISMA_RUNTIME=false` and uses `AIDIR_DATA_DIR` for JSON-backed prototype persistence.
+- RDS runtime acceptance is blocked until Project, Shot, GenerationRun, GeneratedPrompt, and Phase 2 package repositories are verified against the same database; only then set `AIDIR_ENABLE_PRISMA_RUNTIME=true`.
 
 ## Demo Flow
 
@@ -937,7 +1122,7 @@ Pass criteria:
 
 ## Missing Key Behavior
 
-With `AIDIR_PROVIDER_MODE=live_optional` and no API key:
+With `AIDIR_LLM_LIVE_MODE=true` and no API key:
 
 - request does not crash.
 - UI shows Chinese fallback message.
@@ -957,7 +1142,7 @@ Run:
 rg -n "runtime_router_enabled\\s*=\\s*true|/Users/yu/.codex/skills/.*/SKILL.md|\\.local-quarantine" docs/deployment docs/superpowers/plans/2026-07-07-ai-director-workbench-implementation.md
 ```
 
-Expected: no output for `runtime_router_enabled = true` or installed skill patch instructions. `.local-quarantine` may appear only in a "do not restore" constraint in this plan.
+Expected: no output for runtime-router enablement or installed skill patch instructions. `.local-quarantine` may appear only in a "do not restore" constraint in this plan.
 
 - [ ] **Step 3: Commit Task 6**
 
@@ -1046,3 +1231,4 @@ Use `superpowers:finishing-a-development-branch` only after all tests pass and r
 - Scope control: this plan does not add video generation, Blender automation, vector search, multi-user permissions, payment, runtime router, or installed skill patching.
 - Compatibility: existing `ShotProductionPackage`, `PromptPackage`, generated prompt, history, QA, and export flows remain live while the execution package becomes primary.
 - Chinese environment: enforced in core tests, Web tests, provider fallback behavior, and deployment/demo acceptance criteria.
+- Runtime safety: `DATABASE_URL` alone does not enable partial Prisma runtime; `AIDIR_ENABLE_PRISMA_RUNTIME=true` is required and should stay off until the full Project/Shot/GenerationRun/GeneratedPrompt/Phase 2 repository chain is verified against the same database.
