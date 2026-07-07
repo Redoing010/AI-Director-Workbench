@@ -1,0 +1,99 @@
+import { compilePromptPackage, type CompilePromptPackageOptions, type PromptPackage } from '../prompt-package';
+import type { ShotProductionPackage } from '../schemas';
+import type { ShotExecutionPackage } from './types';
+
+export function compilePromptPackageFromExecutionPackage(
+  pkg: ShotExecutionPackage,
+  options: CompilePromptPackageOptions = {}
+): PromptPackage {
+  const shotContext: CompilePromptPackageOptions['shotContext'] = {};
+
+  const primaryObjective = pkg.directorIntelligence.characterObjectives[0];
+  if (primaryObjective?.externalizedAction) {
+    shotContext.primaryAction = primaryObjective.externalizedAction;
+  }
+  if (primaryObjective?.characterId) {
+    shotContext.primarySubject = primaryObjective.characterId;
+  }
+  if (pkg.directorIntelligence.dramaticIntent.whyThisShot) {
+    shotContext.dramaticQuestion = pkg.directorIntelligence.dramaticIntent.whyThisShot;
+  }
+  if (pkg.directorIntelligence.dramaticIntent.scenePurpose) {
+    shotContext.scriptExcerpt = pkg.directorIntelligence.dramaticIntent.scenePurpose;
+  }
+
+  return compilePromptPackage(toShotProductionPackage(pkg), {
+    ...options,
+    adapterVersion: options.adapterVersion ?? 'shot-execution-package-v1',
+    shotContext
+  });
+}
+
+function toShotProductionPackage(pkg: ShotExecutionPackage): ShotProductionPackage {
+  const updatedAt = pkg.updatedAt;
+  const sourceRefs = pkg.sourceRefs.map((ref) => ({
+    sourceType: ref.sourceType,
+    sourceId: ref.sourceId,
+    startOffset: ref.startOffset ?? 0,
+    endOffset: ref.endOffset ?? 0
+  }));
+
+  const section = (content: string): ShotProductionPackage['sections']['directorAnalysis'] => ({
+    content,
+    status: 'generated',
+    sourceRefs,
+    createdFromRunId: pkg.updatedFromRunId ?? pkg.createdFromRunId ?? 'run_unknown',
+    updatedBy: null,
+    updatedAt
+  });
+
+  return {
+    packageId: `production_${pkg.packageId}`,
+    shotId: pkg.shotId,
+    sections: {
+      directorAnalysis: section([
+        pkg.directorIntelligence.dramaticIntent.scenePurpose,
+        pkg.directorIntelligence.dramaticIntent.conflictSource,
+        pkg.directorIntelligence.dramaticIntent.executionConsequence
+      ].join('\n')),
+      actorBlocking: section([
+        ...pkg.directorIntelligence.performanceDirection.map(
+          (direction) =>
+            `${direction.characterId}: ${direction.breath} ${direction.hands} ${direction.weightShift} ${direction.innerOuterGap}`
+        ),
+        pkg.executionPlan.performance.decision
+      ].join('\n')),
+      staging: section([
+        pkg.executionPlan.blocking.decision,
+        pkg.directorIntelligence.blockingPlan.relationshipFunction,
+        ...pkg.directorIntelligence.blockingPlan.executionNotes
+      ].join('\n')),
+      cameraPlan: section([
+        pkg.executionPlan.camera.decision,
+        pkg.directorIntelligence.cameraStrategy.shotSizeReason,
+        pkg.directorIntelligence.cameraStrategy.simplificationRule
+      ].join('\n')),
+      lightingPlan: section([
+        pkg.executionPlan.lighting.decision,
+        pkg.directorIntelligence.miseEnScene.lightFunction,
+        ...pkg.executionPlan.lighting.constraints
+      ].join('\n')),
+      soundPlan: section([
+        pkg.executionPlan.sound.decision,
+        ...pkg.executionPlan.sound.executionSteps
+      ].join('\n')),
+      axisPlan: section([
+        pkg.directorIntelligence.continuityPlan.spatialDirection,
+        pkg.directorIntelligence.continuityPlan.eyelineContinuity,
+        ...pkg.directorIntelligence.continuityPlan.riskFlags
+      ].join('\n'))
+    },
+    blenderPrevizId: null,
+    promptPackageId: null,
+    qaReportId: null,
+    completenessScore: pkg.qa.score,
+    status: 'generated',
+    createdFromRunId: pkg.createdFromRunId ?? 'run_unknown',
+    updatedFromRunId: pkg.updatedFromRunId ?? pkg.createdFromRunId ?? 'run_unknown'
+  };
+}
