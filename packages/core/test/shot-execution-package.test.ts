@@ -3,6 +3,7 @@ import {
   directorIntelligenceLayerKeys,
   modelPromptFormats,
   reviewFailureReasons,
+  type Shot,
   type Project,
   type ShotExecutionPackage
 } from '../src';
@@ -234,5 +235,27 @@ describe('ShotExecutionPackage core model', () => {
     expect(pkg.directorIntelligence.performanceDirection[0]?.breath).toContain('浅吸');
     expect(pkg.directorIntelligence.cameraStrategy.simplificationRule).toContain('禁止');
     expect(pkg.executionPlan.aiVideoConstraints.constraints).toContain('不增加剧情');
+  });
+
+  it('exports Shot as the execution-package public type', () => {
+    const shot: Shot = {
+      id: 'shot_001',
+      sceneId: 'scene_001',
+      beatId: 'beat_001',
+      orderIndex: 1,
+      label: '1A',
+      scriptExcerpt: '角色停在门前，手指轻触门把手。',
+      primaryAction: '手停顿并倾听',
+      dramaticQuestion: '角色是否会立刻打开门？',
+      shotSize: 'MS',
+      shotAngle: 'eye_level',
+      movementType: 'dolly',
+      estimatedDurationSec: 8,
+      screenDirection: 'left_to_right',
+      eyelineTarget: 'door',
+      continuityGroupId: null
+    };
+
+    expect(shot.id).toBe('shot_001');
   });
 });

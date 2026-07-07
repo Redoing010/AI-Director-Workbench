@@ -14,6 +14,7 @@ export type {
   Project,
   Scene,
   Beat,
+  Shot,
   ShotExecutionPackage,
   PackageSourceRef,
   ExecutionPlanSection,

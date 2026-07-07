@@ -1,8 +1,8 @@
-import type { Shot, ShotProductionPackage } from './schemas';
+import type { ShotProductionPackage, ProductionShot } from './schemas';
 
 const now = '2026-07-05T00:00:00.000Z';
 
-export const sampleShot: Shot = {
+export const sampleShot: ProductionShot = {
   shotId: 'shot_001',
   sceneId: 'scene_001',
   beatId: 'beat_001',

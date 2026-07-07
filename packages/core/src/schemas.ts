@@ -373,7 +373,8 @@ export const UserPreferenceSchema = z.object({
   updatedAt: z.string()
 });
 
-export type Shot = z.infer<typeof ShotSchema>;
+export type ProductionShot = z.infer<typeof ShotSchema>;
+export type LegacyShot = ProductionShot;
 export type ShotProductionPackage = z.infer<typeof ShotProductionPackageSchema>;
 export type QaReport = z.infer<typeof QaReportSchema>;
 export type ModelProviderId = z.infer<typeof ModelProviderIdSchema>;
